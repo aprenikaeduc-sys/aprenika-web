@@ -50,26 +50,28 @@
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
-  .header-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 16px;padding:12px 22px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;justify-self:start;min-height:48px}
-  .brand svg{width:42px;height:26px;display:block}
-  .wordmark{font-size:25px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
+  .header-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 16px;padding:14px 22px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:52px;justify-self:start}
+  .brand svg{width:50px;height:31px;display:block}
+  .wordmark{font-size:29px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
   .wordmark .k{color:var(--coral)}
   header nav{display:flex;gap:4px;flex-wrap:nowrap;justify-self:center;justify-content:center}
   header nav a{
-    text-decoration:none;font-weight:800;font-size:16px;color:var(--ink-soft);white-space:nowrap;
-    padding:9px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;
+    text-decoration:none;font-weight:800;font-size:16.5px;color:var(--ink-soft);white-space:nowrap;
+    padding:11px 15px;border-radius:999px;min-height:50px;display:inline-flex;align-items:center;
   }
   header nav a:hover{background:#E7F3EF;color:var(--ink)}
-  .lang{display:flex;background:#E7F3EF;border-radius:999px;padding:3px;gap:2px;justify-self:end}
+  .lang{display:flex;background:#E7F3EF;border-radius:999px;padding:4px;gap:2px;justify-self:end}
   .lang button{
     border:0;background:transparent;font-weight:900;font-size:15px;color:var(--ink-soft);
-    padding:7px 14px;border-radius:999px;min-height:40px;min-width:50px;
+    padding:8px 15px;border-radius:999px;min-height:44px;min-width:52px;
   }
   .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
   @media (max-width:900px){
     .header-in{grid-template-columns:1fr auto}
-    header nav{order:3;grid-column:1/-1;width:100%;justify-content:center}
+    .brand{grid-column:1;grid-row:1}
+    .lang{grid-column:2;grid-row:1}
+    header nav{grid-column:1/-1;grid-row:2;width:100%;flex-wrap:wrap;justify-content:center}
   }
 
   /* ---------- Hero ---------- */
@@ -119,7 +121,7 @@
 
   /* ---------- Sections ---------- */
   section{padding:40px 0}
-  #eines,#aprendre,#imprimibles,#mestres,#families,#espai-familiar,#qui-soc,#privadesa,#preguntes,#contacte{scroll-margin-top:88px}
+  #eines,#aprendre,#imprimibles,#mestres,#families,#espai-familiar,#qui-soc,#privadesa,#preguntes,#contacte{scroll-margin-top:96px}
   .section-head{max-width:46em;margin-bottom:32px}
   h2{font-size:clamp(32px,4.4vw,44px);font-weight:800;letter-spacing:-.3px}
   .section-head p{color:var(--ink-soft);font-size:19px;margin:14px 0 0}
@@ -285,6 +287,14 @@
     box-shadow:0 10px 22px rgba(20,160,133,.24);
   }
   .download-btn:hover{transform:translateY(-2px)}
+  .download-locked{
+    margin:0;font-weight:900;font-size:16px;color:var(--ink);background:#EAF5F1;
+    border:2px dashed var(--teal);border-radius:16px;min-height:58px;padding:12px 18px;
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .download-locked svg{flex:none}
+  .download-locked .download-label{flex:1;min-width:min(180px,100%)}
+  .download-locked .download-meta{color:var(--ink-soft);opacity:1}
   .download-btn svg{flex:none}
   .download-btn .download-label{flex:1;min-width:min(180px,100%)}
   .download-meta{font-size:13.5px;font-weight:800;opacity:.92;white-space:nowrap}
@@ -446,10 +456,10 @@
   .contact-mail a.mail-btn{align-self:flex-start;text-decoration:none;font-weight:900;color:#fff;background:var(--grad);padding:14px 22px;border-radius:16px;min-height:54px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
   @media (max-width:820px){.family-feature{grid-template-columns:1fr;padding:30px 24px}.feature-list{grid-template-columns:1fr}}
   @media (max-width:700px){
-    .header-in{gap:6px 10px;padding:10px 16px 8px}
-    .brand svg{width:40px;height:24px}.wordmark{font-size:24px}
-    header nav{gap:4px}header nav a{font-size:15px;padding:8px 10px;min-height:42px}
-    .lang button{padding:6px 12px;min-width:46px;min-height:38px;font-size:14.5px}
+    .header-in{gap:8px 10px;padding:12px 18px 10px}
+    .brand{min-height:48px}.brand svg{width:44px;height:27px}.wordmark{font-size:26px}
+    header nav{gap:4px}header nav a{font-size:15.5px;padding:9px 11px;min-height:46px}
+    .lang button{padding:7px 13px;min-width:48px;min-height:42px;font-size:14.5px}
     .hero{padding:24px 0 22px}
   }
 
@@ -1170,12 +1180,13 @@
   @media (max-width:600px){
     body{font-size:17px}
     .wrap{padding:0 16px}
-    .brand svg{width:38px;height:23px}
-    .wordmark{font-size:23px}
-    .header-in{gap:6px 10px;padding:10px 16px 8px}
-    .lang button{min-width:44px;min-height:37px;padding:6px 11px;font-size:14px}
-    header nav{order:3;grid-column:1/-1;width:100%;justify-content:center}
-    header nav a{padding:8px 8px;font-size:14.5px;min-height:42px}
+    .brand{min-height:46px}
+    .brand svg{width:42px;height:26px}
+    .wordmark{font-size:25px}
+    .header-in{gap:6px 8px;padding:10px 16px 8px}
+    .lang button{min-width:46px;min-height:40px;padding:6px 11px;font-size:14px}
+    header nav{justify-content:center}
+    header nav a{padding:8px 9px;font-size:15px;min-height:44px}
     .hero{padding:24px 0 22px}
     .doors{flex-direction:column}
     .door{justify-content:center;width:100%}
@@ -1184,8 +1195,8 @@
     .shop{padding:30px 24px}
     .shop-link{width:100%;justify-content:center}
     section{padding:40px 0}
-    .tool-panel{padding:26px 20px 32px;border-radius:26px;scroll-margin-top:128px}
-    #eines,#aprendre,#imprimibles,#mestres,#families,#espai-familiar,#qui-soc,#privadesa,#preguntes,#contacte{scroll-margin-top:128px}
+    .tool-panel{padding:26px 20px 32px;border-radius:26px;scroll-margin-top:132px}
+    #eines,#aprendre,#imprimibles,#mestres,#families,#espai-familiar,#qui-soc,#privadesa,#preguntes,#contacte{scroll-margin-top:132px}
     .light{width:84px;height:84px}
     .btn-row .btn{flex:1}
     .groups-actions .btn{flex:1}
@@ -1196,6 +1207,10 @@
     .dice-actions .btn{flex:1}
     .dice-actions .btn-big{flex-basis:100%}
     .answer-box{padding:14px 18px}
+  }
+  @media (min-width:601px) and (max-width:900px){
+    .tool-panel{scroll-margin-top:148px}
+    #eines,#aprendre,#imprimibles,#mestres,#families,#espai-familiar,#qui-soc,#privadesa,#preguntes,#contacte{scroll-margin-top:148px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -1235,6 +1250,11 @@
       <circle cx="12" cy="12" r="11" fill="#E7F3EF"/>
       <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#14A085" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
+    <symbol id="lock-icon" viewBox="0 0 24 24">
+      <path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#0E7C6B" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="5" y="11" width="14" height="9" rx="2.5" fill="none" stroke="#0E7C6B" stroke-width="2.4"/>
+      <circle cx="12" cy="15.5" r="1.8" fill="#0E7C6B"/>
+    </symbol>
     <symbol id="download-icon" viewBox="0 0 24 24">
       <path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
@@ -1268,7 +1288,7 @@
       <div>
         <span class="tagline">RECURSOS · APPS · ROBOTICA</span>
         <h1 data-ca="Recursos i apps per aprendre jugant" data-es="Recursos y apps para aprender jugando" data-en="Resources and apps for learning through play">Recursos i apps per aprendre jugant</h1>
-        <p class="hero-sub" data-ca="Eines gratuïtes d'aula, activitats de repàs i imprimibles per a mestres i famílies d'infantil i primària. Activitats en català, castellà i anglès." data-es="Herramientas gratuitas de aula, actividades de repaso e imprimibles para docentes y familias de infantil y primaria. Actividades en catalán, castellano e inglés." data-en="Free classroom tools, practice activities and printables for early years and primary teachers and families. Activities in Catalan, Spanish and English.">Eines gratuïtes d'aula, activitats de repàs i imprimibles per a mestres i famílies d'infantil i primària. Activitats en català, castellà i anglès.</p>
+        <p class="hero-sub" data-ca="Eines gratuïtes d'aula i activitats de repàs per a mestres i famílies d'infantil i primària, i imprimibles dins la sessió gratuïta de mestres. Activitats en català, castellà i anglès." data-es="Herramientas gratuitas de aula y actividades de repaso para docentes y familias de infantil y primaria, e imprimibles dentro de la sesión gratuita de docentes. Actividades en catalán, castellano e inglés." data-en="Free classroom tools and practice activities for early years and primary teachers and families, with printables inside the free teacher session. Activities in Catalan, Spanish and English.">Eines gratuïtes d'aula i activitats de repàs per a mestres i famílies d'infantil i primària, i imprimibles dins la sessió gratuïta de mestres. Activitats en català, castellà i anglès.</p>
         <div class="doors">
           <a class="door door-teacher" href="#mestres" data-ca="Sóc mestre/a" data-es="Soy docente" data-en="I'm a teacher">Sóc mestre/a</a>
           <a class="door door-family" href="#families" data-ca="Sóc pare/mare" data-es="Soy padre/madre" data-en="I'm a parent">Sóc pare/mare</a>
@@ -2045,11 +2065,11 @@
         <ul>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="10 eines gratuïtes que funcionen al navegador" data-es="10 herramientas gratuitas que funcionan en el navegador" data-en="10 free tools that run in your browser">10 eines gratuïtes que funcionen al navegador</span></li>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Adaptacions per a diferents ritmes i necessitats" data-es="Adaptaciones para diferentes ritmos y necesidades" data-en="Adaptations for different paces and needs">Adaptacions per a diferents ritmes i necessitats</span></li>
-          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Els imprimibles viuen aquí dins de Mestres: biblioteca completa gratuïta amb el compte gratuït de mestre" data-es="Los imprimibles viven aquí, dentro de Docentes: biblioteca completa gratuita con la cuenta gratuita de docente" data-en="Printables live here inside Teachers: the full free library with a free teacher account">Els imprimibles viuen aquí dins de Mestres: biblioteca completa gratuïta amb el compte gratuït de mestre</span></li>
+          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Els imprimibles són dins la sessió gratuïta de mestres: biblioteca completa, sense descàrregues públiques a fora" data-es="Los imprimibles están dentro de la sesión gratuita de docentes: biblioteca completa, sin descargas públicas fuera" data-en="Printables are inside the free teacher session: the full library, with no public downloads outside">Els imprimibles són dins la sessió gratuïta de mestres: biblioteca completa, sense descàrregues públiques a fora</span></li>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="El registre gratuït de mestre s'està preparant; encara no està obert" data-es="El registro gratuito de docente se está preparando; todavía no está abierto" data-en="Free teacher registration is being prepared; it is not open yet">El registre gratuït de mestre s'està preparant; encara no està obert</span></li>
         </ul>
         <div class="audience-actions">
-          <a class="audience-link" href="#imprimibles"><span data-ca="Imprimibles de Mestres" data-es="Imprimibles de Docentes" data-en="Teacher printables">Imprimibles de Mestres</span><span aria-hidden="true">→</span></a>
+          <a class="audience-link" href="#imprimibles"><span data-ca="Catàleg d'imprimibles de Mestres" data-es="Catálogo de imprimibles de Docentes" data-en="Teacher printables catalogue">Catàleg d'imprimibles de Mestres</span><span aria-hidden="true">→</span></a>
           <a class="audience-link" href="#eines"><span data-ca="Eines gratuïtes" data-es="Herramientas gratuitas" data-en="Free tools">Eines gratuïtes</span><span aria-hidden="true">→</span></a>
         </div>
       </article>
@@ -2060,7 +2080,7 @@
         <ul>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Sessions de 3 a 5 minuts, autocorregibles" data-es="Sesiones de 3 a 5 minutos, autocorregibles" data-en="3 to 5 minute sessions, self-marking">Sessions de 3 a 5 minuts, autocorregibles</span></li>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Nivells 1–10, infantil i primària" data-es="Niveles 1–10, infantil y primaria" data-en="Levels 1–10, early years and primary">Nivells 1–10, infantil i primària</span></li>
-          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Tast gratuït amb la Kira i alguns imprimibles de mostra per a famílies" data-es="Muestra gratuita con Kira y algunos imprimibles de muestra para familias" data-en="A free taste with Kira and some sample printables for families">Tast gratuït amb la Kira i alguns imprimibles de mostra per a famílies</span></li>
+          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Petit tast gratuït amb la Kira; la biblioteca d'imprimibles és dins la sessió de mestres" data-es="Pequeña muestra gratuita con Kira; la biblioteca de imprimibles está dentro de la sesión de docentes" data-en="A small free taste with Kira; the printables library is inside the teacher session">Petit tast gratuït amb la Kira; la biblioteca d'imprimibles és dins la sessió de mestres</span></li>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="El compte complet de pagament, en preparació, guardarà el progrés i l'espai de pares" data-es="La cuenta completa de pago, en preparación, guardará el progreso y el espacio de padres" data-en="The full paid account, in preparation, will save progress and the parent space">El compte complet de pagament, en preparació, guardarà el progrés i l'espai de pares</span></li>
         </ul>
         <div class="audience-actions">
@@ -2071,25 +2091,25 @@
   </section>
 
 
-  <!-- Free printables -->
+  <!-- Teacher printables catalogue: downloads live inside the free teacher session -->
   <section class="page-section" id="imprimibles" style="padding-top:8px">
     <div class="wrap">
       <div class="section-head">
-        <h2 data-ca="Mestres · Imprimibles gratuïts" data-es="Docentes · Imprimibles gratuitos" data-en="Teachers · Free printables">Mestres · Imprimibles gratuïts</h2>
-        <p data-ca="Dins de Mestres: la biblioteca completa serà gratuïta amb el compte gratuït de mestre, en preparació. Les famílies en tindran alguns de mostra. Abecedaris, números, taules, orquestra, acrosport, mesos, dies i estacions, i un calendari buit amb pictogrames. Fons blanc per gastar poca tinta." data-es="Dentro de Docentes: la biblioteca completa será gratuita con la cuenta gratuita de docente, en preparación. Las familias tendrán algunos de muestra. Abecedarios, números, tablas, orquesta, acrosport, meses, días y estaciones, y un calendario vacío con pictogramas. Fondo blanco para gastar poca tinta." data-en="Inside Teachers: the full library will be free with a free teacher account, in preparation. Families will get some samples. Alphabets, numbers, tables, orchestra, acrosport, months, days and seasons, and a blank pictogram calendar. White background to save ink.">Dins de Mestres: la biblioteca completa serà gratuïta amb el compte gratuït de mestre, en preparació. Les famílies en tindran alguns de mostra. Abecedaris, números, taules, orquestra, acrosport, mesos, dies i estacions, i un calendari buit amb pictogrames. Fons blanc per gastar poca tinta.</p>
+        <h2 data-ca="Mestres · Imprimibles dins la sessió gratuïta" data-es="Docentes · Imprimibles dentro de la sesión gratuita" data-en="Teachers · Printables inside the free session">Mestres · Imprimibles dins la sessió gratuïta</h2>
+        <p data-ca="Aquest és el catàleg: pots veure què hi ha, però les descàrregues són dins la sessió gratuïta de mestres, en preparació, no a fora. Abecedaris, números, taules, orquestra, acrosport, mesos, dies i estacions, i un calendari buit amb pictogrames. Fons blanc per gastar poca tinta." data-es="Este es el catálogo: puedes ver qué hay, pero las descargas están dentro de la sesión gratuita de docentes, en preparación, no fuera. Abecedarios, números, tablas, orquesta, acrosport, meses, días y estaciones, y un calendario vacío con pictogramas. Fondo blanco para gastar poca tinta." data-en="This is the catalogue: you can see what is there, but downloads are inside the free teacher session, in preparation, not outside. Alphabets, numbers, tables, orchestra, acrosport, months, days and seasons, and a blank pictogram calendar. White background to save ink.">Aquest és el catàleg: pots veure què hi ha, però les descàrregues són dins la sessió gratuïta de mestres, en preparació, no a fora. Abecedaris, números, taules, orquestra, acrosport, mesos, dies i estacions, i un calendari buit amb pictogrames. Fons blanc per gastar poca tinta.</p>
       </div>
 
 
       <div class="printables-access">
         <article class="access-card teachers-access">
           <span class="status soon" data-ca="En preparació" data-es="En preparación" data-en="In preparation">En preparació</span>
-          <h3 data-ca="Mestres: biblioteca completa" data-es="Docentes: biblioteca completa" data-en="Teachers: the full library">Mestres: biblioteca completa</h3>
-          <p data-ca="La biblioteca completa d'imprimibles gratuïts anirà dins de Mestres, amb el registre gratuït de mestre que s'està preparant. Encara no hi ha cap registre obert ni cap botó per registrar-se; ara tot el que veus aquí és gratuït." data-es="La biblioteca completa de imprimibles gratuitos irá dentro de Docentes, con el registro gratuito de docente que se está preparando. Todavía no hay ningún registro abierto ni ningún botón para registrarse; ahora todo lo que ves aquí es gratuito." data-en="The full free printables library will sit inside Teachers, with the free teacher registration being prepared. Registration is not open yet and there is no sign-up button; everything you see here is free right now.">La biblioteca completa d'imprimibles gratuïts anirà dins de Mestres, amb el registre gratuït de mestre que s'està preparant. Encara no hi ha cap registre obert ni cap botó per registrar-se; ara tot el que veus aquí és gratuït.</p>
+          <h3 data-ca="Mestres: biblioteca completa dins la sessió gratuïta" data-es="Docentes: biblioteca completa dentro de la sesión gratuita" data-en="Teachers: the full library inside the free session">Mestres: biblioteca completa dins la sessió gratuïta</h3>
+          <p data-ca="La biblioteca completa d'imprimibles és dins la sessió gratuïta de mestres, que s'està preparant. A fora només se'n veu el catàleg: no hi ha descàrregues públiques. Encara no hi ha cap registre obert ni cap botó per registrar-se." data-es="La biblioteca completa de imprimibles está dentro de la sesión gratuita de docentes, que se está preparando. Fuera solo se ve el catálogo: no hay descargas públicas. Todavía no hay ningún registro abierto ni ningún botón para registrarse." data-en="The full printables library is inside the free teacher session, now in preparation. Outside you only see the catalogue: there are no public downloads. Registration is not open yet and there is no sign-up button.">La biblioteca completa d'imprimibles és dins la sessió gratuïta de mestres, que s'està preparant. A fora només se'n veu el catàleg: no hi ha descàrregues públiques. Encara no hi ha cap registre obert ni cap botó per registrar-se.</p>
         </article>
         <article class="access-card">
-          <span class="status ready" data-ca="Ara gratuït" data-es="Ahora gratuito" data-en="Free now">Ara gratuït</span>
-          <h3 data-ca="Famílies: alguns de mostra" data-es="Familias: algunos de muestra" data-en="Families: some samples">Famílies: alguns de mostra</h3>
-          <p data-ca="Per a famílies hi haurà alguns imprimibles de mostra gratuïts, no tots, per tastar la qualitat a casa. El repàs complet serà l'app de la Kira, el compte familiar de pagament en preparació, sense anuncis ni pagament activat encara." data-es="Para familias habrá algunos imprimibles de muestra gratuitos, no todos, para probar la calidad en casa. El repaso completo será la app de Kira, la cuenta familiar de pago en preparación, sin anuncios ni pago activado todavía." data-en="Families will get some free sample printables, not all of them, to try the quality at home. Full practice will be the Kira app, the paid family account in preparation, with no ads and no payment active yet.">Per a famílies hi haurà alguns imprimibles de mostra gratuïts, no tots, per tastar la qualitat a casa. El repàs complet serà l'app de la Kira, el compte familiar de pagament en preparació, sense anuncis ni pagament activat encara.</p>
+          <span class="status ready" data-ca="Tast gratuït" data-es="Muestra gratuita" data-en="Free taste">Tast gratuït</span>
+          <h3 data-ca="Famílies: petit tast amb la Kira" data-es="Familias: pequeña muestra con Kira" data-en="Families: a small taste with Kira">Famílies: petit tast amb la Kira</h3>
+          <p data-ca="Per a famílies, el tast gratuït és la Kira: unes activitats curtes per provar-la a casa. La biblioteca d'imprimibles és dins la sessió gratuïta de mestres. El repàs complet serà l'app de la Kira, el compte familiar de pagament en preparació, sense anuncis ni pagament activat encara." data-es="Para familias, la muestra gratuita es Kira: unas actividades cortas para probarla en casa. La biblioteca de imprimibles está dentro de la sesión gratuita de docentes. El repaso completo será la app de Kira, la cuenta familiar de pago en preparación, sin anuncios ni pago activado todavía." data-en="For families, the free taste is Kira: a few short activities to try at home. The printables library is inside the free teacher session. Full practice will be the Kira app, the paid family account in preparation, with no ads and no payment active yet.">Per a famílies, el tast gratuït és la Kira: unes activitats curtes per provar-la a casa. La biblioteca d'imprimibles és dins la sessió gratuïta de mestres. El repàs complet serà l'app de la Kira, el compte familiar de pagament en preparació, sense anuncis ni pagament activat encara.</p>
           <a class="tool-link" href="#espai-familiar"><span data-ca="Prova el tast gratuït amb la Kira" data-es="Prueba la muestra gratuita con Kira" data-en="Try the free taste with Kira">Prova el tast gratuït amb la Kira</span><span aria-hidden="true">→</span></a>
         </article>
       </div>
@@ -2102,7 +2122,7 @@
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">A</span><span class="l2">a</span><span class="l3">Ç</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>Abecedari en català</h4>
           <ul class="printable-inside">
@@ -2117,18 +2137,14 @@
             <li><span class="type-name" data-ca="Lletra lligada" data-es="Letra ligada" data-en="Cursive">Lletra lligada</span><span class="type-example cursive">Dofí</span></li>
           </ul>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/abecedari-catala-amb-dibuixos.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF (3 tipus de lletra)" data-es="Descarga el PDF (3 tipos de letra)" data-en="Download the PDF (3 lettering styles)">Descarrega el PDF (3 tipus de lletra)</span>
-              <span class="download-meta" data-ca="PDF · 26 pàgines" data-es="PDF · 26 páginas" data-en="PDF · 26 pages">PDF · 26 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 26 pàgines" data-es="PDF · 26 páginas" data-en="PDF · 26 pages">PDF · 26 pàgines</span></p>
           </div>
         </article>
 
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">A</span><span class="l2">a</span><span class="l3">Ñ</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>Abecedario en castellano</h4>
           <ul class="printable-inside">
@@ -2143,18 +2159,14 @@
             <li><span class="type-name" data-ca="Lletra lligada" data-es="Letra ligada" data-en="Cursive">Lletra lligada</span><span class="type-example cursive">Dedo</span></li>
           </ul>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/abecedario-castellano-con-dibujos.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF (3 tipus de lletra)" data-es="Descarga el PDF (3 tipos de letra)" data-en="Download the PDF (3 lettering styles)">Descarrega el PDF (3 tipus de lletra)</span>
-              <span class="download-meta" data-ca="PDF · 26 pàgines" data-es="PDF · 26 páginas" data-en="PDF · 26 pages">PDF · 26 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 26 pàgines" data-es="PDF · 26 páginas" data-en="PDF · 26 pages">PDF · 26 pàgines</span></p>
           </div>
         </article>
 
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">A</span><span class="l2">a</span><span class="l3">Z</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>Alphabet in English</h4>
           <ul class="printable-inside">
@@ -2169,11 +2181,7 @@
             <li><span class="type-name" data-ca="Lletra lligada" data-es="Letra ligada" data-en="Cursive">Lletra lligada</span><span class="type-example cursive">Dog</span></li>
           </ul>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/alphabet-english-with-drawings.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF (3 tipus de lletra)" data-es="Descarga el PDF (3 tipos de letra)" data-en="Download the PDF (3 lettering styles)">Descarrega el PDF (3 tipus de lletra)</span>
-              <span class="download-meta" data-ca="PDF · 26 pàgines" data-es="PDF · 26 páginas" data-en="PDF · 26 pages">PDF · 26 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 26 pàgines" data-es="PDF · 26 páginas" data-en="PDF · 26 pages">PDF · 26 pàgines</span></p>
           </div>
         </article>
       </div>
@@ -2186,7 +2194,7 @@
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">7</span><span class="l2">8</span><span class="l3">9</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>Números en català</h4>
           <ul class="printable-inside">
@@ -2200,18 +2208,14 @@
           </ul>
           <div class="ten-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></div>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/numeros-catala.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF" data-es="Descarga el PDF" data-en="Download the PDF">Descarrega el PDF</span>
-              <span class="download-meta" data-ca="PDF · 5 pàgines" data-es="PDF · 5 páginas" data-en="PDF · 5 pages">PDF · 5 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 5 pàgines" data-es="PDF · 5 páginas" data-en="PDF · 5 pages">PDF · 5 pàgines</span></p>
           </div>
         </article>
 
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">7</span><span class="l2">8</span><span class="l3">9</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>Números en castellano</h4>
           <ul class="printable-inside">
@@ -2225,18 +2229,14 @@
           </ul>
           <div class="ten-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></div>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/numeros-castellano.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF" data-es="Descarga el PDF" data-en="Download the PDF">Descarrega el PDF</span>
-              <span class="download-meta" data-ca="PDF · 5 pàgines" data-es="PDF · 5 páginas" data-en="PDF · 5 pages">PDF · 5 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 5 pàgines" data-es="PDF · 5 páginas" data-en="PDF · 5 pages">PDF · 5 pàgines</span></p>
           </div>
         </article>
 
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">7</span><span class="l2">8</span><span class="l3">9</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>Numbers in English</h4>
           <ul class="printable-inside">
@@ -2250,11 +2250,7 @@
           </ul>
           <div class="ten-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></div>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/numbers-english.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF" data-es="Descarga el PDF" data-en="Download the PDF">Descarrega el PDF</span>
-              <span class="download-meta" data-ca="PDF · 5 pàgines" data-es="PDF · 5 páginas" data-en="PDF · 5 pages">PDF · 5 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 5 pàgines" data-es="PDF · 5 páginas" data-en="PDF · 5 pages">PDF · 5 pàgines</span></p>
           </div>
         </article>
       </div>
@@ -2267,7 +2263,7 @@
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">7</span><span class="l2">×</span><span class="l3">8</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>Taules en català</h4>
           <ul class="printable-inside">
@@ -2286,18 +2282,14 @@
             <span>7 × 9 = <span class="blank">63</span></span>
           </div>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/taules-multiplicar-catala.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF" data-es="Descarga el PDF" data-en="Download the PDF">Descarrega el PDF</span>
-              <span class="download-meta" data-ca="PDF · 4 pàgines" data-es="PDF · 4 páginas" data-en="PDF · 4 pages">PDF · 4 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 4 pàgines" data-es="PDF · 4 páginas" data-en="PDF · 4 pages">PDF · 4 pàgines</span></p>
           </div>
         </article>
 
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">7</span><span class="l2">×</span><span class="l3">8</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>Tablas en castellano</h4>
           <ul class="printable-inside">
@@ -2316,18 +2308,14 @@
             <span>7 × 9 = <span class="blank">63</span></span>
           </div>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/tablas-multiplicar-castellano.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF" data-es="Descarga el PDF" data-en="Download the PDF">Descarrega el PDF</span>
-              <span class="download-meta" data-ca="PDF · 4 pàgines" data-es="PDF · 4 páginas" data-en="PDF · 4 pages">PDF · 4 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 4 pàgines" data-es="PDF · 4 páginas" data-en="PDF · 4 pages">PDF · 4 pàgines</span></p>
           </div>
         </article>
 
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">7</span><span class="l2">×</span><span class="l3">8</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>Tables in English</h4>
           <ul class="printable-inside">
@@ -2346,11 +2334,7 @@
             <span>7 × 9 = <span class="blank">63</span></span>
           </div>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/multiplication-tables-english.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF" data-es="Descarga el PDF" data-en="Download the PDF">Descarrega el PDF</span>
-              <span class="download-meta" data-ca="PDF · 4 pàgines" data-es="PDF · 4 páginas" data-en="PDF · 4 pages">PDF · 4 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 4 pàgines" data-es="PDF · 4 páginas" data-en="PDF · 4 pages">PDF · 4 pàgines</span></p>
           </div>
         </article>
       </div>
@@ -2363,7 +2347,7 @@
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">♪</span><span class="l2">♫</span><span class="l3">♪</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>L'orquestra en català</h4>
           <ul class="printable-inside">
@@ -2382,17 +2366,13 @@
             <div class="family-band band-percussion"><span class="band-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-ca="Percussió" data-es="Percusión" data-en="Percussion">Percussió</span></div>
           </div>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/orquestra-catala.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF" data-es="Descarga el PDF" data-en="Download the PDF">Descarrega el PDF</span>
-              <span class="download-meta" data-ca="PDF · 6 pàgines" data-es="PDF · 6 páginas" data-en="PDF · 6 pages">PDF · 6 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 6 pàgines" data-es="PDF · 6 páginas" data-en="PDF · 6 pages">PDF · 6 pàgines</span></p>
           </div>
         </article>
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">♪</span><span class="l2">♫</span><span class="l3">♪</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>La orquesta en castellano</h4>
           <ul class="printable-inside">
@@ -2411,17 +2391,13 @@
             <div class="family-band band-percussion"><span class="band-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-ca="Percussió" data-es="Percusión" data-en="Percussion">Percussió</span></div>
           </div>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/orquesta-castellano.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF" data-es="Descarga el PDF" data-en="Download the PDF">Descarrega el PDF</span>
-              <span class="download-meta" data-ca="PDF · 6 pàgines" data-es="PDF · 6 páginas" data-en="PDF · 6 pages">PDF · 6 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 6 pàgines" data-es="PDF · 6 páginas" data-en="PDF · 6 pages">PDF · 6 pàgines</span></p>
           </div>
         </article>
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">♪</span><span class="l2">♫</span><span class="l3">♪</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>The orchestra in English</h4>
           <ul class="printable-inside">
@@ -2440,11 +2416,7 @@
             <div class="family-band band-percussion"><span class="band-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-ca="Percussió" data-es="Percusión" data-en="Percussion">Percussió</span></div>
           </div>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/orchestra-english.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF" data-es="Descarga el PDF" data-en="Download the PDF">Descarrega el PDF</span>
-              <span class="download-meta" data-ca="PDF · 6 pàgines" data-es="PDF · 6 páginas" data-en="PDF · 6 pages">PDF · 6 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 6 pàgines" data-es="PDF · 6 páginas" data-en="PDF · 6 pages">PDF · 6 pàgines</span></p>
           </div>
         </article>
       </div>
@@ -2457,7 +2429,7 @@
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">2</span><span class="l2">3</span><span class="l3">5</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>Acrosport en català</h4>
           <ul class="printable-inside">
@@ -2477,17 +2449,13 @@
             <div class="acro-levels"><span class="acro-row-label" data-ca="Nivells" data-es="Niveles" data-en="Levels">Nivells</span><span class="acro-level" aria-hidden="true">1</span><span class="acro-level" aria-hidden="true">2</span><span class="acro-level" aria-hidden="true">3</span><span class="acro-level" aria-hidden="true">4</span><span class="acro-level" aria-hidden="true">5</span></div>
           </div>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/acrosport-catala.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF" data-es="Descarga el PDF" data-en="Download the PDF">Descarrega el PDF</span>
-              <span class="download-meta" data-ca="PDF · 12 pàgines" data-es="PDF · 12 páginas" data-en="PDF · 12 pages">PDF · 12 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 12 pàgines" data-es="PDF · 12 páginas" data-en="PDF · 12 pages">PDF · 12 pàgines</span></p>
           </div>
         </article>
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">2</span><span class="l2">3</span><span class="l3">5</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>Acrosport en castellano</h4>
           <ul class="printable-inside">
@@ -2507,17 +2475,13 @@
             <div class="acro-levels"><span class="acro-row-label" data-ca="Nivells" data-es="Niveles" data-en="Levels">Nivells</span><span class="acro-level" aria-hidden="true">1</span><span class="acro-level" aria-hidden="true">2</span><span class="acro-level" aria-hidden="true">3</span><span class="acro-level" aria-hidden="true">4</span><span class="acro-level" aria-hidden="true">5</span></div>
           </div>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/acrosport-castellano.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF" data-es="Descarga el PDF" data-en="Download the PDF">Descarrega el PDF</span>
-              <span class="download-meta" data-ca="PDF · 12 pàgines" data-es="PDF · 12 páginas" data-en="PDF · 12 pages">PDF · 12 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 12 pàgines" data-es="PDF · 12 páginas" data-en="PDF · 12 pages">PDF · 12 pàgines</span></p>
           </div>
         </article>
         <article class="printable">
           <div class="printable-top">
             <div class="printable-letters" aria-hidden="true"><span class="l1">2</span><span class="l2">3</span><span class="l3">5</span></div>
-            <span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span>
+            <span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span>
           </div>
           <h4>Acrosport in English</h4>
           <ul class="printable-inside">
@@ -2537,11 +2501,7 @@
             <div class="acro-levels"><span class="acro-row-label" data-ca="Nivells" data-es="Niveles" data-en="Levels">Nivells</span><span class="acro-level" aria-hidden="true">1</span><span class="acro-level" aria-hidden="true">2</span><span class="acro-level" aria-hidden="true">3</span><span class="acro-level" aria-hidden="true">4</span><span class="acro-level" aria-hidden="true">5</span></div>
           </div>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/acrosport-english.pdf" download>
-              <svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg>
-              <span class="download-label" data-ca="Descarrega el PDF" data-es="Descarga el PDF" data-en="Download the PDF">Descarrega el PDF</span>
-              <span class="download-meta" data-ca="PDF · 12 pàgines" data-es="PDF · 12 páginas" data-en="PDF · 12 pages">PDF · 12 pàgines</span>
-            </a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta" data-ca="PDF · 12 pàgines" data-es="PDF · 12 páginas" data-en="PDF · 12 pages">PDF · 12 pàgines</span></p>
           </div>
         </article>
       </div>
@@ -2553,33 +2513,31 @@
       </div>
       <div class="printables">
         <article class="printable">
-          <div class="printable-top"><div class="printable-letters" aria-hidden="true"><span class="l1">G</span><span class="l2">F</span><span class="l3">M</span></div><span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span></div>
+          <div class="printable-top"><div class="printable-letters" aria-hidden="true"><span class="l1">G</span><span class="l2">F</span><span class="l3">M</span></div><span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span></div>
           <h4 data-ca="Mesos, dies i estacions" data-es="Meses, días y estaciones" data-en="Months, days and seasons">Mesos, dies i estacions</h4>
           <ul class="printable-inside">
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Targetes dels mesos, els dies de la setmana i les estacions" data-es="Tarjetas de los meses, los días de la semana y las estaciones" data-en="Cards for the months, days of the week and seasons">Targetes dels mesos, els dies de la setmana i les estacions</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="En català, castellà i anglès, un PDF per idioma" data-es="En catalán, castellano e inglés, un PDF por idioma" data-en="In Catalan, Spanish and English, one PDF per language">En català, castellà i anglès, un PDF per idioma</span></li>
           </ul>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/aprenika-mesos-dies-estacions.pdf" download><svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg><span class="download-label" data-ca="Descarrega en català" data-es="Descarga en catalán" data-en="Download in Catalan">Descarrega en català</span><span class="download-meta">PDF</span></a>
-            <a class="download-btn" href="assets/printables/aprenika-meses-dias-estaciones.pdf" download><svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg><span class="download-label" data-ca="Descarrega en castellà" data-es="Descarga en castellano" data-en="Download in Spanish">Descarrega en castellà</span><span class="download-meta">PDF</span></a>
-            <a class="download-btn" href="assets/printables/aprenika-months-days-seasons.pdf" download><svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg><span class="download-label" data-ca="Descarrega en anglès" data-es="Descarga en inglés" data-en="Download in English">Descarrega en anglès</span><span class="download-meta">PDF</span></a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta">PDF · CA · ES · EN</span></p>
           </div>
         </article>
         <article class="printable">
-          <div class="printable-top"><div class="printable-letters" aria-hidden="true"><span class="l1">1</span><span class="l2">2</span><span class="l3">3</span></div><span class="free-badge" data-ca="Gratuït" data-es="Gratis" data-en="Free">Gratuït</span></div>
+          <div class="printable-top"><div class="printable-letters" aria-hidden="true"><span class="l1">1</span><span class="l2">2</span><span class="l3">3</span></div><span class="free-badge" data-ca="Mestres · gratuït" data-es="Docentes · gratis" data-en="Teachers · free">Mestres · gratuït</span></div>
           <h4 data-ca="Calendari buit amb pictogrames" data-es="Calendario vacío con pictogramas" data-en="Blank pictogram calendar">Calendari buit amb pictogrames</h4>
           <div class="badges"><span class="lang-badge ca-only" data-ca="Només en català, de moment" data-es="Solo en catalán, de momento" data-en="Catalan only, for now">Només en català, de moment</span></div>
           <ul class="printable-inside">
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Calendari en blanc per omplir amb l'alumnat, amb pictogrames originals" data-es="Calendario en blanco para completar con el alumnado, con pictogramas originales" data-en="A blank calendar to fill in with pupils, with original pictograms">Calendari en blanc per omplir amb l'alumnat, amb pictogrames originals</span></li>
           </ul>
           <div class="printable-downloads">
-            <a class="download-btn" href="assets/printables/aprenika-calendari-buit-pictos.pdf" download><svg width="24" height="24" aria-hidden="true"><use href="#download-icon"/></svg><span class="download-label" data-ca="Descarrega el calendari" data-es="Descarga el calendario" data-en="Download the calendar">Descarrega el calendari</span><span class="download-meta">PDF</span></a>
+            <p class="download-locked"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><span class="download-label" data-ca="Dins la sessió gratuïta de mestres" data-es="Dentro de la sesión gratuita de docentes" data-en="Inside the free teacher session">Dins la sessió gratuïta de mestres</span><span class="download-meta">PDF</span></p>
           </div>
         </article>
       </div>
       <div class="printables-note">
         <svg width="24" height="24" aria-hidden="true"><use href="#check-teal"/></svg>
-        <span data-ca="Quan la web es publiqui, les descàrregues es comptaran de manera privada per saber quins imprimibles i idiomes fan servir més els mestres. Sense comptador públic ni rastrejadors invasius." data-es="Cuando la web se publique, las descargas se contarán de forma privada para saber qué imprimibles e idiomas usan más los docentes. Sin contador público ni rastreadores invasivos." data-en="When the website is published, downloads will be counted privately to see which printables and languages teachers use most. No public counter and no invasive trackers.">Quan la web es publiqui, les descàrregues es comptaran de manera privada per saber quins imprimibles i idiomes fan servir més els mestres. Sense comptador públic ni rastrejadors invasius.</span>
+        <span data-ca="Quan s'obri la sessió gratuïta de mestres, les descàrregues de dins es comptaran de manera privada per saber quins imprimibles i idiomes fan servir més els mestres. Sense comptador públic ni rastrejadors invasius." data-es="Cuando se abra la sesión gratuita de docentes, las descargas de dentro se contarán de forma privada para saber qué imprimibles e idiomas usan más los docentes. Sin contador público ni rastreadores invasivos." data-en="When the free teacher session opens, downloads inside it will be counted privately to see which printables and languages teachers use most. No public counter and no invasive trackers.">Quan s'obri la sessió gratuïta de mestres, les descàrregues de dins es comptaran de manera privada per saber quins imprimibles i idiomes fan servir més els mestres. Sense comptador públic ni rastrejadors invasius.</span>
       </div>
     </div>
   </section>
@@ -2762,12 +2720,12 @@
         <article class="plan-card now">
           <span class="status ready" data-ca="Ara" data-es="Ahora" data-en="Now">Ara</span>
           <h3 data-ca="Gratuït, sense registre" data-es="Gratuito, sin registro" data-en="Free, no sign-up">Gratuït, sense registre</h3>
-          <p data-ca="Les 10 eines gratuïtes, obertes a mestres i famílies sense compte, les activitats de repàs, les mostres i alguns imprimibles de mostra per a famílies. Res es guarda en recarregar i no hi ha anuncis." data-es="Las 10 herramientas gratuitas, abiertas a docentes y familias sin cuenta, las actividades de repaso, las muestras y algunos imprimibles de muestra para familias. Nada se guarda al recargar y no hay anuncios." data-en="The 10 free tools, open to teachers and families with no account, practice activities, samples and some sample printables for families. Nothing is stored on reload and there are no ads.">Les 10 eines gratuïtes, obertes a mestres i famílies sense compte, les activitats de repàs, les mostres i alguns imprimibles de mostra per a famílies. Res es guarda en recarregar i no hi ha anuncis.</p>
+          <p data-ca="Les 10 eines gratuïtes, obertes a mestres i famílies sense compte, les activitats de repàs, les mostres i el petit tast amb la Kira per a famílies. Els imprimibles no es descarreguen a fora: són dins la sessió gratuïta de mestres. Res es guarda en recarregar i no hi ha anuncis." data-es="Las 10 herramientas gratuitas, abiertas a docentes y familias sin cuenta, las actividades de repaso, las muestras y la pequeña muestra con Kira para familias. Los imprimibles no se descargan fuera: están dentro de la sesión gratuita de docentes. Nada se guarda al recargar y no hay anuncios." data-en="The 10 free tools, open to teachers and families with no account, practice activities, samples and the small Kira taste for families. Printables are not downloaded outside: they are inside the free teacher session. Nothing is stored on reload and there are no ads.">Les 10 eines gratuïtes, obertes a mestres i famílies sense compte, les activitats de repàs, les mostres i el petit tast amb la Kira per a famílies. Els imprimibles no es descarreguen a fora: són dins la sessió gratuïta de mestres. Res es guarda en recarregar i no hi ha anuncis.</p>
         </article>
         <article class="plan-card">
           <span class="status soon" data-ca="En preparació" data-es="En preparación" data-en="In preparation">En preparació</span>
           <h3 data-ca="Mestre gratuït amb registre" data-es="Docente gratuito con registro" data-en="Free teacher registration">Mestre gratuït amb registre</h3>
-          <p data-ca="Registre curt de l'adult —correu, escola, etapa, cicle i matèries— per guardar llistes i accedir a la biblioteca completa d'imprimibles gratuïts dins de Mestres. Sense cognoms ni correu de l'alumnat. Encara en preparació: no hi ha cap registre obert." data-es="Registro corto del adulto —correo, escuela, etapa, ciclo y materias— para guardar listas y acceder a la biblioteca completa de imprimibles gratuitos dentro de Docentes. Sin apellidos ni correo del alumnado. Todavía en preparación: no hay ningún registro abierto." data-en="A short adult sign-up — email, school, stage, cycle and subjects — to save lists and access the full free printables library inside Teachers. No pupil surnames or email. Still in preparation: registration is not open yet.">Registre curt de l'adult —correu, escola, etapa, cicle i matèries— per guardar llistes i accedir a la biblioteca completa d'imprimibles gratuïts dins de Mestres. Sense cognoms ni correu de l'alumnat. Encara en preparació: no hi ha cap registre obert.</p>
+          <p data-ca="Registre curt de l'adult —correu, escola, etapa, cicle i matèries— per guardar llistes i descarregar la biblioteca completa d'imprimibles gratuïts dins la seva sessió de Mestres. Sense cognoms ni correu de l'alumnat. Encara en preparació: no hi ha cap registre obert." data-es="Registro corto del adulto —correo, escuela, etapa, ciclo y materias— para guardar listas y descargar la biblioteca completa de imprimibles gratuitos dentro de su sesión de Docentes. Sin apellidos ni correo del alumnado. Todavía en preparación: no hay ningún registro abierto." data-en="A short adult sign-up — email, school, stage, cycle and subjects — to save lists and download the full free printables library inside their Teachers session. No pupil surnames or email. Still in preparation: registration is not open yet.">Registre curt de l'adult —correu, escola, etapa, cicle i matèries— per guardar llistes i descarregar la biblioteca completa d'imprimibles gratuïts dins la seva sessió de Mestres. Sense cognoms ni correu de l'alumnat. Encara en preparació: no hi ha cap registre obert.</p>
         </article>
         <article class="plan-card">
           <span class="status soon" data-ca="A partir del gener" data-es="A partir de enero" data-en="From January">A partir del gener</span>
@@ -2883,11 +2841,11 @@
       <div class="faq-list">
         <details class="faq-item">
           <summary><span data-ca="És gratuït de veritat?" data-es="¿Es gratuito de verdad?" data-en="Is it really free?">És gratuït de veritat?</span></summary>
-          <p class="faq-answer" data-ca="Sí. Ara tot el que hi ha aquí és gratuït i sense anuncis: eines, activitats, mostres i imprimibles. Les eines gratuïtes continuaran sent gratuïtes." data-es="Sí. Ahora todo lo que hay aquí es gratuito y sin anuncios: herramientas, actividades, muestras e imprimibles. Las herramientas gratuitas seguirán siendo gratuitas." data-en="Yes. Everything here right now is free and ad-free: tools, activities, samples and printables. The free tools will stay free.">Sí. Ara tot el que hi ha aquí és gratuït i sense anuncis: eines, activitats, mostres i imprimibles. Les eines gratuïtes continuaran sent gratuïtes.</p>
+          <p class="faq-answer" data-ca="Sí. Les eines, les activitats i les mostres són gratuïtes i sense anuncis, i les eines gratuïtes continuaran sent gratuïtes. Els imprimibles també seran gratuïts, però dins la sessió gratuïta de mestres, en preparació: a fora només se'n veu el catàleg." data-es="Sí. Las herramientas, las actividades y las muestras son gratuitas y sin anuncios, y las herramientas gratuitas seguirán siendo gratuitas. Los imprimibles también serán gratuitos, pero dentro de la sesión gratuita de docentes, en preparación: fuera solo se ve el catálogo." data-en="Yes. The tools, activities and samples are free and ad-free, and the free tools will stay free. Printables will be free too, but inside the free teacher session, in preparation: outside you only see the catalogue.">Sí. Les eines, les activitats i les mostres són gratuïtes i sense anuncis, i les eines gratuïtes continuaran sent gratuïtes. Els imprimibles també seran gratuïts, però dins la sessió gratuïta de mestres, en preparació: a fora només se'n veu el catàleg.</p>
         </details>
         <details class="faq-item">
           <summary><span data-ca="Cal registrar-se?" data-es="¿Hay que registrarse?" data-en="Do I need to register?">Cal registrar-se?</span></summary>
-          <p class="faq-answer" data-ca="Per fer servir les eines gratuïtes, no. El registre gratuït de mestres s'està preparant a partir del gener, per guardar llistes i conèixer etapa, cicle i matèries de qui entra. L'alumnat no necessitarà correu ni cognoms: sobrenom i codi de classe." data-es="Para usar las herramientas gratuitas, no. El registro gratuito de docentes se está preparando a partir de enero, para guardar listas y conocer etapa, ciclo y materias de quien entra. El alumnado no necesitará correo ni apellidos: apodo y código de clase." data-en="Not to use the free tools. Free teacher registration is being prepared from January, to save lists and learn the stage, cycle and subjects of those who join. Pupils will need no email or surnames: nickname and class code.">Per fer servir les eines gratuïtes, no. El registre gratuït de mestres s'està preparant a partir del gener, per guardar llistes i conèixer etapa, cicle i matèries de qui entra. L'alumnat no necessitarà correu ni cognoms: sobrenom i codi de classe.</p>
+          <p class="faq-answer" data-ca="Per fer servir les eines gratuïtes, no. El registre gratuït de mestres s'està preparant a partir del gener: dins la sessió hi haurà la biblioteca completa d'imprimibles per descarregar i les llistes guardades, i sabrem etapa, cicle i matèries de qui entra. L'alumnat no necessitarà correu ni cognoms: sobrenom i codi de classe." data-es="Para usar las herramientas gratuitas, no. El registro gratuito de docentes se está preparando a partir de enero: dentro de la sesión estarán la biblioteca completa de imprimibles para descargar y las listas guardadas, y sabremos etapa, ciclo y materias de quien entra. El alumnado no necesitará correo ni apellidos: apodo y código de clase." data-en="Not to use the free tools. Free teacher registration is being prepared from January: inside the session will be the full printables library to download and saved lists, and we will learn the stage, cycle and subjects of those who join. Pupils will need no email or surnames: nickname and class code.">Per fer servir les eines gratuïtes, no. El registre gratuït de mestres s'està preparant a partir del gener: dins la sessió hi haurà la biblioteca completa d'imprimibles per descarregar i les llistes guardades, i sabrem etapa, cicle i matèries de qui entra. L'alumnat no necessitarà correu ni cognoms: sobrenom i codi de classe.</p>
         </details>
         <details class="faq-item">
           <summary><span data-ca="Funciona a la pissarra digital i al mòbil?" data-es="¿Funciona en la pizarra digital y en el móvil?" data-en="Does it work on the interactive whiteboard and on mobile?">Funciona a la pissarra digital i al mòbil?</span></summary>
