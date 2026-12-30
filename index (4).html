@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Aprenika Música</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1D6FB8; --teal:#14A085; --green:#3CB371; --coral:#FF7A59;
+  --ink:#123B3C; --bg:#F4FAF8; --card:#ffffff; --soft:#E7F3EF; --soft2:#EAF5F1;
+  --line:#CFE6DE; --muted:#4A6B6A; --paper:#FFFDF6; --amber:#FFC24B;
+  --shadow:0 10px 28px rgba(18,59,60,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ink:#EAF5F1; --bg:#0E2426; --card:#163335; --soft:#1B4042; --soft2:#1B4042;
+    --line:#2A5557; --muted:#A9C8C2; --paper:#FFFDF6; --shadow:0 10px 28px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input{font:inherit}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 48px}
+
+/* top bar */
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lang{display:flex;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.lang button{border:0;background:transparent;color:var(--muted);font-weight:900;padding:6px 16px;border-radius:999px;min-height:38px}
+.lang button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.soundtest{border:2px solid var(--teal);background:var(--card);color:var(--ink);font-weight:900;
+  border-radius:999px;padding:8px 18px;display:inline-flex;gap:8px;align-items:center}
+.soundtest.playing{background:var(--teal);color:#fff}
+.soundtest .dot{width:10px;height:10px;border-radius:50%;background:var(--coral);display:inline-block}
+.soundtest.playing .dot{background:#fff;animation:pulse .5s infinite alternate}
+@keyframes pulse{from{transform:scale(.7)}to{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.soundtest.playing .dot{animation:none}html{scroll-behavior:auto}}
+
+h1{font-family:"Fredoka",sans-serif;font-size:clamp(1.7rem,5vw,2.6rem);margin:6px 0 4px;line-height:1.1}
+h1 .k{color:var(--coral)}
+.lead{color:var(--muted);font-weight:700;margin:0 0 18px;max-width:62ch;font-size:1.05rem}
+h2{font-family:"Fredoka",sans-serif;font-size:1.45rem;margin:0 0 6px}
+h3{font-family:"Fredoka",sans-serif;font-size:1.15rem;margin:0 0 6px}
+.sub{color:var(--muted);font-weight:700;margin:0 0 14px}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.tab{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;
+  padding:14px 8px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(.95rem,3.4vw,1.2rem);
+  display:flex;flex-direction:column;align-items:center;gap:4px;min-height:84px}
+.tab .ic{font-size:1.7rem;line-height:1}
+.tab[aria-selected="true"]{border-color:var(--teal);background:var(--soft);box-shadow:var(--shadow)}
+.tab small{font-family:"Nunito",sans-serif;font-weight:800;color:var(--muted);font-size:.78rem}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+
+.warn{display:none;background:#FFE9E9;color:#7A1F22;border:2px solid #E5484D;border-radius:16px;
+  padding:12px 16px;font-weight:800;margin-bottom:14px}
+.warn.show{display:block}
+@media (prefers-color-scheme: dark){.warn{background:#4A1E22;color:#FFD7D7}}
+
+/* instruments */
+.inst-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.inst{border:3px solid var(--line);background:var(--soft2);border-radius:22px;padding:14px 10px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);transition:transform .12s,border-color .12s}
+.inst:active{transform:scale(.97)}
+.inst.selected{border-color:var(--coral)}
+.inst.playing{border-color:var(--teal);background:var(--soft)}
+.inst svg{width:104px;height:84px}
+.inst .nm{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.12rem}
+.inst .tap{font-size:.78rem;font-weight:800;color:var(--muted)}
+.inst.playing .tap{color:var(--teal)}
+
+/* game */
+.game-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{border:0;border-radius:999px;padding:12px 24px;font-weight:900;font-size:1.02rem;
+  background:var(--teal);color:#fff;display:inline-flex;align-items:center;gap:9px;min-height:52px}
+.btn:active{transform:scale(.97)}
+.btn.coral{background:var(--coral)}
+.btn.blue{background:var(--blue)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.opt{border:3px solid var(--line);background:var(--soft2);border-radius:22px;padding:16px 8px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);min-height:150px}
+.opt svg{width:104px;height:84px}
+.opt .nm{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.1rem}
+.opt.correct{border-color:var(--green);background:#E2F5E9}
+.opt.wrong{border-color:#E5484D;background:#FFE9E9}
+@media (prefers-color-scheme: dark){.opt.correct{background:#173D2A}.opt.wrong{background:#4A1E22}}
+.feedback{min-height:34px;font-family:"Fredoka",sans-serif;font-size:1.25rem;font-weight:600;margin-top:14px}
+.feedback.good{color:var(--teal)}
+.feedback.bad{color:#D64545}
+.game-actions{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* compose */
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:14px}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl label{font-weight:900;font-size:.85rem;color:var(--muted)}
+select{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;
+  padding:10px 12px;font-weight:800;min-height:50px}
+input[type=range]{width:170px;accent-color:var(--teal);height:44px}
+.seg{display:flex;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:900;padding:8px 16px;border-radius:999px;min-height:42px}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.examples{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:9px 18px;font-weight:900;min-height:46px}
+.chip[aria-pressed="true"]{border-color:var(--coral);background:#FFF0EA;color:#8A3A22}
+@media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{background:#4A2A20;color:#FFD9CC}}
+
+.staffbox{background:var(--paper);border:3px solid var(--line);border-radius:22px;padding:10px 6px 4px;overflow:hidden}
+.staffbox svg{width:100%;height:auto;display:block}
+.staffbox .note-g{transition:opacity .1s}
+.staffbox .note-g.hl ellipse{fill:var(--coral)!important;stroke:var(--coral)!important}
+.staffbox .note-g.hl text{fill:var(--coral)!important;font-weight:900}
+.staff-hint{color:var(--muted);font-weight:800;font-size:.9rem;margin:10px 2px 0}
+.song-title{font-family:"Fredoka",sans-serif;font-size:1.3rem;font-weight:600;color:#123B3C;text-align:center;margin:4px 0 0}
+
+.keys{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:16px}
+.key{border:0;border-radius:16px 16px 20px 20px;color:#fff;font-family:"Fredoka",sans-serif;font-weight:600;
+  padding:16px 2px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:84px;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.key:active{transform:translateY(3px)}
+.key .sol{font-size:1.15rem}
+.key .let{font-size:.8rem;opacity:.92;font-family:"Nunito",sans-serif;font-weight:900}
+.compose-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.count{font-weight:900;color:var(--muted)}
+
+/* notes */
+.note-stage{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:820px){.note-stage{grid-template-columns:1.5fr 1fr}}
+.big-note{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:var(--soft);border:3px solid var(--line);border-radius:22px;padding:20px;min-height:210px}
+.big-note .sol{font-family:"Fredoka",sans-serif;font-size:3.4rem;font-weight:700;line-height:1}
+.big-note .let{font-size:1.3rem;font-weight:900;color:var(--muted)}
+.big-note .pos{font-weight:800;color:var(--muted);margin-top:8px}
+.name-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.name-opt{border:3px solid var(--line);background:var(--soft2);color:var(--ink);border-radius:20px;
+  font-family:"Fredoka",sans-serif;font-size:1.5rem;font-weight:600;padding:18px 6px;min-height:78px}
+.name-opt.correct{border-color:var(--green);background:#E2F5E9}
+.name-opt.wrong{border-color:#E5484D;background:#FFE9E9}
+@media (prefers-color-scheme: dark){.name-opt.correct{background:#173D2A}.name-opt.wrong{background:#4A1E22}}
+.foot{color:var(--muted);font-weight:700;text-align:center;margin-top:26px;font-size:.92rem}
+
+@media(max-width:560px){
+  .options{gap:9px}.opt{min-height:128px;padding:12px 4px 10px}.opt svg{width:78px;height:64px}
+  .keys{gap:5px}.key{min-height:74px;padding:12px 1px 9px}.key .sol{font-size:.98rem}
+  .card{padding:16px 14px}
+  input[type=range]{width:140px}
+}
+body.printview .no-print{display:none!important}
+@media print{
+  body{background:#fff}
+  .no-print,.tabs,.topbar,.foot{display:none!important}
+  .panel{display:none!important}
+  #panel-compose{display:block!important}
+  .card{box-shadow:none;border:0;padding:0}
+  .staffbox{border:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar no-print">
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="ca" aria-pressed="true">CA</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" class="soundtest" id="soundTest"><span class="dot"></span><span data-i="soundTest"></span></button>
+  </div>
+
+  <h1 class="no-print"><span data-i="title1"></span><span class="k" data-i="titleK"></span><span data-i="title2"></span></h1>
+  <p class="lead no-print" data-i="lead"></p>
+  <div class="warn" id="audioWarn" role="alert"></div>
+
+  <nav class="tabs no-print" role="tablist">
+    <button type="button" class="tab" role="tab" data-tab="inst" aria-selected="true">
+      <span class="ic" aria-hidden="true">🎻</span><span data-i="tabInst"></span><small data-i="tabInstSub"></small>
+    </button>
+    <button type="button" class="tab" role="tab" data-tab="compose" aria-selected="false">
+      <span class="ic" aria-hidden="true">🎼</span><span data-i="tabCompose"></span><small data-i="tabComposeSub"></small>
+    </button>
+    <button type="button" class="tab" role="tab" data-tab="notes" aria-selected="false">
+      <span class="ic" aria-hidden="true">🎵</span><span data-i="tabNotes"></span><small data-i="tabNotesSub"></small>
+    </button>
+  </nav>
+
+  <!-- ============ INSTRUMENTS ============ -->
+  <section class="panel active" id="panel-inst">
+    <div class="card">
+      <h2 data-i="instTitle"></h2>
+      <p class="sub" data-i="instSub"></p>
+      <div class="inst-grid" id="instGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="game-head">
+        <div>
+          <h2 data-i="guessTitle"></h2>
+          <p class="sub" style="margin:0" data-i="guessSub"></p>
+        </div>
+        <button type="button" class="btn coral" id="mysteryBtn">🔊 <span data-i="listenMystery"></span></button>
+      </div>
+      <div class="options" id="instOptions"></div>
+      <div class="feedback" id="instFeedback" aria-live="polite"></div>
+      <div class="game-actions">
+        <button type="button" class="btn ghost" id="instAgain" hidden>🔊 <span data-i="listenAgain"></span></button>
+        <button type="button" class="btn" id="instNext" hidden><span data-i="next"></span> →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPOSE ============ -->
+  <section class="panel" id="panel-compose">
+    <div class="card">
+      <h2 class="no-print" data-i="composeTitle"></h2>
+      <p class="sub no-print" data-i="composeSub"></p>
+
+      <div class="examples no-print" id="examples"></div>
+
+      <div class="staffbox" id="staffBox">
+        <div class="song-title" id="songTitle"></div>
+        <div id="staffSvg"></div>
+      </div>
+      <p class="staff-hint no-print" data-i="staffHint"></p>
+
+      <div class="controls no-print" style="margin-top:16px">
+        <div class="ctl">
+          <label data-i="duration"></label>
+          <div class="seg" id="durSeg">
+            <button type="button" data-dur="1" aria-pressed="true">♩ <span data-i="quarter"></span></button>
+            <button type="button" data-dur="2" aria-pressed="false">𝅗𝅥 <span data-i="half"></span></button>
+          </div>
+        </div>
+        <div class="ctl">
+          <label data-i="rest"></label>
+          <button type="button" class="chip" id="addRest">𝄽 <span data-i="addRest"></span></button>
+        </div>
+        <div class="ctl">
+          <label for="instSelect" data-i="playWith"></label>
+          <select id="instSelect"></select>
+        </div>
+        <div class="ctl">
+          <label for="tempo"><span data-i="tempo"></span>: <span id="tempoVal">96</span></label>
+          <input type="range" id="tempo" min="56" max="152" step="4" value="96">
+        </div>
+        <div class="ctl">
+          <label data-i="noteNames"></label>
+          <button type="button" class="chip" id="toggleNames" aria-pressed="true"></button>
+        </div>
+      </div>
+
+      <div class="keys no-print" id="composeKeys"></div>
+
+      <div class="compose-actions no-print">
+        <button type="button" class="btn coral" id="playBtn">▶ <span data-i="play"></span></button>
+        <button type="button" class="btn ghost" id="undoBtn">↩ <span data-i="undo"></span></button>
+        <button type="button" class="btn ghost" id="clearBtn">🗑 <span data-i="clear"></span></button>
+        <button type="button" class="btn ghost" id="printBtn">🖨 <span data-i="printView"></span></button>
+        <span class="count" id="noteCount"></span>
+      </div>
+      <div class="feedback" id="composeFeedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ NOTES ============ -->
+  <section class="panel" id="panel-notes">
+    <div class="card">
+      <h2 data-i="notesTitle"></h2>
+      <p class="sub" data-i="notesSub"></p>
+      <div class="note-stage">
+        <div class="staffbox" id="noteStaffBox"><div id="noteStaffSvg"></div></div>
+        <div class="big-note" id="bigNote">
+          <div class="sol" id="bigSol">Do</div>
+          <div class="let" id="bigLet">C</div>
+          <div class="pos" id="bigPos"></div>
+        </div>
+      </div>
+      <div class="keys" id="noteKeys"></div>
+    </div>
+
+    <div class="card">
+      <div class="game-head">
+        <div>
+          <h2 data-i="noteGameTitle"></h2>
+          <p class="sub" style="margin:0" data-i="noteGameSub"></p>
+        </div>
+        <button type="button" class="btn coral" id="noteMysteryBtn">🔊 <span data-i="listenNote"></span></button>
+      </div>
+      <div class="staffbox" style="margin-top:16px"><div id="noteGameStaff"></div></div>
+      <div class="name-opts" id="noteOptions"></div>
+      <div class="feedback" id="noteFeedback" aria-live="polite"></div>
+      <div class="game-actions">
+        <button type="button" class="btn ghost" id="noteAgain" hidden>🔊 <span data-i="listenAgain"></span></button>
+        <button type="button" class="btn" id="noteNext" hidden><span data-i="next"></span> →</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot no-print" data-i="foot"></p>
+</div>
+
+<script>
+"use strict";
+/* ================= i18n ================= */
+var LANG = "ca";
+var T = {
+ca:{soundTest:"Prova el so",title1:"Músi",titleK:"k",title2:"a",
+ lead:"Escolta els instruments, endevina quin sona, composa la teva cançó al pentagrama i aprèn les notes. Sense punts ni presses: només música.",
+ tabInst:"Instruments",tabInstSub:"escolta i endevina",tabCompose:"Composa",tabComposeSub:"la teva cançó",
+ tabNotes:"Les notes",tabNotesSub:"do, re, mi…",
+ instTitle:"Els instruments",instSub:"Toca un instrument per escoltar com sona. Tots toquen la mateixa melodia: així pots comparar el so de cadascun.",
+ tapToListen:"toca per escoltar",playing:"sonant…",
+ guessTitle:"Quin instrument sona?",guessSub:"Escolta l'instrument misteriós i tria el dibuix correcte.",
+ listenMystery:"Escolta el misteriós",listenAgain:"Torna a escoltar",next:"Següent",
+ good:["Molt bé! 🎉","Exacte! 🎵","Ho has encertat! 🌟"],
+ almost:function(n){return "Gairebé! Era "+n+". Escolta'l un altre cop si vols.";},
+ composeTitle:"Composa la teva cançó",composeSub:"Toca les notes de colors o toca directament al pentagrama per afegir-les. Després prem «Toca la cançó» i mira com s'il·lumina cada nota.",
+ staffHint:"💡 També pots tocar al pentagrama: la nota es posa on toques, més amunt o més avall.",
+ duration:"Durada de la nota",quarter:"Negra",half:"Blanca",rest:"Silenci",addRest:"Afegeix silenci",
+ playWith:"Toca-la amb…",tempo:"Velocitat",noteNames:"Noms de les notes",shown:"Es veuen ✓",hidden:"Amagats",
+ play:"Toca la cançó",stop:"Atura",undo:"Desfés",clear:"Esborra tot",printView:"Vista per imprimir",
+ backToTool:"Torna a l'eina",notesCount:function(n){return n+(n===1?" nota":" notes");},
+ full:"La cançó ja és prou llarga (màxim 32 notes). Esborra'n alguna per continuar.",
+ emptySong:"Primer afegeix alguna nota!",mySong:"La meva cançó",
+ exTwinkle:"⭐ Estrellita",exOwl:"🦉 Cançó del mussol",exEmpty:"📄 Full en blanc",
+ songTwinkle:"Estrellita",songOwl:"Cançó del mussol",
+ notesTitle:"Aprèn les notes",notesSub:"Toca les notes de colors o el pentagrama: sentiràs la nota i veuràs com es diu i on viu al pentagrama.",
+ noteGameTitle:"Quina nota és?",noteGameSub:"Escolta la nota, mira on és al pentagrama i tria el seu nom.",
+ listenNote:"Escolta la nota",
+ posLine:function(n){return "És a la línia "+n+" del pentagrama";},
+ posSpace:function(n){return "És a l'espai "+n+" del pentagrama";},
+ posBelow:"És sota el pentagrama, amb una línia extra",
+ posBelowSpace:"És sota el pentagrama",
+ foot:"Aprenika · Recursos, apps i robòtica per a mestres i famílies",
+ audioFail:"⚠️ El so no s'ha pogut activar en aquest navegador. Puja el volum, comprova que el mòbil no estigui en silenci i torna a tocar «Prova el so». Si ets dins de WhatsApp, obre la pàgina al navegador (Chrome o Safari).",
+ soundOk:"So activat ✓"},
+es:{soundTest:"Prueba el sonido",title1:"Músi",titleK:"k",title2:"a",
+ lead:"Escucha los instrumentos, adivina cuál suena, compone tu canción en el pentagrama y aprende las notas. Sin puntos ni prisas: solo música.",
+ tabInst:"Instrumentos",tabInstSub:"escucha y adivina",tabCompose:"Compone",tabComposeSub:"tu canción",
+ tabNotes:"Las notas",tabNotesSub:"do, re, mi…",
+ instTitle:"Los instrumentos",instSub:"Toca un instrumento para escuchar cómo suena. Todos tocan la misma melodía: así puedes comparar el sonido de cada uno.",
+ tapToListen:"toca para escuchar",playing:"sonando…",
+ guessTitle:"¿Qué instrumento suena?",guessSub:"Escucha el instrumento misterioso y elige el dibujo correcto.",
+ listenMystery:"Escucha el misterioso",listenAgain:"Escuchar otra vez",next:"Siguiente",
+ good:["¡Muy bien! 🎉","¡Exacto! 🎵","¡Lo has acertado! 🌟"],
+ almost:function(n){return "¡Casi! Era "+n+". Escúchalo otra vez si quieres.";},
+ composeTitle:"Compone tu canción",composeSub:"Toca las notas de colores o toca directamente en el pentagrama para añadirlas. Después pulsa «Toca la canción» y mira cómo se ilumina cada nota.",
+ staffHint:"💡 También puedes tocar en el pentagrama: la nota se pone donde tocas, más arriba o más abajo.",
+ duration:"Duración de la nota",quarter:"Negra",half:"Blanca",rest:"Silencio",addRest:"Añade silencio",
+ playWith:"Tócala con…",tempo:"Velocidad",noteNames:"Nombres de las notas",shown:"Se ven ✓",hidden:"Ocultos",
+ play:"Toca la canción",stop:"Para",undo:"Deshacer",clear:"Borrar todo",printView:"Vista para imprimir",
+ backToTool:"Volver a la herramienta",notesCount:function(n){return n+(n===1?" nota":" notas");},
+ full:"La canción ya es bastante larga (máximo 32 notas). Borra alguna para continuar.",
+ emptySong:"¡Primero añade alguna nota!",mySong:"Mi canción",
+ exTwinkle:"⭐ Estrellita",exOwl:"🦉 Canción del búho",exEmpty:"📄 Hoja en blanco",
+ songTwinkle:"Estrellita",songOwl:"Canción del búho",
+ notesTitle:"Aprende las notas",notesSub:"Toca las notas de colores o el pentagrama: oirás la nota y verás cómo se llama y dónde vive en el pentagrama.",
+ noteGameTitle:"¿Qué nota es?",noteGameSub:"Escucha la nota, mira dónde está en el pentagrama y elige su nombre.",
+ listenNote:"Escucha la nota",
+ posLine:function(n){return "Está en la línea "+n+" del pentagrama";},
+ posSpace:function(n){return "Está en el espacio "+n+" del pentagrama";},
+ posBelow:"Está bajo el pentagrama, con una línea extra",
+ posBelowSpace:"Está bajo el pentagrama",
+ foot:"Aprenika · Recursos, apps y robótica para maestros y familias",
+ audioFail:"⚠️ El sonido no se ha podido activar en este navegador. Sube el volumen, comprueba que el móvil no esté en silencio y vuelve a tocar «Prueba el sonido». Si estás dentro de WhatsApp, abre la página en el navegador (Chrome o Safari).",
+ soundOk:"Sonido activado ✓"},
+en:{soundTest:"Test the sound",title1:"Musi",titleK:"k",title2:"",
+ lead:"Listen to the instruments, guess which one is playing, compose your song on the staff and learn the notes. No points, no hurry: just music.",
+ tabInst:"Instruments",tabInstSub:"listen and guess",tabCompose:"Compose",tabComposeSub:"your song",
+ tabNotes:"The notes",tabNotesSub:"do, re, mi…",
+ instTitle:"The instruments",instSub:"Tap an instrument to hear how it sounds. They all play the same tune, so you can compare each sound.",
+ tapToListen:"tap to listen",playing:"playing…",
+ guessTitle:"Which instrument is playing?",guessSub:"Listen to the mystery instrument and choose the right picture.",
+ listenMystery:"Listen to the mystery",listenAgain:"Listen again",next:"Next",
+ good:["Well done! 🎉","Exactly! 🎵","You got it! 🌟"],
+ almost:function(n){return "Almost! It was the "+n+". Listen again if you like.";},
+ composeTitle:"Compose your song",composeSub:"Tap the coloured notes or tap right on the staff to add them. Then press “Play the song” and watch each note light up.",
+ staffHint:"💡 You can also tap on the staff: the note goes where you tap, higher or lower.",
+ duration:"Note length",quarter:"Quarter",half:"Half",rest:"Rest",addRest:"Add a rest",
+ playWith:"Play it with…",tempo:"Speed",noteNames:"Note names",shown:"Shown ✓",hidden:"Hidden",
+ play:"Play the song",stop:"Stop",undo:"Undo",clear:"Clear all",printView:"Print view",
+ backToTool:"Back to the tool",notesCount:function(n){return n+(n===1?" note":" notes");},
+ full:"Your song is long enough (32 notes max). Delete one to keep going.",
+ emptySong:"Add a note first!",mySong:"My song",
+ exTwinkle:"⭐ Twinkle Twinkle",exOwl:"🦉 The Owl Song",exEmpty:"📄 Blank page",
+ songTwinkle:"Twinkle Twinkle",songOwl:"The Owl Song",
+ notesTitle:"Learn the notes",notesSub:"Tap the coloured notes or the staff: you will hear the note and see its name and where it lives on the staff.",
+ noteGameTitle:"Which note is it?",noteGameSub:"Listen to the note, look where it sits on the staff and choose its name.",
+ listenNote:"Listen to the note",
+ posLine:function(n){return "It sits on line "+n+" of the staff";},
+ posSpace:function(n){return "It sits in space "+n+" of the staff";},
+ posBelow:"It sits below the staff, on an extra line",
+ posBelowSpace:"It sits below the staff",
+ foot:"Aprenika · Resources, apps and robotics for teachers and families",
+ audioFail:"⚠️ Sound could not start in this browser. Turn the volume up, check the phone is not on silent and tap “Test the sound” again. If you are inside WhatsApp, open the page in your browser (Chrome or Safari).",
+ soundOk:"Sound on ✓"}
+};
+function t(){return T[LANG];}
+
+/* ================= data ================= */
+var NOTES=[ /* step 0..7 = C4..C5 */
+ {sol:"Do",let:"C",midi:60,color:"#E5484D"},
+ {sol:"Re",let:"D",midi:62,color:"#F2762E"},
+ {sol:"Mi",let:"E",midi:64,color:"#F2B705"},
+ {sol:"Fa",let:"F",midi:65,color:"#3CB371"},
+ {sol:"Sol",let:"G",midi:67,color:"#14A085"},
+ {sol:"La",let:"A",midi:69,color:"#1D6FB8"},
+ {sol:"Si",let:"B",midi:71,color:"#7C5CBF"},
+ {sol:"Do",let:"C",midi:72,color:"#E5484D"}
+];
+function noteName(step){ return LANG==="en" ? NOTES[step].let : NOTES[step].sol; }
+function notePosText(step){
+  /* lines bottom->top: E4(step2)=1,G4(4)=2,B4(6)=3 ; spaces F4(3)=1,A4(5)=2,C5(7)=3 */
+  if(step===0) return t().posBelow;
+  if(step===1) return t().posBelowSpace;
+  if(step%2===0) return t().posLine(step/2);
+  return t().posSpace((step-1)/2);
+}
+
+var INSTRUMENTS=[
+ {id:"piano", names:{ca:"Piano",es:"Piano",en:"Piano"}},
+ {id:"xylo", names:{ca:"Xilòfon",es:"Xilófono",en:"Xylophone"}},
+ {id:"flute", names:{ca:"Flauta",es:"Flauta",en:"Flute"}},
+ {id:"violin", names:{ca:"Violí",es:"Violín",en:"Violin"}},
+ {id:"trumpet", names:{ca:"Trompeta",es:"Trompeta",en:"Trumpet"}},
+ {id:"guitar", names:{ca:"Guitarra",es:"Guitarra",en:"Guitar"}},
+ {id:"bells", names:{ca:"Campanes",es:"Campanas",en:"Bells"}},
+ {id:"drum", names:{ca:"Tambor",es:"Tambor",en:"Drum"}}
+];
+function instName(id){ for(var i=0;i<INSTRUMENTS.length;i++) if(INSTRUMENTS[i].id===id) return INSTRUMENTS[i].names[LANG]; return id; }
+
+/* original flat SVG drawings, alphabet-printable style */
+function instSVG(id){
+  var s={
+piano:'<svg viewBox="0 0 120 96" aria-hidden="true"><rect x="10" y="18" width="100" height="58" rx="10" fill="#123B3C"/><rect x="18" y="46" width="84" height="24" rx="4" fill="#FFFDF6"/>'+
+ [0,1,2,3,4,5,6].map(function(i){return '<rect x="'+(20+i*12)+'" y="46" width="9" height="14" rx="2" fill="#123B3C"/>';}).join("")+
+ '<rect x="18" y="26" width="84" height="12" rx="4" fill="#FF7A59"/><circle cx="34" cy="84" r="4" fill="#14A085"/><circle cx="86" cy="84" r="4" fill="#14A085"/></svg>',
+xylo:'<svg viewBox="0 0 120 96" aria-hidden="true">'+
+ ["#E5484D","#F2762E","#F2B705","#3CB371","#14A085","#1D6FB8","#7C5CBF"].map(function(c,i){
+   var h=58-i*5; return '<rect x="'+(12+i*14)+'" y="'+(62-h)+'" width="11" height="'+h+'" rx="4" fill="'+c+'"/><circle cx="'+(17.5+i*14)+'" cy="'+(56-h)+'" r="2" fill="#FFFDF6"/>';}).join("")+
+ '<line x1="30" y1="14" x2="46" y2="40" stroke="#B07D10" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="12" r="7" fill="#FF7A59"/>'+
+ '<line x1="92" y1="10" x2="80" y2="36" stroke="#B07D10" stroke-width="4" stroke-linecap="round"/><circle cx="94" cy="8" r="7" fill="#FFC24B"/></svg>',
+flute:'<svg viewBox="0 0 120 96" aria-hidden="true"><g transform="rotate(-18 60 48)"><rect x="8" y="40" width="104" height="15" rx="7.5" fill="#F2B705"/><rect x="8" y="40" width="22" height="15" rx="7.5" fill="#FF7A59"/>'+
+ [42,56,70,84,98].map(function(x){return '<circle cx="'+x+'" cy="47.5" r="4" fill="#123B3C"/>';}).join("")+
+ '</g><path d="M22 78 q6 -8 12 0 q6 8 12 0" stroke="#14A085" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M66 84 q6 -8 12 0 q6 8 12 0" stroke="#1D6FB8" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+violin:'<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M38 88 C14 88 8 66 22 56 C12 44 22 28 38 30 C54 28 64 44 54 56 C68 66 62 88 38 88 Z" fill="#C96A2B"/><circle cx="38" cy="58" r="9" fill="#8A4318"/><rect x="52" y="6" width="9" height="44" rx="4" transform="rotate(28 56 28)" fill="#6B3410"/><circle cx="76" cy="8" r="7" fill="#8A4318"/><line x1="30" y1="84" x2="72" y2="14" stroke="#FFF3D6" stroke-width="2"/><line x1="44" y1="86" x2="78" y2="18" stroke="#FFF3D6" stroke-width="2"/><line x1="96" y1="20" x2="52" y2="74" stroke="#123B3C" stroke-width="3" stroke-linecap="round"/></svg>',
+trumpet:'<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M84 26 L112 12 L112 62 L84 48 Z" fill="#F2B705"/><ellipse cx="112" cy="37" rx="5" ry="25" fill="#D99A06"/><rect x="14" y="31" width="72" height="12" rx="6" fill="#FFC24B"/><rect x="20" y="52" width="56" height="9" rx="4.5" fill="#F2B705"/><rect x="8" y="33" width="10" height="8" rx="3" fill="#123B3C"/>'+
+ [38,54,70].map(function(x){return '<rect x="'+x+'" y="16" width="8" height="18" rx="3" fill="#FF7A59"/><circle cx="'+(x+4)+'" cy="14" r="6" fill="#E85D3D"/>';}).join("")+'</svg>',
+guitar:'<svg viewBox="0 0 120 96" aria-hidden="true"><circle cx="42" cy="64" r="26" fill="#E8A13A"/><circle cx="58" cy="46" r="19" fill="#E8A13A"/><circle cx="50" cy="56" r="10" fill="#6B3410"/><rect x="66" y="8" width="10" height="42" rx="4" transform="rotate(38 71 29)" fill="#B07D10"/><circle cx="94" cy="10" r="8" fill="#8A5A14"/><line x1="34" y1="80" x2="90" y2="16" stroke="#FFF3D6" stroke-width="2"/><line x1="44" y1="84" x2="96" y2="20" stroke="#FFF3D6" stroke-width="2"/></svg>',
+bells:'<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M34 16 a20 20 0 0 1 20 20 l3 18 a4 4 0 0 1 -4 5 H15 a4 4 0 0 1 -4 -5 l3 -18 a20 20 0 0 1 20 -20Z" fill="#FFC24B"/><rect x="29" y="8" width="10" height="10" rx="4" fill="#FF7A59"/><circle cx="34" cy="68" r="7" fill="#E85D3D"/><path d="M84 30 a16 16 0 0 1 16 16 l2 14 a4 4 0 0 1 -4 5 H70 a4 4 0 0 1 -4 -5 l2 -14 a16 16 0 0 1 16 -16Z" fill="#F2B705"/><rect x="80" y="23" width="9" height="9" rx="4" fill="#14A085"/><circle cx="84" cy="69" r="6" fill="#0F7A63"/><path d="M52 22 q4 -6 8 0" stroke="#1D6FB8" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+drum:'<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M24 34 v34 a36 12 0 0 0 72 0 V34" fill="#E5484D"/><ellipse cx="60" cy="34" rx="36" ry="12" fill="#FFFDF6"/><ellipse cx="60" cy="34" rx="36" ry="12" fill="none" stroke="#FF7A59" stroke-width="4"/><path d="M24 52 l18 14 l18 -14 l18 14 l18 -14" stroke="#FFC24B" stroke-width="5" fill="none" stroke-linejoin="round"/><line x1="30" y1="8" x2="48" y2="28" stroke="#B07D10" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="7" r="6" fill="#14A085"/><line x1="92" y1="6" x2="74" y2="27" stroke="#B07D10" stroke-width="5" stroke-linecap="round"/><circle cx="94" cy="5" r="6" fill="#1D6FB8"/></svg>'
+  };
+  return s[id]||"";
+}
+
+/* ================= audio (starts inside the tap) ================= */
+var AC=null, master=null, noiseBuf=null;
+function ensureAudio(){
+  try{
+    if(!AC){
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if(!Ctx) throw new Error("no webaudio");
+      AC = new Ctx();
+      var comp = AC.createDynamicsCompressor();
+      comp.threshold.value=-18; comp.ratio.value=6;
+      master = AC.createGain(); master.gain.value=0.85;
+      master.connect(comp); comp.connect(AC.destination);
+      noiseBuf = AC.createBuffer(1, AC.sampleRate*0.5, AC.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+    }
+    if(AC.state==="suspended") AC.resume();
+    hideWarn();
+    return true;
+  }catch(e){ showWarn(); return false; }
+}
+function showWarn(){ var w=document.getElementById("audioWarn"); w.textContent=t().audioFail; w.classList.add("show"); }
+function hideWarn(){ document.getElementById("audioWarn").classList.remove("show"); }
+function freq(midi){ return 440*Math.pow(2,(midi-69)/12); }
+
+function env(gainNode, t0, attack, peak, dur, sustainLevel){
+  var g=gainNode.gain;
+  g.setValueAtTime(0.0001,t0);
+  g.exponentialRampToValueAtTime(Math.max(peak,0.0002), t0+attack);
+  if(sustainLevel!=null){
+    g.exponentialRampToValueAtTime(Math.max(sustainLevel,0.0002), t0+attack+Math.min(0.18,dur*0.4));
+    g.setValueAtTime(Math.max(sustainLevel,0.0002), Math.max(t0+attack, t0+dur-0.09));
+    g.exponentialRampToValueAtTime(0.0001, t0+dur);
+  }else{
+    g.exponentialRampToValueAtTime(0.0001, t0+dur);
+  }
+}
+function osc(type,f,t0,dur,dest){
+  var o=AC.createOscillator(); o.type=type; o.frequency.setValueAtTime(f,t0);
+  o.connect(dest); o.start(t0); o.stop(t0+dur+0.1); return o;
+}
+function vibrato(o,t0,dur,depth,rate){
+  var lfo=AC.createOscillator(); lfo.frequency.value=rate||5.2;
+  var lg=AC.createGain(); lg.gain.setValueAtTime(0,t0);
+  lg.gain.linearRampToValueAtTime(depth,t0+Math.min(0.35,dur*0.6));
+  lfo.connect(lg); lg.connect(o.frequency); lfo.start(t0); lfo.stop(t0+dur+0.1);
+}
+/* Play one note. Must be called from a tap handler (or after ctx unlocked). */
+function playNote(midi, inst, when, dur, out){
+  if(!AC) return;
+  var t0 = when!=null ? when : AC.currentTime+0.01;
+  dur = dur||0.7;
+  var dest = out||master;
+  var f = freq(midi);
+  var g, o, flt, i;
+  if(inst==="drum"){
+    /* membrane + stick noise; pitch follows note a little */
+    g=AC.createGain(); g.connect(dest);
+    o=osc("sine", 150+ (midi-60)*6, t0, 0.35, g);
+    o.frequency.exponentialRampToValueAtTime(52, t0+0.22);
+    env(g,t0,0.004,0.9,0.38);
+    var ng=AC.createGain(); ng.connect(dest);
+    var src=AC.createBufferSource(); src.buffer=noiseBuf;
+    flt=AC.createBiquadFilter(); flt.type="bandpass"; flt.frequency.value=1800; flt.Q.value=0.8;
+    src.connect(flt); flt.connect(ng); src.start(t0); src.stop(t0+0.15);
+    env(ng,t0,0.002,0.35,0.12);
+    return;
+  }
+  g=AC.createGain(); g.connect(dest);
+  if(inst==="piano"){
+    osc("triangle",f,t0,dur+0.6,g);
+    var g2=AC.createGain(); g2.connect(dest); osc("sine",f*2,t0,dur+0.3,g2);
+    env(g,t0,0.005,0.55,Math.max(dur,0.9));
+    env(g2,t0,0.005,0.16,Math.max(dur*0.7,0.5));
+  }else if(inst==="xylo"){
+    osc("sine",f,t0,0.6,g);
+    var gx=AC.createGain(); gx.connect(dest); osc("sine",f*3.9,t0,0.25,gx);
+    env(g,t0,0.003,0.6,0.55);
+    env(gx,t0,0.003,0.14,0.2);
+  }else if(inst==="flute"){
+    o=osc("sine",f,t0,dur+0.15,g); vibrato(o,t0,dur,f*0.006,5);
+    var gf=AC.createGain(); gf.connect(dest); osc("sine",f*2,t0,dur,gf);
+    env(g,t0,0.09,0.42,dur+0.12,0.34);
+    env(gf,t0,0.09,0.05,dur,0.04);
+  }else if(inst==="violin"){
+    flt=AC.createBiquadFilter(); flt.type="lowpass"; flt.frequency.value=1900; flt.Q.value=0.6;
+    flt.connect(g);
+    o=osc("sawtooth",f,t0,dur+0.15,flt); vibrato(o,t0,dur,f*0.008,5.6);
+    osc("sawtooth",f*1.003,t0,dur+0.15,flt);
+    env(g,t0,0.16,0.30,dur+0.12,0.24);
+  }else if(inst==="trumpet"){
+    flt=AC.createBiquadFilter(); flt.type="lowpass"; flt.frequency.setValueAtTime(900,t0);
+    flt.frequency.linearRampToValueAtTime(3200,t0+0.12); flt.Q.value=1.1; flt.connect(g);
+    o=osc("sawtooth",f,t0,dur+0.12,flt); vibrato(o,t0,dur,f*0.004,5);
+    osc("square",f,t0,dur+0.12,flt);
+    env(g,t0,0.07,0.26,dur+0.1,0.21);
+  }else if(inst==="guitar"){
+    flt=AC.createBiquadFilter(); flt.type="lowpass"; flt.frequency.setValueAtTime(3400,t0);
+    flt.frequency.exponentialRampToValueAtTime(700,t0+0.5); flt.connect(g);
+    osc("sawtooth",f,t0,dur+0.4,flt);
+    var gg=AC.createGain(); gg.connect(dest); osc("triangle",f*2,t0,dur,gg);
+    env(g,t0,0.004,0.34,Math.max(dur,0.85));
+    env(gg,t0,0.004,0.10,Math.max(dur*0.6,0.4));
+  }else if(inst==="bells"){
+    osc("sine",f,t0,1.8,g);
+    var gb=AC.createGain(); gb.connect(dest); osc("sine",f*2.76,t0,1.2,gb);
+    var gb2=AC.createGain(); gb2.connect(dest); osc("sine",f*5.4,t0,0.6,gb2);
+    env(g,t0,0.003,0.42,1.8);
+    env(gb,t0,0.003,0.16,1.1);
+    env(gb2,t0,0.003,0.06,0.5);
+  }else{ /* fallback */
+    osc("triangle",f,t0,dur,g); env(g,t0,0.01,0.45,dur);
+  }
+}
+/* same little tune for every instrument so timbres compare */
+var TUNE=[0,2,4,7,4]; /* steps */
+function playTune(inst, stepDur){
+  if(!ensureAudio()) return 0;
+  stepDur=stepDur||0.34;
+  var t0=AC.currentTime+0.02;
+  for(var i=0;i<TUNE.length;i++){
+    playNote(NOTES[TUNE[i]].midi, inst, t0+i*stepDur, i===TUNE.length-1?0.85:stepDur*1.15);
+  }
+  return TUNE.length*stepDur+0.6;
+}
+
+/* ================= staff rendering ================= */
+/* note: {step:0..7|null(rest), dur:1|2} */
+function staffSVG(notes, opts){
+  opts=opts||{};
+  var perRow = opts.perRow||8;
+  var W=opts.width||820, rowH=196, topPad=34, spacing=15; /* line spacing */
+  var rows=Math.max(1, Math.ceil(notes.length/perRow));
+  var H=rows*rowH+16;
+  var x0=118, x1=W-34;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Pentagrama">';
+  for(var r=0;r<rows;r++){
+    var yTop=topPad+r*rowH;                 /* top line F5 */
+    var yBot=yTop+4*spacing;                /* bottom line E4 */
+    var rowNotes=notes.slice(r*perRow,(r+1)*perRow);
+    /* lines */
+    for(var l=0;l<5;l++){
+      var y=yTop+l*spacing;
+      s+='<line x1="26" y1="'+y+'" x2="'+(W-18)+'" y2="'+y+'" stroke="#123B3C" stroke-width="1.8"/>';
+    }
+    /* clef */
+    s+='<text x="34" y="'+(yBot+16)+'" font-size="92" fill="#123B3C" font-family="serif">𝄞</text>';
+    /* final / row barline */
+    s+='<line x1="'+(W-18)+'" y1="'+yTop+'" x2="'+(W-18)+'" y2="'+yBot+'" stroke="#123B3C" stroke-width="'+(r===rows-1?4:1.8)+'"/>';
+    /* note x positions proportional to duration */
+    var totalBeats=0,i;
+    for(i=0;i<rowNotes.length;i++) totalBeats+=rowNotes[i].dur;
+    var unit=(x1-x0)/Math.max(totalBeats,4);
+    var cx=x0, beatsBefore=0;
+    /* beats before this row, for bar lines every 4 */
+    for(i=0;i<r*perRow && i<notes.length;i++) beatsBefore+=notes[i].dur;
+    for(i=0;i<rowNotes.length;i++){
+      var n=rowNotes[i], idx=r*perRow+i;
+      var nx=cx+unit*n.dur/2;
+      var hl = opts.highlight===idx ? ' hl':'';
+      s+='<g class="note-g'+hl+'" data-idx="'+idx+'">';
+      if(n.step==null){
+        s+='<text x="'+nx+'" y="'+(yTop+2*spacing+8)+'" font-size="44" text-anchor="middle" fill="#123B3C" font-family="serif">'+(n.dur===2?'𝄼':'𝄽')+'</text>';
+      }else{
+        var ny=yBot-(n.step-2)*(spacing/2);
+        if(n.step===0) s+='<line x1="'+(nx-21)+'" y1="'+ny+'" x2="'+(nx+21)+'" y2="'+ny+'" stroke="#123B3C" stroke-width="2.4"/>';
+        var fill=n.dur===2?'#FFFDF6':'#123B3C';
+        s+='<ellipse cx="'+nx+'" cy="'+ny+'" rx="11.5" ry="8.2" transform="rotate(-18 '+nx+' '+ny+')" fill="'+fill+'" stroke="#123B3C" stroke-width="2.4"/>';
+        var stemUp=n.step<6;
+        if(stemUp) s+='<line x1="'+(nx+10.5)+'" y1="'+ny+'" x2="'+(nx+10.5)+'" y2="'+(ny-52)+'" stroke="#123B3C" stroke-width="2.6"/>';
+        else s+='<line x1="'+(nx-10.5)+'" y1="'+ny+'" x2="'+(nx-10.5)+'" y2="'+(ny+52)+'" stroke="#123B3C" stroke-width="2.6"/>';
+        if(opts.showNames){
+          s+='<text x="'+nx+'" y="'+(yBot+46)+'" font-size="21" font-weight="800" text-anchor="middle" fill="'+NOTES[n.step].color+'" font-family="Nunito,sans-serif">'+noteName(n.step)+'</text>';
+        }
+      }
+      s+='</g>';
+      cx+=unit*n.dur;
+      beatsBefore+=n.dur;
+      if(beatsBefore%4===0 && i<rowNotes.length-1){
+        s+='<line x1="'+cx+'" y1="'+yTop+'" x2="'+cx+'" y2="'+yBot+'" stroke="#123B3C" stroke-width="1.8"/>';
+      }
+    }
+    if(rowNotes.length===0){
+      s+='<text x="'+((x0+x1)/2)+'" y="'+(yTop+2*spacing+8)+'" font-size="30" text-anchor="middle" fill="#9DB8B2">♪ ♫ ♪</text>';
+    }
+  }
+  s+='</svg>';
+  return s;
+}
+/* y (viewBox coords) -> nearest step for a given row */
+function stepFromY(y, row){
+  var spacing=15, yBot=34+row*196+4*spacing;
+  var step=Math.round((yBot-y)/(spacing/2))+2;
+  return Math.max(0,Math.min(7,step));
+}
+function svgPoint(svg, evt){
+  var rect=svg.getBoundingClientRect();
+  var vb=svg.viewBox.baseVal;
+  return { x:(evt.clientX-rect.left)/rect.width*vb.width,
+           y:(evt.clientY-rect.top)/rect.height*vb.height };
+}
+
+/* ================= helpers ================= */
+function $(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+
+/* ================= instruments section ================= */
+var selectedInst="piano";
+function renderInstGrid(){
+  var grid=$("instGrid"); grid.innerHTML="";
+  INSTRUMENTS.forEach(function(inst){
+    var b=document.createElement("button");
+    b.type="button"; b.className="inst"+(inst.id===selectedInst?" selected":"");
+    b.innerHTML=instSVG(inst.id)+'<span class="nm">'+inst.names[LANG]+'</span><span class="tap">'+t().tapToListen+'</span>';
+    b.addEventListener("click",function(){
+      selectedInst=inst.id; syncInstSelect(); renderInstGrid();
+      var secs=playTune(inst.id);
+      var btns=grid.querySelectorAll(".inst");
+      btns.forEach(function(x){x.classList.remove("playing");});
+      var me=grid.children[INSTRUMENTS.indexOf(inst)];
+      if(me){ me.classList.add("playing"); me.querySelector(".tap").textContent=t().playing;
+        setTimeout(function(){ me.classList.remove("playing"); var tp=me.querySelector(".tap"); if(tp) tp.textContent=t().tapToListen; }, secs*1000); }
+    });
+    grid.appendChild(b);
+  });
+}
+
+/* instrument game */
+var instGame={answer:null,locked:true,last:null};
+function newInstRound(play){
+  var pool=INSTRUMENTS.map(function(i){return i.id;}).filter(function(id){return id!==instGame.last;});
+  instGame.answer=pick(pool); instGame.last=instGame.answer; instGame.locked=false;
+  var others=shuffle(INSTRUMENTS.map(function(i){return i.id;}).filter(function(id){return id!==instGame.answer;})).slice(0,2);
+  var opts=shuffle([instGame.answer].concat(others));
+  var box=$("instOptions"); box.innerHTML="";
+  opts.forEach(function(id){
+    var b=document.createElement("button");
+    b.type="button"; b.className="opt"; b.dataset.id=id;
+    b.innerHTML=instSVG(id)+'<span class="nm">'+instName(id)+'</span>';
+    b.addEventListener("click",function(){ answerInst(id,b); });
+    box.appendChild(b);
+  });
+  $("instFeedback").textContent=""; $("instFeedback").className="feedback";
+  $("instAgain").hidden=false; $("instNext").hidden=true;
+  if(play) playTune(instGame.answer);
+}
+function answerInst(id,btn){
+  if(instGame.locked) return;
+  ensureAudio();
+  if(id===instGame.answer){
+    instGame.locked=true;
+    btn.classList.add("correct");
+    var fb=$("instFeedback"); fb.textContent=pick(t().good); fb.className="feedback good";
+    playTune(id,0.22);
+    setTimeout(function(){ newInstRound(true); },1700);
+  }else{
+    instGame.locked=true;
+    btn.classList.add("wrong");
+    var opts=$("instOptions").children;
+    for(var i=0;i<opts.length;i++) if(opts[i].dataset.id===instGame.answer) opts[i].classList.add("correct");
+    var fb2=$("instFeedback"); fb2.textContent=t().almost(instName(instGame.answer)); fb2.className="feedback bad";
+    playTune(instGame.answer,0.3);
+    $("instNext").hidden=false;
+  }
+}
+$("mysteryBtn").addEventListener("click",function(){
+  if(!instGame.answer || instGame.locked && !$("instNext").hidden===false){ newInstRound(true); }
+  else if(instGame.locked){ newInstRound(true); }
+  else playTune(instGame.answer);
+});
+$("instAgain").addEventListener("click",function(){ if(instGame.answer) playTune(instGame.answer); });
+$("instNext").addEventListener("click",function(){ newInstRound(true); });
+
+/* ================= compose ================= */
+var song=[], songTitleKey="songTwinkle", durSel=1, showNames=true, playing=false, playTimers=[], playGain=null;
+function loadExample(key){
+  songTitleKey=key;
+  if(key==="songTwinkle"){
+    song=[0,0,4,4,5,5].map(function(s){return{step:s,dur:1};})
+      .concat([{step:4,dur:2}])
+      .concat([3,3,2,2,1,1].map(function(s){return{step:s,dur:1};}))
+      .concat([{step:0,dur:2}]);
+  }else if(key==="songOwl"){
+    song=[{step:2,dur:1},{step:4,dur:1},{step:5,dur:1},{step:4,dur:1},
+          {step:2,dur:1},{step:1,dur:1},{step:2,dur:2},
+          {step:2,dur:1},{step:4,dur:1},{step:5,dur:1},{step:7,dur:1},
+          {step:5,dur:1},{step:4,dur:1},{step:2,dur:2}];
+  }else{ song=[]; }
+  stopPlayback(); renderSong(); renderExamples();
+}
+function renderExamples(){
+  var box=$("examples"); box.innerHTML="";
+  [["songTwinkle",t().exTwinkle],["songOwl",t().exOwl],["mySong",t().exEmpty]].forEach(function(pair){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.textContent=pair[1];
+    b.setAttribute("aria-pressed", songTitleKey===pair[0] ? "true":"false");
+    b.addEventListener("click",function(){ ensureAudio(); loadExample(pair[0]); });
+    box.appendChild(b);
+  });
+}
+function renderSong(highlight){
+  $("songTitle").textContent=t()[songTitleKey]||t().mySong;
+  $("staffSvg").innerHTML=staffSVG(song,{showNames:showNames,highlight:highlight});
+  $("noteCount").textContent=t().notesCount(song.length);
+  var svg=$("staffSvg").querySelector("svg");
+  if(svg){
+    svg.style.cursor="pointer";
+    svg.addEventListener("click",function(evt){
+      var p=svgPoint(svg,evt);
+      var row=Math.max(0,Math.min(Math.ceil(Math.max(song.length,1)/8)-1, Math.floor(p.y/196)));
+      addNote(stepFromY(p.y,row));
+    });
+  }
+}
+function addNote(step){
+  if(playing) stopPlayback();
+  if(song.length>=32){ $("composeFeedback").textContent=t().full; $("composeFeedback").className="feedback bad"; return; }
+  $("composeFeedback").textContent="";
+  song.push({step:step,dur:durSel});
+  if(songTitleKey!=="mySong" && song.length>0){ /* keep title until edited from example */ }
+  renderSong(song.length-1);
+  if(ensureAudio()) playNote(NOTES[step].midi, selectedInst, AC.currentTime+0.01, 0.8);
+  setTimeout(function(){ if(!playing) renderSong(); },650);
+}
+function addRest(){
+  if(playing) stopPlayback();
+  if(song.length>=32){ $("composeFeedback").textContent=t().full; $("composeFeedback").className="feedback bad"; return; }
+  ensureAudio();
+  song.push({step:null,dur:durSel});
+  renderSong(song.length-1);
+  setTimeout(function(){ if(!playing) renderSong(); },650);
+}
+function renderKeys(boxId, onTap){
+  var box=$(boxId); box.innerHTML="";
+  NOTES.forEach(function(n,step){
+    var b=document.createElement("button");
+    b.type="button"; b.className="key"; b.style.background=n.color;
+    b.innerHTML='<span class="sol">'+noteName(step)+'</span><span class="let">'+(LANG==="en"?n.sol:n.let)+'</span>';
+    b.setAttribute("aria-label", noteName(step));
+    b.addEventListener("click",function(){ onTap(step); });
+    box.appendChild(b);
+  });
+}
+function stopPlayback(){
+  playTimers.forEach(clearTimeout); playTimers=[];
+  if(playGain){ try{playGain.disconnect();}catch(e){} playGain=null; }
+  playing=false;
+  var pb=$("playBtn"); pb.innerHTML="▶ <span>"+t().play+"</span>";
+  renderSong();
+}
+function playSong(){
+  if(playing){ stopPlayback(); return; }
+  if(song.length===0){ $("composeFeedback").textContent=t().emptySong; $("composeFeedback").className="feedback bad"; return; }
+  if(!ensureAudio()) return;
+  $("composeFeedback").textContent="";
+  playing=true;
+  $("playBtn").innerHTML="⏹ <span>"+t().stop+"</span>";
+  playGain=AC.createGain(); playGain.gain.value=1; playGain.connect(master);
+  var beat=60/parseInt($("tempo").value,10);
+  var t0=AC.currentTime+0.06, acc=0;
+  song.forEach(function(n,i){
+    var when=t0+acc*beat;
+    if(n.step!=null) playNote(NOTES[n.step].midi, selectedInst, when, Math.max(beat*n.dur*0.95,0.35), playGain);
+    (function(idx,delay){
+      playTimers.push(setTimeout(function(){
+        if(!playing) return;
+        var groups=$("staffSvg").querySelectorAll(".note-g");
+        groups.forEach(function(g){g.classList.remove("hl");});
+        var g=$("staffSvg").querySelector('.note-g[data-idx="'+idx+'"]');
+        if(g) g.classList.add("hl");
+      },delay));
+    })(i, acc*beat*1000+60);
+    acc+=n.dur;
+  });
+  playTimers.push(setTimeout(function(){ stopPlayback(); }, acc*beat*1000+500));
+}
+$("playBtn").addEventListener("click",playSong);
+$("undoBtn").addEventListener("click",function(){ if(playing)stopPlayback(); ensureAudio(); song.pop(); renderSong(); });
+$("clearBtn").addEventListener("click",function(){ if(playing)stopPlayback(); ensureAudio(); song=[]; songTitleKey="mySong"; renderSong(); renderExamples(); });
+$("addRest").addEventListener("click",addRest);
+$("durSeg").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-dur]"); if(!b) return;
+  ensureAudio(); durSel=parseInt(b.dataset.dur,10);
+  this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+});
+$("toggleNames").addEventListener("click",function(){
+  ensureAudio(); showNames=!showNames;
+  this.setAttribute("aria-pressed",showNames?"true":"false");
+  this.textContent=showNames?t().shown:t().hidden;
+  renderSong();
+});
+$("tempo").addEventListener("input",function(){ $("tempoVal").textContent=this.value; });
+$("printBtn").addEventListener("click",function(){
+  ensureAudio();
+  var on=document.body.classList.toggle("printview");
+  this.innerHTML=on?("↩ <span>"+t().backToTool+"</span>"):("🖨 <span>"+t().printView+"</span>");
+});
+function syncInstSelect(){
+  var sel=$("instSelect"); sel.innerHTML="";
+  INSTRUMENTS.forEach(function(inst){
+    var o=document.createElement("option"); o.value=inst.id; o.textContent=inst.names[LANG];
+    if(inst.id===selectedInst) o.selected=true;
+    sel.appendChild(o);
+  });
+}
+$("instSelect").addEventListener("change",function(){
+  selectedInst=this.value; renderInstGrid();
+  if(ensureAudio()) playNote(NOTES[4].midi, selectedInst, AC.currentTime+0.01, 0.8);
+});
+
+/* ================= notes section ================= */
+var currentStep=0;
+function showNote(step, play){
+  currentStep=step;
+  $("noteStaffSvg").innerHTML=staffSVG([{step:step,dur:1}],{showNames:false,perRow:8,width:520});
+  var svg=$("noteStaffSvg").querySelector("svg");
+  if(svg){ svg.style.cursor="pointer";
+    svg.addEventListener("click",function(evt){ var p=svgPoint(svg,evt); showNote(stepFromY(p.y,0),true); }); }
+  $("bigSol").textContent=noteName(step);
+  $("bigSol").style.color=NOTES[step].color;
+  $("bigLet").textContent=LANG==="en"?("Do Re Mi Fa Sol La Si Do".split(" ")[step]):NOTES[step].let;
+  $("bigPos").textContent=notePosText(step);
+  if(play && ensureAudio()) playNote(NOTES[step].midi,"piano",AC.currentTime+0.01,1.0);
+}
+
+/* note game */
+var noteGame={answer:null,locked:true,last:null};
+function newNoteRound(play){
+  var pool=[0,1,2,3,4,5,6,7].filter(function(s){return s!==noteGame.last;});
+  noteGame.answer=pick(pool); noteGame.last=noteGame.answer; noteGame.locked=false;
+  $("noteGameStaff").innerHTML=staffSVG([{step:noteGame.answer,dur:1}],{showNames:false,width:520});
+  var others=shuffle([0,1,2,3,4,5,6,7].filter(function(s){return s!==noteGame.answer && NOTES[s].sol!==NOTES[noteGame.answer].sol;})).slice(0,2);
+  var opts=shuffle([noteGame.answer].concat(others));
+  var box=$("noteOptions"); box.innerHTML="";
+  opts.forEach(function(step){
+    var b=document.createElement("button");
+    b.type="button"; b.className="name-opt"; b.dataset.step=step;
+    b.textContent=noteName(step);
+    b.addEventListener("click",function(){ answerNote(step,b); });
+    box.appendChild(b);
+  });
+  $("noteFeedback").textContent=""; $("noteFeedback").className="feedback";
+  $("noteAgain").hidden=false; $("noteNext").hidden=true;
+  if(play && ensureAudio()) playNote(NOTES[noteGame.answer].midi,"piano",AC.currentTime+0.02,1.1);
+}
+function answerNote(step,btn){
+  if(noteGame.locked) return;
+  ensureAudio();
+  if(step===noteGame.answer){
+    noteGame.locked=true; btn.classList.add("correct");
+    var fb=$("noteFeedback"); fb.textContent=pick(t().good); fb.className="feedback good";
+    playNote(NOTES[step].midi,"xylo",AC.currentTime+0.01,0.9);
+    setTimeout(function(){ newNoteRound(true); },1500);
+  }else{
+    noteGame.locked=true; btn.classList.add("wrong");
+    var opts=$("noteOptions").children;
+    for(var i=0;i<opts.length;i++) if(parseInt(opts[i].dataset.step,10)===noteGame.answer) opts[i].classList.add("correct");
+    var fb2=$("noteFeedback");
+    fb2.textContent=t().almost(noteName(noteGame.answer)); fb2.className="feedback bad";
+    playNote(NOTES[noteGame.answer].midi,"piano",AC.currentTime+0.01,1.1);
+    $("noteNext").hidden=false;
+  }
+}
+$("noteMysteryBtn").addEventListener("click",function(){
+  if(noteGame.answer==null || noteGame.locked) newNoteRound(true);
+  else if(ensureAudio()) playNote(NOTES[noteGame.answer].midi,"piano",AC.currentTime+0.01,1.1);
+});
+$("noteAgain").addEventListener("click",function(){
+  if(noteGame.answer!=null && ensureAudio()) playNote(NOTES[noteGame.answer].midi,"piano",AC.currentTime+0.01,1.1);
+});
+$("noteNext").addEventListener("click",function(){ newNoteRound(true); });
+
+/* ================= tabs, language, sound test ================= */
+document.querySelectorAll(".tab").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    ensureAudio();
+    document.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-selected",x===tab?"true":"false");});
+    document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("active");});
+    $("panel-"+tab.dataset.tab).classList.add("active");
+    if(tab.dataset.tab!=="compose" && playing) stopPlayback();
+  });
+});
+$("soundTest").addEventListener("click",function(){
+  var btn=this;
+  if(!ensureAudio()) return;
+  var t0=AC.currentTime+0.02;
+  [0,2,4,7].forEach(function(step,i){ playNote(NOTES[step].midi,"piano",t0+i*0.22,0.8); });
+  btn.classList.add("playing");
+  btn.querySelector("[data-i]").textContent=t().soundOk;
+  setTimeout(function(){ btn.classList.remove("playing"); btn.querySelector("[data-i]").textContent=t().soundTest; },1300);
+});
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll("[data-i]").forEach(function(el){
+    var v=t()[el.dataset.i]; if(typeof v==="string") el.textContent=v;
+  });
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.dataset.lang===LANG?"true":"false");
+  });
+  renderInstGrid(); syncInstSelect(); renderExamples(); renderSong();
+  renderKeys("composeKeys",addNote);
+  renderKeys("noteKeys",function(step){ showNote(step,true); });
+  showNote(currentStep,false);
+  $("toggleNames").textContent=showNames?t().shown:t().hidden;
+  if(!playing) $("playBtn").innerHTML="▶ <span>"+t().play+"</span>";
+  /* refresh game option labels without losing the round */
+  if(instGame.answer){
+    var opts=$("instOptions").children;
+    for(var i=0;i<opts.length;i++){
+      var id=opts[i].dataset.id;
+      opts[i].innerHTML=instSVG(id)+'<span class="nm">'+instName(id)+'</span>';
+    }
+  }
+  if(noteGame.answer!=null){
+    var nopts=$("noteOptions").children;
+    for(var j=0;j<nopts.length;j++) nopts[j].textContent=noteName(parseInt(nopts[j].dataset.step,10));
+  }
+}
+document.querySelectorAll(".lang button").forEach(function(b){
+  b.addEventListener("click",function(){ LANG=b.dataset.lang; ensureAudio(); applyLang(); });
+});
+
+/* init */
+loadExample("songTwinkle");
+applyLang();
+newInstRound(false);
+newNoteRound(false);
+</script>
+</body>
+</html>

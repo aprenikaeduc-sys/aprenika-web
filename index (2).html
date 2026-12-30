@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Aprenika · El cos humà</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1D6FB8; --teal:#14A085; --green:#3CB371; --coral:#FF7A59;
+  --ink:#123B3C; --bg:#F4FAF8; --card:#ffffff; --soft:#E7F3EF; --line:#CBE3DA;
+  --muted:#4A6B6C; --stage:#EAF6F1; --good:#1E7A4C; --goodbg:#E2F4E8;
+  --try:#9A5B13; --trybg:#FDF0DC; --shadow:0 10px 30px rgba(18,59,60,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ink:#EAF6F2; --bg:#0C2426; --card:#123336; --soft:#173F42; --line:#245257;
+    --muted:#A9C8C4; --stage:#EAF6F1; --good:#7FE0AE; --goodbg:#173F2E;
+    --try:#FFC98A; --trybg:#42331A; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+body.clara{letter-spacing:.04em;line-height:1.65}
+body.clara p,body.clara li{text-align:left}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 16px 40px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--teal);font-size:.95rem}
+.eyebrow .ak{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;font-size:1.05rem;letter-spacing:.02em}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.08;margin:12px 0 8px}
+.lead{font-size:1.08rem;color:var(--muted);max-width:44rem;margin:0 0 18px;line-height:1.55}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.seg{display:flex;flex-wrap:wrap;background:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.seg.modes button[aria-pressed="true"]{background:var(--teal)}
+.toggle{margin-left:auto;border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+  padding:10px 16px;min-height:44px;font-weight:700}
+.toggle[aria-pressed="true"]{border-color:var(--coral);color:var(--coral)}
+.systems{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.systems button{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);
+  background:var(--card);border-radius:999px;padding:9px 15px;min-height:44px;font-weight:700}
+.systems button .dot{width:13px;height:13px;border-radius:50%;flex:none}
+.systems button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.systems button .cicle{font-size:.78rem;font-weight:400;color:var(--muted)}
+.grid{display:grid;gap:16px}
+@media(min-width:860px){.grid{grid-template-columns:minmax(320px,460px) 1fr;align-items:start}
+  .stagecard{position:sticky;top:14px}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.stagecard{padding:14px}
+.stage{background:var(--stage);border-radius:16px;display:grid;place-items:center;padding:8px}
+.stage svg{width:min(100%,380px);height:auto;display:block}
+.stagehint{text-align:center;color:#4A6B6C;margin:10px 4px 2px;font-size:.98rem}
+.panel{padding:20px}
+.panel h2{margin:0 0 6px;font-size:1.55rem;line-height:1.15}
+.panel .sub{color:var(--muted);margin:0 0 14px;line-height:1.5}
+.big-name{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:700;line-height:1.1;margin:0 0 4px}
+.tag{display:inline-block;font-size:.85rem;font-weight:700;border-radius:999px;padding:4px 11px;
+  background:var(--soft);color:var(--teal);margin-bottom:12px}
+.fact{font-size:1.13rem;line-height:1.55;margin:0 0 14px}
+.curio{background:var(--soft);border-radius:14px;padding:13px 15px;line-height:1.5;margin:0}
+.curio b{color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+  padding:9px 14px;min-height:44px;font-weight:700}
+.chips button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips button.done{background:var(--goodbg);border-color:var(--green);color:var(--good);text-decoration:line-through}
+.chips button.sel{border-color:var(--coral);box-shadow:inset 0 0 0 1.5px var(--coral)}
+.feedback{border-radius:14px;padding:13px 15px;line-height:1.5;margin:14px 0 0;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--goodbg);color:var(--good)}
+.feedback.try{background:var(--trybg);color:var(--try)}
+.progress{font-weight:700;color:var(--muted);margin:0 0 6px}
+.primary{background:var(--coral);color:#fff;border:0;border-radius:999px;padding:13px 22px;
+  min-height:50px;font-weight:700;font-size:1.05rem}
+.secondary{background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+  padding:12px 20px;min-height:50px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.gamebtns{display:grid;gap:10px;margin-top:6px}
+@media(min-width:560px){.gamebtns{grid-template-columns:1fr 1fr}}
+.gamebtns button{text-align:left;border:1.5px solid var(--line);background:var(--card);
+  border-radius:16px;padding:15px 16px;min-height:64px}
+.gamebtns button b{display:block;font-size:1.08rem;margin-bottom:3px}
+.gamebtns button span{color:var(--muted);font-size:.95rem;line-height:1.4;display:block}
+.gamebtns button:hover{border-color:var(--teal)}
+.options{display:grid;gap:10px;margin-top:14px}
+.options button{text-align:left;border:1.5px solid var(--line);background:var(--card);
+  border-radius:14px;padding:14px 16px;min-height:54px;font-weight:700;font-size:1.05rem}
+.options button.right{background:var(--goodbg);border-color:var(--green);color:var(--good)}
+.options button.wrong{background:var(--trybg);border-color:var(--coral);color:var(--try)}
+.study h3{margin:20px 0 8px;font-size:1.15rem;display:flex;align-items:center;gap:9px}
+.study h3 .dot{width:14px;height:14px;border-radius:50%}
+.study ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.study li button{width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);
+  border-radius:14px;padding:12px 15px;min-height:50px;line-height:1.45}
+.study li button b{font-size:1.05rem}
+.study li button span{color:var(--muted);display:block}
+.gate{text-align:center;padding:26px 10px}
+.gate p{color:var(--muted);line-height:1.55;max-width:30rem;margin:8px auto 18px}
+.hotspot{cursor:pointer}
+.hotspot circle.ring{fill:rgba(255,255,255,.88);stroke-width:3}
+.hotspot circle.core{stroke:none}
+.hotspot.selected circle.ring{stroke:#FF7A59;stroke-width:4.5}
+.hotspot.found circle.ring{stroke:#3CB371;fill:#E2F4E8}
+.hotspot text{font-size:15px;font-weight:700;fill:#123B3C;text-anchor:middle;pointer-events:none}
+footer{margin-top:26px;color:var(--muted);line-height:1.6;font-size:.96rem;
+  border-top:1.5px solid var(--line);padding-top:16px}
+.hidden{display:none!important}
+@media(max-width:859px){
+  body[data-mode="coloca"] .panel,body[data-mode="quiz"] .panel,body[data-mode="estudia"] .panel,body[data-mode="teoria"] .panel,body[data-mode="comprova"] .panel,body[data-mode="imprimibles"] .panel{order:-1}
+}
+@media(max-width:560px){
+  .wrap{padding:14px 12px 34px}
+  h1{font-size:2rem;margin:8px 0 6px}
+  .lead{font-size:1rem;margin-bottom:12px}
+  .seg{border-radius:20px}
+  .seg button{padding:8px 11px;min-height:40px;font-size:.94rem;border-radius:14px}
+  .toggle{padding:8px 13px;min-height:40px}
+  .systems{gap:6px}
+  .systems button{padding:7px 11px;min-height:40px;font-size:.94rem}
+  .panel{padding:16px}
+}
+/* Teoria, imprimibles i avaluació */
+.theory h3{margin:18px 0 6px;font-size:1.12rem;color:var(--blue)}
+.theory p,.theory li{line-height:1.6;font-size:1.05rem}
+.theory ol,.theory ul{margin:6px 0;padding-left:1.4em}
+.theory .habits{background:var(--goodbg);border-radius:14px;padding:12px 16px;margin-top:16px}
+.theory .habits h3{margin-top:2px;color:var(--good)}
+.partgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:10px}
+.partcard{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:10px 6px;text-align:center;font-weight:700;font-size:.95rem;line-height:1.3}
+.partcard svg{width:58px;height:58px;display:block;margin:0 auto 4px}
+.bigpicto{display:grid;place-items:center;padding:18px}
+.bigpicto svg{width:min(62vw,230px);height:auto}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:14px}
+.optgrid button{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px 8px;min-height:112px;font-weight:700}
+.optgrid button svg{width:62px;height:62px;display:block;margin:0 auto 4px}
+.optgrid button.right{background:var(--goodbg);border-color:var(--green);color:var(--good)}
+.optgrid button.wrong{background:var(--trybg);border-color:var(--coral);color:var(--try)}
+textarea.answer{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:14px;padding:12px;font:inherit;background:var(--card);color:var(--ink);margin-top:12px}
+.model{background:var(--soft);border-radius:14px;padding:13px 15px;line-height:1.55;margin-top:12px}
+.summarylist{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+.summarylist li{border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;line-height:1.45}
+.note{color:var(--muted);line-height:1.55;font-size:.97rem}
+.sheetwrap{margin-top:16px;display:grid;gap:18px}
+.sheet{background:#fff;color:#123B3C;border:1.5px solid var(--line);border-radius:8px;padding:22px;box-shadow:var(--shadow)}
+.sheet h2{margin:0 0 4px;font-size:1.5rem}
+.sheet h3{margin:16px 0 6px}
+.sheet p,.sheet li{line-height:1.55}
+.sheet .foot{margin-top:18px;padding-top:8px;border-top:1px solid #CBE3DA;color:#4A6B6C;font-size:.85rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sheet .cols{display:grid;gap:16px}
+@media(min-width:640px){.sheet .cols{grid-template-columns:300px 1fr}}
+.sheet .cols svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.writelines{list-style:none;margin:8px 0;padding:0;display:grid;gap:14px;font-size:1.05rem}
+.writelines li{display:flex;gap:10px;align-items:baseline}
+.writelines .num{font-weight:700;background:#E7F3EF;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex:none}
+.writelines .line{flex:1;border-bottom:2px dotted #8AA8A5;min-height:1.4em}
+.cutgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:0}
+.cutcard{border:1.5px dashed #8AA8A5;padding:12px 6px 10px;text-align:center;font-weight:700;background:#fff}
+.cutcard svg{width:72px;height:72px;display:block;margin:0 auto 4px}
+.cutcard span{display:block;line-height:1.3}
+#printArea{display:none}
+@media print{
+  body{background:#fff;padding:0}
+  .wrap{display:none!important}
+  #printArea{display:block}
+  .sheet{box-shadow:none;border:0;border-radius:0;padding:10mm;page-break-after:always}
+  .sheet:last-child{page-break-after:auto}
+  @page{size:A4;margin:8mm}
+}
+@media (prefers-reduced-motion: no-preference){
+  .hotspot.selected circle.ring{animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{stroke-width:4.5}50%{stroke-width:7}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow"><span class="ak" aria-hidden="true">AK</span> Aprenika · Medi natural</div>
+  <h1>El cos humà</h1>
+  <p class="lead">Explora els sistemes del cos, llegeix la teoria de cada sistema, juga a col·locar
+     cada òrgan o os al seu lloc, comprova el que saps segons el teu cicle i imprimeix làmines i pictos.
+     Sense punts ni presses: només aprendre.</p>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Cicle">
+      <button data-cycle="1" aria-pressed="false">Cicle inicial</button>
+      <button data-cycle="2" aria-pressed="true">Cicle mitjà</button>
+      <button data-cycle="3" aria-pressed="false">Cicle superior</button>
+    </div>
+    <button class="toggle" id="claraBtn" aria-pressed="false">Lletra clara</button>
+  </div>
+  <div class="controls">
+    <div class="seg modes" role="group" aria-label="Mode">
+      <button data-mode="explora" aria-pressed="true">Explora</button>
+      <button data-mode="coloca" aria-pressed="false">Jocs de col·locar</button>
+      <button data-mode="quiz" aria-pressed="false">Quin sistema és?</button>
+      <button data-mode="estudia" aria-pressed="false">Estudia</button>
+      <button data-mode="teoria" aria-pressed="false">Aprèn: teoria</button>
+      <button data-mode="comprova" aria-pressed="false">Comprova el que saps</button>
+      <button data-mode="imprimibles" aria-pressed="false">Imprimibles i pictos</button>
+    </div>
+  </div>
+
+  <nav class="systems" id="systemsNav" aria-label="Sistemes del cos"></nav>
+
+  <div class="grid">
+    <section class="card stagecard" aria-label="Dibuix del cos">
+      <div class="stage" id="stage"></div>
+      <p class="stagehint" id="stageHint">Toca un punt del cos per descobrir què és.</p>
+    </section>
+    <section class="card panel" id="panel" aria-live="polite"></section>
+  </div>
+
+  <footer>
+    <p><strong>Mostra gratuïta d’Aprenika.</strong> Explorar i jugar és gratuït i no cal cap compte;
+    res no es guarda en recarregar la pàgina. Més endavant, la subscripció guardarà l’historial
+    i el repàs adaptat de cada infant.</p>
+    <p>El dibuix és esquemàtic i original, pensat per a primària: les posicions són aproximades
+    i no substitueixen una làmina anatòmica. Contingut pendent de validació del mestre abans de publicar.
+    Els resultats de «Comprova el que saps» viuen només en aquesta sessió; més endavant,
+    l’historial i la Zona Mestre aniran amb la subscripció.</p>
+  </footer>
+</div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+"use strict";
+/* ---------- Dades ---------- */
+var SYSTEMS = {
+  cos:        {label:"Parts del cos", color:"#FF7A59", cicle:1, desc:"Les parts que veiem per fora. A cicle inicial comencem per aquí: posar nom al propi cos."},
+  sentits:    {label:"Els sentits", color:"#E8A13A", cicle:1, desc:"Cinc sentits ens connecten amb el món: vista, oïda, olfacte, gust i tacte. Els òrgans recullen informació i el cervell la interpreta."},
+  esquelet:   {label:"L’esquelet", color:"#8A9BA8", cicle:2, desc:"Els ossos donen forma al cos, ens sostenen i protegeixen els òrgans delicats. En tenim més de 200!"},
+  musculs:    {label:"Els músculs", color:"#D94F4F", cicle:2, desc:"Els músculs mouen els ossos en contreure’s i relaxar-se. Treballen en parelles: quan un es contreu, l’altre es relaxa."},
+  respiratori:{label:"Aparell respiratori", color:"#4FA8D9", cicle:2, desc:"Agafa l’oxigen de l’aire i expulsa el diòxid de carboni. Respirem sense pensar-hi, de dia i de nit."},
+  circulatori:{label:"Aparell circulatori", color:"#C0392B", cicle:2, desc:"El cor bomba la sang per tot el cos: porta oxigen i nutrients a cada racó i recull les deixalles."},
+  digestiu:   {label:"Aparell digestiu", color:"#E07B39", cicle:2, desc:"Transforma els aliments en nutrients que el cos pot fer servir per créixer i tenir energia."},
+  nervios:    {label:"Sistema nerviós", color:"#E8C33A", cicle:3, desc:"El cervell és el centre de control: pensa, recorda i envia ordres per tot el cos a través dels nervis."},
+  reproductor:{label:"Aparell reproductor", color:"#14A085", cicle:2, desc:"Làmina esquemàtica per a cicle mitjà i superior, amb vocabulari correcte. L’adult decideix quan obrir-la."}
+};
+/* x,y sobre un cos de 320x600. cicle = cicle mínim recomanat. */
+var ITEMS = [
+ /* Parts del cos */
+ {id:"cap",sys:"cos",name:"El cap",x:160,y:52,cicle:1,func:"Al cap hi ha el cervell i la majoria dels sentits.",cur:"El crani, l’os del cap, protegeix el cervell com un casc."},
+ {id:"ulls",sys:"cos",name:"Els ulls",x:143,y:72,cicle:1,func:"Amb els ulls veiem els colors, les formes i el moviment.",cur:"Parpellegem unes 15 vegades per minut per netejar els ulls."},
+ {id:"nas",sys:"cos",name:"El nas",x:160,y:88,cicle:1,func:"Pel nas respirem i olorem.",cur:"El nas pot distingir milers d’olors diferents."},
+ {id:"boca",sys:"cos",name:"La boca",x:160,y:104,cicle:1,func:"Amb la boca mengem, parlem i tastem.",cur:"La llengua té milers de petites papil·les per notar els sabors."},
+ {id:"coll",sys:"cos",name:"El coll",x:160,y:128,cicle:1,func:"El coll aguanta el cap i el deixa girar.",cur:"Pel coll passen l’aire cap als pulmons i el menjar cap a l’estómac."},
+ {id:"colze",sys:"cos",name:"El colze",x:72,y:238,cicle:1,func:"El colze és l’articulació que permet doblegar el braç.",cur:"Quan et dones un cop al colze, de vegades notes un formigueig: és un nervi que hi passa a prop."},
+ {id:"ma",sys:"cos",name:"La mà",x:52,y:338,cicle:1,func:"Amb les mans agafem, escrivim, dibuixem i toquem.",cur:"Cada mà té 27 ossos. Entre les dues, més d’una quarta part dels ossos del cos!"},
+ {id:"panxa",sys:"cos",name:"La panxa",x:160,y:272,cicle:1,func:"A la panxa hi ha l’estómac i els intestins, que digereixen el menjar.",cur:"El melic és la cicatriu d’on estàvem units a la mare abans de néixer."},
+ {id:"genoll",sys:"cos",name:"El genoll",x:136,y:442,cicle:1,func:"El genoll permet doblegar la cama per caminar, córrer i saltar.",cur:"La ròtula és l’os petit que protegeix el genoll per davant."},
+ {id:"peu",sys:"cos",name:"El peu",x:196,y:562,cicle:1,func:"Els peus ens aguanten drets i ens permeten caminar.",cur:"Cada peu té 26 ossos i un arc que fa de molla en caminar."},
+ {id:"brac",sys:"cos",name:"El braç",x:252,y:205,cicle:1,func:"Els braços ens permeten agafar, abraçar i llançar.",cur:"El múscul més conegut del braç és el bíceps."},
+ {id:"cama",sys:"cos",name:"La cama",x:184,y:392,cicle:1,func:"Les cames ens sostenen i ens desplacen.",cur:"L’os de la cuixa, el fèmur, és l’os més llarg del cos."},
+ /* Sentits */
+ {id:"vista",sys:"sentits",name:"La vista · els ulls",x:143,y:72,cicle:1,func:"Els ulls recullen la llum i el cervell la converteix en imatges.",cur:"La pupil·la es fa gran a les fosques i petita amb molta llum."},
+ {id:"oida",sys:"sentits",name:"L’oïda · les orelles",x:116,y:78,cicle:1,func:"Les orelles recullen els sons i ens ajuden a mantenir l’equilibri.",cur:"Dins l’orella hi ha els tres ossos més petits del cos."},
+ {id:"olfacte",sys:"sentits",name:"L’olfacte · el nas",x:160,y:90,cicle:1,func:"El nas detecta les olors de l’aire que respirem.",cur:"L’olfacte i el gust treballen junts: per això amb el nas tapat el menjar no té tant de gust."},
+ {id:"gust",sys:"sentits",name:"El gust · la llengua",x:160,y:106,cicle:1,func:"La llengua nota els sabors: dolç, salat, àcid, amarg i umami.",cur:"Notem tots els sabors per tota la llengua, no només en zones separades."},
+ {id:"tacte",sys:"sentits",name:"El tacte · la pell",x:268,y:338,cicle:1,func:"La pell nota el contacte, la temperatura i el dolor.",cur:"Les puntes dels dits són de les zones amb més tacte del cos."},
+ /* Esquelet */
+ {id:"crani",sys:"esquelet",name:"El crani",x:160,y:58,cicle:2,func:"El crani protegeix el cervell.",cur:"El crani està format per diversos ossos units com un trencaclosques."},
+ {id:"costelles",sys:"esquelet",name:"Les costelles",x:128,y:205,cicle:2,func:"Les costelles formen una gàbia que protegeix el cor i els pulmons.",cur:"Tenim 12 parells de costelles."},
+ {id:"columna",sys:"esquelet",name:"La columna vertebral",x:160,y:252,cicle:2,func:"La columna sosté el cos i protegeix la medul·la espinal.",cur:"Està feta de 33 vèrtebres apilades, com una torre de peces."},
+ {id:"pelvis",sys:"esquelet",name:"La pelvis",x:160,y:330,cicle:2,func:"La pelvis uneix les cames amb el tronc i protegeix òrgans de la panxa.",cur:"És com un bol d’os que aguanta el pes de la part de dalt del cos."},
+ {id:"humer",sys:"esquelet",name:"L’húmer",x:250,y:200,cicle:2,func:"L’húmer és l’os del braç, entre l’espatlla i el colze.",cur:"És l’os més llarg del braç."},
+ {id:"radi",sys:"esquelet",name:"El radi i el cúbit",x:64,y:288,cicle:3,func:"Són els dos ossos de l’avantbraç, entre el colze i el canell.",cur:"En girar la mà, el radi gira al voltant del cúbit."},
+ {id:"femur",sys:"esquelet",name:"El fèmur",x:184,y:392,cicle:2,func:"El fèmur és l’os de la cuixa, entre la pelvis i el genoll.",cur:"És l’os més llarg i fort del cos."},
+ {id:"tibia",sys:"esquelet",name:"La tíbia i el peroné",x:136,y:495,cicle:3,func:"Són els dos ossos de la cama, entre el genoll i el turmell. La tíbia és el gruixut.",cur:"La tíbia és el segon os més llarg del cos."},
+ /* Músculs */
+ {id:"deltoides",sys:"musculs",name:"El deltoides",x:228,y:158,cicle:3,func:"El deltoides és el múscul de l’espatlla: aixeca el braç cap al costat.",cur:"Es diu així perquè té forma de delta, una lletra grega triangular."},
+ {id:"pectorals",sys:"musculs",name:"Els pectorals",x:132,y:182,cicle:2,func:"Els pectorals són els músculs del pit: ajuden a moure els braços cap endavant.",cur:"Els fem servir en empènyer una porta o fer una abraçada forta."},
+ {id:"biceps",sys:"musculs",name:"El bíceps",x:74,y:205,cicle:2,func:"El bíceps doblega el braç pel colze.",cur:"Quan fas força amb el braç doblegat, el bíceps es nota dur i inflat."},
+ {id:"triceps",sys:"musculs",name:"El tríceps",x:258,y:232,cicle:3,func:"El tríceps estira el braç, fent la feina contrària del bíceps.",cur:"Bíceps i tríceps són una parella: quan un es contreu, l’altre es relaxa."},
+ {id:"abdominals",sys:"musculs",name:"Els abdominals",x:160,y:262,cicle:2,func:"Els abdominals aguanten el tronc i protegeixen la panxa.",cur:"Els fem servir en riure, tossir i aixecar-nos del llit."},
+ {id:"quadriceps",sys:"musculs",name:"El quàdriceps",x:136,y:392,cicle:2,func:"El quàdriceps és el múscul gros de la cuixa: estira la cama pel genoll.",cur:"És clau per xutar una pilota, saltar i pujar escales."},
+ {id:"bessons",sys:"musculs",name:"Els bessons",x:186,y:492,cicle:2,func:"Els bessons són els músculs del panxell de la cama: ens posen de puntetes.",cur:"A cada pas, els bessons empenyen el peu contra terra."},
+ /* Respiratori */
+ {id:"nasresp",sys:"respiratori",name:"El nas i la boca",x:160,y:92,cicle:2,func:"L’aire entra pel nas, on s’escalfa i es neteja una mica.",cur:"Respirar pel nas és millor que per la boca: l’aire arriba més net als pulmons."},
+ {id:"traquea",sys:"respiratori",name:"La tràquea",x:160,y:148,cicle:2,func:"La tràquea és el tub que porta l’aire del coll cap als pulmons.",cur:"Té anells durs que la mantenen sempre oberta, com una mànega reforçada."},
+ {id:"bronquis",sys:"respiratori",name:"Els bronquis",x:160,y:190,cicle:3,func:"Els bronquis reparteixen l’aire dins de cada pulmó, com les branques d’un arbre.",cur:"Dins els pulmons es ramifiquen en tubs cada cop més prims."},
+ {id:"pulmons",sys:"respiratori",name:"Els pulmons",x:122,y:222,cicle:2,func:"Als pulmons, l’oxigen de l’aire passa a la sang.",cur:"Si estenguessim tots els alvèols dels pulmons, cobririen mitja pista de tennis."},
+ {id:"diafragma",sys:"respiratori",name:"El diafragma",x:160,y:262,cicle:3,func:"El diafragma és el múscul que fa entrar i sortir l’aire en respirar.",cur:"El singlot és el diafragma que es contreu de cop, sense voler."},
+ /* Circulatori */
+ {id:"cor",sys:"circulatori",name:"El cor",x:172,y:212,cicle:2,func:"El cor és un múscul que bomba la sang per tot el cos sense parar.",cur:"El cor batega unes 100.000 vegades cada dia."},
+ {id:"arteries",sys:"circulatori",name:"Les artèries",x:196,y:400,cicle:2,func:"Les artèries porten la sang amb oxigen des del cor cap a tot el cos.",cur:"El pols que notes al canell és una artèria que batega amb cada cop del cor."},
+ {id:"venes",sys:"circulatori",name:"Les venes",x:124,y:400,cicle:2,func:"Les venes tornen la sang cap al cor per carregar-la d’oxigen una altra vegada.",cur:"La sang de les venes es veu blavosa a través de la pell, però és vermella fosca."},
+ {id:"capillars",sys:"circulatori",name:"Els capil·lars",x:262,y:330,cicle:3,func:"Els capil·lars són vasos finíssims que arriben a totes les cèl·lules.",cur:"Són tan prims que els glòbuls vermells hi passen en fila índia."},
+ /* Digestiu */
+ {id:"bocadig",sys:"digestiu",name:"La boca i les dents",x:160,y:104,cicle:2,func:"A la boca, les dents trituren el menjar i la saliva comença a desfer-lo.",cur:"Mastegar bé ajuda la panxa a fer la seva feina."},
+ {id:"esofag",sys:"digestiu",name:"L’esòfag",x:160,y:152,cicle:3,func:"L’esòfag és el tub que baixa el menjar de la boca a l’estómac.",cur:"Empeny el menjar amb moviments propis: funcionaria fins i tot cap per avall."},
+ {id:"fetge",sys:"digestiu",name:"El fetge",x:196,y:242,cicle:3,func:"El fetge neteja la sang i ajuda a digerir els greixos.",cur:"És l’òrgan intern més gros del cos."},
+ {id:"estomac",sys:"digestiu",name:"L’estómac",x:138,y:250,cicle:2,func:"L’estómac barreja el menjar amb sucs que el desfan com una sopa.",cur:"L’estómac es renova per dins contínuament perquè els seus sucs no el facin malbé."},
+ {id:"intestip",sys:"digestiu",name:"L’intestí prim",x:160,y:300,cicle:2,func:"A l’intestí prim, els nutrients del menjar passen a la sang.",cur:"Estirat, l’intestí prim faria uns 6 metres: més que una girafa d’alta!"},
+ {id:"intestig",sys:"digestiu",name:"L’intestí gros",x:204,y:292,cicle:3,func:"L’intestí gros recull l’aigua que queda i forma la femta.",cur:"Hi viuen bilions de bacteris bons que ens ajuden."},
+ /* Nerviós */
+ {id:"cervell",sys:"nervios",name:"El cervell",x:160,y:58,cicle:2,func:"El cervell pensa, recorda, sent i controla tot el cos.",cur:"El cervell fa servir una cinquena part de l’energia del cos, encara que només pesa com una ampolla d’aigua."},
+ {id:"cerebel",sys:"nervios",name:"El cerebel",x:188,y:92,cicle:3,func:"El cerebel coordina els moviments i l’equilibri.",cur:"Gràcies al cerebel pots anar en bicicleta sense pensar en cada pedalada."},
+ {id:"medulla",sys:"nervios",name:"La medul·la espinal",x:160,y:240,cicle:3,func:"La medul·la espinal porta els missatges entre el cervell i el cos, protegida per la columna.",cur:"Alguns reflexos, com retirar la mà d’una cosa calenta, es decideixen a la medul·la sense esperar el cervell."},
+ {id:"nervis",sys:"nervios",name:"Els nervis",x:70,y:300,cicle:2,func:"Els nervis són com cables que porten missatges del cos al cervell i ordres del cervell al cos.",cur:"Els missatges nerviosos poden viatjar a més de 300 km/h."}
+];
+/* Reproductor: làmines esquemàtiques separades (coordenades 320x400) */
+var REPRO = {
+  nen:{label:"Nen", items:[
+    {id:"penis",name:"El penis",x:196,y:238,func:"El penis és l’òrgan extern de l’aparell reproductor masculí. També hi surt l’orina.",cur:"Cada cos és diferent i tots són normals."},
+    {id:"testicles",name:"Els testicles",x:150,y:292,func:"Els testicles fabriquen els espermatozoides quan el noi es fa gran, a la pubertat.",cur:"Estan dins l’escrot, una bossa de pell que els protegeix."},
+    {id:"escrot",name:"L’escrot",x:112,y:318,func:"L’escrot és la bossa de pell que conté i protegeix els testicles.",cur:"Manté els testicles a la temperatura adequada."}
+  ], note:"Esquema senzill, sense detall innecessari per a l’edat. Vocabulari correcte i naturalitat científica."},
+  nena:{label:"Nena", items:[
+    {id:"ovaris",name:"Els ovaris",x:92,y:150,func:"Els ovaris contenen els òvuls. A partir de la pubertat, cada mes un òvul madura.",cur:"Una nena neix ja amb tots els òvuls que tindrà."},
+    {id:"trompes",name:"Les trompes de Fal·lopi",x:112,y:118,func:"Les trompes porten l’òvul des de l’ovari fins a l’úter.",cur:"És a la trompa on l’òvul es pot trobar amb un espermatozoide."},
+    {id:"uter",name:"L’úter",x:160,y:196,func:"L’úter és l’òrgan on creix el nadó durant l’embaràs.",cur:"L’úter té la mida d’una pera petita i es pot estirar molt."},
+    {id:"vagina",name:"La vagina",x:160,y:292,func:"La vagina és el conducte que uneix l’úter amb l’exterior del cos.",cur:"Per la vagina surt la sang de la menstruació i, en un part, el nadó."},
+    {id:"vulva",name:"La vulva",x:160,y:356,func:"La vulva és la part externa de l’aparell reproductor femení.",cur:"Cada cos és diferent i tots són normals."}
+  ], note:"Esquema intern senzill, sense detall innecessari per a l’edat. Vocabulari correcte i naturalitat científica."}
+};
+
+/* ---------- Estat ---------- */
+var state = { cycle:2, mode:"explora", system:"esquelet", selected:null,
+              reproOpen:false, reproPlate:"nen",
+              game:null, quiz:null, theorySys:"esquelet",
+              printKind:null, printSys:"esquelet", assess:null };
+var stage = document.getElementById("stage");
+var panel = document.getElementById("panel");
+var hint = document.getElementById("stageHint");
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function itemsOf(sys){return ITEMS.filter(function(i){return i.sys===sys;});}
+function byId(id){for(var k=0;k<ITEMS.length;k++)if(ITEMS[k].id===id)return ITEMS[k];return null;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* ---------- Dibuix del cos (SVG original, esquemàtic) ---------- */
+function bodySVG(layers, hotspots){
+  var s = '<svg viewBox="0 0 320 600" role="img" aria-label="Dibuix esquemàtic d’un infant de front">';
+  /* cames i braços (pell) */
+  s += '<path d="M136 320 L132 540" stroke="#F6C79B" stroke-width="40" stroke-linecap="round"/>';
+  s += '<path d="M184 320 L188 540" stroke="#F6C79B" stroke-width="40" stroke-linecap="round"/>';
+  s += '<path d="M104 152 L62 330" stroke="#F6C79B" stroke-width="34" stroke-linecap="round"/>';
+  s += '<path d="M216 152 L258 330" stroke="#F6C79B" stroke-width="34" stroke-linecap="round"/>';
+  /* peus */
+  s += '<ellipse cx="128" cy="556" rx="26" ry="13" fill="#F6C79B"/>';
+  s += '<ellipse cx="196" cy="556" rx="26" ry="13" fill="#F6C79B"/>';
+  /* tronc */
+  s += '<path d="M104 138 Q160 118 216 138 L206 318 Q160 336 114 318 Z" fill="#FBD9B8"/>';
+  /* cap */
+  s += '<rect x="146" y="104" width="28" height="34" rx="10" fill="#F6C79B"/>';
+  s += '<circle cx="160" cy="70" r="46" fill="#FBD9B8"/>';
+  s += '<circle cx="114" cy="78" r="9" fill="#F6C79B"/><circle cx="206" cy="78" r="9" fill="#F6C79B"/>';
+  /* cabells */
+  s += '<path d="M114 66 Q118 22 160 22 Q202 22 206 66 Q188 40 160 42 Q132 40 114 66Z" fill="#7A4A21"/>';
+  /* cara */
+  s += '<circle cx="143" cy="72" r="4.5" fill="#123B3C"/><circle cx="177" cy="72" r="4.5" fill="#123B3C"/>';
+  s += '<path d="M160 78 Q166 88 160 92" fill="none" stroke="#C98A54" stroke-width="3" stroke-linecap="round"/>';
+  s += '<path d="M146 102 Q160 112 174 102" fill="none" stroke="#B85C4A" stroke-width="3.5" stroke-linecap="round"/>';
+  s += '<circle cx="128" cy="92" r="7" fill="#F6A48B" opacity=".65"/><circle cx="192" cy="92" r="7" fill="#F6A48B" opacity=".65"/>';
+
+  layers.forEach(function(L){ s += LAYERS[L] || ""; });
+
+  if(hotspots){
+    hotspots.forEach(function(h){
+      var cls = "hotspot" + (h.state ? " "+h.state : "");
+      s += '<g class="'+cls+'" data-hot="'+h.id+'" tabindex="0" role="button" aria-label="'+esc(h.label)+'">'
+         + '<circle class="ring" cx="'+h.x+'" cy="'+h.y+'" r="15" stroke="'+h.color+'"/>'
+         + '<circle class="core" cx="'+h.x+'" cy="'+h.y+'" r="5.5" fill="'+h.color+'"/>'
+         + (h.num ? '<text x="'+h.x+'" y="'+(h.y+5.5)+'">'+h.num+'</text>' : '')
+         + '</g>';
+    });
+  }
+  s += '</svg>';
+  return s;
+}
+var LAYERS = {
+cos:'<path d="M104 138 Q160 118 216 138 L210 236 Q160 252 110 236 Z" fill="#14A085"/>'
+   +'<path d="M110 236 Q160 252 210 236 L206 330 L168 330 L160 292 L152 330 L114 330 Z" fill="#1D6FB8"/>'
+   +'<path d="M104 138 L84 176 L108 190 L112 150Z" fill="#14A085"/><path d="M216 138 L236 176 L212 190 L208 150Z" fill="#14A085"/>',
+sentits:'<circle cx="143" cy="72" r="11" fill="none" stroke="#E8A13A" stroke-width="3.5"/>'
+   +'<circle cx="177" cy="72" r="11" fill="none" stroke="#E8A13A" stroke-width="3.5"/>'
+   +'<circle cx="114" cy="78" r="13" fill="none" stroke="#E8A13A" stroke-width="3.5"/>'
+   +'<circle cx="206" cy="78" r="13" fill="none" stroke="#E8A13A" stroke-width="3.5"/>'
+   +'<ellipse cx="160" cy="104" rx="17" ry="10" fill="none" stroke="#E8A13A" stroke-width="3.5"/>'
+   +'<circle cx="58" cy="338" r="20" fill="none" stroke="#E8A13A" stroke-width="3.5"/>'
+   +'<circle cx="262" cy="338" r="20" fill="none" stroke="#E8A13A" stroke-width="3.5"/>',
+esquelet:'<g stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" fill="none">'
+   +'<path d="M98 158 L74 236"/><path d="M74 236 L60 322"/>'
+   +'<path d="M222 158 L246 236"/><path d="M246 236 L260 322"/>'
+   +'<path d="M140 344 L136 436"/><path d="M136 452 L133 536"/>'
+   +'<path d="M180 344 L184 436"/><path d="M184 452 L187 536"/></g>'
+   +'<g fill="#FFFFFF"><circle cx="160" cy="62" r="38"/><rect x="140" y="92" width="40" height="18" rx="8"/></g>'
+   +'<circle cx="143" cy="66" r="7.5" fill="#8A9BA8" opacity=".8"/><circle cx="177" cy="66" r="7.5" fill="#8A9BA8" opacity=".8"/>'
+   +'<path d="M160 78 L155 90 L165 90Z" fill="#8A9BA8" opacity=".8"/>'
+   +'<g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round">'
+   +'<path d="M160 168 Q118 176 116 202"/><path d="M160 168 Q202 176 204 202"/>'
+   +'<path d="M160 192 Q114 202 114 230"/><path d="M160 192 Q206 202 206 230"/>'
+   +'<path d="M160 216 Q118 228 120 252"/><path d="M160 216 Q202 228 200 252"/></g>'
+   +'<g fill="#FFFFFF">'
+   +[150,172,194,216,238,260,282].map(function(y){return '<rect x="148" y="'+y+'" width="24" height="15" rx="5"/>';}).join("")
+   +'</g>'
+   +'<path d="M116 312 Q160 296 204 312 Q200 348 168 346 L160 332 L152 346 Q120 348 116 312Z" fill="#FFFFFF"/>'
+   +'<g fill="#FFFFFF"><circle cx="136" cy="444" r="11"/><circle cx="184" cy="444" r="11"/>'
+   +'<circle cx="72" cy="240" r="9"/><circle cx="248" cy="240" r="9"/></g>',
+musculs:'<g fill="#D94F4F">'
+   +'<ellipse cx="132" cy="182" rx="27" ry="20"/><ellipse cx="188" cy="182" rx="27" ry="20"/>'
+   +'<ellipse cx="228" cy="158" rx="17" ry="22" transform="rotate(-24 228 158)"/>'
+   +'<ellipse cx="92" cy="158" rx="17" ry="22" transform="rotate(24 92 158)"/>'
+   +'<ellipse cx="80" cy="205" rx="14" ry="30" transform="rotate(14 80 205)"/>'
+   +'<ellipse cx="240" cy="205" rx="14" ry="30" transform="rotate(-14 240 205)"/>'
+   +'<ellipse cx="136" cy="392" rx="19" ry="46"/><ellipse cx="184" cy="392" rx="19" ry="46"/>'
+   +'<ellipse cx="134" cy="492" rx="16" ry="34"/><ellipse cx="186" cy="492" rx="16" ry="34"/></g>'
+   +'<g fill="#C23E3E"><rect x="138" y="222" width="20" height="24" rx="7"/><rect x="162" y="222" width="20" height="24" rx="7"/>'
+   +'<rect x="138" y="250" width="20" height="24" rx="7"/><rect x="162" y="250" width="20" height="24" rx="7"/>'
+   +'<rect x="138" y="278" width="20" height="24" rx="7"/><rect x="162" y="278" width="20" height="24" rx="7"/></g>',
+respiratori:'<path d="M160 96 L160 176" stroke="#7FC4E8" stroke-width="15" stroke-linecap="round"/>'
+   +'<g stroke="#FFFFFF" stroke-width="3"><path d="M152 116 L168 116"/><path d="M152 132 L168 132"/><path d="M152 148 L168 148"/></g>'
+   +'<path d="M160 176 L128 202 M160 176 L192 202" stroke="#7FC4E8" stroke-width="10" stroke-linecap="round"/>'
+   +'<path d="M150 178 Q112 186 110 232 Q112 268 140 264 Q154 260 152 226 L150 190Z" fill="#F2A0B5"/>'
+   +'<path d="M170 178 Q208 186 210 232 Q208 268 180 264 Q166 260 168 226 L170 190Z" fill="#F2A0B5"/>'
+   +'<path d="M112 272 Q160 248 208 272 Q160 292 112 272Z" fill="#E07B39"/>',
+circulatori:'<g fill="none" stroke-linecap="round">'
+   +'<path d="M168 206 L160 150 L140 84 M160 150 L182 84" stroke="#C0392B" stroke-width="6"/>'
+   +'<path d="M170 214 L232 168 L254 322" stroke="#C0392B" stroke-width="6"/>'
+   +'<path d="M162 214 L92 168 L68 322" stroke="#2E6FB8" stroke-width="6"/>'
+   +'<path d="M170 232 L178 330 L186 528" stroke="#C0392B" stroke-width="7"/>'
+   +'<path d="M160 232 L146 330 L138 528" stroke="#2E6FB8" stroke-width="7"/></g>'
+   +'<path d="M172 188 Q196 186 194 210 Q192 232 170 244 Q150 230 150 208 Q151 190 172 188Z" fill="#D93A2B"/>'
+   +'<path d="M164 188 Q164 172 178 170" fill="none" stroke="#A93226" stroke-width="8" stroke-linecap="round"/>',
+digestiu:'<path d="M160 112 L160 214" stroke="#E8A13A" stroke-width="13" stroke-linecap="round"/>'
+   +'<path d="M150 216 Q118 220 122 248 Q128 272 156 266 Q176 262 172 238 Q168 216 150 216Z" fill="#F08A4B"/>'
+   +'<path d="M168 222 Q214 214 210 240 Q206 258 176 254 Q162 240 168 222Z" fill="#A85B32"/>'
+   +'<path d="M122 272 L122 322 Q122 336 138 336 L186 336 Q202 336 202 320 L202 272" fill="none" stroke="#C96A8A" stroke-width="15" stroke-linecap="round"/>'
+   +'<g fill="none" stroke="#F2A0B5" stroke-width="11" stroke-linecap="round">'
+   +'<path d="M138 288 Q162 278 186 288"/><path d="M138 306 Q162 296 186 306"/><path d="M140 322 Q162 314 184 322"/></g>',
+nervios:'<path d="M126 66 Q122 34 152 32 Q160 22 172 30 Q196 30 194 58 Q202 78 184 86 Q176 98 158 92 Q136 96 132 82 Q120 78 126 66Z" fill="#F2A0B5"/>'
+   +'<path d="M138 52 Q150 44 160 54 M166 42 Q178 50 176 64 M140 74 Q152 68 162 76" fill="none" stroke="#D97B96" stroke-width="3.5" stroke-linecap="round"/>'
+   +'<ellipse cx="188" cy="92" rx="15" ry="10" fill="#E88CA5"/>'
+   +'<path d="M160 104 L160 330" stroke="#E8C33A" stroke-width="9" stroke-linecap="round"/>'
+   +'<g stroke="#E8C33A" stroke-width="4" stroke-linecap="round" fill="none">'
+   +'<path d="M160 160 L104 190 L76 300"/><path d="M160 160 L216 190 L244 300"/>'
+   +'<path d="M160 210 L118 240"/><path d="M160 210 L202 240"/>'
+   +'<path d="M160 320 L140 430 L136 530"/><path d="M160 320 L180 430 L184 530"/></g>'
+};
+function reproSVG(plate, hotspots){
+  var s = '<svg viewBox="0 0 320 400" role="img" aria-label="Làmina esquemàtica de l’aparell reproductor">';
+  if(plate==="nen"){
+    s += '<path d="M70 40 L250 40 L244 190 Q160 224 76 190Z" fill="#FBD9B8"/>';
+    s += '<ellipse cx="160" cy="150" rx="46" ry="38" fill="#F7C873"/>';
+    s += '<text x="160" y="155" text-anchor="middle" font-size="15" fill="#123B3C">bufeta</text>';
+    s += '<path d="M160 186 L188 232" stroke="#E8A13A" stroke-width="9" stroke-linecap="round"/>';
+    s += '<path d="M178 208 Q214 214 212 246 Q210 272 186 268 Q168 262 170 234Z" fill="#F6C79B"/>';
+    s += '<path d="M104 236 Q160 214 196 240 Q200 306 150 322 Q100 316 100 272 Q100 248 104 236Z" fill="#EFA87E"/>';
+    s += '<ellipse cx="136" cy="288" rx="21" ry="27" fill="#F2A0B5"/>';
+    s += '<ellipse cx="172" cy="288" rx="21" ry="27" fill="#F2A0B5"/>';
+  } else {
+    s += '<path d="M70 30 L250 30 L244 330 Q160 362 76 330Z" fill="#FBD9B8"/>';
+    s += '<path d="M160 150 Q104 108 92 146 M160 150 Q216 108 228 146" fill="none" stroke="#D97B96" stroke-width="10" stroke-linecap="round"/>';
+    s += '<ellipse cx="90" cy="152" rx="19" ry="24" fill="#F2A0B5"/>';
+    s += '<ellipse cx="230" cy="152" rx="19" ry="24" fill="#F2A0B5"/>';
+    s += '<path d="M160 128 Q196 128 194 176 Q192 216 168 232 L152 232 Q128 216 126 176 Q124 128 160 128Z" fill="#E88CA5"/>';
+    s += '<path d="M160 232 L160 338" stroke="#D97B96" stroke-width="20" stroke-linecap="round"/>';
+    s += '<ellipse cx="160" cy="352" rx="34" ry="15" fill="#EFA87E"/>';
+  }
+  if(hotspots){
+    hotspots.forEach(function(h){
+      s += '<g class="hotspot'+(h.state?" "+h.state:"")+'" data-hot="'+h.id+'" tabindex="0" role="button" aria-label="'+esc(h.label)+'">'
+         + '<circle class="ring" cx="'+h.x+'" cy="'+h.y+'" r="15" stroke="'+h.color+'"/>'
+         + '<circle class="core" cx="'+h.x+'" cy="'+h.y+'" r="5.5" fill="'+h.color+'"/></g>';
+    });
+  }
+  return s + '</svg>';
+}
+
+/* ---------- Navegació de sistemes ---------- */
+var nav = document.getElementById("systemsNav");
+Object.keys(SYSTEMS).forEach(function(key){
+  var b = document.createElement("button");
+  b.dataset.system = key;
+  b.setAttribute("aria-pressed", key===state.system ? "true" : "false");
+  b.innerHTML = '<span class="dot" style="background:'+SYSTEMS[key].color+'"></span>'
+    + esc(SYSTEMS[key].label)
+    + (SYSTEMS[key].cicle>1 ? ' <span class="cicle">'+(SYSTEMS[key].cicle===2?"mitjà+":"superior")+'</span>' : '');
+  b.addEventListener("click", function(){
+    state.system = key; state.selected = null; state.game = null; state.quiz = null;
+    if(state.mode!=="explora") setMode("explora"); else render();
+  });
+  nav.appendChild(b);
+});
+function syncNav(){
+  nav.querySelectorAll("button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.dataset.system===state.system ? "true" : "false");
+  });
+  nav.classList.toggle("hidden", state.mode!=="explora");
+}
+document.querySelectorAll("[data-cycle]").forEach(function(b){
+  b.addEventListener("click", function(){
+    state.cycle = +b.dataset.cycle;
+    document.querySelectorAll("[data-cycle]").forEach(function(x){
+      x.setAttribute("aria-pressed", x===b ? "true" : "false");});
+    state.game = null; state.quiz = null; state.assess = null; render();
+  });
+});
+document.querySelectorAll("[data-mode]").forEach(function(b){
+  b.addEventListener("click", function(){ setMode(b.dataset.mode); });
+});
+function setMode(m){
+  state.mode = m; state.game = null; state.quiz = null;
+  document.querySelectorAll("[data-mode]").forEach(function(x){
+    x.setAttribute("aria-pressed", x.dataset.mode===m ? "true" : "false");});
+  render();
+}
+document.getElementById("claraBtn").addEventListener("click", function(){
+  var on = document.body.classList.toggle("clara");
+  this.setAttribute("aria-pressed", on ? "true" : "false");
+});
+
+/* ---------- Render principal ---------- */
+function render(){
+  document.body.dataset.mode = state.mode;
+  syncNav();
+  if(state.mode==="explora") renderExplore();
+  else if(state.mode==="coloca") renderGameMenuOrGame();
+  else if(state.mode==="quiz") renderQuiz();
+  else if(state.mode==="teoria") renderTheory();
+  else if(state.mode==="comprova") renderAssess();
+  else if(state.mode==="imprimibles") renderPrintables();
+  else renderStudy();
+}
+function bindHotspots(handler){
+  stage.querySelectorAll(".hotspot").forEach(function(g){
+    g.addEventListener("click", function(){ handler(g.dataset.hot); });
+    g.addEventListener("keydown", function(e){
+      if(e.key==="Enter"||e.key===" "){ e.preventDefault(); handler(g.dataset.hot); }});
+  });
+}
+function infoHTML(item, sysLabel){
+  return '<span class="tag">'+esc(sysLabel)+'</span>'
+    + '<p class="big-name">'+esc(item.name)+'</p>'
+    + '<p class="fact">'+esc(item.func)+'</p>'
+    + '<p class="curio"><b>Curiositat:</b> '+esc(item.cur)+'</p>';
+}
+
+/* ----- Explora ----- */
+function renderExplore(){
+  var sys = SYSTEMS[state.system];
+  if(state.system==="reproductor"){ renderRepro(); return; }
+  var items = itemsOf(state.system);
+  var hotspots = items.map(function(i){
+    return {id:i.id,x:i.x,y:i.y,color:sys.color,label:i.name,
+            state: state.selected===i.id ? "selected" : ""};
+  });
+  stage.innerHTML = bodySVG([state.system], hotspots);
+  hint.textContent = "Toca un punt del cos per descobrir què és.";
+  bindHotspots(function(id){ state.selected = id; renderExplore(); });
+
+  var sel = state.selected ? byId(state.selected) : null;
+  var html = "";
+  if(sel && sel.sys===state.system){
+    html = infoHTML(sel, sys.label);
+  } else {
+    html = '<h2>'+esc(sys.label)+'</h2><p class="sub">'+esc(sys.desc)+'</p>'
+         + '<p class="fact">Toca un punt del dibuix o tria un nom:</p>';
+  }
+  html += '<div class="chips">' + items.map(function(i){
+    return '<button data-item="'+i.id+'" aria-pressed="'+(state.selected===i.id)+'">'+esc(i.name)+'</button>';
+  }).join("") + '</div>';
+  panel.innerHTML = html;
+  panel.querySelectorAll("[data-item]").forEach(function(b){
+    b.addEventListener("click", function(){ state.selected = b.dataset.item; renderExplore(); });
+  });
+}
+
+/* ----- Reproductor ----- */
+function renderRepro(){
+  if(!state.reproOpen){
+    stage.innerHTML = reproSVG("nena", null);
+    hint.textContent = "Làmina esquemàtica, sense fotografies.";
+    panel.innerHTML = '<div class="gate"><h2>Aparell reproductor</h2>'
+      + '<p>Aquesta làmina és per a <strong>cicle mitjà i superior</strong>, amb vocabulari correcte '
+      + 'i esquemes senzills. L’adult —mestre o família— decideix quan obrir-la amb l’infant.</p>'
+      + '<button class="primary" id="openRepro">Obre la làmina</button></div>';
+    document.getElementById("openRepro").addEventListener("click", function(){
+      state.reproOpen = true; state.selected = null; renderRepro();
+    });
+    return;
+  }
+  var plate = REPRO[state.reproPlate];
+  var hotspots = plate.items.map(function(i){
+    return {id:i.id,x:i.x,y:i.y,color:SYSTEMS.reproductor.color,label:i.name,
+            state: state.selected===i.id ? "selected" : ""};
+  });
+  stage.innerHTML = reproSVG(state.reproPlate, hotspots);
+  hint.textContent = "Làmina esquemàtica de "+plate.label.toLowerCase()+". Toca un punt.";
+  bindHotspots(function(id){ state.selected = id; renderRepro(); });
+
+  var sel = null;
+  plate.items.forEach(function(i){ if(i.id===state.selected) sel = i; });
+  var html = '<div class="seg" role="group" aria-label="Làmina">'
+    + '<button data-plate="nen" aria-pressed="'+(state.reproPlate==="nen")+'">Nen</button>'
+    + '<button data-plate="nena" aria-pressed="'+(state.reproPlate==="nena")+'">Nena</button></div>'
+    + '<div style="height:14px"></div>';
+  if(sel) html += infoHTML(sel, "Aparell reproductor · "+plate.label);
+  else html += '<h2>Aparell reproductor · '+plate.label+'</h2><p class="sub">'+esc(plate.note)+'</p>'
+             + '<p class="fact">Toca un punt de la làmina o tria un nom:</p>';
+  html += '<div class="chips">' + plate.items.map(function(i){
+    return '<button data-item="'+i.id+'" aria-pressed="'+(state.selected===i.id)+'">'+esc(i.name)+'</button>';
+  }).join("") + '</div>';
+  panel.innerHTML = html;
+  panel.querySelectorAll("[data-plate]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.reproPlate = b.dataset.plate; state.selected = null; renderRepro(); });
+  });
+  panel.querySelectorAll("[data-item]").forEach(function(b){
+    b.addEventListener("click", function(){ state.selected = b.dataset.item; renderRepro(); });
+  });
+}
+
+/* ----- Jocs de col·locar ----- */
+function gamePools(){
+  var c = state.cycle;
+  var pools = [];
+  if(c===1){
+    pools.push({key:"parts", title:"Col·loca la part del cos",
+      desc:"Parts del cos i sentits, per a cicle inicial.",
+      items: ITEMS.filter(function(i){return (i.sys==="cos"||i.sys==="sentits") && i.cicle<=1;}),
+      layers:["cos"]});
+  } else {
+    pools.push({key:"ossos", title:"Col·loca l’os",
+      desc:"Els ossos principals de l’esquelet.",
+      items: ITEMS.filter(function(i){return i.sys==="esquelet" && i.cicle<=c;}),
+      layers:["esquelet"]});
+    pools.push({key:"organs", title:"Col·loca l’òrgan",
+      desc: c===2 ? "Òrgans bàsics: cor, pulmons, estómac, cervell…"
+                  : "Òrgans i músculs de tots els sistemes.",
+      items: ITEMS.filter(function(i){
+        return ["respiratori","circulatori","digestiu","nervios","musculs"].indexOf(i.sys)>=0 && i.cicle<=c;}),
+      layers:["respiratori","circulatori","digestiu","nervios"]});
+    pools.push({key:"parts", title:"Col·loca la part del cos",
+      desc:"Parts del cos i sentits, per repassar.",
+      items: ITEMS.filter(function(i){return i.sys==="cos"||i.sys==="sentits";}),
+      layers:["cos"]});
+  }
+  return pools;
+}
+function renderGameMenuOrGame(){
+  if(state.game){ renderGame(); return; }
+  stage.innerHTML = bodySVG(["esquelet"], null);
+  hint.textContent = "Tria un joc per començar.";
+  var cycName = ["","cicle inicial","cicle mitjà","cicle superior"][state.cycle];
+  panel.innerHTML = '<h2>Jocs de col·locar</h2>'
+    + '<p class="sub">Primer toca un nom i després toca el lloc del cos on va. '
+    + 'Sense punts ni temps: si t’equivoques, ho pots tornar a provar. Dificultat de '+cycName+'.</p>'
+    + '<div class="gamebtns">' + gamePools().map(function(p){
+        return '<button data-pool="'+p.key+'"><b>'+esc(p.title)+'</b><span>'+esc(p.desc)+'</span></button>';
+      }).join("") + '</div>';
+  panel.querySelectorAll("[data-pool]").forEach(function(b){
+    b.addEventListener("click", function(){ startGame(b.dataset.pool); });
+  });
+}
+function startGame(key){
+  var pool = null;
+  gamePools().forEach(function(p){ if(p.key===key) pool = p; });
+  /* Evita punts massa junts en una mateixa ronda */
+  var cand = shuffle(pool.items), chosen = [];
+  cand.forEach(function(i){
+    if(chosen.length>=6) return;
+    var ok = chosen.every(function(j){
+      var dx=i.x-j.x, dy=i.y-j.y; return dx*dx+dy*dy > 55*55; });
+    if(ok) chosen.push(i);
+  });
+  if(chosen.length<4) chosen = cand.slice(0, Math.min(6, cand.length));
+  state.game = { pool:pool, items:chosen, found:{}, sel:null, msg:"", msgKind:"" };
+  renderGame();
+}
+function renderGame(){
+  var g = state.game;
+  var foundCount = Object.keys(g.found).length;
+  var hotspots = g.items.map(function(i){
+    return {id:i.id,x:i.x,y:i.y,color:SYSTEMS[i.sys].color,label:"Punt del cos",
+            state: g.found[i.id] ? "found" : ""};
+  });
+  stage.innerHTML = bodySVG(g.pool.layers, hotspots);
+  hint.textContent = g.msg ? g.msg
+    : (g.sel ? "Ara toca el lloc del cos on va." : "Primer toca un nom de la llista.");
+  bindHotspots(function(id){ tapPlace(id); });
+
+  var done = foundCount === g.items.length;
+  var html = '<p class="progress">'+esc(g.pool.title)+' · '+foundCount+' de '+g.items.length+' col·locats</p>'
+    + '<h2>'+(done ? "Ho has col·locat tot!" : "On va cada cosa?")+'</h2>'
+    + '<p class="sub">'+(done
+        ? "Molt bé. Pots jugar una altra ronda amb noms diferents."
+        : "Toca un nom i després el seu lloc al cos.")+'</p>'
+    + '<div class="chips">' + g.items.map(function(i){
+        var cls = g.found[i.id] ? "done" : (g.sel===i.id ? "sel" : "");
+        return '<button class="'+cls+'" data-name="'+i.id+'" '+(g.found[i.id]?"disabled":"")+'>'+esc(i.name)+'</button>';
+      }).join("") + '</div>';
+  if(g.msg) html += '<p class="feedback show '+g.msgKind+'">'+esc(g.msg)+'</p>';
+  html += '<div class="row">'
+    + (done ? '<button class="primary" id="againBtn">Una altra ronda</button>' : '')
+    + '<button class="secondary" id="menuBtn">Altres jocs</button></div>';
+  panel.innerHTML = html;
+  panel.querySelectorAll("[data-name]").forEach(function(b){
+    b.addEventListener("click", function(){
+      g.sel = b.dataset.name; g.msg = ""; renderGame(); });
+  });
+  var again = document.getElementById("againBtn");
+  if(again) again.addEventListener("click", function(){ startGame(g.pool.key); });
+  document.getElementById("menuBtn").addEventListener("click", function(){
+    state.game = null; renderGameMenuOrGame(); });
+}
+function tapPlace(id){
+  var g = state.game;
+  if(g.found[id]){ g.msg = "Aquest ja està col·locat. Tria un altre nom."; g.msgKind = "try"; renderGame(); return; }
+  if(!g.sel){ g.msg = "Primer toca un nom de la llista, i després el lloc."; g.msgKind = "try"; renderGame(); return; }
+  var target = byId(g.sel), tapped = byId(id);
+  if(id === g.sel){
+    g.found[id] = true;
+    g.msg = "Exacte! "+target.func;
+    g.msgKind = "good"; g.sel = null;
+  } else {
+    g.msg = "Gairebé. Aquí hi ha "+tapped.name.toLowerCase()+". On va "+target.name.toLowerCase()+"? Torna-ho a provar.";
+    g.msgKind = "try";
+  }
+  renderGame();
+}
+
+/* ----- Quin sistema és? ----- */
+function startQuiz(){
+  var pool = ITEMS.filter(function(i){ return i.cicle <= state.cycle; });
+  var item = shuffle(pool)[0];
+  var others = shuffle(Object.keys(SYSTEMS).filter(function(k){
+    return k!==item.sys && k!=="reproductor"; })).slice(0,2);
+  state.quiz = { item:item, options:shuffle([item.sys].concat(others)),
+                 answered:null, right:0, total:0 };
+}
+function renderQuiz(){
+  if(!state.quiz) startQuiz();
+  var q = state.quiz, item = q.item;
+  stage.innerHTML = bodySVG([item.sys==="cos"?"cos":item.sys],
+    [{id:item.id,x:item.x,y:item.y,color:SYSTEMS[item.sys].color,label:item.name,state:"selected"}]);
+  hint.textContent = "El punt marca on és. De quin sistema forma part?";
+  var html = '<p class="progress">Quin sistema és?'
+    + (q.total ? ' · '+q.right+' de '+q.total+' encertats' : '') + '</p>'
+    + '<p class="big-name">'+esc(item.name)+'</p>'
+    + '<p class="fact">'+esc(item.func)+'</p>'
+    + '<div class="options">' + q.options.map(function(k){
+        var cls = "";
+        if(q.answered){ if(k===item.sys) cls="right"; else if(k===q.answered) cls="wrong"; }
+        return '<button class="'+cls+'" data-opt="'+k+'" '+(q.answered?"disabled":"")+'>'+esc(SYSTEMS[k].label)+'</button>';
+      }).join("") + '</div>';
+  if(q.answered){
+    html += '<p class="feedback show '+(q.answered===item.sys?"good":"try")+'">'
+      + (q.answered===item.sys
+          ? "Exacte! "+item.name+" forma part de "+SYSTEMS[item.sys].label.toLowerCase()+"."
+          : "És de "+SYSTEMS[item.sys].label.toLowerCase()+". "+item.cur)
+      + '</p><div class="row"><button class="primary" id="nextBtn">Següent</button></div>';
+  }
+  panel.innerHTML = html;
+  panel.querySelectorAll("[data-opt]").forEach(function(b){
+    b.addEventListener("click", function(){
+      q.answered = b.dataset.opt; q.total++;
+      if(q.answered===item.sys) q.right++;
+      renderQuiz();
+    });
+  });
+  var next = document.getElementById("nextBtn");
+  if(next) next.addEventListener("click", function(){
+    var keep = {right:q.right,total:q.total};
+    startQuiz(); state.quiz.right = keep.right; state.quiz.total = keep.total;
+    renderQuiz();
+  });
+}
+
+/* ----- Estudia ----- */
+function renderStudy(){
+  stage.innerHTML = bodySVG(["nervios"], null);
+  hint.textContent = "Toca un nom de la llista per veure’l al cos.";
+  var html = '<h2>Estudia per sistemes</h2>'
+    + '<p class="sub">La llista completa, sistema a sistema. Toca qualsevol nom per veure’l marcat al dibuix.</p>'
+    + '<div class="study">';
+  Object.keys(SYSTEMS).forEach(function(key){
+    if(key==="reproductor") return;
+    html += '<h3><span class="dot" style="background:'+SYSTEMS[key].color+'"></span>'+esc(SYSTEMS[key].label)+'</h3><ul>'
+      + itemsOf(key).map(function(i){
+          return '<li><button data-study="'+i.id+'"><b>'+esc(i.name)+'</b><span>'+esc(i.func)+'</span></button></li>';
+        }).join("") + '</ul>';
+  });
+  html += '<h3><span class="dot" style="background:'+SYSTEMS.reproductor.color+'"></span>Aparell reproductor</h3>'
+    + '<p class="sub">Làmina separada per a cicle mitjà i superior: obre-la des d’«Explora».</p></div>';
+  panel.innerHTML = html;
+  panel.querySelectorAll("[data-study]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var item = byId(b.dataset.study);
+      state.system = item.sys; state.selected = item.id;
+      setMode("explora");
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+}
+
+
+/* ---------- Teoria escrita per sistema i cicle ---------- */
+var THEORY = {
+ cos:{cicle:1, que:"El nostre cos té moltes parts. Cada part té un nom i una feina.",
+   com:["El cap pensa i mira.","Les mans agafen coses.","Les cames caminen i corren.","La panxa guarda el menjar."],
+   habits:["Renta’t les mans amb aigua i sabó.","Dorm moltes hores cada nit.","Mou el cos cada dia jugant."]},
+ sentits:{cicle:1, que:"Tenim cinc sentits. Ens ajuden a conèixer el món.",
+   com:["Els ulls veuen.","Les orelles escolten.","El nas olora.","La llengua tasta.","La pell toca."],
+   habits:["No miris el sol directament.","No cridis a prop de les orelles dels altres.","Tasta menjars nous a poc a poc."]},
+ esquelet:{cicle:2, que:"L’esquelet és el conjunt d’ossos del cos. En tenim més de 200. Els ossos són durs, però el cos creix perquè a les puntes hi ha zones més toves que es van fent os.",
+   com:["L’esquelet dona forma al cos i ens sosté drets.","El crani protegeix el cervell i les costelles protegeixen el cor i els pulmons.","Les articulacions, com el colze i el genoll, permeten doblegar braços i cames.","La columna vertebral sosté el tronc i protegeix la medul·la espinal."],
+   habits:["Menja aliments amb calci, com la llet, el iogurt o el formatge.","Fes exercici i juga a l’aire lliure: el sol ajuda els ossos.","Seu amb l’esquena recta i porta la motxilla amb les dues nanses."]},
+ musculs:{cicle:2, que:"Els músculs són les parts toves que mouen el cos. N’hi ha més de 600. Quan un múscul es contreu, es fa més curt i estira l’os; quan es relaxa, torna a ser llarg.",
+   com:["Els músculs estan units als ossos i els mouen com palanques.","Treballen en parelles: el bíceps doblega el braç i el tríceps l’estira.","També hi ha músculs que no controlem, com el cor, que batega sol.","Els músculs de la cara ens permeten somriure, parlar i mastegar."],
+   habits:["Mou-te cada dia: córrer, saltar i jugar enforteix els músculs.","Escalfa abans de fer esport i estira després.","Menja proteïnes, com ous, peix, carn o llegums."]},
+ respiratori:{cicle:2, que:"L’aparell respiratori serveix per respirar: agafa l’oxigen de l’aire i expulsa el diòxid de carboni, un gas que el cos ja no necessita.",
+   com:["L’aire entra pel nas, on s’escalfa i es neteja una mica.","Baixa per la tràquea i es reparteix pels bronquis, com branques d’un arbre.","Als pulmons, l’oxigen passa a la sang a través de milions d’alvèols molt petits.","El diafragma, un múscul sota els pulmons, fa entrar i sortir l’aire."],
+   habits:["Respira pel nas sempre que puguis.","Fes exercici: els pulmons es fan més forts.","Allunya’t del fum i dels llocs amb l’aire molt brut."]},
+ digestiu:{cicle:2, que:"L’aparell digestiu transforma els aliments en nutrients, les substàncies que el cos fa servir per créixer, moure’s i estar sa.",
+   com:["A la boca, les dents trituren el menjar i la saliva comença a desfer-lo.","L’esòfag baixa el menjar fins a l’estómac, on es barreja amb sucs i es fa com una sopa.","A l’intestí prim, els nutrients passen a la sang, que els reparteix per tot el cos.","L’intestí gros recull l’aigua que queda i forma la femta, que surt del cos."],
+   habits:["Mastega a poc a poc i sense presses.","Menja fruita, verdura i aliments variats.","Beu aigua durant el dia i renta’t les dents després de menjar."]},
+ circulatori:{cicle:3, que:"L’aparell circulatori reparteix la sang per tot el cos. La sang porta oxigen i nutrients a cada cèl·lula i recull les deixalles que el cos ha d’eliminar.",
+   com:["El cor és un múscul que bomba la sang sense parar, de dia i de nit.","Les artèries porten la sang amb oxigen des del cor cap a tot el cos.","Els capil·lars, vasos finíssims, lliuren l’oxigen i recullen les deixalles.","Les venes tornen la sang cap al cor, i d’allà als pulmons per carregar-se d’oxigen una altra vegada."],
+   habits:["Fes activitat física cada dia: el cor es fa més fort.","Menja poc salat i evita els greixos en excés.","Dorm prou: el cor també necessita ritme i descans."]},
+ nervios:{cicle:3, que:"El sistema nerviós és el centre de control del cos. Recull informació dels sentits, pensa, recorda i envia ordres als músculs perquè ens movem.",
+   com:["Els sentits recullen informació: llum, sons, olors, sabors i contacte.","Els nervis porten aquesta informació al cervell, com cables molt ràpids.","El cervell interpreta el que passa i decideix què fer.","Després envia ordres pels nervis als músculs. Alguns reflexos, com retirar la mà d’una cosa calenta, són automàtics."],
+   habits:["Dorm prou hores: el cervell ordena el que has après mentre dorms.","Llegeix, juga i aprèn coses noves cada dia.","Fes pauses de les pantalles i mou el cos."]},
+ reproductor:{cicle:3, que:"L’aparell reproductor és el conjunt d’òrgans que permet tenir fills quan som adults. A la pubertat, el cos canvia i aquests òrgans maduren. Cada cos és diferent i tots són normals.",
+   com:["En el nen, els testicles fabriquen espermatozoides a partir de la pubertat; el penis és l’òrgan extern i també hi surt l’orina.","En la nena, els ovaris contenen els òvuls; a partir de la pubertat, cada mes un òvul madura.","Si un òvul i un espermatozoide es troben, pot començar un embaràs, i el nadó creix dins l’úter.","La menstruació és la sortida de sang per la vagina quan no hi ha embaràs; és un procés natural i sa."],
+   habits:["Renta les parts íntimes amb aigua cada dia.","Les parts íntimes són privades: ningú no les ha de tocar sense permís.","Si tens dubtes sobre el teu cos, pregunta a un adult de confiança."]}
+};
+var CYCLE_NAME = ["","Cicle inicial","Cicle mitjà","Cicle superior"];
+
+/* ---------- Pictogrames originals ---------- */
+function pictoKind(item){
+  var map = {cap:"head",ulls:"eye",vista:"eye",oida:"ear",nas:"nose",nasresp:"nose",olfacte:"nose",
+    boca:"mouth",gust:"tongue",bocadig:"tooth",coll:"neck",colze:"elbow",ma:"hand",tacte:"hand",
+    panxa:"belly",genoll:"knee",peu:"foot",brac:"arm",cama:"leg",
+    crani:"skull",costelles:"ribs",columna:"spine",pelvis:"pelvis",humer:"bone",radi:"bone",
+    femur:"bone",tibia:"bone",deltoides:"muscle",pectorals:"muscle",biceps:"muscle",
+    triceps:"muscle",abdominals:"muscle",quadriceps:"muscle",bessons:"muscle",
+    traquea:"trachea",bronquis:"lungs",pulmons:"lungs",diafragma:"diaphragm",
+    cor:"heart",arteries:"vessel",venes:"vessel",capillars:"vessel",
+    esofag:"tube",fetge:"liver",estomac:"stomach",intestip:"intestine",intestig:"intestine",
+    cervell:"brain",cerebel:"brain",medulla:"spine",nervis:"nerve"};
+  return map[item.id] || "organ";
+}
+function pictoSVG(item){
+  var c = SYSTEMS[item.sys] ? SYSTEMS[item.sys].color : "#14A085";
+  var k = pictoKind(item), ink = "#123B3C";
+  var d = {
+   head:'<circle cx="32" cy="30" r="19" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3"/><path d="M13 28 Q16 10 32 10 Q48 10 51 28 Q42 16 32 17 Q22 16 13 28Z" fill="#7A4A21"/><circle cx="25" cy="31" r="2.6" fill="'+ink+'"/><circle cx="39" cy="31" r="2.6" fill="'+ink+'"/><path d="M25 41 Q32 47 39 41" fill="none" stroke="#B85C4A" stroke-width="3" stroke-linecap="round"/>',
+   eye:'<path d="M6 32 Q32 10 58 32 Q32 54 6 32Z" fill="#fff" stroke="'+ink+'" stroke-width="3"/><circle cx="32" cy="32" r="11" fill="'+c+'"/><circle cx="32" cy="32" r="5" fill="'+ink+'"/>',
+   ear:'<path d="M42 12 Q18 14 18 34 Q18 48 32 52 Q44 55 44 44 Q44 36 36 34" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3"/><path d="M38 24 Q28 26 29 35" fill="none" stroke="'+c+'" stroke-width="3.5" stroke-linecap="round"/>',
+   nose:'<path d="M36 10 L26 40 Q24 48 32 48 L44 48" fill="none" stroke="'+ink+'" stroke-width="3.5" stroke-linecap="round"/><circle cx="30" cy="48" r="2.4" fill="'+c+'"/><circle cx="42" cy="48" r="2.4" fill="'+c+'"/>',
+   mouth:'<path d="M12 28 Q32 52 52 28 Q32 38 12 28Z" fill="#fff" stroke="'+ink+'" stroke-width="3"/><path d="M12 28 Q32 18 52 28" fill="none" stroke="#B85C4A" stroke-width="4" stroke-linecap="round"/>',
+   tongue:'<path d="M14 24 Q32 14 50 24 Q48 46 32 52 Q16 46 14 24Z" fill="#F2A0B5" stroke="'+ink+'" stroke-width="3"/><path d="M32 22 L32 44" stroke="#D97B96" stroke-width="3" stroke-linecap="round"/>',
+   tooth:'<path d="M18 14 Q32 8 46 14 Q52 24 46 34 L42 52 Q36 54 34 42 L30 42 Q28 54 22 52 L18 34 Q12 24 18 14Z" fill="#fff" stroke="'+ink+'" stroke-width="3"/>',
+   neck:'<circle cx="32" cy="18" r="12" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3"/><path d="M24 28 L24 44 Q32 50 40 44 L40 28" fill="#F6C79B" stroke="'+ink+'" stroke-width="3"/><path d="M14 56 Q32 46 50 56" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/>',
+   elbow:'<path d="M18 8 L30 34 L52 40" fill="none" stroke="#F6C79B" stroke-width="15" stroke-linecap="round"/><circle cx="30" cy="34" r="9" fill="none" stroke="'+c+'" stroke-width="3.5"/>',
+   hand:'<path d="M22 56 L22 30 Q22 20 27 20 Q31 20 31 28 L31 16 Q31 10 35 10 Q39 10 39 16 L39 28 L41 14 Q42 9 46 10 Q50 11 49 18 L46 36 Q44 56 32 56Z" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3" stroke-linejoin="round"/>',
+   belly:'<ellipse cx="32" cy="34" rx="20" ry="24" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3"/><circle cx="32" cy="38" r="3.5" fill="'+c+'"/>',
+   knee:'<path d="M28 6 L30 30 L26 58 M42 6 L40 30 L45 58" fill="none" stroke="#F6C79B" stroke-width="13" stroke-linecap="round"/><circle cx="35" cy="32" r="9" fill="#fff" stroke="'+c+'" stroke-width="3.5"/>',
+   foot:'<path d="M24 8 L24 38 Q24 46 36 48 L50 50 Q56 51 55 57 Q54 62 46 62 L22 62 Q16 62 16 54 L16 30 Q16 8 24 8Z" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3"/>',
+   arm:'<path d="M16 10 Q34 8 40 24 L48 46" fill="none" stroke="#F6C79B" stroke-width="16" stroke-linecap="round"/><circle cx="50" cy="50" r="8" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3"/>',
+   leg:'<path d="M26 6 L28 36 L28 54 M42 6 L40 36 L42 54" fill="none" stroke="#F6C79B" stroke-width="13" stroke-linecap="round"/><path d="M20 60 L36 60 M36 60 L52 60" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>',
+   skull:'<circle cx="32" cy="28" r="19" fill="#fff" stroke="'+ink+'" stroke-width="3"/><rect x="23" y="42" width="18" height="12" rx="4" fill="#fff" stroke="'+ink+'" stroke-width="3"/><circle cx="25" cy="29" r="4.5" fill="'+ink+'"/><circle cx="39" cy="29" r="4.5" fill="'+ink+'"/><path d="M32 34 L29 40 L35 40Z" fill="'+ink+'"/>',
+   ribs:'<path d="M32 8 L32 56" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="'+c+'" stroke-width="4.5" stroke-linecap="round"><path d="M32 16 Q12 18 12 30"/><path d="M32 16 Q52 18 52 30"/><path d="M32 28 Q10 30 11 43"/><path d="M32 28 Q54 30 53 43"/><path d="M32 40 Q14 42 15 53"/><path d="M32 40 Q50 42 49 53"/></g>',
+   spine:'<g fill="#fff" stroke="'+ink+'" stroke-width="2.6"><rect x="20" y="8" width="24" height="10" rx="4"/><rect x="20" y="20" width="24" height="10" rx="4"/><rect x="20" y="32" width="24" height="10" rx="4"/><rect x="20" y="44" width="24" height="10" rx="4"/></g><path d="M32 6 L32 58" stroke="'+c+'" stroke-width="3" stroke-dasharray="3 4"/>',
+   pelvis:'<path d="M12 18 Q32 8 52 18 Q50 42 36 44 L32 34 L28 44 Q14 42 12 18Z" fill="#fff" stroke="'+ink+'" stroke-width="3"/><circle cx="22" cy="28" r="5" fill="'+c+'" opacity=".5"/><circle cx="42" cy="28" r="5" fill="'+c+'" opacity=".5"/>',
+   bone:'<g fill="#fff" stroke="'+ink+'" stroke-width="3"><circle cx="16" cy="40" r="8"/><circle cx="24" cy="50" r="8"/><circle cx="48" cy="24" r="8"/><circle cx="40" cy="14" r="8"/></g><path d="M22 42 L42 22" stroke="#fff" stroke-width="11" stroke-linecap="round"/>',
+   muscle:'<path d="M14 50 Q12 24 30 16 Q48 10 50 26 Q51 40 38 44 L50 52" fill="'+c+'" stroke="'+ink+'" stroke-width="3" stroke-linejoin="round"/><path d="M24 34 Q34 26 44 30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>',
+   lungs:'<path d="M32 8 L32 24 M32 24 L22 32 M32 24 L42 32" stroke="#7FC4E8" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M26 30 Q10 32 10 48 Q11 58 22 56 Q28 54 27 42Z" fill="#F2A0B5" stroke="'+ink+'" stroke-width="3"/><path d="M38 30 Q54 32 54 48 Q53 58 42 56 Q36 54 37 42Z" fill="#F2A0B5" stroke="'+ink+'" stroke-width="3"/>',
+   trachea:'<path d="M32 8 L32 42 M32 42 L18 56 M32 42 L46 56" fill="none" stroke="#7FC4E8" stroke-width="9" stroke-linecap="round"/><g stroke="#fff" stroke-width="2.6"><path d="M26 16 L38 16"/><path d="M26 25 L38 25"/><path d="M26 34 L38 34"/></g>',
+   diaphragm:'<path d="M26 12 Q12 14 12 30 Q13 38 22 36 Q27 34 26 24Z" fill="#F2A0B5" stroke="'+ink+'" stroke-width="3"/><path d="M38 12 Q52 14 52 30 Q51 38 42 36 Q37 34 38 24Z" fill="#F2A0B5" stroke="'+ink+'" stroke-width="3"/><path d="M8 48 Q32 34 56 48 Q32 58 8 48Z" fill="'+c+'" stroke="'+ink+'" stroke-width="3"/>',
+   heart:'<path d="M32 56 Q8 38 10 22 Q12 10 24 11 Q30 12 32 18 Q34 12 40 11 Q52 10 54 22 Q56 38 32 56Z" fill="#D93A2B" stroke="'+ink+'" stroke-width="3"/><path d="M20 24 Q24 18 29 20" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>',
+   vessel:'<path d="M22 6 Q30 22 22 36 Q16 48 22 58" fill="none" stroke="#C0392B" stroke-width="7" stroke-linecap="round"/><path d="M42 6 Q34 22 42 36 Q48 48 42 58" fill="none" stroke="#2E6FB8" stroke-width="7" stroke-linecap="round"/>',
+   stomach:'<path d="M38 8 Q40 20 30 22 Q14 24 15 38 Q17 54 36 52 Q50 50 48 36 Q46 24 38 22" fill="#F08A4B" stroke="'+ink+'" stroke-width="3"/><path d="M24 38 Q32 32 40 38" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>',
+   liver:'<path d="M8 26 Q30 12 54 20 Q58 34 44 42 Q20 50 10 40 Q6 32 8 26Z" fill="#A85B32" stroke="'+ink+'" stroke-width="3"/><path d="M32 18 L30 44" stroke="#7C3F20" stroke-width="3"/>',
+   intestine:'<path d="M16 14 L16 44 Q16 54 27 54 L40 54 Q50 54 50 44 L50 14" fill="none" stroke="#C96A8A" stroke-width="9" stroke-linecap="round"/><g fill="none" stroke="#F2A0B5" stroke-width="7" stroke-linecap="round"><path d="M25 26 Q33 21 41 26"/><path d="M25 38 Q33 33 41 38"/></g>',
+   tube:'<path d="M32 6 L32 40 Q32 52 44 54" fill="none" stroke="'+c+'" stroke-width="11" stroke-linecap="round"/><circle cx="32" cy="14" r="4" fill="#fff"/>',
+   brain:'<path d="M18 34 Q10 26 16 17 Q17 8 27 9 Q32 4 39 8 Q49 7 50 17 Q57 24 51 33 Q52 44 42 45 Q37 52 29 48 Q19 50 18 41 Q12 40 18 34Z" fill="#F2A0B5" stroke="'+ink+'" stroke-width="3"/><path d="M24 22 Q30 18 34 24 M38 32 Q44 28 46 34 M22 38 Q28 34 32 39" fill="none" stroke="#D97B96" stroke-width="3" stroke-linecap="round"/>',
+   nerve:'<circle cx="32" cy="14" r="8" fill="#E8C33A" stroke="'+ink+'" stroke-width="3"/><path d="M32 22 L32 38 M32 38 L16 54 M32 38 L32 56 M32 38 L48 54" stroke="#E8C33A" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="16" cy="56" r="4" fill="'+c+'"/><circle cx="48" cy="56" r="4" fill="'+c+'"/>',
+   organ:'<ellipse cx="32" cy="32" rx="19" ry="23" fill="'+c+'" stroke="'+ink+'" stroke-width="3"/><circle cx="25" cy="24" r="5" fill="#fff" opacity=".65"/>'
+  };
+  return '<svg viewBox="0 0 64 64" role="img" aria-label="Pictograma de '+esc(item.name)+'">'
+    + '<rect x="2" y="2" width="60" height="60" rx="12" fill="#fff"/>'
+    + (d[k]||d.organ) + '</svg>';
+}
+
+/* ---------- Mode Aprèn: teoria ---------- */
+function renderTheory(){
+  var key = state.theorySys, sys = SYSTEMS[key], th = THEORY[key];
+  if(key==="reproductor" && !state.reproOpen){
+    stage.innerHTML = reproSVG("nena", null);
+    hint.textContent = "Làmina esquemàtica, sense fotografies.";
+    panel.innerHTML = '<div class="gate"><h2>Aparell reproductor</h2>'
+      + '<p>La teoria d’aquest aparell és per a <strong>cicle superior</strong>, amb vocabulari correcte. '
+      + 'L’adult —mestre o família— decideix quan obrir-la amb l’infant.</p>'
+      + '<button class="primary" id="openReproTh">Obre la teoria</button>'
+      + '<div class="chips" style="justify-content:center">'+theoryChips(key)+'</div></div>';
+    document.getElementById("openReproTh").addEventListener("click", function(){
+      state.reproOpen = true; renderTheory(); });
+    bindTheoryChips(); return;
+  }
+  if(key==="reproductor"){
+    stage.innerHTML = reproSVG(state.reproPlate, null);
+    hint.textContent = "Làmina esquemàtica de l’aparell reproductor.";
+  } else {
+    stage.innerHTML = bodySVG([key], null);
+    hint.textContent = sys.label+" al dibuix. Llegeix la teoria al costat.";
+  }
+  var partsHtml;
+  if(key==="reproductor"){
+    partsHtml = '<div class="seg" role="group" aria-label="Làmina">'
+      + '<button data-plate="nen" aria-pressed="'+(state.reproPlate==="nen")+'">Nen</button>'
+      + '<button data-plate="nena" aria-pressed="'+(state.reproPlate==="nena")+'">Nena</button></div>'
+      + '<div class="chips">' + REPRO[state.reproPlate].items.map(function(i){
+          return '<button data-reproitem="'+i.id+'">'+esc(i.name)+'</button>'; }).join("") + '</div>';
+  } else {
+    partsHtml = '<div class="partgrid">' + itemsOf(key).map(function(i){
+      return '<button class="partcard" data-part="'+i.id+'">'+pictoSVG(i)+esc(i.name)+'</button>';
+    }).join("") + '</div>';
+  }
+  panel.innerHTML = '<span class="tag">'+CYCLE_NAME[th.cicle]+'</span>'
+    + '<h2>'+esc(sys.label)+'</h2>'
+    + '<div class="systems" style="margin:10px 0 4px">'+theoryChips(key)+'</div>'
+    + '<div class="theory">'
+    + '<h3>Què és?</h3><p>'+esc(th.que)+'</p>'
+    + '<h3>Parts principals</h3>' + partsHtml
+    + '<h3>Com funciona?</h3><ol>' + th.com.map(function(s){return '<li>'+esc(s)+'</li>';}).join("") + '</ol>'
+    + '<div class="habits"><h3>Hàbits saludables</h3><ul>'
+    + th.habits.map(function(s){return '<li>'+esc(s)+'</li>';}).join("") + '</ul></div>'
+    + '<p class="note">Toca una part per veure-la marcada al cos a «Explora». '
+    + 'A «Imprimibles i pictos» hi ha el resum d’aquesta teoria per imprimir.</p></div>';
+  bindTheoryChips();
+  panel.querySelectorAll("[data-part]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var item = byId(b.dataset.part);
+      state.system = item.sys; state.selected = item.id; setMode("explora");
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+  panel.querySelectorAll("[data-plate]").forEach(function(b){
+    b.addEventListener("click", function(){ state.reproPlate = b.dataset.plate; renderTheory(); });
+  });
+  panel.querySelectorAll("[data-reproitem]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.system = "reproductor"; state.selected = b.dataset.reproitem; setMode("explora");
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+}
+function theoryChips(current){
+  return Object.keys(SYSTEMS).map(function(k){
+    return '<button data-thsys="'+k+'" aria-pressed="'+(k===current)+'">'
+      + '<span class="dot" style="background:'+SYSTEMS[k].color+'"></span>'
+      + esc(SYSTEMS[k].label)+' <span class="cicle">'+CYCLE_NAME[THEORY[k].cicle].replace("Cicle ","")+'</span></button>';
+  }).join("");
+}
+function bindTheoryChips(){
+  panel.querySelectorAll("[data-thsys]").forEach(function(b){
+    b.addEventListener("click", function(){ state.theorySys = b.dataset.thsys; renderTheory(); });
+  });
+}
+
+/* ---------- Imprimibles i pictos ---------- */
+function sheetFoot(extra){
+  return '<div class="foot"><span>Aprenika · El cos humà</span><span>'+esc(extra||"")+'</span></div>';
+}
+function numberedHotspots(items){
+  return items.map(function(i,idx){
+    return {id:i.id,x:i.x,y:i.y,color:SYSTEMS[i.sys].color,label:i.name,num:idx+1,state:""};
+  });
+}
+function posterSheet(sysKey, blank){
+  var sys = SYSTEMS[sysKey], items = itemsOf(sysKey);
+  var list = blank
+    ? '<ol class="writelines">' + items.map(function(i,idx){
+        return '<li><span class="num">'+(idx+1)+'</span><span class="line" aria-label="Escriu el nom"></span></li>';
+      }).join("") + '</ol>'
+      + '<p><strong>Banc de paraules:</strong> ' + shuffle(items).map(function(i){return esc(i.name);}).join(" · ") + '</p>'
+    : '<ol class="writelines">' + items.map(function(i,idx){
+        return '<li><span class="num">'+(idx+1)+'</span><span><strong>'+esc(i.name)+'</strong> — '+esc(i.func)+'</span></li>';
+      }).join("") + '</ol>';
+  return '<div class="sheet"><h2>'+esc(sys.label)+(blank?" · Escriu els noms":"")+'</h2>'
+    + '<p>'+(blank ? "Mira els números del dibuix i escriu el nom de cada part. Pots fer servir el banc de paraules."
+                   : esc(THEORY[sysKey].que))+'</p>'
+    + '<div class="cols"><div>'+bodySVG([sysKey], numberedHotspots(items))+'</div><div>'+list+'</div></div>'
+    + sheetFoot(blank ? "Fitxa per etiquetar" : "Pòster etiquetat") + '</div>';
+}
+function solutionSheet(sysKey){
+  var items = itemsOf(sysKey);
+  return '<div class="sheet"><h2>Solucions · '+esc(SYSTEMS[sysKey].label)+'</h2>'
+    + '<div class="cols"><div>'+bodySVG([sysKey], numberedHotspots(items))+'</div>'
+    + '<div><ol class="writelines">' + items.map(function(i,idx){
+        return '<li><span class="num">'+(idx+1)+'</span><span><strong>'+esc(i.name)+'</strong></span></li>';
+      }).join("") + '</ol></div></div>'
+    + sheetFoot("Solucions per al mestre o la família") + '</div>';
+}
+function pictoCardsSheet(){
+  var items = ITEMS.filter(function(i){ return i.cicle <= state.cycle; });
+  return '<div class="sheet"><h2>Targetes de pictogrames · '+CYCLE_NAME[state.cycle]+'</h2>'
+    + '<p>Retalla per les línies de punts. Cada targeta porta el pictograma i el nom en català: '
+    + 'serveixen per classificar per sistemes, jugar a memòria o enganxar al quadern.</p>'
+    + '<div class="cutgrid">' + items.map(function(i){
+        return '<div class="cutcard">'+pictoSVG(i)+'<span>'+esc(i.name)+'</span></div>';
+      }).join("") + '</div>'
+    + sheetFoot("Pictogrames originals d’Aprenika") + '</div>';
+}
+function theorySummarySheet(){
+  var keys = Object.keys(SYSTEMS).filter(function(k){ return THEORY[k].cicle === state.cycle; });
+  if(state.cycle===3) keys = keys.filter(function(k){ return k!=="reproductor" || state.reproOpen; });
+  var body = keys.map(function(k){
+    var th = THEORY[k];
+    return '<h3>'+esc(SYSTEMS[k].label)+'</h3><p>'+esc(th.que)+'</p>'
+      + '<p><strong>Com funciona:</strong> '+th.com.map(esc).join(" ")+'</p>'
+      + '<p><strong>Hàbits saludables:</strong> '+th.habits.map(esc).join(" ")+'</p>';
+  }).join("");
+  return '<div class="sheet"><h2>El cos humà · Resum de teoria</h2>'
+    + '<p><strong>'+CYCLE_NAME[state.cycle]+'</strong></p>' + body
+    + sheetFoot("Resum per enganxar al quadern") + '</div>';
+}
+function assessSheet(withSolutions, qs){
+  qs = qs || buildAssessment(state.cycle);
+  var list = qs.map(function(q,idx){
+    var extra = "";
+    if(q.options) extra = '<br>' + q.options.map(function(o,i){
+      return "abcd"[i]+") "+esc(o.label); }).join("&nbsp;&nbsp;&nbsp;");
+    if(q.type==="open") extra = '<span class="line" style="display:block;border-bottom:2px dotted #8AA8A5;min-height:2.6em;margin-top:6px"></span>';
+    var sol = withSolutions ? '<br><strong>Solució:</strong> '+esc(q.solution) : "";
+    return '<li style="margin-bottom:14px"><strong>'+(idx+1)+'.</strong> '+esc(q.prompt)+extra+sol+'</li>';
+  }).join("");
+  return '<div class="sheet"><h2>Comprova el que saps · '+CYCLE_NAME[state.cycle]+'</h2>'
+    + '<p>Nom: ______________________&nbsp;&nbsp;&nbsp;Data: ______________</p>'
+    + '<ol style="list-style:none;padding:0;margin:0">'+list+'</ol>'
+    + sheetFoot(withSolutions ? "Solucions per al mestre" : "Fitxa d’avaluació") + '</div>';
+}
+function printSheetsHTML(){
+  var k = state.printKind;
+  if(k==="poster") return posterSheet(state.printSys,false);
+  if(k==="fitxa") return posterSheet(state.printSys,true) + solutionSheet(state.printSys);
+  if(k==="pictos") return pictoCardsSheet();
+  if(k==="resum") return theorySummarySheet();
+  if(k==="avaluacio"){ var qs = buildAssessment(state.cycle);
+    return assessSheet(false, qs) + assessSheet(true, qs); }
+  return "";
+}
+function renderPrintables(){
+  stage.innerHTML = bodySVG([state.printSys==="reproductor"?"nervios":state.printSys], null);
+  hint.textContent = "Tria un full, mira’l a la pantalla i imprimeix-lo en A4.";
+  var sysChips = Object.keys(SYSTEMS).filter(function(k){return k!=="reproductor";}).map(function(k){
+    return '<button data-psys="'+k+'" aria-pressed="'+(state.printSys===k)+'">'
+      + '<span class="dot" style="background:'+SYSTEMS[k].color+'"></span>'+esc(SYSTEMS[k].label)+'</button>';
+  }).join("");
+  var kinds = [
+    ["poster","Pòster etiquetat","El cos amb cada part numerada i explicada, sistema a sistema."],
+    ["fitxa","Fitxa per etiquetar","El mateix dibuix amb els noms en blanc per escriure, amb banc de paraules i full de solucions."],
+    ["pictos","Targetes de pictogrames","Pictos originals retallables amb el nom en català, segons el cicle triat a dalt."],
+    ["resum","Resum de teoria","La teoria escrita del cicle triat, en un full per al quadern."],
+    ["avaluacio","Fitxa d’avaluació","Les preguntes de «Comprova el que saps» en paper, amb el full de solucions per al mestre."]
+  ];
+  var html = '<h2>Imprimibles i pictos</h2>'
+    + '<p class="sub">Fulls A4 sense logo a les fitxes ni a les targetes, només un peu discret. '
+    + 'Tria el sistema per al pòster i la fitxa, i el cicle a dalt per als pictos, el resum i l’avaluació.</p>'
+    + '<div class="systems">'+sysChips+'</div>'
+    + '<div class="gamebtns">' + kinds.map(function(x){
+        return '<button data-pkind="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>';
+      }).join("") + '</div>';
+  if(state.printKind){
+    html += '<p class="note"><strong>Per imprimir o desar en PDF:</strong> amb el full visible a sota, '
+      + 'fes servir el menú del navegador o del dispositiu (Imprimeix / Compartir → Imprimeix) i tria '
+      + 'la impressora o «Desa com a PDF». Només s’imprimeixen els fulls de sota, nets i en A4; '
+      + 'la resta de l’eina no surt al paper.</p>'
+      + '<div class="sheetwrap" id="sheetPreview"></div>';
+  }
+  panel.innerHTML = html;
+  var sheets = state.printKind ? printSheetsHTML() : "";
+  var prev = document.getElementById("sheetPreview");
+  if(prev) prev.innerHTML = sheets;
+  document.getElementById("printArea").innerHTML = sheets;
+  panel.querySelectorAll("[data-psys]").forEach(function(b){
+    b.addEventListener("click", function(){ state.printSys = b.dataset.psys; renderPrintables(); });
+  });
+  panel.querySelectorAll("[data-pkind]").forEach(function(b){
+    b.addEventListener("click", function(){ state.printKind = b.dataset.pkind; renderPrintables(); });
+  });
+}
+
+/* ---------- Comprova el que saps: avaluació per cicles ---------- */
+var HABIT_Q = [
+ {cicle:2, sys:"esquelet", prompt:"Quin hàbit ajuda els ossos a créixer forts?",
+  options:["Menjar aliments amb calci i jugar a l’aire lliure","Mirar la tele moltes hores","Portar la motxilla d’una sola nansa"],
+  answer:0, explain:"El calci dels aliments i el moviment fan els ossos forts."},
+ {cicle:2, sys:"respiratori", prompt:"Per on és millor respirar normalment?",
+  options:["Per la boca","Pel nas","És igual, no canvia res"],
+  answer:1, explain:"Pel nas, l’aire s’escalfa i es neteja una mica abans d’arribar als pulmons."},
+ {cicle:2, sys:"digestiu", prompt:"Què ajuda la panxa a digerir bé?",
+  options:["Menjar molt de pressa","Mastegar a poc a poc","No beure aigua"],
+  answer:1, explain:"Mastegar bé a la boca fa la feina més fàcil a l’estómac i als intestins."},
+ {cicle:3, sys:"circulatori", prompt:"Què fa el cor més fort?",
+  options:["Fer activitat física cada dia","Menjar molt salat","Dormir molt poc"],
+  answer:0, explain:"El cor és un múscul: amb l’exercici diari es fa més fort."},
+ {cicle:3, sys:"nervios", prompt:"Per què és important dormir prou?",
+  options:["Perquè el cervell ordena el que hem après","Perquè els ossos creixen només de nit","No és important"],
+  answer:0, explain:"Mentre dormim, el cervell ordena els records i es recupera."},
+ {cicle:3, sys:"circulatori", prompt:"Quin camí fa la sang?",
+  options:["Cor → artèries → cos → venes → cor","Cor → venes → cos → artèries → cor","Pulmons → estómac → cor"],
+  answer:0, explain:"Les artèries surten del cor cap al cos i les venes hi tornen la sang."}
+];
+var OPEN_Q = [
+ {sys:"respiratori", prompt:"Explica amb les teves paraules què passa quan respirem.",
+  model:"L’aire entra pel nas, baixa per la tràquea i arriba als pulmons. Allà, l’oxigen passa a la sang i el cos expulsa el diòxid de carboni en treure l’aire. El diafragma és el múscul que fa entrar i sortir l’aire."},
+ {sys:"nervios", prompt:"Explica com sap el cervell que una cosa és calenta i què fa el cos.",
+  model:"Els sentits de la pell noten la calor i els nervis porten el missatge al cervell. El cervell envia una ordre als músculs per retirar la mà. Aquest reflex és molt ràpid i ens protegeix."},
+ {sys:"digestiu", prompt:"Explica el camí d’un tros de pa des de la boca fins que el cos en fa servir els nutrients.",
+  model:"Les dents trituren el pa i la saliva comença a desfer-lo. Baixa per l’esòfag fins a l’estómac, on es barreja amb sucs. A l’intestí prim, els nutrients passen a la sang, que els reparteix per tot el cos."},
+ {sys:"circulatori", prompt:"Per què el cor no pot parar mai de bategar?",
+  model:"Perquè totes les cèl·lules del cos necessiten oxigen i nutrients sense parar, i la sang és qui els porta. Si el cor parés, la sang no arribaria als òrgans i deixarien de funcionar."}
+];
+function qOptions(items, answerItem){
+  return shuffle(items).map(function(i){ return {id:i.id, label:i.name, itemId:i.id}; });
+}
+function buildAssessment(cycle){
+  var qs = [], i, item, pool, others;
+  if(cycle===1){
+    pool = ["cap","ulls","nas","boca","ma","panxa","genoll","peu","brac","cama","oida","gust","colze","coll"]
+      .map(byId);
+    shuffle(pool).slice(0,6).forEach(function(it, idx){
+      others = shuffle(pool.filter(function(x){return x.id!==it.id;})).slice(0,2);
+      if(idx%2===0){
+        qs.push({type:"picto", sys:it.sys, itemId:it.id,
+          prompt:"Toca el pictograma de "+it.name.toLowerCase()+".",
+          options:qOptions([it].concat(others), it), answerId:it.id,
+          solution:it.name, explain:it.func});
+      } else {
+        qs.push({type:"name", sys:it.sys, itemId:it.id,
+          prompt:"Què és això?",
+          options:qOptions([it].concat(others), it), answerId:it.id,
+          solution:it.name, explain:it.func});
+      }
+    });
+    return qs;
+  }
+  var midPool = ITEMS.filter(function(x){
+    return ["esquelet","musculs","respiratori","digestiu"].indexOf(x.sys)>=0 && x.cicle<=2; });
+  var supPool = ITEMS.filter(function(x){
+    return ["circulatori","nervios","respiratori","digestiu","esquelet","musculs"].indexOf(x.sys)>=0 && x.cicle<=3; });
+  pool = cycle===2 ? midPool : supPool;
+  var picked = shuffle(pool);
+  /* 2 de col·locar */
+  for(i=0;i<2;i++){
+    item = picked[i];
+    others = shuffle(pool.filter(function(x){
+      if(x.id===item.id) return false;
+      var dx=x.x-item.x, dy=x.y-item.y; return dx*dx+dy*dy>55*55;
+    })).slice(0,3);
+    qs.push({type:"place", sys:item.sys, itemId:item.id,
+      prompt:"Toca al cos on és "+item.name.toLowerCase()+".",
+      options:qOptions([item].concat(others), item), answerId:item.id,
+      solution:item.name+" és al punt marcat al dibuix.", explain:item.func});
+  }
+  /* funció */
+  var nFunc = cycle===2 ? 3 : 2;
+  for(i=0;i<nFunc;i++){
+    item = picked[2+i];
+    others = shuffle(pool.filter(function(x){return x.id!==item.id;})).slice(0,2);
+    qs.push({type:"func", sys:item.sys, itemId:item.id,
+      prompt:"Quina part fa això? «"+item.func+"»",
+      options:qOptions([item].concat(others), item), answerId:item.id,
+      solution:item.name, explain:item.cur});
+  }
+  /* sistema */
+  var nSys = 2;
+  for(i=0;i<nSys;i++){
+    item = picked[2+nFunc+i];
+    var sysOthers = shuffle(Object.keys(SYSTEMS).filter(function(k){
+      return k!==item.sys && k!=="reproductor"; })).slice(0,2);
+    qs.push({type:"system", sys:item.sys, itemId:item.id,
+      prompt:"De quin sistema forma part "+item.name.toLowerCase()+"?",
+      options:shuffle([item.sys].concat(sysOthers)).map(function(k){
+        return {id:k, label:SYSTEMS[k].label}; }),
+      answerId:item.sys, solution:SYSTEMS[item.sys].label, explain:item.func});
+  }
+  /* hàbits / funcions */
+  var habits = shuffle(HABIT_Q.filter(function(h){ return h.cicle<=cycle; }));
+  var nHabit = cycle===2 ? 1 : 1;
+  for(i=0;i<nHabit && i<habits.length;i++){
+    var h = habits[i];
+    qs.push({type:"habit", sys:h.sys, itemId:null, prompt:h.prompt,
+      options:h.options.map(function(o,idx){ return {id:"o"+idx, label:o}; }),
+      answerId:"o"+h.answer, solution:h.options[h.answer], explain:h.explain});
+  }
+  if(cycle===3){
+    shuffle(OPEN_Q).slice(0,2).forEach(function(o){
+      qs.push({type:"open", sys:o.sys, itemId:null, prompt:o.prompt,
+        options:null, answerId:null, solution:o.model, model:o.model,
+        explain:"Compara la teva resposta amb la resposta model."});
+    });
+  }
+  return qs;
+}
+function renderAssess(){
+  if(!state.assess){
+    stage.innerHTML = bodySVG(["circulatori"], null);
+    hint.textContent = "Sense notes ni rànquings: només saber què repassar.";
+    var desc = state.cycle===1
+      ? "6 preguntes amb pictogrames de les parts del cos i els sentits. Toca la imatge o el nom correcte."
+      : state.cycle===2
+      ? "8 preguntes: col·locar ossos i òrgans al cos, relacionar cada part amb la seva funció, dir de quin sistema és i un hàbit saludable."
+      : "9 preguntes: col·locar i relacionar funcions, sistemes, hàbits i dues respostes escrites curtes amb resposta model per comparar.";
+    panel.innerHTML = '<span class="tag">'+CYCLE_NAME[state.cycle]+'</span>'
+      + '<h2>Comprova el que saps</h2><p class="sub">'+desc+'</p>'
+      + '<p class="fact">Cada resposta s’explica amb calma. Al final veuràs quins sistemes et convé repassar.</p>'
+      + '<div class="row"><button class="primary" id="startAssess">Comença</button></div>'
+      + '<p class="note">Els resultats viuen només en aquesta sessió i no es guarden. '
+      + 'Més endavant, l’historial i la Zona Mestre aniran amb la subscripció. '
+      + 'Per al mestre: la fitxa en paper amb solucions és a «Imprimibles i pictos».</p>';
+    document.getElementById("startAssess").addEventListener("click", function(){
+      state.assess = { qs:buildAssessment(state.cycle), idx:0, answered:null,
+                       results:[], openShown:false };
+      renderAssess();
+    });
+    return;
+  }
+  var a = state.assess;
+  if(a.idx >= a.qs.length){ renderAssessSummary(); return; }
+  var q = a.qs[a.idx], item = q.itemId ? byId(q.itemId) : null;
+  /* escenari */
+  if(q.type==="name" && item){
+    stage.innerHTML = '<div class="bigpicto">'+pictoSVG(item)+'</div>';
+    hint.textContent = "Mira el pictograma i tria el nom.";
+  } else if(q.type==="place"){
+    var hot = q.options.map(function(o){
+      var it = byId(o.itemId);
+      var st = "";
+      if(a.answered){ if(o.id===q.answerId) st="found"; else if(o.id===a.answered) st="selected"; }
+      return {id:o.id,x:it.x,y:it.y,color:SYSTEMS[it.sys].color,label:"Punt del cos",state:st};
+    });
+    stage.innerHTML = bodySVG([item.sys], hot);
+    hint.textContent = a.answered ? "El punt verd és el lloc correcte." : "Toca el punt del cos on creus que és.";
+    if(!a.answered) bindHotspots(function(id){ answerAssess(id); });
+  } else if(item){
+    stage.innerHTML = bodySVG([item.sys],
+      q.type==="system" ? null :
+      [{id:item.id,x:item.x,y:item.y,color:SYSTEMS[item.sys].color,label:item.name,state:"selected"}]);
+    hint.textContent = q.type==="picto" ? "Tria el pictograma correcte." : "Pensa-ho amb calma, sense presses.";
+  } else {
+    stage.innerHTML = bodySVG([q.sys], null);
+    hint.textContent = "Pensa-ho amb calma, sense presses.";
+  }
+  var html = '<p class="progress">Pregunta '+(a.idx+1)+' de '+a.qs.length+' · '+CYCLE_NAME[state.cycle]+'</p>'
+    + '<h2>'+esc(q.prompt)+'</h2>';
+  if(q.type==="open"){
+    html += '<textarea class="answer" id="openText" placeholder="Escriu la teva resposta amb les teves paraules…" '
+      + (a.openShown ? "disabled" : "") + '>'+esc(a.openText||"")+'</textarea>';
+    if(!a.openShown){
+      html += '<div class="row"><button class="primary" id="showModel">Veure la resposta model</button></div>';
+    } else {
+      html += '<div class="model"><strong>Resposta model:</strong> '+esc(q.model)+'</div>'
+        + '<p class="fact" style="margin-top:12px">La teva resposta diu el mateix, encara que sigui amb altres paraules?</p>'
+        + '<div class="row"><button class="primary" data-self="ok">Sí, ho he encertat</button>'
+        + '<button class="secondary" data-self="repassa">Ho he de repassar</button></div>';
+    }
+  } else if(q.type==="picto"){
+    html += '<div class="optgrid">' + q.options.map(function(o){
+      var it = byId(o.itemId), cls = "";
+      if(a.answered){ if(o.id===q.answerId) cls="right"; else if(o.id===a.answered) cls="wrong"; }
+      return '<button class="'+cls+'" data-aopt="'+o.id+'" '+(a.answered?"disabled":"")+'>'
+        + pictoSVG(it) + (a.answered ? esc(it.name) : "") + '</button>';
+    }).join("") + '</div>';
+  } else if(q.type!=="place"){
+    html += '<div class="options">' + q.options.map(function(o){
+      var cls = "";
+      if(a.answered){ if(o.id===q.answerId) cls="right"; else if(o.id===a.answered) cls="wrong"; }
+      return '<button class="'+cls+'" data-aopt="'+o.id+'" '+(a.answered?"disabled":"")+'>'+esc(o.label)+'</button>';
+    }).join("") + '</div>';
+  }
+  if(a.answered){
+    var ok = a.answered === q.answerId;
+    html += '<p class="feedback show '+(ok?"good":"try")+'">'
+      + (ok ? "Exacte! " : "Gairebé. La resposta és: "+esc(q.solution)+". ")
+      + esc(q.explain) + '</p>'
+      + '<div class="row"><button class="primary" id="nextQ">'
+      + (a.idx+1>=a.qs.length ? "Veure el resum" : "Següent pregunta") + '</button></div>';
+  }
+  panel.innerHTML = html;
+  panel.querySelectorAll("[data-aopt]").forEach(function(b){
+    b.addEventListener("click", function(){ answerAssess(b.dataset.aopt); });
+  });
+  var sm = document.getElementById("showModel");
+  if(sm) sm.addEventListener("click", function(){
+    a.openText = document.getElementById("openText").value;
+    a.openShown = true; renderAssess();
+  });
+  panel.querySelectorAll("[data-self]").forEach(function(b){
+    b.addEventListener("click", function(){
+      a.results.push({sys:q.sys, ok:b.dataset.self==="ok"});
+      a.idx++; a.answered = null; a.openShown = false; a.openText = "";
+      renderAssess();
+    });
+  });
+  var nq = document.getElementById("nextQ");
+  if(nq) nq.addEventListener("click", function(){
+    a.idx++; a.answered = null; renderAssess();
+  });
+}
+function answerAssess(id){
+  var a = state.assess, q = a.qs[a.idx];
+  if(a.answered) return;
+  a.answered = id;
+  a.results.push({sys:q.sys, ok:id===q.answerId});
+  renderAssess();
+}
+function renderAssessSummary(){
+  var a = state.assess;
+  stage.innerHTML = bodySVG(["nervios"], null);
+  hint.textContent = "Això és el que has comprovat avui.";
+  var bySys = {};
+  a.results.forEach(function(r){
+    if(!bySys[r.sys]) bySys[r.sys] = {ok:0,total:0};
+    bySys[r.sys].total++; if(r.ok) bySys[r.sys].ok++;
+  });
+  var revisit = Object.keys(bySys).filter(function(k){ return bySys[k].ok < bySys[k].total; });
+  var totalOk = a.results.filter(function(r){return r.ok;}).length;
+  var html = '<span class="tag">'+CYCLE_NAME[state.cycle]+'</span>'
+    + '<h2>Resum: què repassar</h2>'
+    + '<p class="fact">Has encertat '+totalOk+' de '+a.results.length+' preguntes. '
+    + (revisit.length===0
+        ? "Ho tens molt clar! Pots provar-ho una altra vegada o passar a un cicle més alt."
+        : "Sense presses: repassa els sistemes marcats i torna-ho a provar quan vulguis.")
+    + '</p><ul class="summarylist">'
+    + Object.keys(bySys).map(function(k){
+        var s = bySys[k], done = s.ok===s.total;
+        return '<li><strong>'+esc(SYSTEMS[k].label)+'</strong> — '+s.ok+' de '+s.total+' encertades. '
+          + (done ? "Ho tens clar." : "Et convé repassar la teoria d’aquest sistema.")
+          + ' <button class="secondary" style="min-height:40px;padding:6px 14px;margin-left:6px" data-revisit="'+k+'">Llegeix la teoria</button></li>';
+      }).join("") + '</ul>'
+    + '<div class="row"><button class="primary" id="retryAssess">Torna-ho a provar</button>'
+    + '<button class="secondary" id="printAssess">Fitxa en paper amb solucions</button></div>'
+    + '<p class="note">Aquest resultat viu només en aquesta sessió i no es guarda. '
+    + 'Més endavant, l’historial i la Zona Mestre aniran amb la subscripció.</p>';
+  panel.innerHTML = html;
+  panel.querySelectorAll("[data-revisit]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.theorySys = b.dataset.revisit; setMode("teoria");
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+  document.getElementById("retryAssess").addEventListener("click", function(){
+    state.assess = null; renderAssess();
+  });
+  document.getElementById("printAssess").addEventListener("click", function(){
+    state.printKind = "avaluacio"; setMode("imprimibles");
+  });
+}
+
+render();
+</script>
+</body>
+</html>

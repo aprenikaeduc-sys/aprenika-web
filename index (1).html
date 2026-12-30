@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Les comarques de Catalunya · Aprenika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1D6FB8;--teal:#14A085;--green:#3CB371;--coral:#FF7A59;--amber:#FFC24B;
+  --ink:#123B3C;--bg:#F4FAF8;--card:#fff;--soft:#E7F3EF;--line:#CFE6DE;--muted:#4A6B6A;
+  --sea:#DDF2F7;--shadow:0 12px 30px rgba(18,59,60,.11);--radius:22px;
+  --barcelona:#BFE0F5;--girona:#C9ECD3;--lleida:#FFE3A3;--tarragona:#FFD2C4;
+}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#EAF5F1;--bg:#0E2426;--card:#163335;--soft:#1B4042;--line:#2A5557;--muted:#A9C8C2;--sea:#123B45;--shadow:0 12px 30px rgba(0,0,0,.35);
+  --barcelona:#2B5F86;--girona:#2E6B4F;--lleida:#8A6A25;--tarragona:#8A4A3A}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit}
+button{min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 34px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:4px 0 16px}
+.brand{font-family:Fredoka,sans-serif;font-weight:700;letter-spacing:.02em;color:var(--blue);font-size:1rem}
+.brand b{color:var(--coral)}
+h1{font-family:Fredoka,sans-serif;font-size:clamp(2rem,5vw,3.7rem);line-height:1.02;margin:2px 0 8px}
+.lead{margin:0;color:var(--muted);font-size:1.05rem;font-weight:700;max-width:760px}
+.count{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;text-align:center;box-shadow:var(--shadow);min-width:150px}
+.count strong{display:block;font-family:Fredoka,sans-serif;font-size:1.7rem;color:var(--teal);line-height:1}
+.count span{font-weight:800;color:var(--muted);font-size:.86rem}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--soft);border:2px solid var(--line);padding:6px;border-radius:20px;margin-bottom:14px}
+.tab{border:0;border-radius:15px;background:transparent;color:var(--ink);font-family:Fredoka,sans-serif;font-size:1.05rem;font-weight:600;padding:10px 6px}
+.tab[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:0 5px 14px rgba(29,111,184,.3)}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.85fr);gap:16px;align-items:start}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.map-card{padding:12px;position:sticky;top:10px}
+.map-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.chip-toggle,.small-btn,.choice-chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:900;min-height:42px}
+.chip-toggle[aria-pressed="true"],.choice-chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.zoom{margin-left:auto;display:flex;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1.25rem;font-weight:900;line-height:1}
+.map-frame{background:var(--sea);border-radius:18px;overflow:hidden;border:2px solid var(--line)}
+svg.map{display:block;width:100%;height:auto;max-height:78vh;touch-action:none;user-select:none}
+.comarca{stroke:#fff;stroke-width:1.7;stroke-linejoin:round;cursor:pointer;transition:filter .15s,opacity .15s}
+.comarca:hover{filter:brightness(1.07)}
+.comarca:focus{outline:none;stroke:var(--amber);stroke-width:4}
+.comarca.selected{fill:var(--coral)!important;stroke:#fff;stroke-width:3}
+.comarca.correct{fill:var(--green)!important;stroke:#fff;stroke-width:3}
+.comarca.wrong{fill:#E85D5D!important;stroke:#fff;stroke-width:3}
+.comarca.dim{opacity:.28}
+.comarca.inactive{opacity:.42}
+.hit{fill:transparent;stroke:transparent;cursor:pointer}
+.label{font-family:Nunito,sans-serif;font-size:15px;font-weight:900;fill:#123B3C;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
+.label.small{font-size:12.5px}
+.capital-dot{fill:#123B3C;stroke:#fff;stroke-width:2;pointer-events:none}
+.capital-dot.answer{fill:var(--coral);stroke:#fff;stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;color:var(--muted);font-weight:800;font-size:.9rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:16px;height:16px;border-radius:5px;border:1px solid rgba(18,59,60,.25);display:inline-block}
+.map-note{margin:8px 2px 0;color:var(--muted);font-size:.88rem;font-weight:700}
+.sticky-prompt{display:none}
+@media(max-width:900px){
+  .sticky-prompt.show{display:block;position:sticky;top:8px;z-index:5;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .sticky-prompt strong{font-family:Fredoka,sans-serif;font-size:1.35rem;display:block;line-height:1.15}
+  .sticky-prompt span{font-weight:800;opacity:.88;font-size:.92rem}
+}
+.panel{padding:20px;min-height:520px}
+.panel h2{font-family:Fredoka,sans-serif;font-size:1.75rem;margin:0 0 6px}
+.panel p{color:var(--muted);font-weight:700;line-height:1.45}
+.hidden{display:none!important}
+.selected-name{font-family:Fredoka,sans-serif;font-size:2.15rem;line-height:1.05;margin:8px 0 4px;color:var(--blue)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.fact{background:var(--soft);border-radius:16px;padding:12px}
+.fact small{display:block;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:.72rem}
+.fact strong{font-size:1.05rem}
+.note{background:#FFF3D6;color:#6B4E00;border:2px solid #FFE0A3;border-radius:16px;padding:12px;font-weight:800}
+@media(prefers-color-scheme:dark){.note{background:#3D3317;color:#FFE3A3;border-color:#6B5A24}}
+.neighbours{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.neighbours button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 11px;font-weight:900;min-height:40px}
+.search{width:100%;border:2px solid var(--line);border-radius:15px;padding:12px 14px;background:var(--card);color:var(--ink);font-weight:800;margin:14px 0 10px}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.list{max-height:330px;overflow:auto;border-top:2px solid var(--line);padding-top:8px}
+.list button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 6px;font-weight:900}
+.list button span{color:var(--muted);font-weight:800;text-align:right}
+.list button.active{background:var(--soft);border-radius:10px}
+.set-row{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.prompt-box{background:var(--soft);border:2px dashed var(--teal);border-radius:20px;padding:18px;text-align:center;margin:16px 0}
+.prompt-box small{font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.prompt{font-family:Fredoka,sans-serif;font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.08;margin:5px 0;color:var(--ink)}
+.hint{font-weight:900;color:var(--blue);min-height:1.4em}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dot.done{background:var(--green)}
+.dot.now{background:var(--coral);transform:scale(1.25)}
+.feedback{min-height:58px;border-radius:16px;padding:13px 15px;font-weight:900;line-height:1.4;background:var(--soft)}
+.feedback.good{background:#DDF5E7;color:#14532D}
+.feedback.bad{background:#FFE3DE;color:#7A271A}
+@media(prefers-color-scheme:dark){.feedback.good{background:#173D2B;color:#B7F0CD}.feedback.bad{background:#4A241E;color:#FFD2C4}}
+.primary{border:0;border-radius:999px;background:var(--coral);color:#fff;font-family:Fredoka,sans-serif;font-size:1.1rem;font-weight:600;padding:12px 22px;box-shadow:0 7px 16px rgba(255,122,89,.3)}
+.secondary{border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-weight:900;padding:11px 18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.options{display:grid;gap:10px;margin:16px 0}
+.option{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:17px;padding:15px;text-align:left;font-size:1.12rem;font-weight:900}
+.option.good{background:#DDF5E7;border-color:var(--green);color:#14532D}
+.option.bad{background:#FFE3DE;border-color:#E85D5D;color:#7A271A}
+@media(prefers-color-scheme:dark){.option.good{background:#173D2B;color:#B7F0CD}.option.bad{background:#4A241E;color:#FFD2C4}}
+.study{margin-top:16px;padding:20px}
+.study h2{font-family:Fredoka,sans-serif;font-size:1.8rem;margin:0 0 4px}
+.province-title{font-family:Fredoka,sans-serif;font-size:1.35rem;margin:22px 0 10px;display:flex;align-items:center;gap:9px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.study-card{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:17px;padding:14px;min-height:96px}
+.study-card:hover{border-color:var(--teal)}
+.study-card strong{display:block;font-family:Fredoka,sans-serif;font-size:1.2rem;margin-bottom:4px}
+.study-card span{color:var(--muted);font-weight:800}
+.study-card em{display:block;margin-top:8px;color:var(--blue);font-style:normal;font-weight:900}
+footer{color:var(--muted);font-weight:700;line-height:1.5;margin-top:18px;font-size:.92rem}
+footer a{color:var(--blue);font-weight:900}
+@media(max-width:900px){
+  header{align-items:flex-start}.count{display:none}
+  .layout{grid-template-columns:1fr}.map-card{position:static}.panel{min-height:0}
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  svg.map{max-height:none}
+}
+@media(max-width:520px){
+  .wrap{padding:12px 10px 28px}.panel,.study{padding:16px}.map-card{padding:8px}
+  .facts{grid-template-columns:1fr 1fr}.tab{font-size:1rem}.zoom{margin-left:0}
+  .cards{grid-template-columns:1fr 1fr}.study-card{min-height:112px;padding:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <div class="brand">apreni<b>k</b>a</div>
+      <h1>Les comarques de Catalunya</h1>
+      <p class="lead">Explora el mapa, situa cada comarca i aprèn-ne la capital, a poc a poc i sense punts.</p>
+    </div>
+    <div class="count"><strong>42 + Aran</strong><span>43 zones al mapa</span></div>
+  </header>
+
+  <nav class="tabs" aria-label="Modes de l’eina">
+    <button class="tab" data-mode="explora" aria-selected="true">Explora el mapa</button>
+    <button class="tab" data-mode="situa" aria-selected="false">Situa-la al mapa</button>
+    <button class="tab" data-mode="capitals" aria-selected="false">Les capitals</button>
+    <button class="tab" data-mode="apren" aria-selected="false">Aprèn per províncies</button>
+  </nav>
+
+  <div class="layout">
+    <section class="card map-card" aria-label="Mapa de les comarques de Catalunya">
+      <div class="sticky-prompt" id="stickyPrompt" aria-live="polite"><strong id="stickyTitle"></strong><span id="stickySub"></span></div>
+      <div class="map-tools">
+        <button id="toggleLabels" class="chip-toggle" aria-pressed="true">Noms</button>
+        <button id="toggleProvinces" class="chip-toggle" aria-pressed="true">Colors per província</button>
+        <button id="toggleCapitals" class="chip-toggle" aria-pressed="false">Capitals</button>
+        <div class="zoom" aria-label="Amplia o redueix el mapa">
+          <button id="zoomOut" aria-label="Redueix el mapa">−</button>
+          <button id="zoomReset" aria-label="Veure tot Catalunya">⌂</button>
+          <button id="zoomIn" aria-label="Amplia el mapa">+</button>
+        </div>
+      </div>
+      <div class="map-frame">
+        <svg id="map" class="map" viewBox="0 0 1000 988" role="group" aria-label="Mapa interactiu de les 42 comarques de Catalunya i la Val d’Aran">
+          <g id="paths"></g><g id="hits"></g><g id="capitalDots"></g><g id="labels"></g>
+        </svg>
+      </div>
+      <div class="legend" aria-label="Llegenda de províncies">
+        <span><i class="sw" style="background:var(--barcelona)"></i>Barcelona</span>
+        <span><i class="sw" style="background:var(--girona)"></i>Girona</span>
+        <span><i class="sw" style="background:var(--lleida)"></i>Lleida</span>
+        <span><i class="sw" style="background:var(--tarragona)"></i>Tarragona</span>
+      </div>
+      <p class="map-note">Toca una comarca per triar-la. Pots ampliar el mapa amb els botons, la roda del ratolí o dos dits, i arrossegar-lo per moure’t. Les comarques petites tenen una zona de toc ampliada.</p>
+    </section>
+
+    <aside class="card panel">
+      <section id="panel-explora">
+        <h2>Explora el mapa</h2>
+        <p>Toca qualsevol comarca o busca-la a la llista.</p>
+        <div id="exploreInfo"></div>
+        <input id="search" class="search" type="search" placeholder="Busca una comarca o una capital…" aria-label="Busca una comarca o una capital">
+        <div class="filters" id="provinceFilters"></div>
+        <div class="list" id="comarcaList"></div>
+      </section>
+
+      <section id="panel-situa" class="hidden">
+        <h2>Situa-la al mapa</h2>
+        <p>Et diem una comarca i l’has de tocar al mapa. Si t’equivoques, et mostrem on és i continuem quan tu vulguis.</p>
+        <div class="set-row" id="gameSets" aria-label="Tria el conjunt de comarques"></div>
+        <button id="toggleHint" class="chip-toggle" aria-pressed="false">Pista: la capital</button>
+        <div class="dots" id="gameDots" aria-label="Progrés de la ronda"></div>
+        <div class="prompt-box">
+          <small id="gameProgress">Preparat?</small>
+          <div class="prompt" id="gamePrompt">On és…?</div>
+          <div class="hint" id="gameHint"></div>
+        </div>
+        <div class="feedback" id="gameFeedback">Toca la comarca al mapa.</div>
+        <div class="actions">
+          <button id="gameNext" class="primary hidden">Següent</button>
+          <button id="gameRestart" class="secondary">Nova ronda</button>
+        </div>
+      </section>
+
+      <section id="panel-capitals" class="hidden">
+        <h2>Les capitals</h2>
+        <p>Tria la resposta correcta entre tres. El mapa t’ajuda a situar cada comarca.</p>
+        <div class="set-row" id="capitalModes">
+          <button class="choice-chip" data-cmode="mixed" aria-pressed="true">Barrejat</button>
+          <button class="choice-chip" data-cmode="comarca" aria-pressed="false">Comarca → capital</button>
+          <button class="choice-chip" data-cmode="capital" aria-pressed="false">Capital → comarca</button>
+        </div>
+        <div class="dots" id="capitalDots" aria-label="Progrés de la ronda"></div>
+        <div class="prompt-box">
+          <small id="capitalProgress">Preparat?</small>
+          <div class="prompt" id="capitalPrompt">…</div>
+          <div class="hint" id="capitalHint"></div>
+        </div>
+        <div class="options" id="capitalOptions"></div>
+        <div class="feedback" id="capitalFeedback">Tria una resposta.</div>
+        <div class="actions">
+          <button id="capitalNext" class="primary hidden">Següent</button>
+          <button id="capitalRestart" class="secondary">Nova ronda</button>
+        </div>
+      </section>
+
+      <section id="panel-apren" class="hidden">
+        <h2>Aprèn per províncies</h2>
+        <p>A sota tens totes les comarques agrupades per província, amb la seva capital. Toca una targeta per veure-la situada al mapa.</p>
+        <div class="note">Catalunya té <strong>42 comarques</strong> i la <strong>Val d’Aran</strong>, que és una entitat territorial singular. Per això al mapa hi veus 43 zones.</div>
+        <p>Quatre comarques tenen municipis en dues províncies: el Berguedà, la Cerdanya, Osona i la Selva. A les targetes les trobaràs a la província on tenen més municipis, i la fitxa t’ho indica.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section id="studySection" class="card study hidden">
+    <h2>Les comarques, província per província</h2>
+    <p style="color:var(--muted);font-weight:700">Llegeix-les, digues la capital en veu alta i toca la targeta per comprovar on és al mapa.</p>
+    <div id="studyCards"></div>
+  </section>
+
+  <footer>
+    <p><strong>Com s’ha fet el mapa:</strong> límits oficials de les divisions administratives de l’Institut Cartogràfic i Geològic de Catalunya (ICGC), capa de comarques a escala 1:1.000.000, simplificats una mica més perquè es llegeixin bé a primària. Les posicions i les comarques veïnes són les reals; els contorns no serveixen per mesurar. Dades de municipis i províncies de l’Idescat.</p>
+    <p>Fonts: <a href="https://www.icgc.cat/es/Geoinformacion-y-mapas/Datos-y-productos/Geoinformacion-cartografica/Divisiones-administrativas" target="_blank" rel="noopener">ICGC · Divisions administratives</a> (CC BY 4.0) · <a href="https://www.idescat.cat/codis/?f=ssv&id=50&n=84" target="_blank" rel="noopener">Idescat · Correspondència de municipis, comarques i províncies</a>.</p>
+  </footer>
+</main>
+
+<script>
+const DATA = [{"code":"01","name":"Alt Camp","capital":"Valls","province":"Tarragona","provinces":["Tarragona"],"area":538,"municipalities":23,"neighbours":["Alt Penedès","Anoia","Baix Camp","Baix Penedès","Conca de Barberà","Tarragonès"],"path":"M414.5 584.6L408.3 589.1L408.5 591.3L403.8 596.9L397.9 597.1L392.3 602.8L385.6 597.5L381.3 599.2L382.2 602.2L380.1 604.3L377.1 605.7L372.5 604.7L368.4 606.2L367.9 600.0L366.2 597.3L360.6 605.9L356.9 607.0L355.8 609.7L346.7 616.1L347.3 618.3L344.9 624.1L340.8 624.5L340.5 628.0L337.5 628.9L334.6 642.0L331.6 645.6L327.0 647.9L325.3 653.5L323.3 651.7L320.0 651.4L310.5 656.2L303.5 657.5L298.9 656.6L297.6 655.4L298.5 653.7L287.4 651.1L285.2 648.9L278.5 652.2L282.0 657.3L285.9 658.0L283.1 662.5L283.3 671.2L281.7 673.5L292.9 675.2L296.3 674.3L297.8 678.2L302.3 676.8L309.3 677.6L310.2 682.3L314.8 685.7L313.3 688.7L319.6 692.1L322.0 692.3L324.1 688.7L326.8 692.2L329.0 690.3L333.3 695.4L335.7 696.2L338.3 694.9L338.7 700.6L346.6 702.4L344.7 696.7L341.4 693.2L342.8 691.2L347.4 692.4L349.9 688.0L354.6 687.8L358.3 685.9L363.7 689.2L367.5 694.1L370.9 693.5L372.1 696.3L376.4 691.8L374.6 689.7L372.6 690.1L370.2 686.5L375.5 686.1L374.4 684.8L377.6 679.1L380.4 680.8L382.0 684.1L390.5 685.7L395.2 684.8L397.6 681.7L402.1 680.6L401.9 679.0L397.0 675.7L391.0 675.4L391.9 672.3L394.3 670.6L403.5 671.7L401.8 668.0L402.4 665.9L390.7 663.2L399.1 656.5L391.7 649.4L410.8 636.2L420.6 636.6L423.9 633.9L426.5 635.0L431.4 630.8L434.2 623.9L428.4 622.4L425.6 620.1L417.6 625.5L414.1 626.1L416.2 623.2L416.9 618.5L419.5 617.0L415.0 605.3L415.8 603.7L417.6 604.3L421.3 602.6L414.8 602.2L412.7 599.2L418.4 590.4L418.1 587.3Z","cx":361.5,"cy":653.3,"bbox":[278.5,584.6,434.2,702.4],"capitals":[[343.1,666.7]]},{"code":"02","name":"Alt Empordà","capital":"Figueres","province":"Girona","provinces":["Girona"],"area":1357,"municipalities":68,"neighbours":["Baix Empordà","Garrotxa","Gironès","Pla de l'Estany"],"path":"M751.0 222.8L757.3 229.5L766.6 225.5L773.6 229.4L775.0 233.8L778.9 231.9L778.0 239.0L787.1 238.9L789.9 245.0L788.6 251.9L792.0 255.5L793.4 254.1L792.0 253.1L797.6 253.1L793.3 249.6L799.4 248.3L803.5 251.2L801.5 254.7L801.4 258.6L806.4 258.1L808.0 259.6L810.3 252.5L823.2 257.5L822.3 263.3L825.3 268.0L825.6 274.3L827.9 280.1L843.2 278.7L842.8 284.1L841.0 286.7L842.7 288.3L847.7 287.9L852.4 279.1L857.1 281.9L856.2 286.5L861.2 288.5L862.8 293.7L863.2 295.5L860.0 299.0L860.1 300.7L864.1 305.4L863.2 312.9L865.1 317.3L867.9 317.4L872.0 314.7L873.6 316.0L876.4 315.0L880.8 316.7L887.4 315.4L893.7 312.0L894.8 309.0L893.8 307.3L896.6 304.7L900.4 309.8L905.6 311.7L911.0 317.7L911.0 316.5L916.2 314.0L923.2 312.8L925.1 310.6L926.5 314.0L929.1 314.7L929.4 320.6L935.6 318.3L936.8 322.5L946.1 318.1L948.8 318.4L950.2 318.7L950.7 317.0L948.5 315.5L947.2 316.3L942.4 312.9L940.9 313.8L942.1 314.6L938.6 315.1L938.3 310.8L934.3 309.9L931.9 302.5L930.2 278.4L932.5 268.9L937.3 259.5L938.2 260.2L938.4 258.6L943.6 253.7L948.5 252.2L950.2 253.1L949.3 254.2L951.7 254.7L950.5 256.7L952.1 255.1L950.9 256.1L951.6 257.4L952.3 256.0L951.3 258.0L952.5 258.0L952.7 260.3L957.2 259.6L963.9 265.9L967.4 262.5L966.4 261.1L967.9 260.6L966.7 258.8L967.5 257.7L970.1 259.5L970.6 258.0L972.1 258.6L973.8 262.3L978.0 263.8L979.2 261.4L975.3 260.8L975.2 257.3L984.0 256.8L985.9 251.7L985.7 249.5L984.4 249.9L982.4 245.7L983.7 245.6L982.1 244.1L982.4 242.6L983.8 242.1L985.9 244.7L989.5 243.8L988.4 241.5L985.4 240.1L987.1 239.4L986.1 238.4L987.6 236.6L985.5 235.8L986.9 234.3L989.9 235.4L990.6 232.5L993.8 231.8L993.4 229.8L995.5 231.1L994.5 229.8L996.8 229.1L993.5 226.8L993.2 228.7L992.3 226.0L988.1 224.8L985.3 226.4L985.3 224.0L982.7 223.5L983.6 222.0L979.6 220.2L977.6 220.3L977.2 223.2L974.2 222.1L973.9 224.7L972.9 221.9L971.1 222.2L970.3 216.6L967.3 215.5L965.4 216.9L963.1 216.3L961.5 218.7L959.3 217.4L958.3 220.1L959.0 219.5L959.3 221.6L957.1 222.5L953.7 218.8L954.4 215.4L953.3 216.0L946.6 211.8L947.2 205.9L945.5 207.0L944.1 204.0L947.8 199.4L946.6 198.5L945.6 199.7L943.3 197.7L947.2 194.6L944.4 192.0L949.0 188.0L948.7 184.5L945.8 183.1L950.4 180.2L933.5 179.4L930.3 180.1L926.4 184.4L922.2 184.2L912.3 173.9L908.0 164.0L905.3 163.3L899.1 166.7L895.2 164.0L891.7 163.7L888.8 166.5L885.0 167.3L878.4 160.8L873.8 163.7L871.4 170.3L869.2 171.2L861.0 168.8L858.1 169.4L854.4 166.5L852.5 167.8L851.6 171.8L844.5 169.9L840.9 178.3L838.0 177.9L833.8 181.5L832.4 187.2L827.5 187.7L822.9 190.0L817.3 183.9L806.1 185.9L798.9 191.8L792.6 192.9L791.3 200.4L785.5 199.7L785.4 200.7L788.5 204.6L788.4 209.4L792.8 213.1L793.3 217.7L791.8 220.0L775.0 218.0L764.6 213.1L758.6 212.7L757.2 211.4L757.1 213.6L754.7 214.8L754.2 218.9Z","cx":886.2,"cy":230.9,"bbox":[751.0,160.8,996.8,322.5],"capitals":[[882.9,251.1]]},{"code":"03","name":"Alt Penedès","capital":"Vilafranca del Penedès","province":"Barcelona","provinces":["Barcelona"],"area":592,"municipalities":27,"neighbours":["Alt Camp","Anoia","Baix Llobregat","Baix Penedès","Garraf"],"path":"M421.3 602.6L417.6 604.3L415.8 603.7L415.0 605.3L419.5 617.0L416.9 618.5L416.2 623.2L414.1 626.1L417.6 625.5L425.6 620.1L428.4 622.4L434.2 623.9L437.0 626.4L438.7 631.1L443.9 630.7L444.8 634.0L447.2 633.6L447.4 636.2L441.2 641.7L443.5 643.4L446.2 653.6L452.9 656.4L450.5 661.0L451.0 662.7L457.8 666.2L459.3 662.8L464.0 660.4L465.6 661.6L462.7 662.5L463.3 667.0L461.1 669.2L462.7 672.8L460.3 679.6L456.0 681.2L451.1 677.7L444.6 676.6L447.8 685.6L452.0 688.0L455.9 688.0L460.8 692.3L463.9 691.9L464.5 689.2L467.3 687.1L475.9 682.7L476.9 678.7L482.6 671.9L486.5 664.0L486.5 660.2L492.4 659.4L499.1 661.3L503.4 658.3L505.8 653.9L505.5 651.1L509.9 647.8L514.6 650.2L527.2 651.3L529.9 653.5L532.2 651.8L533.4 651.8L536.6 645.5L539.5 643.8L539.3 641.8L543.2 641.2L548.1 636.8L544.6 629.5L539.4 626.0L538.9 623.1L541.2 622.1L541.0 618.2L543.9 614.3L543.0 611.7L545.1 609.7L545.9 605.0L547.6 603.9L540.0 592.3L539.6 585.1L530.6 578.3L527.1 577.2L524.8 582.3L520.1 583.6L519.1 586.7L514.9 585.4L516.4 589.6L509.1 590.9L509.6 596.2L507.3 598.4L501.0 595.2L501.8 593.4L489.3 589.1L486.3 586.3L479.3 572.4L467.0 572.6L455.9 569.9L457.4 573.2L454.4 573.7L454.6 577.3L449.1 579.3L444.7 583.7L444.8 587.1L448.7 591.4L451.4 591.8L452.3 596.0L445.3 599.5L442.8 596.3L439.5 596.1L435.9 600.0L434.0 598.7L433.7 600.8L425.9 603.0L423.4 605.7Z","cx":481.1,"cy":625.0,"bbox":[414.1,569.9,548.1,692.3],"capitals":[[485.0,640.4]]},{"code":"04","name":"Alt Urgell","capital":"la Seu d'Urgell","province":"Lleida","provinces":["Lleida"],"area":1447,"municipalities":19,"neighbours":["Berguedà","Cerdanya","Noguera","Pallars Jussà","Pallars Sobirà","Solsonès"],"path":"M365.7 371.6L365.6 367.6L363.7 369.5ZM395.3 137.8L393.4 141.1L389.3 141.6L385.9 146.6L379.4 144.8L379.9 155.5L377.4 160.2L373.9 160.6L372.2 166.5L366.1 175.7L357.7 174.1L350.6 177.0L345.7 172.9L344.5 177.5L347.4 186.6L342.1 188.5L342.3 201.5L339.5 207.9L324.3 216.6L322.8 221.5L319.2 225.1L320.1 225.6L316.6 230.8L317.1 233.4L307.3 234.2L303.6 239.1L314.6 246.4L314.8 249.6L312.7 254.6L314.9 259.9L309.1 263.4L309.2 265.7L313.5 271.0L317.0 271.5L318.0 273.0L317.6 279.6L315.6 283.8L322.2 287.4L323.8 289.8L319.7 299.2L315.6 300.3L315.9 304.3L314.1 306.8L314.6 312.1L317.3 312.1L317.8 313.8L316.2 320.4L317.5 329.3L328.0 326.0L330.1 330.6L331.4 331.7L334.6 330.4L334.8 333.7L339.6 336.6L341.2 341.7L339.2 343.9L340.9 348.7L339.5 355.5L344.6 361.8L347.4 362.8L348.1 365.1L346.0 371.8L347.6 375.6L343.1 389.5L346.9 388.4L355.0 381.6L356.8 381.6L359.1 372.3L362.6 369.1L361.0 367.5L361.7 366.6L369.9 367.9L376.3 366.3L379.3 364.1L377.1 354.5L378.5 351.4L377.9 347.4L379.7 345.9L378.3 344.2L377.7 331.3L375.2 333.2L370.4 331.5L366.9 324.0L368.0 315.4L379.1 309.1L380.5 305.2L377.7 301.5L384.2 298.7L389.8 300.4L398.7 296.4L401.0 297.0L405.6 302.3L407.3 301.9L429.0 286.1L431.3 282.9L431.3 277.7L439.2 275.3L452.6 279.4L458.4 279.1L457.3 274.2L462.6 263.0L466.2 259.5L480.7 255.7L481.0 254.0L483.8 252.5L482.4 247.0L480.4 247.4L476.2 245.1L474.7 245.8L470.3 243.0L471.4 223.6L472.6 221.8L469.8 217.1L473.0 211.2L470.7 209.5L472.1 205.1L471.4 201.7L468.6 195.5L462.0 192.4L460.4 189.4L454.4 184.6L455.0 182.5L452.9 176.3L448.1 173.8L443.8 170.1L442.0 170.4L440.3 172.1L441.5 174.3L439.2 176.7L439.1 181.1L427.7 182.8L406.8 178.9L404.5 176.1L405.8 176.5L404.0 171.6L406.0 169.6L403.8 167.1L404.0 163.1L401.5 160.4L397.1 159.4L399.1 155.6L404.7 154.8L412.5 148.5L407.0 135.9L403.3 134.4Z","cx":390.7,"cy":236.4,"bbox":[303.6,134.4,483.8,389.5],"capitals":[[410.6,212.7]]},{"code":"05","name":"Alta Ribagorça","capital":"el Pont de Suert","province":"Lleida","provinces":["Lleida"],"area":427,"municipalities":3,"neighbours":["Pallars Jussà","Pallars Sobirà","Val d'Aran"],"path":"M191.7 105.6L188.6 123.4L183.5 134.1L187.2 138.4L181.6 135.5L177.1 142.4L177.2 146.0L183.4 150.7L181.6 151.0L174.7 158.1L170.7 154.7L169.7 158.8L167.3 158.4L173.3 170.1L172.7 174.4L174.9 180.8L179.2 184.6L181.4 188.7L181.4 191.7L179.3 191.7L178.8 193.0L182.3 195.7L184.8 201.6L181.2 207.0L177.4 209.1L185.1 213.4L189.5 213.1L192.6 205.7L195.3 205.4L197.1 207.1L198.8 206.0L201.5 210.6L204.7 212.8L200.5 217.3L191.4 216.7L190.5 217.4L194.4 220.0L192.9 223.3L199.3 225.7L205.6 230.5L216.7 231.2L225.2 237.8L229.2 235.1L230.9 222.5L224.9 219.8L223.4 211.6L221.5 208.9L214.5 206.3L209.0 198.6L212.8 193.5L209.0 188.4L211.1 184.6L218.9 184.4L221.7 182.3L224.4 175.6L219.6 171.9L223.7 169.2L227.3 169.6L231.7 161.3L240.3 159.0L240.6 149.2L251.5 140.2L250.7 136.3L256.4 130.9L255.3 121.4L251.9 119.1L247.6 118.9L245.4 114.9L239.4 113.5L237.3 107.6L232.0 105.3L232.1 99.5L226.7 97.0L225.8 99.3L217.9 103.2L215.0 106.7L210.3 108.2L204.2 102.3Z","cx":214.8,"cy":136.9,"bbox":[167.3,97.0,256.4,237.8],"capitals":[[183.1,191.8]]},{"code":"06","name":"Anoia","capital":"Igualada","province":"Barcelona","provinces":["Barcelona"],"area":867,"municipalities":33,"neighbours":["Alt Camp","Alt Penedès","Bages","Baix Llobregat","Conca de Barberà","Segarra","Solsonès"],"path":"M395.4 458.6L391.9 471.6L397.5 474.9L398.7 477.1L397.1 477.1L385.5 488.1L391.1 489.1L389.7 492.7L392.3 493.2L392.4 496.7L398.4 497.6L395.9 501.6L398.6 503.8L401.4 511.4L407.0 513.6L407.0 516.3L404.8 518.4L400.9 518.8L400.7 520.6L395.2 518.2L388.4 518.7L386.7 522.1L381.5 524.1L381.5 525.8L378.6 527.4L381.2 528.7L383.1 528.2L383.1 530.0L389.0 533.3L393.3 533.0L393.5 537.1L389.7 539.5L388.7 543.7L393.8 543.4L397.1 540.4L408.0 546.2L400.8 552.0L402.0 554.2L405.8 553.3L406.3 559.8L402.5 558.8L399.1 561.9L393.0 561.0L389.7 570.0L391.5 570.2L393.6 573.5L405.6 577.5L408.2 580.7L411.0 580.7L412.1 582.1L414.2 581.3L414.5 584.6L418.1 587.3L418.4 590.4L412.7 599.2L414.8 602.2L421.3 602.6L423.4 605.7L425.9 603.0L433.7 600.8L434.0 598.7L435.9 600.0L439.5 596.1L442.8 596.3L445.3 599.5L452.3 596.0L451.4 591.8L448.7 591.4L444.8 587.1L444.7 583.7L449.1 579.3L454.6 577.3L454.4 573.7L457.4 573.2L455.9 569.9L467.0 572.6L479.3 572.4L486.3 586.3L489.3 589.1L501.8 593.4L501.0 595.2L507.3 598.4L509.6 596.2L509.1 590.9L516.4 589.6L514.9 585.4L519.1 586.7L520.1 583.6L524.8 582.3L527.1 577.2L530.6 578.3L529.4 575.1L530.8 572.5L534.2 572.2L533.9 567.0L530.3 565.4L527.1 561.9L521.3 551.9L515.5 549.4L519.0 545.1L521.1 531.7L513.1 528.5L513.8 517.5L510.4 514.3L510.7 510.6L509.2 510.0L503.5 514.5L494.5 513.7L493.4 516.8L490.9 518.1L486.1 525.2L482.8 523.7L479.6 524.9L474.5 516.6L474.1 514.4L475.7 512.2L473.0 509.7L467.4 510.3L466.0 513.8L463.9 510.6L462.7 506.8L464.9 504.8L462.1 502.7L462.0 499.6L459.9 498.4L459.9 493.4L459.0 492.6L455.0 494.2L452.8 490.5L448.7 491.8L442.6 487.4L438.9 487.2L443.9 482.2L447.9 481.0L450.9 481.2L454.0 483.7L456.3 483.9L456.8 482.8L454.4 479.5L454.8 477.8L449.4 476.8L450.3 470.6L452.7 465.9L451.8 461.6L448.2 459.0L445.4 456.2L444.4 457.9L442.4 458.1L442.0 461.3L437.8 461.1L436.7 466.6L433.3 466.7L433.7 468.5L432.2 468.7L431.3 463.8L428.7 461.0L425.8 460.7L424.0 453.6L417.4 452.4L418.6 458.2L413.1 460.7L410.2 458.6L413.6 456.0L413.5 448.4L410.1 449.6L400.1 447.8L396.3 450.8L397.8 451.3Z","cx":440.8,"cy":537.3,"bbox":[378.6,447.8,534.2,605.7],"capitals":[[459.5,542.2]]},{"code":"07","name":"Bages","capital":"Manresa","province":"Barcelona","provinces":["Barcelona"],"area":1093,"municipalities":30,"neighbours":["Anoia","Baix Llobregat","Berguedà","Lluçanès","Moianès","Solsonès","Vallès Occidental"],"path":"M575.6 376.9L578.9 380.5L573.4 383.6L570.9 390.8L572.3 393.9L575.5 396.1L575.0 398.4L570.7 397.9L565.9 378.4L560.2 378.7L548.4 388.1L547.8 390.1L543.9 391.5L543.4 403.8L537.2 399.4L532.3 399.5L531.5 403.2L532.8 406.0L531.4 407.2L529.9 406.3L529.5 402.2L520.1 395.4L517.2 398.2L513.2 398.1L506.6 401.5L503.6 398.4L496.4 399.3L495.2 398.6L496.1 395.9L492.5 393.9L490.7 388.1L481.1 390.6L474.1 380.1L469.5 382.5L469.8 387.4L467.4 389.2L470.2 395.0L467.5 394.1L465.8 395.2L459.0 403.9L453.6 405.8L449.6 411.3L448.6 409.4L446.5 410.2L444.1 414.9L448.7 417.6L454.2 413.3L459.3 414.5L463.7 423.9L462.5 428.2L464.1 430.2L457.1 433.4L458.8 435.9L457.8 441.0L451.8 443.6L450.3 446.7L454.0 453.4L452.0 458.0L448.2 459.0L451.8 461.6L452.7 465.9L450.3 470.6L449.4 476.8L454.8 477.8L454.4 479.5L456.8 482.8L456.3 483.9L454.0 483.7L450.9 481.2L447.9 481.0L443.9 482.2L438.9 487.2L442.6 487.4L448.7 491.8L452.8 490.5L455.0 494.2L459.0 492.6L459.9 493.4L459.9 498.4L462.0 499.6L462.1 502.7L464.9 504.8L462.7 506.8L463.9 510.6L466.0 513.8L467.4 510.3L473.0 509.7L475.7 512.2L474.1 514.4L474.5 516.6L479.6 524.9L482.8 523.7L486.1 525.2L490.9 518.1L493.4 516.8L494.5 513.7L503.5 514.5L509.2 510.0L510.7 510.6L510.4 514.3L513.8 517.5L513.1 528.5L521.1 531.7L526.7 536.8L537.0 536.4L537.0 526.0L540.2 527.8L546.4 525.9L545.1 512.8L550.7 506.0L554.9 505.4L558.1 508.7L559.3 506.4L561.8 509.4L561.9 512.5L567.9 514.5L571.1 512.5L574.7 512.8L577.0 510.2L582.9 509.4L583.5 505.0L581.6 501.1L584.1 499.1L583.0 494.6L587.1 491.5L587.1 487.6L584.7 479.3L581.3 478.7L580.7 473.5L576.7 469.8L571.1 468.6L565.5 471.1L557.5 471.8L554.2 466.6L554.1 461.3L552.1 459.4L549.8 459.5L565.7 456.2L573.7 451.7L592.1 446.1L586.6 438.8L583.8 439.2L581.2 434.7L572.9 432.9L572.3 431.4L574.1 426.7L585.1 417.6L580.6 413.6L584.6 413.1L584.1 401.2L587.1 401.7L590.7 405.5L592.9 405.2L594.3 406.6L594.5 402.7L591.4 401.6L588.3 390.5L590.1 381.0L585.8 378.4L581.5 378.8L579.5 376.6ZM488.8 407.5L490.1 409.7L491.8 408.3L493.4 409.4L491.6 413.7L487.6 411.2L489.2 410.8Z","cx":501.1,"cy":462.1,"bbox":[438.9,376.6,594.5,536.8],"capitals":[[525.6,481.1]]},{"code":"08","name":"Baix Camp","capital":"Reus","province":"Tarragona","provinces":["Tarragona"],"area":696,"municipalities":28,"neighbours":["Alt Camp","Baix Ebre","Conca de Barberà","Priorat","Ribera d'Ebre","Tarragonès"],"path":"M244.7 651.3L247.3 658.0L245.9 661.4L247.6 664.3L252.5 660.2L256.5 662.3L255.3 670.5L257.2 676.8L252.0 678.7L247.0 683.3L236.6 686.2L240.6 700.9L235.6 704.6L227.3 704.6L226.3 707.3L227.0 709.5L235.6 710.9L234.0 713.0L235.4 717.1L230.0 729.1L228.7 737.1L226.5 740.0L219.9 740.0L212.2 735.1L210.3 736.2L211.6 738.5L213.5 738.7L215.5 744.6L217.8 746.9L221.3 747.3L225.0 751.4L224.6 755.1L223.2 755.8L223.8 751.0L222.0 750.2L220.4 751.2L218.8 753.5L220.1 760.8L218.2 763.1L213.1 764.5L206.7 760.7L201.4 769.2L196.6 773.7L197.0 779.6L194.0 788.0L201.5 800.1L203.0 806.7L208.5 811.2L207.9 811.8L220.0 814.1L221.5 809.3L225.7 807.1L238.3 792.1L243.2 791.7L246.8 783.5L260.6 769.6L266.2 768.5L279.6 760.1L284.5 760.4L283.5 759.5L285.4 759.2L284.1 761.4L286.5 759.0L291.6 759.8L302.1 755.7L295.0 748.3L294.6 740.9L297.6 738.7L300.3 742.3L304.9 743.3L304.7 737.1L302.6 735.3L302.8 731.7L306.1 731.6L313.0 735.0L317.0 740.8L320.6 741.0L317.9 737.4L319.9 736.2L319.1 732.1L316.1 730.5L317.0 728.3L321.2 728.4L319.1 730.2L320.7 731.7L324.6 732.6L325.2 731.3L322.1 729.1L320.8 725.9L315.6 723.4L310.3 714.7L317.4 708.3L321.0 701.1L322.1 696.4L320.9 696.2L321.5 693.1L319.6 692.1L313.3 688.7L314.8 685.7L310.2 682.3L309.3 677.6L302.3 676.8L297.8 678.2L296.3 674.3L292.9 675.2L281.7 673.5L283.3 671.2L283.1 662.5L285.9 658.0L282.0 657.3L278.5 652.2L285.2 648.9L273.6 649.0L270.9 647.0L266.2 649.0L266.5 640.5L263.3 637.7L260.4 640.8L257.6 647.7L253.6 648.9L250.1 652.9Z","cx":274.9,"cy":708.3,"bbox":[194.0,637.7,325.2,814.1],"capitals":[[299.3,721.2]]},{"code":"09","name":"Baix Ebre","capital":"Tortosa","province":"Tarragona","provinces":["Tarragona"],"area":1002,"municipalities":14,"neighbours":["Baix Camp","Montsià","Ribera d'Ebre","Terra Alta"],"path":"M126.1 780.5L118.6 786.3L109.5 788.9L103.1 796.4L93.1 796.0L90.1 802.0L74.3 806.1L72.0 810.1L66.7 811.0L64.4 825.6L66.1 832.9L65.4 835.0L63.4 836.2L64.0 837.4L54.8 850.5L46.1 856.4L42.0 864.6L35.9 863.4L31.4 871.3L28.8 872.0L23.6 876.8L23.3 880.1L28.8 878.9L35.5 879.7L37.3 882.7L35.2 885.0L37.5 886.0L40.2 884.6L41.3 891.6L48.1 894.4L52.7 891.7L54.0 888.0L58.0 889.2L71.0 887.1L70.9 889.2L79.5 896.1L88.8 898.3L108.8 897.2L119.1 893.3L123.7 894.9L126.8 891.7L129.0 893.8L132.6 907.0L137.0 909.9L142.7 911.2L162.3 904.7L166.6 908.0L172.3 907.4L187.3 909.5L195.2 915.2L199.9 916.0L215.2 907.1L225.1 905.4L224.6 900.7L222.9 900.8L221.3 897.9L216.2 900.4L220.8 899.2L216.2 900.6L210.3 898.7L192.0 875.0L184.9 874.0L178.4 876.4L181.7 875.0L181.2 876.4L196.6 882.8L196.5 884.9L196.0 884.0L190.2 887.5L179.6 883.9L172.6 876.0L170.3 871.0L172.6 867.1L174.1 866.2L173.8 868.2L174.6 866.3L180.6 863.5L181.5 861.3L183.5 861.5L184.6 855.1L186.9 851.8L190.2 851.7L192.6 846.8L199.4 843.3L202.6 836.4L203.5 836.2L202.9 838.6L204.3 834.5L210.4 827.7L212.6 822.3L213.2 823.4L213.8 821.0L218.2 816.5L218.0 818.0L220.0 814.1L207.9 811.8L186.3 815.4L182.9 812.6L170.0 810.4L165.0 811.9L163.9 810.1L161.4 809.8L142.5 816.3L139.7 814.4L138.8 812.0L134.9 811.8L136.7 807.7L133.7 804.7L133.8 797.2L131.0 796.6L128.0 793.2L128.1 791.3L131.5 788.6L129.2 787.4L130.6 786.6Z","cx":107.4,"cy":850.5,"bbox":[23.3,780.5,225.1,916.0],"capitals":[[113.9,866.7]]},{"code":"10","name":"Baix Empordà","capital":"la Bisbal d'Empordà","province":"Girona","provinces":["Girona"],"area":701,"municipalities":36,"neighbours":["Alt Empordà","Gironès","Selva"],"path":"M880.8 316.7L880.1 322.8L884.1 326.1L886.1 332.6L888.3 333.2L886.6 338.3L889.4 345.0L888.7 348.9L883.8 348.5L880.4 350.1L880.0 361.7L881.9 364.2L888.4 364.0L891.2 368.7L887.5 371.4L887.5 373.4L879.4 375.5L877.9 378.4L879.2 386.1L878.1 389.7L872.1 390.4L868.1 393.7L867.5 391.8L863.0 392.5L864.4 398.3L859.1 402.4L862.3 405.8L875.2 407.2L878.3 411.8L881.5 412.8L876.9 420.6L883.2 426.9L886.0 436.7L884.5 437.7L874.2 436.9L873.2 438.2L877.4 453.1L881.3 454.3L882.7 459.6L879.5 462.0L882.9 466.7L886.1 468.5L889.2 465.7L896.1 463.4L898.5 460.5L903.4 459.6L905.2 460.7L904.8 457.2L907.1 457.0L906.0 458.3L909.0 457.7L910.4 456.2L909.6 453.5L911.9 452.5L912.8 454.1L915.8 448.2L912.6 446.5L916.2 448.3L917.7 440.6L924.5 435.0L926.6 430.4L931.4 428.1L935.5 429.4L934.2 429.7L935.6 430.5L933.3 431.2L936.8 430.8L938.4 428.5L938.2 429.9L938.7 428.0L941.1 427.1L940.6 424.2L944.0 422.2L945.3 423.4L951.3 420.0L952.7 411.8L955.2 411.4L956.4 409.1L959.1 409.9L961.2 405.5L960.4 403.0L962.0 402.5L960.6 399.1L963.5 398.5L964.3 395.2L963.0 394.1L964.7 391.6L962.7 391.0L963.9 388.3L968.8 385.1L967.5 383.1L968.8 380.2L967.8 380.9L966.8 379.3L968.0 377.1L965.2 375.1L961.5 375.2L957.0 360.0L957.3 345.1L958.4 342.5L959.9 342.3L958.5 341.5L960.6 341.4L960.3 342.7L962.1 341.2L962.8 338.2L961.4 338.1L961.1 336.3L962.1 335.1L957.8 331.2L958.9 329.4L956.7 328.8L952.6 319.7L950.2 320.7L948.8 318.4L946.1 318.1L936.8 322.5L935.6 318.3L929.4 320.6L929.1 314.7L926.5 314.0L925.1 310.6L923.2 312.8L916.2 314.0L911.0 316.5L911.0 317.7L905.6 311.7L900.4 309.8L896.6 304.7L893.8 307.3L894.8 309.0L893.7 312.0L887.4 315.4Z","cx":925.0,"cy":386.6,"bbox":[859.1,304.7,968.8,468.5],"capitals":[[907.4,381.1]]},{"code":"11","name":"Baix Llobregat","capital":"Sant Feliu de Llobregat","province":"Barcelona","provinces":["Barcelona"],"area":488,"municipalities":30,"neighbours":["Alt Penedès","Anoia","Bages","Barcelonès","Garraf","Vallès Occidental"],"path":"M521.1 531.7L519.0 545.1L515.5 549.4L521.3 551.9L527.1 561.9L530.3 565.4L533.9 567.0L534.2 572.2L530.8 572.5L529.4 575.1L530.6 578.3L539.6 585.1L540.0 592.3L547.6 603.9L545.9 605.0L545.1 609.7L543.0 611.7L543.9 614.3L541.0 618.2L541.2 622.1L538.9 623.1L539.4 626.0L544.6 629.5L548.1 636.8L543.2 641.2L539.3 641.8L539.5 643.8L536.6 645.5L533.4 651.8L532.2 651.8L531.8 657.3L534.5 660.6L540.0 662.8L539.6 669.0L546.1 667.4L549.3 668.1L556.0 663.7L562.0 668.3L560.4 670.6L562.6 675.4L587.6 674.3L603.7 669.9L621.0 661.1L623.0 661.0L623.6 662.9L623.3 659.7L625.6 661.8L627.9 661.9L632.9 655.3L632.2 652.4L632.7 655.9L628.8 661.1L625.1 660.4L625.0 658.2L628.9 653.5L629.4 651.4L628.1 650.3L627.3 651.2L617.6 650.4L608.3 642.5L611.6 638.0L607.5 631.8L611.4 631.0L612.7 626.6L610.9 620.3L612.8 616.0L611.3 614.0L606.6 613.8L604.6 616.5L603.0 616.4L602.2 614.7L604.9 611.4L602.3 609.8L598.6 613.2L597.5 612.6L598.8 602.8L600.3 599.9L599.6 598.8L590.5 600.1L587.9 596.6L587.5 593.4L583.4 593.8L580.0 592.2L578.2 602.7L573.3 596.9L571.7 590.8L567.9 592.3L564.6 589.4L564.6 587.4L562.5 588.9L558.8 581.6L556.0 580.3L555.4 578.3L558.1 577.2L560.1 571.6L564.7 571.1L564.8 565.7L560.0 562.6L557.2 553.2L554.6 551.6L555.0 545.4L551.5 545.6L543.7 542.0L545.8 541.3L545.0 540.0L542.0 537.7L537.0 536.4L526.7 536.8Z","cx":578.1,"cy":641.9,"bbox":[515.5,531.7,632.9,675.4],"capitals":[[594.5,625.8]]},{"code":"12","name":"Baix Penedès","capital":"el Vendrell","province":"Tarragona","provinces":["Tarragona"],"area":297,"municipalities":14,"neighbours":["Alt Camp","Alt Penedès","Garraf","Tarragonès"],"path":"M434.2 623.9L431.4 630.8L426.5 635.0L423.9 633.9L420.6 636.6L410.8 636.2L391.7 649.4L399.1 656.5L390.7 663.2L402.4 665.9L401.8 668.0L403.5 671.7L394.3 670.6L391.9 672.3L391.0 675.4L397.0 675.7L401.9 679.0L402.1 680.6L397.6 681.7L395.2 684.8L392.9 686.5L392.6 691.4L390.6 693.3L388.0 693.5L389.5 699.9L394.1 696.9L399.3 697.3L402.3 701.2L409.3 700.8L415.2 698.6L416.0 705.4L421.2 713.6L450.7 707.2L455.1 707.1L456.2 708.8L456.4 706.9L456.4 709.2L456.7 707.1L458.3 706.4L468.5 704.4L467.1 697.3L470.8 699.1L468.0 693.6L468.6 690.2L467.3 687.1L464.5 689.2L463.9 691.9L460.8 692.3L455.9 688.0L452.0 688.0L447.8 685.6L444.6 676.6L451.1 677.7L456.0 681.2L460.3 679.6L462.7 672.8L461.1 669.2L463.3 667.0L462.7 662.5L465.6 661.6L464.0 660.4L459.3 662.8L457.8 666.2L451.0 662.7L450.5 661.0L452.9 656.4L446.2 653.6L443.5 643.4L441.2 641.7L447.4 636.2L447.2 633.6L444.8 634.0L443.9 630.7L438.7 631.1L437.0 626.4Z","cx":425.3,"cy":664.3,"bbox":[388.0,623.9,470.8,713.6],"capitals":[[433.6,693.7]]},{"code":"13","name":"Barcelonès","capital":"Barcelona","province":"Barcelona","provinces":["Barcelona"],"area":146,"municipalities":5,"neighbours":["Baix Llobregat","Maresme","Vallès Occidental","Vallès Oriental"],"path":"M634.5 643.9L637.8 632.4L634.2 640.3L633.5 648.8L634.5 652.8ZM602.3 609.8L598.8 602.8L597.5 612.6L598.6 613.2ZM658.0 580.3L650.9 578.6L646.9 583.7L648.7 585.2L647.4 587.5L645.1 588.0L643.1 586.7L639.1 589.1L636.4 588.9L636.8 590.0L632.3 593.1L631.9 596.5L622.5 597.7L618.3 606.8L611.3 604.5L607.1 605.5L602.7 602.4L604.9 611.4L602.2 614.7L603.0 616.4L604.6 616.5L606.6 613.8L611.3 614.0L612.8 616.0L610.9 620.3L612.7 626.6L611.4 631.0L607.5 631.8L611.6 638.0L608.3 642.5L617.6 650.4L627.3 651.2L628.1 650.3L628.7 648.2L630.3 648.5L632.2 642.5L629.6 642.1L627.0 647.3L626.1 646.9L627.7 640.3L628.4 641.9L631.5 639.5L632.7 640.1L634.6 636.1L634.0 634.5L635.4 635.2L634.8 633.8L637.1 632.2L635.7 631.6L635.9 629.5L637.5 630.2L636.2 628.6L637.6 626.4L637.8 628.6L638.3 625.9L638.4 632.4L639.7 631.8L638.5 635.6L642.6 623.3L644.0 623.4L643.1 624.8L643.8 621.9L648.0 618.3L648.8 615.9L651.1 614.9L651.8 611.2L653.5 611.5L652.5 613.8L656.0 602.5L657.1 602.3L656.6 604.5L659.1 598.3L665.2 592.1Z","cx":632.6,"cy":611.3,"bbox":[597.5,578.6,665.2,652.8],"capitals":[[635.9,625.0]]},{"code":"14","name":"Berguedà","capital":"Berga","province":"Barcelona","provinces":["Barcelona","Lleida"],"area":1185,"municipalities":31,"neighbours":["Alt Urgell","Bages","Cerdanya","Lluçanès","Ripollès","Solsonès"],"path":"M482.0 316.3L472.7 315.6L468.1 317.0L478.3 320.3L482.9 319.9L483.1 316.4ZM476.2 245.1L480.4 247.4L482.4 247.0L483.8 252.5L481.0 254.0L480.7 255.7L466.2 259.5L462.6 263.0L457.3 274.2L458.4 279.1L459.1 278.3L462.2 280.5L467.2 281.0L471.4 290.4L470.5 292.5L475.2 295.1L475.9 292.4L479.9 293.3L483.6 291.2L488.1 296.0L493.7 293.8L494.7 288.0L495.6 286.3L497.1 286.5L497.6 295.2L493.2 299.5L489.9 298.7L485.3 308.1L485.4 310.0L489.2 313.6L487.0 319.3L492.8 321.8L492.6 325.5L488.0 329.2L482.8 327.4L481.8 331.1L482.8 332.2L477.6 339.3L476.9 346.9L479.0 347.9L480.6 343.5L482.9 344.8L485.5 351.9L484.6 353.1L482.2 352.5L476.1 357.5L475.0 362.8L473.3 361.5L474.4 354.9L471.8 355.4L469.0 364.4L471.2 367.0L472.2 362.9L473.6 363.6L473.7 367.8L480.8 366.1L482.9 369.7L484.8 370.1L485.2 366.8L482.4 361.9L485.2 358.3L491.1 364.2L489.9 367.4L491.7 370.4L480.0 377.8L476.4 377.5L475.6 376.1L477.5 371.4L472.7 371.2L472.7 373.3L470.2 373.2L468.0 377.3L468.2 381.2L469.5 382.5L474.1 380.1L481.1 390.6L490.7 388.1L492.5 393.9L496.1 395.9L495.2 398.6L496.4 399.3L503.6 398.4L506.6 401.5L513.2 398.1L517.2 398.2L520.1 395.4L529.5 402.2L529.9 406.3L531.4 407.2L532.8 406.0L531.5 403.2L532.3 399.5L537.2 399.4L543.4 403.8L543.9 391.5L547.8 390.1L548.4 388.1L560.2 378.7L565.9 378.4L570.7 397.9L575.0 398.4L575.5 396.1L572.3 393.9L570.9 390.8L573.4 383.6L578.9 380.5L575.6 376.9L579.6 373.6L578.5 368.4L581.6 366.3L582.5 360.3L586.9 354.0L585.9 352.1L579.3 352.0L583.1 338.2L582.7 328.1L584.4 324.5L588.1 323.4L591.0 331.5L594.4 329.8L592.7 327.5L593.5 325.0L596.8 324.1L598.3 327.0L599.8 322.4L594.5 319.9L597.3 318.6L595.7 312.7L601.5 312.2L602.2 308.4L599.4 307.0L596.3 303.6L591.9 303.7L588.8 299.5L581.4 300.8L581.7 298.6L577.1 291.6L577.5 288.6L573.7 287.2L569.2 288.2L568.8 284.2L569.0 280.0L582.5 282.2L579.4 283.2L581.8 286.9L578.8 291.4L582.0 295.5L587.5 294.4L589.9 291.8L590.0 289.5L591.9 288.6L598.1 290.2L600.1 283.1L596.8 280.6L596.8 271.3L592.5 270.8L589.6 272.9L585.6 265.9L587.9 265.8L589.2 256.9L592.8 254.2L593.6 250.2L597.6 245.7L601.4 244.1L602.2 241.7L586.0 232.9L575.0 237.7L566.0 232.2L563.9 230.8L562.2 233.7L560.4 230.0L553.0 229.6L549.5 227.6L542.0 231.8L533.3 233.0L526.8 237.0L518.4 236.5L516.2 239.5L510.2 241.3L505.2 240.1L498.5 241.1L496.1 244.1L477.9 243.5ZM586.7 310.4L586.7 308.7L589.4 310.1L589.4 312.9L586.7 313.4L585.3 318.0L582.5 319.1L580.9 311.1Z","cx":537.0,"cy":335.3,"bbox":[457.3,227.6,602.2,407.2],"capitals":[[531.6,320.0]]},{"code":"15","name":"Cerdanya","capital":"Puigcerdà","province":"Girona","provinces":["Girona","Lleida"],"area":546,"municipalities":17,"neighbours":["Alt Urgell","Berguedà","Ripollès"],"path":"M581.1 175.2L584.1 174.6L584.6 173.1L577.7 167.9L575.9 164.6L579.6 158.9L576.8 155.4L573.5 154.8L570.8 161.0L568.5 161.7L566.4 170.5L567.4 172.5L575.0 175.2ZM448.1 173.8L452.9 176.3L455.0 182.5L454.4 184.6L460.4 189.4L462.0 192.4L468.6 195.5L471.4 201.7L472.1 205.1L470.7 209.5L473.0 211.2L469.8 217.1L472.6 221.8L471.4 223.6L470.3 243.0L474.7 245.8L476.2 245.1L477.9 243.5L496.1 244.1L498.5 241.1L505.2 240.1L510.2 241.3L516.2 239.5L518.4 236.5L526.8 237.0L533.3 233.0L542.0 231.8L549.5 227.6L553.0 229.6L560.4 230.0L562.2 233.7L563.9 230.8L566.0 232.2L567.9 223.8L575.3 224.1L577.4 221.9L576.3 218.9L580.7 219.6L585.2 217.4L575.8 211.1L569.3 203.2L566.0 190.1L567.1 184.8L561.5 182.3L562.1 176.2L560.3 172.3L558.9 171.9L553.7 175.5L548.0 173.9L545.8 174.8L543.7 174.0L542.6 169.7L537.5 167.0L535.8 168.6L534.6 168.1L530.2 162.3L524.7 158.8L522.4 159.9L518.5 156.9L514.5 158.9L505.3 158.3L500.1 154.6L495.1 155.9L493.7 150.8L489.2 156.0L486.6 157.0L482.5 154.9L479.1 155.0L476.1 151.0L473.6 155.9L473.8 163.5L472.0 166.2L463.9 167.7L453.2 167.0L449.6 169.4Z","cx":509.8,"cy":198.3,"bbox":[448.1,150.8,585.2,245.8],"capitals":[[557.2,181.8]]},{"code":"16","name":"Conca de Barberà","capital":"Montblanc","province":"Tarragona","provinces":["Tarragona"],"area":650,"municipalities":22,"neighbours":["Alt Camp","Anoia","Baix Camp","Garrigues","Priorat","Segarra","Urgell"],"path":"M388.7 543.7L389.5 546.8L391.7 548.1L392.0 551.0L386.4 551.8L381.9 547.8L373.8 546.7L368.6 547.1L360.9 545.2L357.6 547.4L350.4 545.0L346.5 546.9L345.5 545.3L334.2 546.0L331.4 554.9L327.3 557.0L318.0 558.4L317.5 559.7L320.5 561.2L318.9 561.7L318.6 567.3L316.5 569.9L317.5 573.2L320.4 575.3L321.1 580.8L306.2 585.0L305.8 586.3L299.0 589.3L297.9 585.9L293.6 585.3L279.2 575.7L277.4 574.9L276.8 575.9L280.3 580.7L276.8 583.9L282.8 589.6L288.6 592.7L284.9 595.7L282.5 600.0L279.6 600.5L277.1 608.6L274.9 609.4L273.7 613.8L270.1 616.0L266.1 615.8L262.5 622.4L259.3 621.2L256.4 629.0L253.2 632.2L253.8 636.6L247.6 638.9L235.0 639.9L236.4 643.7L235.7 648.5L244.7 651.3L250.1 652.9L253.6 648.9L257.6 647.7L260.4 640.8L263.3 637.7L266.5 640.5L266.2 649.0L270.9 647.0L273.6 649.0L285.2 648.9L287.4 651.1L298.5 653.7L297.6 655.4L298.9 656.6L303.5 657.5L310.5 656.2L320.0 651.4L323.3 651.7L325.3 653.5L327.0 647.9L331.6 645.6L334.6 642.0L337.5 628.9L340.5 628.0L340.8 624.5L344.9 624.1L347.3 618.3L346.7 616.1L355.8 609.7L356.9 607.0L360.6 605.9L366.2 597.3L367.9 600.0L368.4 606.2L372.5 604.7L377.1 605.7L380.1 604.3L382.2 602.2L381.3 599.2L385.6 597.5L392.3 602.8L397.9 597.1L403.8 596.9L408.5 591.3L408.3 589.1L414.5 584.6L414.2 581.3L412.1 582.1L411.0 580.7L408.2 580.7L405.6 577.5L393.6 573.5L391.5 570.2L389.7 570.0L393.0 561.0L399.1 561.9L402.5 558.8L406.3 559.8L405.8 553.3L402.0 554.2L400.8 552.0L408.0 546.2L397.1 540.4L393.8 543.4Z","cx":306.8,"cy":620.5,"bbox":[235.0,540.4,414.5,657.5],"capitals":[[315.9,627.6]]},{"code":"17","name":"Garraf","capital":"Vilanova i la Geltrú","province":"Barcelona","provinces":["Barcelona"],"area":185,"municipalities":6,"neighbours":["Alt Penedès","Baix Llobregat","Baix Penedès"],"path":"M467.3 687.1L468.6 690.2L468.0 693.6L470.8 699.1L467.1 697.3L468.5 704.4L471.3 703.7L469.0 705.3L477.0 703.2L490.5 697.5L494.1 697.5L494.8 698.9L494.5 695.9L496.4 696.6L496.8 695.5L497.3 697.5L495.0 699.7L499.0 694.5L513.5 692.2L516.0 689.4L521.8 687.0L525.3 687.6L524.7 688.7L526.2 686.7L534.1 687.6L537.9 685.6L537.9 686.8L539.0 684.1L548.9 680.3L548.6 681.7L550.6 679.0L557.5 676.5L555.4 678.7L562.6 675.4L560.4 670.6L562.0 668.3L556.0 663.7L549.3 668.1L546.1 667.4L539.6 669.0L540.0 662.8L534.5 660.6L531.8 657.3L532.2 651.8L529.9 653.5L527.2 651.3L514.6 650.2L509.9 647.8L505.5 651.1L505.8 653.9L503.4 658.3L499.1 661.3L492.4 659.4L486.5 660.2L486.5 664.0L482.6 671.9L476.9 678.7L475.9 682.7Z","cx":518.0,"cy":668.9,"bbox":[467.1,647.8,562.6,705.3],"capitals":[[493.7,692.0]]},{"code":"18","name":"Garrigues","capital":"les Borges Blanques","province":"Lleida","provinces":["Lleida"],"area":797,"municipalities":24,"neighbours":["Conca de Barberà","Pla d'Urgell","Priorat","Ribera d'Ebre","Segrià","Urgell"],"path":"M190.8 553.7L188.1 554.2L188.2 560.6L183.5 563.0L180.4 566.8L178.9 567.6L173.7 564.9L169.2 575.5L169.8 579.8L168.1 585.2L161.9 584.1L159.2 586.8L159.0 593.3L147.6 596.5L145.5 603.1L148.4 613.7L144.9 620.6L137.8 624.0L134.1 627.8L134.5 634.2L133.3 637.5L134.7 644.2L132.9 651.6L133.4 655.4L138.0 662.8L147.8 663.8L150.4 661.0L157.0 659.3L161.2 655.9L186.7 652.3L186.4 649.6L190.3 645.4L207.9 648.0L211.1 635.8L214.6 633.9L216.1 633.6L216.8 636.8L221.9 643.9L235.0 639.9L247.6 638.9L253.8 636.6L253.2 632.2L256.4 629.0L259.3 621.2L262.5 622.4L266.1 615.8L270.1 616.0L273.7 613.8L274.9 609.4L277.1 608.6L279.6 600.5L282.5 600.0L284.9 595.7L288.6 592.7L282.8 589.6L276.8 583.9L280.3 580.7L276.8 575.9L277.0 573.3L271.3 574.0L268.5 570.4L258.3 567.8L261.2 560.1L259.7 555.8L261.1 555.6L252.9 546.4L255.1 542.6L253.8 541.9L250.1 539.8L238.8 537.9L230.0 544.0L226.4 539.1L220.3 544.2L218.1 544.0L218.6 545.1L214.0 548.2L211.9 545.6L201.5 545.5L199.2 546.6L198.5 548.8L195.4 547.0L194.3 549.0L194.9 554.2Z","cx":221.2,"cy":590.4,"bbox":[132.9,537.9,288.6,663.8],"capitals":[[223.3,566.5]]},{"code":"19","name":"Garrotxa","capital":"Olot","province":"Girona","provinces":["Girona"],"area":733,"municipalities":21,"neighbours":["Alt Empordà","Gironès","Osona","Pla de l'Estany","Ripollès","Selva"],"path":"M751.0 222.8L746.0 223.1L743.9 225.9L746.5 235.0L745.2 240.7L753.6 241.5L755.5 243.3L748.5 245.9L740.4 245.2L739.1 242.8L739.6 235.6L736.6 237.7L731.3 236.0L733.0 242.2L726.1 245.9L722.7 244.4L720.5 245.5L718.3 243.2L710.3 243.3L708.1 244.9L708.1 248.1L702.5 249.1L698.5 252.0L701.2 256.0L688.5 262.3L689.8 267.6L692.9 268.4L698.2 267.0L698.8 268.2L696.5 273.0L684.9 275.0L693.6 284.5L693.9 291.6L697.1 289.6L698.5 292.4L701.7 293.6L701.3 295.0L699.2 294.6L692.9 297.7L690.2 301.7L690.6 305.9L700.2 311.8L697.7 315.1L698.8 319.5L706.2 320.7L704.4 327.4L709.7 335.0L714.6 338.2L724.5 330.6L727.2 332.8L731.0 332.3L732.4 335.5L734.7 335.2L736.5 339.1L748.1 352.2L751.8 351.6L753.1 347.3L755.5 345.1L758.6 347.9L765.2 348.6L768.2 343.0L770.0 344.5L769.7 347.2L772.0 352.2L775.4 354.4L777.4 354.2L778.1 358.9L780.9 358.8L780.8 357.1L785.1 358.2L788.6 357.0L782.5 348.6L779.8 347.5L779.4 343.7L781.5 340.9L781.0 333.4L778.8 327.4L780.6 327.1L785.7 320.4L787.3 314.0L789.9 311.8L789.4 308.2L786.3 306.6L788.3 304.1L787.2 303.5L787.4 299.0L790.8 296.9L790.2 289.5L795.1 289.6L795.8 290.4L793.0 291.6L795.7 291.9L804.0 290.1L807.5 286.1L813.6 287.6L823.0 283.9L821.6 278.2L825.6 274.3L825.3 268.0L822.3 263.3L823.2 257.5L810.3 252.5L808.0 259.6L806.4 258.1L801.4 258.6L801.5 254.7L803.5 251.2L799.4 248.3L793.3 249.6L797.6 253.1L792.0 253.1L793.4 254.1L792.0 255.5L788.6 251.9L789.9 245.0L787.1 238.9L778.0 239.0L778.9 231.9L775.0 233.8L773.6 229.4L766.6 225.5L757.3 229.5Z","cx":745.9,"cy":288.6,"bbox":[684.9,222.8,825.6,358.9],"capitals":[[734.4,286.9]]},{"code":"20","name":"Gironès","capital":"Girona","province":"Girona","provinces":["Girona"],"area":576,"municipalities":27,"neighbours":["Alt Empordà","Baix Empordà","Garrotxa","Pla de l'Estany","Selva"],"path":"M865.1 317.3L861.7 324.6L862.6 327.1L861.6 334.1L858.3 336.1L857.9 333.8L856.0 336.0L853.8 332.6L850.1 331.0L850.2 335.1L847.1 337.8L847.1 340.6L841.7 340.9L843.7 346.9L835.9 348.4L833.5 347.3L832.0 350.7L825.9 345.4L825.6 339.8L821.7 340.0L819.0 333.8L809.9 330.6L810.8 327.7L808.3 327.5L805.8 325.2L798.0 324.8L794.7 329.2L780.6 327.1L778.8 327.4L781.0 333.4L781.5 340.9L779.4 343.7L779.8 347.5L782.5 348.6L788.6 357.0L788.3 367.3L790.6 370.1L790.9 374.6L792.5 375.1L792.1 378.0L788.5 379.7L788.3 381.2L789.8 384.4L792.1 386.0L794.5 385.7L799.8 390.5L801.4 393.3L800.0 396.1L806.2 397.1L815.6 395.4L821.5 402.4L825.9 404.9L833.4 400.3L837.4 401.2L837.5 409.9L835.3 415.8L836.2 423.3L838.3 427.0L843.3 422.7L847.9 427.8L851.8 428.0L847.4 442.6L848.5 444.2L853.0 444.3L852.7 442.5L855.1 442.3L855.0 444.8L851.5 445.5L849.2 448.4L849.1 451.2L854.6 460.1L864.5 460.3L868.8 462.2L872.6 466.6L876.5 465.3L879.5 462.0L882.7 459.6L881.3 454.3L877.4 453.1L873.2 438.2L874.2 436.9L884.5 437.7L886.0 436.7L883.2 426.9L876.9 420.6L881.5 412.8L878.3 411.8L875.2 407.2L862.3 405.8L859.1 402.4L864.4 398.3L863.0 392.5L867.5 391.8L868.1 393.7L872.1 390.4L878.1 389.7L879.2 386.1L877.9 378.4L879.4 375.5L887.5 373.4L887.5 371.4L891.2 368.7L888.4 364.0L881.9 364.2L880.0 361.7L880.4 350.1L883.8 348.5L888.7 348.9L889.4 345.0L886.6 338.3L888.3 333.2L886.1 332.6L884.1 326.1L880.1 322.8L880.8 316.7L876.4 315.0L873.6 316.0L872.0 314.7L867.9 317.4Z","cx":842.5,"cy":375.5,"bbox":[778.8,314.7,891.2,466.6],"capitals":[[840.0,371.2]]},{"code":"21","name":"Maresme","capital":"Mataró","province":"Barcelona","provinces":["Barcelona"],"area":398,"municipalities":30,"neighbours":["Barcelonès","Selva","Vallès Oriental"],"path":"M769.1 497.7L772.0 501.3L768.6 503.5L767.2 508.3L760.2 507.4L752.5 508.5L746.2 521.7L736.8 523.3L733.0 521.8L733.0 520.1L724.7 521.1L723.7 520.0L722.9 521.3L713.6 520.4L711.6 521.7L706.5 529.0L698.3 535.2L692.3 544.2L686.5 549.6L685.6 556.9L679.7 561.3L684.4 565.3L681.9 568.4L677.7 568.5L676.9 569.8L669.9 569.0L666.2 570.6L658.0 580.3L665.2 592.1L676.0 586.0L679.9 584.9L678.5 586.6L684.1 583.4L696.8 580.2L718.6 563.5L720.2 563.7L720.9 561.9L720.2 564.4L725.5 557.4L740.4 550.2L739.5 552.0L753.2 542.9L756.2 543.3L755.1 541.9L757.5 541.9L755.5 544.0L756.8 543.7L760.3 540.7L779.2 531.6L806.7 520.7L814.0 515.8L825.2 511.7L818.9 499.6L822.8 496.2L824.2 490.8L821.4 480.0L825.0 477.9L824.6 476.1L814.6 476.2L808.3 472.1L801.5 479.0L791.3 484.8L786.7 482.0L785.0 482.3L782.1 485.9L779.6 495.2L773.5 494.1Z","cx":800.1,"cy":502.1,"bbox":[658.0,472.1,825.2,592.1],"capitals":[[720.7,558.2]]},{"code":"22","name":"Montsià","capital":"Amposta","province":"Tarragona","provinces":["Tarragona"],"area":734,"municipalities":12,"neighbours":["Baix Ebre"],"path":"M23.3 880.1L23.9 881.2L21.0 885.6L16.7 885.0L13.9 888.5L11.5 889.1L9.7 892.3L5.2 890.9L4.9 896.2L0.0 892.4L3.5 899.8L7.1 901.7L10.1 900.5L12.2 903.2L21.2 899.6L21.5 907.3L24.3 912.9L26.1 913.5L32.1 911.2L41.9 918.6L39.1 925.0L36.7 926.2L34.3 931.1L33.9 937.5L37.7 943.1L41.7 945.9L44.2 945.3L49.2 949.9L56.0 952.1L71.9 953.1L76.5 954.7L77.7 958.1L86.2 964.6L89.5 964.9L86.8 969.8L88.1 978.5L112.1 988.5L114.6 979.9L118.2 976.2L117.0 976.4L119.5 969.6L122.3 967.3L123.6 968.7L125.2 967.9L123.6 968.6L122.5 966.8L136.0 950.4L137.6 950.0L140.4 952.0L136.8 949.0L138.5 947.8L139.0 949.7L139.7 948.7L138.4 947.4L140.0 948.2L139.5 946.6L141.0 946.3L140.2 949.0L141.6 948.8L141.4 946.2L139.1 946.7L159.6 945.1L159.1 944.4L165.1 940.6L168.2 940.5L168.1 939.3L173.0 940.5L181.0 938.7L184.9 940.4L173.0 959.7L169.6 960.6L161.8 958.9L157.9 959.5L156.0 962.0L156.9 965.1L154.7 963.9L154.7 965.5L153.4 965.7L154.2 967.5L144.6 961.9L143.8 964.8L144.7 967.7L142.5 965.1L139.6 966.6L136.4 964.5L137.8 970.4L143.9 976.1L151.0 976.1L160.6 972.8L170.8 964.1L187.4 939.7L219.3 920.0L222.6 915.2L225.1 905.4L215.2 907.1L199.9 916.0L195.2 915.2L187.3 909.5L172.3 907.4L166.6 908.0L162.3 904.7L142.7 911.2L137.0 909.9L132.6 907.0L129.0 893.8L126.8 891.7L123.7 894.9L119.1 893.3L108.8 897.2L88.8 898.3L79.5 896.1L70.9 889.2L71.0 887.1L58.0 889.2L54.0 888.0L52.7 891.7L48.1 894.4L41.3 891.6L40.2 884.6L37.5 886.0L35.2 885.0L37.3 882.7L35.5 879.7L28.8 878.9Z","cx":105.0,"cy":933.7,"bbox":[0.0,878.9,225.1,988.5],"capitals":[[133.0,908.0]]},{"code":"23","name":"Noguera","capital":"Balaguer","province":"Lleida","provinces":["Lleida"],"area":1783,"municipalities":30,"neighbours":["Alt Urgell","Pallars Jussà","Pla d'Urgell","Segarra","Segrià","Solsonès","Urgell"],"path":"M314.6 312.1L312.9 315.1L310.0 314.1L308.1 315.2L302.7 326.3L299.4 328.0L296.9 332.5L294.7 339.5L289.8 343.0L289.3 344.8L294.0 352.3L291.1 360.7L288.8 361.6L286.8 348.7L273.8 351.0L271.8 349.7L267.6 354.9L240.0 354.8L230.3 348.7L229.8 345.8L222.2 349.0L201.0 346.4L190.4 347.2L185.0 344.5L184.0 341.9L174.5 342.0L168.6 339.0L164.2 332.0L161.4 337.4L161.3 344.5L159.9 346.6L156.9 347.1L155.5 354.3L158.3 359.7L157.3 362.7L153.6 365.7L152.5 371.3L151.2 366.3L145.7 368.3L142.5 373.4L140.7 381.0L136.8 377.3L134.8 378.2L126.8 390.3L127.2 392.5L141.3 398.2L137.4 398.9L139.2 402.9L136.4 412.8L141.6 415.5L141.4 418.0L132.6 421.9L132.6 427.1L132.0 437.2L136.7 448.6L142.5 455.2L145.7 462.9L157.8 475.8L167.8 491.7L172.8 493.0L174.3 491.1L178.9 490.8L183.6 485.7L190.5 497.0L194.5 495.9L193.9 492.4L195.1 491.2L200.4 489.5L205.0 490.9L206.1 485.4L213.6 485.5L214.9 487.4L219.9 486.2L222.7 480.6L218.6 480.0L222.1 473.6L237.7 475.0L238.4 482.7L242.2 488.2L244.5 487.7L245.2 490.1L255.7 489.4L256.9 488.2L259.5 485.4L259.7 477.5L254.7 476.1L252.5 477.2L251.5 472.3L261.1 459.5L260.7 460.6L267.4 460.9L271.2 458.4L275.5 461.8L284.1 451.6L290.4 438.5L288.8 438.9L296.3 424.7L301.4 425.8L304.2 434.7L301.0 439.5L297.5 436.9L296.1 443.8L307.1 446.8L308.3 442.9L311.0 439.8L312.6 440.1L307.9 448.1L309.2 454.7L315.8 456.6L318.6 454.1L328.8 442.3L333.0 443.1L339.2 434.8L340.4 429.6L354.0 416.5L356.2 411.9L356.6 402.3L358.8 399.0L358.1 397.2L362.6 390.9L363.8 386.1L362.2 384.0L357.5 382.9L356.8 381.6L355.0 381.6L346.9 388.4L343.1 389.5L347.6 375.6L346.0 371.8L348.1 365.1L347.4 362.8L344.6 361.8L339.5 355.5L340.9 348.7L339.2 343.9L341.2 341.7L339.6 336.6L334.8 333.7L334.6 330.4L331.4 331.7L330.1 330.6L328.0 326.0L317.5 329.3L316.2 320.4L317.8 313.8L317.3 312.1ZM277.7 424.4L282.4 424.3L286.0 433.7L282.1 433.0L281.1 436.0L278.2 436.5L274.2 440.4L271.8 436.6L272.7 432.4L271.4 431.7L271.2 428.4L274.1 425.0L275.4 426.7ZM250.1 471.0L254.9 467.0L258.4 459.0L255.6 467.1Z","cx":205.8,"cy":410.7,"bbox":[126.8,312.1,363.8,497.0],"capitals":[[203.6,453.0]]},{"code":"24","name":"Osona","capital":"Vic","province":"Barcelona","provinces":["Barcelona","Girona"],"area":1028,"municipalities":43,"neighbours":["Garrotxa","Lluçanès","Moianès","Ripollès","Selva","Vallès Oriental"],"path":"M693.9 291.6L675.9 296.8L673.3 294.0L663.6 294.7L671.8 297.8L667.6 300.7L673.0 301.0L670.2 304.9L666.0 304.7L665.1 302.8L661.6 305.3L657.2 305.5L655.0 303.3L650.2 304.0L646.2 305.1L645.5 307.1L647.2 309.6L646.0 310.3L644.3 308.5L644.5 311.0L643.3 311.7L639.6 311.5L638.9 307.5L631.6 307.0L625.3 308.7L619.8 316.6L622.0 319.6L621.1 321.6L615.5 321.9L613.2 328.0L615.0 332.0L622.8 339.8L622.9 342.2L619.2 343.3L620.8 346.5L619.2 350.2L623.1 353.4L637.0 346.4L643.1 356.4L641.0 358.0L641.0 360.7L635.5 362.9L628.9 359.4L626.3 359.7L622.0 363.9L619.3 368.0L620.8 370.4L620.5 376.0L618.4 378.2L621.4 379.1L620.7 381.9L622.9 383.0L624.1 387.5L618.8 387.7L613.8 396.0L608.6 400.0L608.9 402.6L609.0 404.4L613.1 404.9L623.3 400.7L625.5 405.6L624.2 409.8L622.0 412.1L618.9 412.4L619.2 414.4L621.7 415.6L620.6 419.5L626.2 426.4L629.8 424.8L636.7 426.4L638.8 423.3L639.5 430.0L642.0 433.4L638.6 444.8L635.4 449.4L638.7 453.2L639.6 459.1L638.2 472.9L641.0 478.0L647.4 479.5L654.5 477.3L655.9 478.4L660.6 477.9L660.9 479.0L662.8 477.9L661.4 474.8L662.2 471.7L659.1 470.0L658.8 465.7L660.1 463.6L666.4 460.7L674.2 449.7L676.3 449.5L681.2 453.8L683.5 453.4L683.6 458.9L685.5 464.0L688.4 464.1L695.2 461.4L694.2 452.9L698.5 449.9L700.7 444.9L707.6 447.9L712.0 446.7L708.5 438.9L713.8 431.9L711.9 427.2L713.3 425.5L716.5 426.2L719.1 423.2L720.7 423.3L723.1 419.2L722.8 415.0L719.9 412.5L720.6 408.9L727.6 404.6L731.3 397.2L731.3 393.7L728.3 389.8L724.1 388.0L719.5 388.8L717.7 386.1L719.2 381.0L714.8 377.2L718.5 375.3L719.2 377.6L721.7 376.8L722.6 378.5L727.6 377.6L731.4 371.5L733.9 370.5L727.8 366.7L731.3 364.3L732.4 365.3L737.4 363.5L736.0 356.7L738.6 354.2L739.6 350.4L735.4 347.9L731.8 342.6L736.5 339.1L734.7 335.2L732.4 335.5L731.0 332.3L727.2 332.8L724.5 330.6L714.6 338.2L709.7 335.0L704.4 327.4L706.2 320.7L698.8 319.5L697.7 315.1L700.2 311.8L690.6 305.9L690.2 301.7L692.9 297.7L699.2 294.6L701.3 295.0L701.7 293.6L698.5 292.4L697.1 289.6Z","cx":671.9,"cy":394.1,"bbox":[608.6,289.6,739.6,479.5],"capitals":[[660.3,393.5]]},{"code":"25","name":"Pallars Jussà","capital":"Tremp","province":"Lleida","provinces":["Lleida"],"area":1344,"municipalities":14,"neighbours":["Alt Urgell","Alta Ribagorça","Noguera","Pallars Sobirà"],"path":"M189.5 213.1L192.8 216.0L191.4 216.7L200.5 217.3L204.7 212.8L201.5 210.6L198.8 206.0L197.1 207.1L195.3 205.4L192.6 205.7ZM256.4 130.9L250.7 136.3L251.5 140.2L240.6 149.2L240.3 159.0L231.7 161.3L227.3 169.6L223.7 169.2L219.6 171.9L224.4 175.6L221.7 182.3L218.9 184.4L211.1 184.6L209.0 188.4L212.8 193.5L209.0 198.6L214.5 206.3L221.5 208.9L223.4 211.6L224.9 219.8L230.9 222.5L229.2 235.1L225.2 237.8L216.7 231.2L205.6 230.5L199.3 225.7L192.9 223.3L194.4 220.0L190.5 217.4L187.3 217.8L183.4 222.6L184.2 225.5L191.1 227.6L187.7 231.4L188.1 233.3L184.4 236.7L181.3 258.1L175.0 269.5L173.3 280.9L169.8 291.2L174.9 295.2L169.1 300.1L169.4 309.7L171.2 314.7L169.3 322.1L165.7 325.0L164.2 332.0L168.6 339.0L174.5 342.0L184.0 341.9L185.0 344.5L190.4 347.2L201.0 346.4L222.2 349.0L229.8 345.8L230.3 348.7L240.0 354.8L267.6 354.9L271.8 349.7L273.8 351.0L286.8 348.7L288.8 361.6L291.1 360.7L294.0 352.3L289.3 344.8L289.8 343.0L294.7 339.5L296.9 332.5L299.4 328.0L302.7 326.3L308.1 315.2L310.0 314.1L312.9 315.1L314.6 312.1L314.1 306.8L315.9 304.3L315.6 300.3L319.7 299.2L323.8 289.8L322.2 287.4L315.6 283.8L317.6 279.6L318.0 273.0L317.0 271.5L313.5 271.0L309.2 265.7L309.1 263.4L314.9 259.9L312.7 254.6L306.4 252.9L301.6 248.7L301.7 250.5L291.8 246.9L285.4 247.4L282.0 245.1L277.0 245.2L277.0 243.5L273.4 242.0L272.8 243.6L263.1 238.7L257.8 238.5L256.7 231.5L254.7 232.4L253.5 227.9L250.0 225.5L251.6 220.8L257.5 221.0L259.3 218.4L262.4 217.1L266.8 199.4L271.2 196.1L273.6 190.0L278.7 187.6L276.8 184.3L273.9 184.2L270.3 179.1L271.6 170.2L270.9 161.9L272.9 158.7L272.5 153.6L274.7 151.2L272.3 146.9L273.5 142.4L268.8 136.0L264.0 136.0L260.4 130.0Z","cx":244.0,"cy":292.1,"bbox":[164.2,130.0,323.8,361.6],"capitals":[[232.0,293.3]]},{"code":"26","name":"Pallars Sobirà","capital":"Sort","province":"Lleida","provinces":["Lleida"],"area":1378,"municipalities":15,"neighbours":["Alt Urgell","Alta Ribagorça","Pallars Jussà","Val d'Aran"],"path":"M276.7 31.4L273.6 40.2L275.2 45.3L273.6 50.0L274.4 53.6L272.0 60.2L273.6 60.9L274.0 64.0L266.9 62.8L262.9 67.9L259.2 68.8L257.5 71.0L260.6 75.0L258.8 78.0L255.9 92.5L252.7 97.4L255.3 102.9L255.2 106.7L253.1 108.9L250.5 109.3L250.1 113.0L245.4 114.9L247.6 118.9L251.9 119.1L255.3 121.4L256.4 130.9L260.4 130.0L264.0 136.0L268.8 136.0L273.5 142.4L272.3 146.9L274.7 151.2L272.5 153.6L272.9 158.7L270.9 161.9L271.6 170.2L270.3 179.1L273.9 184.2L276.8 184.3L278.7 187.6L273.6 190.0L271.2 196.1L266.8 199.4L262.4 217.1L259.3 218.4L257.5 221.0L251.6 220.8L250.0 225.5L253.5 227.9L254.7 232.4L256.7 231.5L257.8 238.5L263.1 238.7L272.8 243.6L273.4 242.0L277.0 243.5L277.0 245.2L282.0 245.1L285.4 247.4L291.8 246.9L301.7 250.5L301.6 248.7L306.4 252.9L312.7 254.6L314.8 249.6L314.6 246.4L303.6 239.1L307.3 234.2L317.1 233.4L316.6 230.8L320.1 225.6L319.2 225.1L322.8 221.5L324.3 216.6L339.5 207.9L342.3 201.5L342.1 188.5L347.4 186.6L344.5 177.5L345.7 172.9L350.6 177.0L357.7 174.1L366.1 175.7L372.2 166.5L373.9 160.6L377.4 160.2L379.9 155.5L379.4 144.8L385.9 146.6L389.3 141.6L393.4 141.1L395.3 137.8L398.6 128.7L405.1 123.7L399.4 117.7L403.7 112.9L404.6 109.3L402.7 109.0L399.8 101.9L397.5 100.0L395.4 87.1L392.1 85.4L389.9 81.6L387.1 81.5L387.6 73.7L383.9 70.5L376.1 67.8L377.6 60.0L372.0 60.2L369.7 57.7L363.0 60.5L358.6 60.0L352.8 62.2L351.6 60.3L344.7 61.9L342.9 58.7L336.5 57.1L333.0 59.7L324.3 61.3L318.7 64.8L307.0 56.3L305.6 45.1L299.5 38.6L292.9 35.2L289.8 30.9L288.5 32.8L279.9 33.9Z","cx":325.2,"cy":120.3,"bbox":[245.4,30.9,405.1,254.6],"capitals":[[305.9,190.3]]},{"code":"27","name":"Pla d'Urgell","capital":"Mollerussa","province":"Lleida","provinces":["Lleida"],"area":305,"municipalities":16,"neighbours":["Garrigues","Noguera","Segrià","Urgell"],"path":"M296.5 489.7L296.2 488.7L289.8 490.0L282.4 498.2L289.4 496.5ZM190.5 497.0L190.7 505.6L182.3 507.1L181.9 512.7L179.5 517.1L180.4 519.8L185.8 520.8L189.8 538.3L184.5 538.0L181.5 542.2L180.6 547.2L190.9 551.3L190.8 553.7L194.9 554.2L194.3 549.0L195.4 547.0L198.5 548.8L199.2 546.6L201.5 545.5L211.9 545.6L214.0 548.2L218.6 545.1L218.1 544.0L220.3 544.2L226.4 539.1L230.0 544.0L238.8 537.9L250.1 539.8L253.8 541.9L257.4 536.7L256.4 530.3L257.7 528.0L255.8 526.3L255.3 520.7L260.2 517.5L262.1 511.8L265.3 511.6L267.1 504.1L265.0 503.2L267.0 500.2L273.1 503.4L273.2 500.6L274.4 499.4L276.7 499.8L278.1 496.2L271.2 492.6L267.9 495.6L264.5 494.3L273.3 485.9L264.5 491.7L256.9 488.2L255.7 489.4L245.2 490.1L244.5 487.7L242.2 488.2L238.4 482.7L237.7 475.0L222.1 473.6L218.6 480.0L222.7 480.6L219.9 486.2L214.9 487.4L213.6 485.5L206.1 485.4L205.0 490.9L200.4 489.5L195.1 491.2L193.9 492.4L194.5 495.9ZM192.0 538.1L196.5 529.3L207.2 527.0L203.2 537.3L196.3 540.9Z","cx":228.8,"cy":512.6,"bbox":[179.5,473.6,296.5,554.2],"capitals":[[231.5,520.6]]},{"code":"28","name":"Pla de l'Estany","capital":"Banyoles","province":"Girona","provinces":["Girona"],"area":263,"municipalities":11,"neighbours":["Alt Empordà","Garrotxa","Gironès"],"path":"M825.6 274.3L821.6 278.2L823.0 283.9L813.6 287.6L807.5 286.1L804.0 290.1L795.7 291.9L793.0 291.6L795.8 290.4L795.1 289.6L790.2 289.5L790.8 296.9L787.4 299.0L787.2 303.5L788.3 304.1L786.3 306.6L789.4 308.2L789.9 311.8L787.3 314.0L785.7 320.4L780.6 327.1L794.7 329.2L798.0 324.8L805.8 325.2L808.3 327.5L810.8 327.7L809.9 330.6L819.0 333.8L821.7 340.0L825.6 339.8L825.9 345.4L832.0 350.7L833.5 347.3L835.9 348.4L843.7 346.9L841.7 340.9L847.1 340.6L847.1 337.8L850.2 335.1L850.1 331.0L853.8 332.6L856.0 336.0L857.9 333.8L858.3 336.1L861.6 334.1L862.6 327.1L861.7 324.6L865.1 317.3L863.2 312.9L864.1 305.4L860.1 300.7L860.0 299.0L863.2 295.5L862.8 293.7L861.2 288.5L856.2 286.5L857.1 281.9L852.4 279.1L847.7 287.9L842.7 288.3L841.0 286.7L842.8 284.1L843.2 278.7L827.9 280.1Z","cx":831.3,"cy":311.2,"bbox":[780.6,274.3,865.1,350.7],"capitals":[[821.3,314.2]]},{"code":"29","name":"Priorat","capital":"Falset","province":"Tarragona","provinces":["Tarragona"],"area":498,"municipalities":23,"neighbours":["Baix Camp","Conca de Barberà","Garrigues","Ribera d'Ebre"],"path":"M186.7 652.3L186.3 655.1L180.0 656.0L174.8 658.9L172.9 664.6L169.2 667.7L170.8 676.8L165.8 683.1L166.9 687.8L166.0 689.7L166.4 691.9L172.0 695.4L157.4 708.4L162.5 713.4L163.4 718.0L169.0 726.9L169.7 730.1L168.1 731.1L174.5 737.3L174.4 742.3L180.8 743.4L186.6 750.4L189.5 751.1L191.5 746.9L192.7 751.4L197.8 753.6L199.5 756.7L206.5 758.5L209.4 754.3L208.4 749.0L210.2 745.4L215.5 744.6L213.5 738.7L211.6 738.5L210.3 736.2L212.2 735.1L219.9 740.0L226.5 740.0L228.7 737.1L230.0 729.1L235.4 717.1L234.0 713.0L235.6 710.9L227.0 709.5L226.3 707.3L227.3 704.6L235.6 704.6L240.6 700.9L236.6 686.2L247.0 683.3L252.0 678.7L257.2 676.8L255.3 670.5L256.5 662.3L252.5 660.2L247.6 664.3L245.9 661.4L247.3 658.0L244.7 651.3L235.7 648.5L236.4 643.7L235.0 639.9L221.9 643.9L216.8 636.8L216.1 633.6L214.6 633.9L211.1 635.8L207.9 648.0L190.3 645.4L186.4 649.6Z","cx":202.3,"cy":683.6,"bbox":[157.4,633.6,257.2,758.5],"capitals":[[208.3,725.1]]},{"code":"30","name":"Ribera d'Ebre","capital":"Móra d'Ebre","province":"Tarragona","provinces":["Tarragona"],"area":828,"municipalities":14,"neighbours":["Baix Camp","Baix Ebre","Garrigues","Priorat","Segrià","Terra Alta"],"path":"M71.4 669.0L67.6 681.8L70.2 686.8L67.0 689.7L65.5 699.4L76.6 695.3L85.5 690.1L93.5 696.1L94.6 700.2L101.0 700.8L105.9 703.6L107.9 713.2L107.8 720.5L103.7 726.8L105.6 729.0L112.2 730.2L116.8 734.0L124.3 737.1L113.9 754.9L107.4 760.1L108.1 761.5L116.0 760.3L116.3 763.3L121.4 765.4L122.6 771.0L129.7 778.7L126.1 780.5L130.6 786.6L129.2 787.4L131.5 788.6L128.1 791.3L128.0 793.2L131.0 796.6L133.8 797.2L133.7 804.7L136.7 807.7L134.9 811.8L138.8 812.0L139.7 814.4L142.5 816.3L161.4 809.8L163.9 810.1L165.0 811.9L170.0 810.4L182.9 812.6L186.3 815.4L207.9 811.8L208.5 811.2L203.0 806.7L201.5 800.1L194.0 788.0L197.0 779.6L196.6 773.7L201.4 769.2L206.7 760.7L213.1 764.5L218.2 763.1L220.1 760.8L218.8 753.5L220.4 751.2L222.0 750.2L223.8 751.0L223.2 755.8L224.6 755.1L225.0 751.4L221.3 747.3L217.8 746.9L215.5 744.6L210.2 745.4L208.4 749.0L209.4 754.3L206.5 758.5L199.5 756.7L197.8 753.6L192.7 751.4L191.5 746.9L189.5 751.1L186.6 750.4L180.8 743.4L174.4 742.3L174.5 737.3L168.1 731.1L169.7 730.1L169.0 726.9L163.4 718.0L162.5 713.4L157.4 708.4L172.0 695.4L166.4 691.9L166.0 689.7L166.9 687.8L165.8 683.1L170.8 676.8L169.2 667.7L172.9 664.6L174.8 658.9L180.0 656.0L186.3 655.1L186.7 652.3L161.2 655.9L157.0 659.3L150.4 661.0L147.8 663.8L138.0 662.8L133.4 655.4L132.9 651.6L130.8 652.3L124.6 648.7L121.8 650.4L121.0 654.6L115.7 664.1L108.4 664.3L101.2 650.8L95.3 645.2L86.8 651.4L86.1 670.2Z","cx":163.9,"cy":773.5,"bbox":[65.5,645.2,225.0,816.3],"capitals":[[151.9,747.7]]},{"code":"31","name":"Ripollès","capital":"Ripoll","province":"Girona","provinces":["Girona"],"area":957,"municipalities":19,"neighbours":["Berguedà","Cerdanya","Garrotxa","Lluçanès","Osona"],"path":"M589.4 310.1L586.7 308.7L586.7 310.4L580.9 311.1L582.5 319.1L585.3 318.0L586.7 313.4L589.4 312.9ZM585.2 217.4L580.7 219.6L576.3 218.9L577.4 221.9L575.3 224.1L567.9 223.8L566.0 232.2L575.0 237.7L586.0 232.9L602.2 241.7L601.4 244.1L597.6 245.7L593.6 250.2L592.8 254.2L589.2 256.9L587.9 265.8L585.6 265.9L589.6 272.9L592.5 270.8L596.8 271.3L596.8 280.6L600.1 283.1L598.1 290.2L591.9 288.6L590.0 289.5L589.9 291.8L587.5 294.4L582.0 295.5L578.8 291.4L581.8 286.9L579.4 283.2L582.5 282.2L569.0 280.0L568.8 284.2L569.2 288.2L573.7 287.2L577.5 288.6L577.1 291.6L581.7 298.6L581.4 300.8L588.8 299.5L591.9 303.7L596.3 303.6L599.4 307.0L602.3 304.2L609.8 304.1L611.4 305.0L611.6 311.2L619.8 316.6L625.3 308.7L631.6 307.0L638.9 307.5L639.6 311.5L643.3 311.7L644.5 311.0L644.3 308.5L646.0 310.3L647.2 309.6L645.5 307.1L646.2 305.1L650.2 304.0L655.0 303.3L657.2 305.5L661.6 305.3L665.1 302.8L666.0 304.7L670.2 304.9L673.0 301.0L667.6 300.7L671.8 297.8L663.6 294.7L673.3 294.0L675.9 296.8L693.9 291.6L693.6 284.5L684.9 275.0L696.5 273.0L698.8 268.2L698.2 267.0L692.9 268.4L689.8 267.6L688.5 262.3L701.2 256.0L698.5 252.0L702.5 249.1L708.1 248.1L708.1 244.9L710.3 243.3L718.3 243.2L720.5 245.5L722.7 244.4L726.1 245.9L733.0 242.2L731.3 236.0L736.6 237.7L739.6 235.6L739.1 242.8L740.4 245.2L748.5 245.9L755.5 243.3L753.6 241.5L745.2 240.7L746.5 235.0L743.9 225.9L746.0 223.1L737.9 219.1L731.7 219.9L727.0 211.7L724.2 210.5L723.0 207.8L720.6 207.9L716.7 204.7L716.7 197.5L708.4 198.0L701.6 194.8L696.6 194.6L689.8 191.9L688.5 187.9L682.3 187.5L678.5 183.0L672.0 185.2L661.1 178.7L657.8 182.8L650.8 184.0L643.6 188.1L633.5 185.1L627.0 186.2L619.7 190.9L618.5 195.1L616.3 197.3L616.8 202.1L608.6 206.0L606.8 211.1L602.9 209.8L599.0 212.6L587.5 213.8Z","cx":651.3,"cy":233.8,"bbox":[566.0,178.7,755.5,319.1],"capitals":[[640.2,279.2]]},{"code":"32","name":"Segarra","capital":"Cervera","province":"Lleida","provinces":["Lleida"],"area":564,"municipalities":19,"neighbours":["Anoia","Conca de Barberà","Noguera","Solsonès","Urgell"],"path":"M358.1 397.2L358.8 399.0L356.6 402.3L356.2 411.9L354.0 416.5L340.4 429.6L339.2 434.8L333.0 443.1L328.8 442.3L318.6 454.1L320.5 454.4L317.4 459.2L319.8 463.9L315.8 466.3L321.3 468.3L321.7 470.3L314.3 485.6L321.3 486.7L327.0 482.0L330.1 483.9L323.2 500.9L324.8 501.6L325.2 507.3L325.1 511.0L323.6 511.8L323.8 524.8L317.8 527.5L317.6 532.2L331.5 538.2L334.2 546.0L345.5 545.3L346.5 546.9L350.4 545.0L357.6 547.4L360.9 545.2L368.6 547.1L373.8 546.7L381.9 547.8L386.4 551.8L392.0 551.0L391.7 548.1L389.5 546.8L388.7 543.7L389.7 539.5L393.5 537.1L393.3 533.0L389.0 533.3L383.1 530.0L383.1 528.2L381.2 528.7L378.6 527.4L381.5 525.8L381.5 524.1L386.7 522.1L388.4 518.7L395.2 518.2L400.7 520.6L400.9 518.8L404.8 518.4L407.0 516.3L407.0 513.6L401.4 511.4L398.6 503.8L395.9 501.6L398.4 497.6L392.4 496.7L392.3 493.2L389.7 492.7L391.1 489.1L385.5 488.1L397.1 477.1L398.7 477.1L397.5 474.9L391.9 471.6L395.4 458.6L391.8 454.5L392.3 446.4L382.7 457.6L378.5 452.8L383.0 441.6L377.7 442.4L376.0 440.5L368.9 438.9L365.9 435.8L373.2 423.3L372.4 409.2L370.7 406.0L366.8 410.8L363.1 398.2L360.4 396.4Z","cx":357.6,"cy":502.6,"bbox":[314.3,396.4,407.0,551.8],"capitals":[[350.4,505.4]]},{"code":"33","name":"Segrià","capital":"Lleida","province":"Lleida","provinces":["Lleida"],"area":1396,"municipalities":38,"neighbours":["Garrigues","Noguera","Pla d'Urgell","Ribera d'Ebre"],"path":"M196.5 540.6L203.2 537.3L207.2 527.0L196.5 529.3L191.6 538.4ZM132.6 427.1L125.4 425.9L121.3 439.6L112.3 439.3L108.0 442.6L105.8 446.8L103.8 446.5L99.4 453.4L97.9 463.2L91.1 463.5L75.6 467.3L74.4 477.4L71.3 474.2L67.3 481.0L66.1 480.7L65.9 485.1L57.5 492.6L53.3 498.7L52.7 506.7L54.8 507.9L60.1 517.7L62.8 519.7L59.2 523.7L60.1 533.4L76.6 536.3L85.0 532.2L87.3 539.6L85.8 541.2L85.4 547.9L90.5 557.3L74.8 579.5L67.1 581.9L59.5 580.6L57.9 582.2L58.6 591.5L62.3 596.0L59.6 601.3L58.1 611.4L50.7 620.2L62.8 629.5L67.9 638.0L59.7 648.2L65.8 651.8L66.6 654.8L65.0 658.4L71.4 669.0L86.1 670.2L86.8 651.4L95.3 645.2L101.2 650.8L108.4 664.3L115.7 664.1L121.0 654.6L121.8 650.4L124.6 648.7L130.8 652.3L132.9 651.6L134.7 644.2L133.3 637.5L134.5 634.2L134.1 627.8L137.8 624.0L144.9 620.6L148.4 613.7L145.5 603.1L147.6 596.5L159.0 593.3L159.2 586.8L161.9 584.1L168.1 585.2L169.8 579.8L169.2 575.5L173.7 564.9L178.9 567.6L180.4 566.8L183.5 563.0L188.2 560.6L188.1 554.2L190.8 553.7L190.9 551.3L180.6 547.2L181.5 542.2L184.5 538.0L189.8 538.3L185.8 520.8L180.4 519.8L179.5 517.1L181.9 512.7L182.3 507.1L190.7 505.6L190.5 497.0L183.6 485.7L178.9 490.8L174.3 491.1L172.8 493.0L167.8 491.7L157.8 475.8L145.7 462.9L142.5 455.2L136.7 448.6L132.0 437.2Z","cx":132.5,"cy":523.6,"bbox":[50.7,425.9,207.2,670.2],"capitals":[[147.3,526.9]]},{"code":"34","name":"Selva","capital":"Santa Coloma de Farners","province":"Girona","provinces":["Girona","Barcelona"],"area":994,"municipalities":26,"neighbours":["Baix Empordà","Garrotxa","Gironès","Maresme","Osona","Vallès Oriental"],"path":"M736.5 339.1L731.8 342.6L735.4 347.9L739.6 350.4L738.6 354.2L736.0 356.7L737.4 363.5L732.4 365.3L731.3 364.3L727.8 366.7L733.9 370.5L731.4 371.5L727.6 377.6L722.6 378.5L721.7 376.8L719.2 377.6L718.5 375.3L714.8 377.2L719.2 381.0L717.7 386.1L719.5 388.8L724.1 388.0L728.3 389.8L731.3 393.7L731.3 397.2L727.6 404.6L720.6 408.9L719.9 412.5L722.8 415.0L723.1 419.2L720.7 423.3L719.1 423.2L716.5 426.2L713.3 425.5L711.9 427.2L713.8 431.9L708.5 438.9L712.0 446.7L718.4 448.1L719.7 449.1L720.0 453.1L723.6 455.2L729.0 453.0L728.0 458.0L734.7 463.2L742.7 464.9L742.4 470.3L747.3 474.3L747.3 477.9L749.8 481.8L752.7 482.9L759.5 479.9L762.3 480.5L768.8 478.9L767.8 481.9L769.2 484.1L765.4 490.8L767.4 496.5L769.1 497.7L773.5 494.1L779.6 495.2L782.1 485.9L785.0 482.3L786.7 482.0L791.3 484.8L801.5 479.0L808.3 472.1L814.6 476.2L824.6 476.1L825.0 477.9L821.4 480.0L824.2 490.8L822.8 496.2L818.9 499.6L825.2 511.7L828.7 503.6L831.4 501.3L832.5 501.9L831.7 502.8L833.1 502.1L838.3 495.6L842.9 493.3L845.5 493.6L848.3 491.3L853.0 491.4L857.8 489.2L859.7 490.3L863.8 488.5L864.8 486.5L867.7 487.5L869.9 485.5L874.8 484.4L874.7 482.3L879.7 477.0L880.6 477.6L880.7 475.2L882.1 475.8L882.0 473.9L886.1 468.5L882.9 466.7L879.5 462.0L876.5 465.3L872.6 466.6L868.8 462.2L864.5 460.3L854.6 460.1L849.1 451.2L849.2 448.4L851.5 445.5L855.0 444.8L855.1 442.3L852.7 442.5L853.0 444.3L848.5 444.2L847.4 442.6L851.8 428.0L847.9 427.8L843.3 422.7L838.3 427.0L836.2 423.3L835.3 415.8L837.5 409.9L837.4 401.2L833.4 400.3L825.9 404.9L821.5 402.4L815.6 395.4L806.2 397.1L800.0 396.1L801.4 393.3L799.8 390.5L794.5 385.7L792.1 386.0L789.8 384.4L788.3 381.2L788.5 379.7L792.1 378.0L792.5 375.1L790.9 374.6L790.6 370.1L788.3 367.3L788.6 357.0L785.1 358.2L780.8 357.1L780.9 358.8L778.1 358.9L777.4 354.2L775.4 354.4L772.0 352.2L769.7 347.2L770.0 344.5L768.2 343.0L765.2 348.6L758.6 347.9L755.5 345.1L753.1 347.3L751.8 351.6L748.1 352.2Z","cx":776.6,"cy":434.1,"bbox":[708.5,339.1,886.1,511.7],"capitals":[[788.9,421.5]]},{"code":"35","name":"Solsonès","capital":"Solsona","province":"Lleida","provinces":["Lleida"],"area":1160,"municipalities":17,"neighbours":["Alt Urgell","Anoia","Bages","Berguedà","Noguera","Segarra"],"path":"M490.2 409.8L488.3 407.6L489.2 410.8L487.6 411.2L491.6 413.7L493.4 409.4L491.8 408.3ZM356.8 381.6L357.5 382.9L362.2 384.0L363.8 386.1L362.6 390.9L358.1 397.2L360.4 396.4L363.1 398.2L366.8 410.8L370.7 406.0L372.4 409.2L373.2 423.3L365.9 435.8L368.9 438.9L376.0 440.5L377.7 442.4L383.0 441.6L378.5 452.8L382.7 457.6L392.3 446.4L391.8 454.5L395.4 458.6L397.8 451.3L396.3 450.8L400.1 447.8L410.1 449.6L413.5 448.4L413.6 456.0L410.2 458.6L413.1 460.7L418.6 458.2L417.4 452.4L424.0 453.6L425.8 460.7L428.7 461.0L431.3 463.8L432.2 468.7L433.7 468.5L433.3 466.7L436.7 466.6L437.8 461.1L442.0 461.3L442.4 458.1L444.4 457.9L445.4 456.2L448.2 459.0L452.0 458.0L454.0 453.4L450.3 446.7L451.8 443.6L457.8 441.0L458.8 435.9L457.1 433.4L464.1 430.2L462.5 428.2L463.7 423.9L459.3 414.5L454.2 413.3L448.7 417.6L444.1 414.9L446.5 410.2L448.6 409.4L449.6 411.3L453.6 405.8L459.0 403.9L465.8 395.2L467.5 394.1L470.2 395.0L467.4 389.2L469.8 387.4L469.5 382.5L468.2 381.2L468.0 377.3L470.2 373.2L472.7 373.3L472.7 371.2L477.5 371.4L475.6 376.1L476.4 377.5L480.0 377.8L491.7 370.4L489.9 367.4L491.1 364.2L485.2 358.3L482.4 361.9L485.2 366.8L484.8 370.1L482.9 369.7L480.8 366.1L473.7 367.8L473.6 363.6L472.2 362.9L471.2 367.0L469.0 364.4L471.8 355.4L474.4 354.9L473.3 361.5L475.0 362.8L476.1 357.5L482.2 352.5L484.6 353.1L485.5 351.9L482.9 344.8L480.6 343.5L479.0 347.9L476.9 346.9L477.6 339.3L482.8 332.2L481.8 331.1L482.8 327.4L488.0 329.2L492.6 325.5L492.8 321.8L487.0 319.3L489.2 313.6L485.4 310.0L485.3 308.1L489.9 298.7L493.2 299.5L497.6 295.2L497.1 286.5L495.6 286.3L494.7 288.0L493.7 293.8L488.1 296.0L483.6 291.2L479.9 293.3L475.9 292.4L475.2 295.1L470.5 292.5L471.4 290.4L467.2 281.0L462.2 280.5L459.1 278.3L458.4 279.1L452.6 279.4L439.2 275.3L431.3 277.7L431.3 282.9L429.0 286.1L407.3 301.9L405.6 302.3L401.0 297.0L398.7 296.4L389.8 300.4L384.2 298.7L377.7 301.5L380.5 305.2L379.1 309.1L368.0 315.4L366.9 324.0L370.4 331.5L375.2 333.2L377.7 331.3L378.3 344.2L379.7 345.9L377.9 347.4L378.5 351.4L377.1 354.5L379.3 364.1L376.3 366.3L369.9 367.9L361.7 366.6L361.0 367.5L362.6 369.1L359.1 372.3ZM475.7 319.7L468.1 317.0L472.7 315.6L483.1 316.4L482.9 319.9ZM366.3 368.2L365.1 371.7L363.8 368.6Z","cx":427.2,"cy":343.0,"bbox":[356.8,275.3,497.6,468.7],"capitals":[[428.3,366.5]]},{"code":"36","name":"Tarragonès","capital":"Tarragona","province":"Tarragona","provinces":["Tarragona"],"area":321,"municipalities":22,"neighbours":["Alt Camp","Baix Camp","Baix Penedès"],"path":"M319.6 692.1L321.5 693.1L320.9 696.2L322.1 696.4L321.0 701.1L317.4 708.3L310.3 714.7L315.6 723.4L320.8 725.9L322.1 729.1L325.2 731.3L324.6 732.6L320.7 731.7L319.1 730.2L321.2 728.4L317.0 728.3L316.1 730.5L319.1 732.1L319.9 736.2L317.9 737.4L320.6 741.0L317.0 740.8L313.0 735.0L306.1 731.6L302.8 731.7L302.6 735.3L304.7 737.1L304.9 743.3L300.3 742.3L297.6 738.7L294.6 740.9L295.0 748.3L302.1 755.7L310.2 756.3L311.5 759.2L314.7 759.6L315.7 763.2L318.7 763.7L322.1 759.7L321.6 757.0L323.8 752.5L325.6 750.8L326.7 751.7L325.5 749.6L327.0 748.4L329.9 751.4L327.1 747.5L332.5 750.0L331.1 749.9L329.5 746.3L330.5 745.6L333.1 748.7L334.1 747.7L332.1 744.8L335.6 743.8L335.2 746.1L336.7 744.4L336.2 742.3L337.5 744.1L339.7 741.8L342.3 742.6L338.6 744.6L335.4 748.5L336.0 750.0L332.3 753.5L338.2 746.7L342.6 744.3L345.6 739.5L350.2 739.0L358.0 733.1L366.2 732.1L373.4 734.0L374.4 732.7L384.1 730.2L389.2 731.1L391.9 728.9L391.5 730.7L393.5 727.2L399.5 723.5L412.1 716.6L417.5 716.2L418.2 714.9L417.9 716.5L421.2 713.6L416.0 705.4L415.2 698.6L409.3 700.8L402.3 701.2L399.3 697.3L394.1 696.9L389.5 699.9L388.0 693.5L390.6 693.3L392.6 691.4L392.9 686.5L395.2 684.8L390.5 685.7L382.0 684.1L380.4 680.8L377.6 679.1L374.4 684.8L375.5 686.1L370.2 686.5L372.6 690.1L374.6 689.7L376.4 691.8L372.1 696.3L370.9 693.5L367.5 694.1L363.7 689.2L358.3 685.9L354.6 687.8L349.9 688.0L347.4 692.4L342.8 691.2L341.4 693.2L344.7 696.7L346.6 702.4L338.7 700.6L338.3 694.9L335.7 696.2L333.3 695.4L329.0 690.3L326.8 692.2L324.1 688.7L322.0 692.3Z","cx":362.1,"cy":712.9,"bbox":[294.6,679.1,421.2,763.7],"capitals":[[345.4,737.4]]},{"code":"37","name":"Terra Alta","capital":"Gandesa","province":"Tarragona","provinces":["Tarragona"],"area":743,"municipalities":12,"neighbours":["Baix Ebre","Ribera d'Ebre"],"path":"M35.9 863.4L42.0 864.6L46.1 856.4L54.8 850.5L64.0 837.4L63.4 836.2L65.4 835.0L66.1 832.9L64.4 825.6L66.7 811.0L72.0 810.1L74.3 806.1L90.1 802.0L93.1 796.0L103.1 796.4L109.5 788.9L118.6 786.3L126.1 780.5L129.7 778.7L122.6 771.0L121.4 765.4L116.3 763.3L116.0 760.3L108.1 761.5L107.4 760.1L113.9 754.9L124.3 737.1L116.8 734.0L112.2 730.2L105.6 729.0L103.7 726.8L107.8 720.5L107.9 713.2L105.9 703.6L101.0 700.8L94.6 700.2L93.5 696.1L85.5 690.1L76.6 695.3L65.5 699.4L67.0 689.7L70.2 686.8L64.6 686.0L64.7 690.5L63.6 691.6L57.3 689.1L54.2 692.8L51.1 692.1L44.5 716.2L45.0 718.7L35.6 724.0L29.6 723.4L30.6 726.4L28.2 731.8L24.8 731.9L17.3 728.8L19.1 731.0L13.2 733.6L15.6 737.6L13.0 743.6L13.1 750.9L19.1 751.6L18.0 754.1L19.4 756.7L18.9 760.9L22.5 762.8L22.2 764.7L18.4 766.8L18.6 768.4L19.7 769.2L23.2 766.8L23.1 772.1L26.1 772.2L27.4 769.3L31.5 774.7L37.6 777.6L37.1 779.3L32.4 778.7L31.4 780.8L36.4 784.0L34.4 787.6L38.5 792.4L38.7 798.3L41.2 797.8L42.4 799.1L39.4 801.9L38.5 807.0L35.8 809.7L36.2 814.0L30.0 820.5L28.2 825.1L29.1 827.6L27.4 833.7L25.1 835.6L30.4 840.1L29.8 848.4L31.8 855.1L37.8 862.4Z","cx":67.5,"cy":751.5,"bbox":[13.0,686.0,129.7,864.6],"capitals":[[88.3,764.8]]},{"code":"38","name":"Urgell","capital":"Tàrrega","province":"Lleida","provinces":["Lleida"],"area":578,"municipalities":20,"neighbours":["Conca de Barberà","Garrigues","Noguera","Pla d'Urgell","Segarra"],"path":"M252.5 470.1L256.8 465.2L258.4 459.0L255.1 466.7L250.4 471.8ZM256.9 488.2L264.5 491.7L273.3 485.9L264.5 494.3L267.9 495.6L271.2 492.6L278.1 496.2L276.7 499.8L274.4 499.4L273.2 500.6L273.1 503.4L267.0 500.2L265.0 503.2L267.1 504.1L265.3 511.6L262.1 511.8L260.2 517.5L255.3 520.7L255.8 526.3L257.7 528.0L256.4 530.3L257.4 536.7L253.8 541.9L255.1 542.6L252.9 546.4L261.1 555.6L259.7 555.8L261.2 560.1L258.3 567.8L268.5 570.4L271.3 574.0L277.0 573.3L276.8 575.9L277.4 574.9L279.2 575.7L293.6 585.3L297.9 585.9L299.0 589.3L305.8 586.3L306.2 585.0L321.1 580.8L320.4 575.3L317.5 573.2L316.5 569.9L318.6 567.3L318.9 561.7L320.5 561.2L317.5 559.7L318.0 558.4L327.3 557.0L331.4 554.9L334.2 546.0L331.5 538.2L317.6 532.2L317.8 527.5L323.8 524.8L323.6 511.8L325.1 511.0L325.2 507.3L324.8 501.6L323.2 500.9L330.1 483.9L327.0 482.0L321.3 486.7L314.3 485.6L321.7 470.3L321.3 468.3L315.8 466.3L319.8 463.9L317.4 459.2L320.5 454.4L318.6 454.1L315.8 456.6L309.2 454.7L307.9 448.1L312.6 440.1L311.0 439.8L308.3 442.9L307.1 446.8L296.1 443.8L297.5 436.9L301.0 439.5L304.2 434.7L301.4 425.8L296.3 424.7L288.8 438.9L290.4 438.5L284.1 451.6L275.5 461.8L271.2 458.4L267.4 460.9L260.7 460.6L261.1 459.5L251.5 472.3L252.5 477.2L254.7 476.1L259.7 477.5L259.5 485.4ZM296.2 488.7L296.5 489.7L289.4 496.5L282.4 498.2L289.8 490.0ZM282.9 426.1L282.4 424.3L279.3 424.0L275.4 426.7L274.1 425.0L271.6 427.4L271.4 431.7L272.7 432.4L271.8 436.6L273.5 440.1L281.1 436.0L282.1 433.0L286.0 433.7Z","cx":288.7,"cy":542.7,"bbox":[250.4,424.0,334.2,589.3],"capitals":[[308.9,513.6]]},{"code":"39","name":"Val d'Aran","capital":"Vielha","province":"Lleida","provinces":["Lleida"],"area":633,"municipalities":9,"neighbours":["Alta Ribagorça","Pallars Sobirà"],"path":"M191.7 105.6L204.2 102.3L210.3 108.2L215.0 106.7L217.9 103.2L225.8 99.3L226.7 97.0L232.1 99.5L232.0 105.3L237.3 107.6L239.4 113.5L245.4 114.9L250.1 113.0L250.5 109.3L253.1 108.9L255.2 106.7L255.3 102.9L252.7 97.4L255.9 92.5L258.8 78.0L260.6 75.0L257.5 71.0L259.2 68.8L262.9 67.9L266.9 62.8L274.0 64.0L273.6 60.9L272.0 60.2L274.4 53.6L273.6 50.0L275.2 45.3L273.6 40.2L276.7 31.4L270.4 31.4L266.6 29.8L259.6 31.5L257.9 28.1L252.5 23.4L245.9 27.3L243.9 30.3L241.7 30.4L218.9 14.6L212.6 13.9L205.6 9.7L202.3 8.8L194.7 10.6L181.9 5.2L181.3 2.9L178.2 1.2L173.5 0.0L167.8 2.6L163.6 2.8L163.6 5.8L157.6 9.8L158.7 13.9L161.0 15.6L159.4 20.1L161.0 24.9L158.0 26.6L153.1 33.1L155.9 35.5L160.1 36.4L154.8 40.7L153.3 44.7L151.3 45.0L153.9 46.4L158.1 46.3L161.1 55.0L164.2 58.4L162.2 60.8L164.9 64.4L162.2 68.6L163.1 72.1L158.5 71.8L157.9 72.9L162.2 77.8L165.6 85.3L169.1 85.8L170.9 93.4L170.0 98.0L171.7 100.5L182.1 105.0L184.6 104.1Z","cx":207.7,"cy":59.4,"bbox":[151.3,0.0,276.7,114.9],"capitals":[[200.6,67.4]]},{"code":"40","name":"Vallès Occidental","capital":"Sabadell / Terrassa","province":"Barcelona","provinces":["Barcelona"],"area":583,"municipalities":23,"neighbours":["Bages","Baix Llobregat","Barcelonès","Moianès","Vallès Oriental"],"path":"M587.1 487.6L587.1 491.5L583.0 494.6L584.1 499.1L581.6 501.1L583.5 505.0L582.9 509.4L577.0 510.2L574.7 512.8L571.1 512.5L567.9 514.5L561.9 512.5L561.8 509.4L559.3 506.4L558.1 508.7L554.9 505.4L550.7 506.0L545.1 512.8L546.4 525.9L540.2 527.8L537.0 526.0L537.0 536.4L542.0 537.7L545.0 540.0L545.8 541.3L543.7 542.0L551.5 545.6L555.0 545.4L554.6 551.6L557.2 553.2L560.0 562.6L564.8 565.7L564.7 571.1L560.1 571.6L558.1 577.2L555.4 578.3L556.0 580.3L558.8 581.6L562.5 588.9L564.6 587.4L564.6 589.4L567.9 592.3L571.7 590.8L573.3 596.9L578.2 602.7L580.0 592.2L583.4 593.8L587.5 593.4L587.9 596.6L590.5 600.1L599.6 598.8L600.3 599.9L598.8 602.8L602.3 609.8L604.9 611.4L602.7 602.4L607.1 605.5L611.3 604.5L618.3 606.8L622.5 597.7L631.9 596.5L632.3 593.1L636.8 590.0L636.4 588.9L639.1 589.1L643.1 586.7L645.1 588.0L647.4 587.5L648.7 585.2L646.9 583.7L650.9 578.6L650.5 577.1L644.3 573.8L643.3 574.8L639.8 569.6L642.9 568.4L645.2 563.2L641.2 555.3L639.2 547.4L641.0 546.8L641.9 543.7L644.0 543.4L639.3 530.4L638.2 532.2L632.0 532.7L630.8 526.9L627.0 520.2L623.0 516.6L616.8 514.5L614.1 509.9L610.4 508.2L618.2 503.5L622.5 503.9L621.4 499.1L624.1 494.0L622.0 484.3L619.5 485.6L614.2 483.3L610.3 487.0L607.6 487.6L600.8 485.6L596.1 486.3L591.4 483.7Z","cx":601.5,"cy":555.9,"bbox":[537.0,483.3,650.9,611.4],"capitals":[[614.2,555.9],[583.4,548.6]]},{"code":"41","name":"Vallès Oriental","capital":"Granollers","province":"Barcelona","provinces":["Barcelona"],"area":727,"municipalities":38,"neighbours":["Barcelonès","Maresme","Moianès","Osona","Selva","Vallès Occidental"],"path":"M655.9 478.4L657.0 479.9L655.6 481.8L655.8 488.5L654.9 486.9L647.3 489.2L646.2 486.7L641.7 488.5L640.5 484.2L638.3 483.6L633.7 485.9L629.5 484.0L625.7 485.1L622.0 484.3L624.1 494.0L621.4 499.1L622.5 503.9L618.2 503.5L610.4 508.2L614.1 509.9L616.8 514.5L623.0 516.6L627.0 520.2L630.8 526.9L632.0 532.7L638.2 532.2L639.3 530.4L644.0 543.4L641.9 543.7L641.0 546.8L639.2 547.4L641.2 555.3L645.2 563.2L642.9 568.4L639.8 569.6L643.3 574.8L644.3 573.8L650.5 577.1L650.9 578.6L658.0 580.3L666.2 570.6L669.9 569.0L676.9 569.8L677.7 568.5L681.9 568.4L684.4 565.3L679.7 561.3L685.6 556.9L686.5 549.6L692.3 544.2L698.3 535.2L706.5 529.0L711.6 521.7L713.6 520.4L722.9 521.3L723.7 520.0L724.7 521.1L733.0 520.1L733.0 521.8L736.8 523.3L746.2 521.7L752.5 508.5L760.2 507.4L767.2 508.3L768.6 503.5L772.0 501.3L769.1 497.7L767.4 496.5L765.4 490.8L769.2 484.1L767.8 481.9L768.8 478.9L762.3 480.5L759.5 479.9L752.7 482.9L749.8 481.8L747.3 477.9L747.3 474.3L742.4 470.3L742.7 464.9L734.7 463.2L728.0 458.0L729.0 453.0L723.6 455.2L720.0 453.1L719.7 449.1L718.4 448.1L712.0 446.7L707.6 447.9L700.7 444.9L698.5 449.9L694.2 452.9L695.2 461.4L688.4 464.1L685.5 464.0L683.6 458.9L683.5 453.4L681.2 453.8L676.3 449.5L674.2 449.7L666.4 460.7L660.1 463.6L658.8 465.7L659.1 470.0L662.2 471.7L661.4 474.8L662.8 477.9L660.9 479.0L660.6 477.9Z","cx":685.8,"cy":501.3,"bbox":[610.4,444.9,772.0,580.3],"capitals":[[670.7,529.8]]},{"code":"42","name":"Moianès","capital":"Moià","province":"Barcelona","provinces":["Barcelona"],"area":337,"municipalities":10,"neighbours":["Bages","Lluçanès","Osona","Vallès Occidental","Vallès Oriental"],"path":"M608.9 402.6L603.4 406.3L600.7 405.7L594.8 407.4L592.9 405.2L590.7 405.5L587.1 401.7L584.1 401.2L584.6 413.1L580.6 413.6L585.1 417.6L574.1 426.7L572.3 431.4L572.9 432.9L581.2 434.7L583.8 439.2L586.6 438.8L592.1 446.1L573.7 451.7L565.7 456.2L549.8 459.5L552.1 459.4L554.1 461.3L554.2 466.6L557.5 471.8L565.5 471.1L571.1 468.6L576.7 469.8L580.7 473.5L581.3 478.7L584.7 479.3L587.1 487.6L591.4 483.7L596.1 486.3L600.8 485.6L607.6 487.6L610.3 487.0L614.2 483.3L619.5 485.6L622.0 484.3L625.7 485.1L629.5 484.0L633.7 485.9L638.3 483.6L640.5 484.2L641.7 488.5L646.2 486.7L647.3 489.2L654.9 486.9L655.8 488.5L655.6 481.8L657.0 479.9L655.9 478.4L654.5 477.3L647.4 479.5L641.0 478.0L638.2 472.9L639.6 459.1L638.7 453.2L635.4 449.4L638.6 444.8L642.0 433.4L639.5 430.0L638.8 423.3L636.7 426.4L629.8 424.8L626.2 426.4L620.6 419.5L621.7 415.6L619.2 414.4L618.9 412.4L622.0 412.1L624.2 409.8L625.5 405.6L623.3 400.7L613.1 404.9L609.0 404.4Z","cx":612.3,"cy":459.7,"bbox":[549.8,400.7,657.0,489.2],"capitals":[[610.7,443.1]]},{"code":"43","name":"Lluçanès","capital":"Prats de Lluçanès","province":"Barcelona","provinces":["Barcelona"],"area":226,"municipalities":8,"neighbours":["Bages","Berguedà","Moianès","Osona","Ripollès"],"path":"M585.7 391.0L587.1 390.3L586.0 387.5L583.6 390.0ZM599.4 307.0L602.2 308.4L601.5 312.2L595.7 312.7L597.3 318.6L594.5 319.9L599.8 322.4L598.3 327.0L596.8 324.1L593.5 325.0L592.7 327.5L594.4 329.8L591.0 331.5L588.1 323.4L584.4 324.5L582.7 328.1L583.1 338.2L579.3 352.0L585.9 352.1L586.9 354.0L582.5 360.3L581.6 366.3L578.5 368.4L579.6 373.6L575.6 376.9L579.5 376.6L581.5 378.8L585.8 378.4L590.1 381.0L588.3 390.5L591.4 401.6L594.5 402.7L594.3 406.6L592.9 405.2L594.8 407.4L600.7 405.7L603.4 406.3L608.9 402.6L608.6 400.0L613.8 396.0L618.8 387.7L624.1 387.5L622.9 383.0L620.7 381.9L621.4 379.1L618.4 378.2L620.5 376.0L620.8 370.4L619.3 368.0L622.0 363.9L626.3 359.7L628.9 359.4L635.5 362.9L641.0 360.7L641.0 358.0L643.1 356.4L637.0 346.4L623.1 353.4L619.2 350.2L620.8 346.5L619.2 343.3L622.9 342.2L622.8 339.8L615.0 332.0L613.2 328.0L615.5 321.9L621.1 321.6L622.0 319.6L619.8 316.6L611.6 311.2L611.4 305.0L609.8 304.1L602.3 304.2Z","cx":600.3,"cy":366.1,"bbox":[575.6,304.1,643.1,407.4],"capitals":[[589.4,360.3]]}];
+const PROVINCES = ["Barcelona","Girona","Lleida","Tarragona"];
+const PROV_COLORS = {Barcelona:"var(--barcelona)",Girona:"var(--girona)",Lleida:"var(--lleida)",Tarragona:"var(--tarragona)"};
+const SOFT = ["#BFE0F5","#C9ECD3","#FFE3A3","#FFD2C4","#DCCFF5"];
+const byName = Object.fromEntries(DATA.map(d=>[d.name,d]));
+const byCode = Object.fromEntries(DATA.map(d=>[d.code,d]));
+const $ = id => document.getElementById(id);
+const svgNS = "http://www.w3.org/2000/svg";
+let mode = "explora";
+let selected = byName["Osona"];
+let showLabels = true, colorByProvince = true, showCapitals = false;
+let provinceFilter = "Totes";
+let highlight = {}; // code -> class
+let inactiveSet = null;
+let timer = null;
+
+// Greedy map colouring so neighbours differ when not colouring by province
+const softColor = {};
+DATA.forEach(d=>{
+  const used = new Set(d.neighbours.map(n=>softColor[byName[n].code]).filter(Boolean));
+  softColor[d.code] = SOFT.find(c=>!used.has(c)) || SOFT[0];
+});
+
+function el(tag, attrs){
+  const e=document.createElementNS(svgNS,tag);
+  for(const k in attrs) e.setAttribute(k,attrs[k]);
+  return e;
+}
+function labelLines(name){
+  if(name.length<=13) return [name];
+  const words=name.split(" ");
+  if(words.length===1) return [name];
+  let best=null;
+  for(let i=1;i<words.length;i++){
+    const a=words.slice(0,i).join(" "), b=words.slice(i).join(" ");
+    const score=Math.max(a.length,b.length);
+    if(!best||score<best.score) best={a,b,score};
+  }
+  return [best.a,best.b];
+}
+const pathEls={}, labelEls={}, dotEls={};
+function buildMap(){
+  const paths=$("paths"), hits=$("hits"), labels=$("labels"), dots=$("capitalDots");
+  DATA.forEach(d=>{
+    const p=el("path",{d:d.path,class:"comarca","fill-rule":"evenodd",tabindex:"0",role:"button","aria-label":d.name});
+    p.dataset.code=d.code;
+    p.addEventListener("keydown",ev=>{ if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();onComarca(d);} });
+    paths.appendChild(p); pathEls[d.code]=p;
+  });
+  DATA.forEach(d=>{
+    const g=el("g",{});
+    d.capitals.forEach(pt=>{
+      const c=el("circle",{cx:pt[0],cy:pt[1],r:5,class:"capital-dot"});
+      g.appendChild(c);
+    });
+    dots.appendChild(g); dotEls[d.code]=g;
+  });
+  DATA.forEach(d=>{
+    const lines=labelLines(d.name);
+    const t=el("text",{x:d.cx,y:d.cy-(lines.length-1)*8,class:"label"+(d.area<430?" small":"")});
+    lines.forEach((line,i)=>{
+      const ts=el("tspan",{x:d.cx,dy:i===0?0:16});
+      ts.textContent=line; t.appendChild(ts);
+    });
+    labels.appendChild(t); labelEls[d.code]=t;
+  });
+}
+function paintMap(){
+  DATA.forEach(d=>{
+    const p=pathEls[d.code];
+    p.style.fill = colorByProvince ? PROV_COLORS[d.province] : softColor[d.code];
+    p.classList.toggle("dim", !!inactiveSet && !inactiveSet.has(d.code));
+    p.classList.toggle("inactive", false);
+    ["selected","correct","wrong"].forEach(c=>p.classList.toggle(c, highlight[d.code]===c));
+    labelEls[d.code].style.display = showLabels ? "" : "none";
+    dotEls[d.code].style.display = showCapitals ? "" : "none";
+    dotEls[d.code].querySelectorAll("circle").forEach(c=>c.classList.toggle("answer", highlight[d.code]==="selected"||highlight[d.code]==="correct"));
+  });
+  $("toggleLabels").setAttribute("aria-pressed",showLabels);
+  $("toggleProvinces").setAttribute("aria-pressed",colorByProvince);
+  $("toggleCapitals").setAttribute("aria-pressed",showCapitals);
+}
+
+/* ---------- Zoom i desplaçament ---------- */
+const FULL={x:0,y:0,w:1000,h:988};
+let view={...FULL};
+function setView(v){
+  v.w=Math.max(180,Math.min(FULL.w,v.w));
+  v.h=v.w*FULL.h/FULL.w;
+  v.x=Math.max(-80,Math.min(FULL.w-v.w+80,v.x));
+  v.y=Math.max(-80,Math.min(FULL.h-v.h+80,v.y));
+  view=v;
+  $("map").setAttribute("viewBox",`${v.x} ${v.y} ${v.w} ${v.h}`);
+}
+function zoomBy(f,cx,cy){
+  cx = cx===undefined ? view.x+view.w/2 : cx;
+  cy = cy===undefined ? view.y+view.h/2 : cy;
+  const w=view.w*f, h=w*FULL.h/FULL.w;
+  setView({x:cx-(cx-view.x)*(w/view.w), y:cy-(cy-view.y)*(h/view.h), w, h});
+}
+function zoomToBox(b,pad){
+  pad=pad||70;
+  let x=b[0]-pad,y=b[1]-pad,w=(b[2]-b[0])+pad*2,h=(b[3]-b[1])+pad*2;
+  const ratio=FULL.w/FULL.h;
+  if(w/h<ratio){const nw=h*ratio;x-=(nw-w)/2;w=nw;}else{const nh=w/ratio;y-=(nh-h)/2;h=nh;}
+  if(w<330){const cx=x+w/2,cy=y+h/2;w=330;h=w/ratio;x=cx-w/2;y=cy-h/2;}
+  setView({x,y,w,h});
+}
+function provinceBox(prov){
+  const ds=DATA.filter(d=>d.province===prov);
+  return [Math.min(...ds.map(d=>d.bbox[0])),Math.min(...ds.map(d=>d.bbox[1])),
+          Math.max(...ds.map(d=>d.bbox[2])),Math.max(...ds.map(d=>d.bbox[3]))];
+}
+$("zoomIn").onclick=()=>zoomBy(.68);
+$("zoomOut").onclick=()=>zoomBy(1.45);
+$("zoomReset").onclick=()=>setView({...FULL});
+let suppressClick=false;
+(function(){
+  const svg=$("map"); const pointers=new Map(); let lastDist=0,moved=0;
+  function toSvg(ev){
+    const r=svg.getBoundingClientRect();
+    return {x:view.x+(ev.clientX-r.left)/r.width*view.w, y:view.y+(ev.clientY-r.top)/r.height*view.h};
+  }
+  svg.addEventListener("pointerdown",ev=>{pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});moved=0;});
+  svg.addEventListener("pointermove",ev=>{
+    if(!pointers.has(ev.pointerId))return;
+    const prev=pointers.get(ev.pointerId);
+    pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+    const r=svg.getBoundingClientRect();
+    if(pointers.size===1){
+      const dx=(ev.clientX-prev.x)/r.width*view.w, dy=(ev.clientY-prev.y)/r.height*view.h;
+      moved+=Math.abs(ev.clientX-prev.x)+Math.abs(ev.clientY-prev.y);
+      if(moved>7 && view.w<FULL.w-1) setView({x:view.x-dx,y:view.y-dy,w:view.w,h:view.h});
+    }else if(pointers.size===2){
+      const pts=[...pointers.values()];
+      const dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      if(lastDist) zoomBy(lastDist/dist);
+      lastDist=dist; moved=99;
+    }
+  });
+  function end(ev){
+    pointers.delete(ev.pointerId); lastDist=0;
+    if(moved>7){suppressClick=true;setTimeout(()=>suppressClick=false,80);}
+  }
+  svg.addEventListener("pointerup",end);
+  svg.addEventListener("pointercancel",end);
+  svg.addEventListener("wheel",ev=>{
+    ev.preventDefault();
+    const p=toSvg(ev);
+    zoomBy(ev.deltaY<0?.85:1.18,p.x,p.y);
+  },{passive:false});
+  svg.addEventListener("click",ev=>{
+    if(suppressClick)return;
+    const p=toSvg(ev);
+    // Zona de toc ampliada per a les comarques més petites: si el toc cau
+    // a prop del seu centre, compta com a toc a aquella comarca.
+    let nearest=null,nearestDist=1e9;
+    DATA.filter(d=>d.area<430).forEach(d=>{
+      const dist=Math.hypot(p.x-d.cx,p.y-d.cy);
+      const radius=d.area<220?24:19;
+      if(dist<radius&&dist<nearestDist){nearest=d;nearestDist=dist;}
+    });
+    const clicked=ev.target.dataset&&ev.target.dataset.code?byCode[ev.target.dataset.code]:null;
+    if(nearest&&(nearestDist<15||!clicked))onComarca(nearest);
+    else if(clicked)onComarca(clicked);
+    else if(nearest)onComarca(nearest);
+  });
+})();
+
+/* ---------- Explora ---------- */
+function provinceText(d){
+  if(d.provinces.length===1) return d.provinces[0];
+  return d.provinces.join(" i ")+" (dues províncies)";
+}
+function renderExplore(){
+  const d=selected;
+  const aran = d.code==="39";
+  $("exploreInfo").innerHTML =
+    `<div class="selected-name">${d.name}</div>
+     <p style="margin:0">${aran?"Entitat territorial singular":"Comarca"} · capital: <strong>${d.capital}</strong></p>
+     <div class="facts">
+       <div class="fact"><small>Capital</small><strong>${d.capital}</strong></div>
+       <div class="fact"><small>Província</small><strong>${provinceText(d)}</strong></div>
+       <div class="fact"><small>Municipis</small><strong>${d.municipalities}</strong></div>
+       <div class="fact"><small>Superfície</small><strong>${d.area.toLocaleString("ca-ES")} km²</strong></div>
+     </div>
+     ${aran?'<div class="note">La Val d’Aran no és una comarca com les altres: és una entitat territorial singular, amb institucions pròpies. Als mapes de primària sovint es compta amb les comarques.</div>':""}
+     ${d.code==="40"?'<div class="note">El Vallès Occidental té dues capitals compartides: Sabadell i Terrassa.</div>':""}
+     <p style="margin-bottom:0"><strong>Comarques veïnes:</strong></p>
+     <div class="neighbours">${d.neighbours.map(n=>`<button data-neighbour="${n}">${n}</button>`).join("")}</div>`;
+  document.querySelectorAll("[data-neighbour]").forEach(b=>b.onclick=()=>selectComarca(byName[b.dataset.neighbour],false));
+  renderList();
+}
+function normalize(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function renderList(){
+  const q=normalize($("search").value.trim());
+  const items=DATA.filter(d=>
+    (provinceFilter==="Totes"||d.province===provinceFilter) &&
+    (!q||normalize(d.name).includes(q)||normalize(d.capital).includes(q))
+  ).sort((a,b)=>a.name.localeCompare(b.name,"ca"));
+  $("comarcaList").innerHTML = items.length
+    ? items.map(d=>`<button data-code="${d.code}" class="${d===selected?"active":""}">${d.name}<span>${d.capital}</span></button>`).join("")
+    : "<p>Cap comarca amb aquest nom.</p>";
+  document.querySelectorAll("#comarcaList button").forEach(b=>b.onclick=()=>selectComarca(byCode[b.dataset.code],true));
+}
+function selectComarca(d,zoom){
+  selected=d; highlight={[d.code]:"selected"}; inactiveSet=null;
+  paintMap(); renderExplore();
+  if(zoom) zoomToBox(d.bbox,150);
+}
+$("search").addEventListener("input",renderList);
+$("provinceFilters").innerHTML=["Totes",...PROVINCES].map(p=>
+  `<button class="choice-chip" data-prov="${p}" aria-pressed="${p==="Totes"}">${p}</button>`).join("");
+document.querySelectorAll("#provinceFilters button").forEach(b=>b.onclick=()=>{
+  provinceFilter=b.dataset.prov;
+  document.querySelectorAll("#provinceFilters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  renderList();
+  if(provinceFilter!=="Totes") zoomToBox(provinceBox(provinceFilter),40); else setView({...FULL});
+});
+
+/* ---------- Joc: situa-la ---------- */
+let gameSet="Tota Catalunya", gameQueue=[], gameIdx=0, gameTarget=null, gameLocked=false, showHint=false;
+const SETS=["Tota Catalunya",...PROVINCES];
+$("gameSets").innerHTML=SETS.map(s=>`<button class="choice-chip" data-set="${s}" aria-pressed="${s===gameSet}">${s}</button>`).join("");
+document.querySelectorAll("#gameSets button").forEach(b=>b.onclick=()=>{
+  gameSet=b.dataset.set;
+  document.querySelectorAll("#gameSets button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  startGame();
+});
+$("toggleHint").onclick=()=>{
+  showHint=!showHint;
+  $("toggleHint").setAttribute("aria-pressed",showHint);
+  updateGamePrompt();
+};
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function setSticky(title,sub){
+  $("stickyTitle").textContent=title||"";
+  $("stickySub").textContent=sub||"";
+  $("stickyPrompt").classList.toggle("show",!!title);
+}
+function startGame(){
+  clearTimeout(timer);
+  const pool = gameSet==="Tota Catalunya" ? DATA : DATA.filter(d=>d.province===gameSet);
+  gameQueue = shuffle(pool).slice(0, gameSet==="Tota Catalunya"?12:pool.length);
+  gameIdx=0;
+  inactiveSet = gameSet==="Tota Catalunya" ? null : new Set(pool.map(d=>d.code));
+  if(gameSet==="Tota Catalunya") setView({...FULL}); else zoomToBox(provinceBox(gameSet),35);
+  nextGame();
+}
+function dots(id,total,idx){
+  $(id).innerHTML=Array.from({length:total},(_,i)=>
+    `<span class="dot ${i<idx?"done":i===idx?"now":""}"></span>`).join("");
+}
+function updateGamePrompt(){
+  if(!gameTarget)return;
+  $("gamePrompt").textContent="On és "+gameTarget.name+"?";
+  $("gameHint").textContent=showHint?("Pista: la capital és "+gameTarget.capital+"."):"";
+  $("gameProgress").textContent=`Comarca ${gameIdx+1} de ${gameQueue.length} · ${gameSet}`;
+  setSticky("On és "+gameTarget.name+"?", showHint?("Pista: la capital és "+gameTarget.capital):"Toca-la al mapa");
+  dots("gameDots",gameQueue.length,gameIdx);
+}
+function nextGame(){
+  clearTimeout(timer);
+  if(gameIdx>=gameQueue.length){
+    gameTarget=null; highlight={}; paintMap();
+    $("gamePrompt").textContent="Ronda acabada!";
+    setSticky("Ronda acabada!","Has situat totes les comarques");
+    $("gameHint").textContent="";
+    $("gameProgress").textContent=`${gameQueue.length} comarques situades · ${gameSet}`;
+    dots("gameDots",gameQueue.length,gameQueue.length);
+    $("gameFeedback").className="feedback good";
+    $("gameFeedback").textContent="Has situat totes les comarques de la ronda. Pots fer-ne una altra o triar una província diferent.";
+    $("gameNext").classList.add("hidden");
+    return;
+  }
+  gameTarget=gameQueue[gameIdx]; gameLocked=false; highlight={};
+  $("gameNext").classList.add("hidden");
+  $("gameFeedback").className="feedback";
+  $("gameFeedback").textContent="Toca la comarca al mapa.";
+  updateGamePrompt(); paintMap();
+}
+$("gameNext").onclick=()=>{gameIdx++;nextGame();};
+$("gameRestart").onclick=startGame;
+function answerGame(d){
+  if(gameLocked||!gameTarget)return;
+  if(inactiveSet&&!inactiveSet.has(d.code)){
+    $("gameFeedback").className="feedback";
+    $("gameFeedback").textContent=d.name+" no és de la província de "+gameSet+". Busca dins la zona de color.";
+    return;
+  }
+  if(d===gameTarget){
+    gameLocked=true; highlight={[d.code]:"correct"}; paintMap();
+    $("gameFeedback").className="feedback good";
+    $("gameFeedback").textContent="Molt bé! "+d.name+" és aquí. La capital és "+d.capital+".";
+    timer=setTimeout(()=>{gameIdx++;nextGame();},1200);
+  }else{
+    gameLocked=true;
+    highlight={[d.code]:"wrong",[gameTarget.code]:"correct"}; paintMap();
+    $("gameFeedback").className="feedback bad";
+    $("gameFeedback").textContent="Això és "+d.name+". "+gameTarget.name+" és la zona verda, amb capital a "+gameTarget.capital+". Mira-la bé i continua quan vulguis.";
+    $("gameNext").classList.remove("hidden");
+  }
+}
+
+/* ---------- Joc: capitals ---------- */
+let capMode="mixed", capQueue=[], capIdx=0, capTarget=null, capKind="comarca", capLocked=false;
+document.querySelectorAll("#capitalModes button").forEach(b=>b.onclick=()=>{
+  capMode=b.dataset.cmode;
+  document.querySelectorAll("#capitalModes button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  startCapitals();
+});
+function startCapitals(){
+  clearTimeout(timer);
+  capQueue=shuffle(DATA).slice(0,12); capIdx=0; inactiveSet=null;
+  setView({...FULL});
+  nextCapital();
+}
+function nextCapital(){
+  clearTimeout(timer);
+  if(capIdx>=capQueue.length){
+    capTarget=null; highlight={}; paintMap();
+    $("capitalPrompt").textContent="Ronda acabada!";
+    setSticky("Ronda acabada!","Has acabat les capitals");
+    $("capitalHint").textContent="";
+    $("capitalProgress").textContent="12 preguntes respostes";
+    dots("capitalDots",capQueue.length,capQueue.length);
+    $("capitalOptions").innerHTML="";
+    $("capitalFeedback").className="feedback good";
+    $("capitalFeedback").textContent="Has acabat la ronda de capitals. Pots fer-ne una altra quan vulguis.";
+    $("capitalNext").classList.add("hidden");
+    return;
+  }
+  capTarget=capQueue[capIdx]; capLocked=false;
+  capKind = capMode==="mixed" ? (Math.random()<.5?"comarca":"capital") : capMode;
+  const others=shuffle(DATA.filter(d=>d!==capTarget)).slice(0,2);
+  const options=shuffle([capTarget,...others]);
+  $("capitalProgress").textContent=`Pregunta ${capIdx+1} de ${capQueue.length}`;
+  dots("capitalDots",capQueue.length,capIdx);
+  if(capKind==="comarca"){
+    $("capitalPrompt").textContent="Quina és la capital de "+capTarget.name+"?";
+    $("capitalHint").textContent="La comarca està marcada al mapa.";
+    highlight={[capTarget.code]:"selected"};
+    $("capitalOptions").innerHTML=options.map(d=>`<button class="option" data-code="${d.code}">${d.capital}</button>`).join("");
+  }else{
+    $("capitalPrompt").textContent=capTarget.capital+" és la capital de…?";
+    $("capitalHint").textContent="Pensa on és aquesta ciutat al mapa.";
+    highlight={};
+    $("capitalOptions").innerHTML=options.map(d=>`<button class="option" data-code="${d.code}">${d.name}</button>`).join("");
+  }
+  setSticky($("capitalPrompt").textContent,"Tria la resposta a sota del mapa");
+  paintMap();
+  $("capitalFeedback").className="feedback";
+  $("capitalFeedback").textContent="Tria una resposta.";
+  $("capitalNext").classList.add("hidden");
+  document.querySelectorAll("#capitalOptions .option").forEach(b=>b.onclick=()=>answerCapital(byCode[b.dataset.code],b));
+}
+function answerCapital(d,btn){
+  if(capLocked)return;
+  capLocked=true;
+  highlight={[capTarget.code]:"correct"}; paintMap();
+  document.querySelectorAll("#capitalOptions .option").forEach(b=>{
+    if(byCode[b.dataset.code]===capTarget)b.classList.add("good");
+    else if(b===btn)b.classList.add("bad");
+    b.disabled=true;
+  });
+  if(d===capTarget){
+    $("capitalFeedback").className="feedback good";
+    $("capitalFeedback").textContent="Molt bé! "+capTarget.capital+" és la capital de "+capTarget.name+".";
+    timer=setTimeout(()=>{capIdx++;nextCapital();},1200);
+  }else{
+    $("capitalFeedback").className="feedback bad";
+    $("capitalFeedback").textContent="No és aquesta. "+capTarget.capital+" és la capital de "+capTarget.name+", marcada en verd al mapa.";
+    $("capitalNext").classList.remove("hidden");
+  }
+}
+$("capitalNext").onclick=()=>{capIdx++;nextCapital();};
+$("capitalRestart").onclick=startCapitals;
+
+/* ---------- Aprèn per províncies ---------- */
+function renderStudy(){
+  $("studyCards").innerHTML=PROVINCES.map(prov=>{
+    const items=DATA.filter(d=>d.province===prov).sort((a,b)=>a.name.localeCompare(b.name,"ca"));
+    return `<h3 class="province-title"><i class="sw" style="background:${PROV_COLORS[prov]}"></i>Província de ${prov} · ${items.length} zones</h3>
+      <div class="cards">${items.map(d=>`
+        <button class="study-card" data-code="${d.code}">
+          <strong>${d.name}</strong>
+          <span>Capital: ${d.capital}</span>
+          ${d.provinces.length>1?`<span><br>També té municipis a ${d.provinces.find(p=>p!==prov)}</span>`:""}
+          ${d.code==="39"?'<span><br>Entitat territorial singular</span>':""}
+          <em>Veure-la al mapa →</em>
+        </button>`).join("")}</div>`;
+  }).join("");
+  document.querySelectorAll(".study-card").forEach(b=>b.onclick=()=>{
+    setMode("explora");
+    selectComarca(byCode[b.dataset.code],true);
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+
+/* ---------- Modes i controls ---------- */
+function onComarca(d){
+  if(mode==="explora"||mode==="apren") selectComarca(d,false);
+  else if(mode==="situa") answerGame(d);
+  else if(mode==="capitals"){
+    highlight={[d.code]:"selected"}; paintMap();
+  }
+}
+function setMode(next){
+  clearTimeout(timer);
+  mode=next;
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.mode===next));
+  ["explora","situa","capitals","apren"].forEach(m=>$("panel-"+m).classList.toggle("hidden",m!==next));
+  $("studySection").classList.toggle("hidden",next!=="apren");
+  if(next==="explora"){
+    setSticky("","");
+    inactiveSet=null; highlight={[selected.code]:"selected"};
+    showLabels=true; paintMap(); renderExplore();
+  }
+  if(next==="situa"){
+    showLabels=false; showCapitals=false; paintMap(); startGame();
+  }
+  if(next==="capitals"){
+    showLabels=false; showCapitals=false; paintMap(); startCapitals();
+  }
+  if(next==="apren"){
+    setSticky("","");
+    inactiveSet=null; highlight={}; showLabels=true; setView({...FULL}); paintMap();
+  }
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>setMode(t.dataset.mode));
+$("toggleLabels").onclick=()=>{showLabels=!showLabels;paintMap();};
+$("toggleProvinces").onclick=()=>{colorByProvince=!colorByProvince;paintMap();};
+$("toggleCapitals").onclick=()=>{showCapitals=!showCapitals;paintMap();};
+
+buildMap();
+renderStudy();
+selectComarca(selected,false);
+setView({...FULL});
+paintMap();
+</script>
+</body>
+</html>

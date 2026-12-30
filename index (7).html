@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Aprenika — Programador de SA/UD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1D6FB8;--teal:#14A085;--green:#3CB371;--coral:#FF7A59;--coral-dark:#E85D3D;
+  --ink:#123B3C;--ink-soft:#3D5C5D;--bg:#F4FAF8;--card:#fff;--line:#DCEBE6;
+  --grad:linear-gradient(100deg,var(--blue),var(--teal) 55%,var(--green));
+  --shadow:0 18px 40px rgba(18,59,60,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:17px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.wordmark{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:8px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0 4px}
+.wordmark{font-size:30px;font-weight:800;letter-spacing:-.5px;margin-right:auto}
+.wordmark .k{color:var(--coral)}
+.lang{display:flex;background:#E7F3EF;border-radius:999px;padding:4px;gap:2px}
+.lang button{border:0;background:transparent;font-weight:900;font-size:15px;color:var(--ink-soft);padding:8px 16px;border-radius:999px;min-height:40px;min-width:52px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.hero{padding:26px 0 8px}
+h1{font-size:clamp(34px,6vw,50px);font-weight:800}
+h1 .accent{color:var(--coral-dark)}
+.sub{color:var(--ink-soft);font-size:clamp(17px,2.4vw,20px);margin:12px 0 0;max-width:36em}
+.mostra-banner{margin-top:18px;background:#FFF3EE;border:1.5px solid #FFD9CC;border-radius:16px;padding:14px 18px;font-weight:700;max-width:44em}
+.example-btn{margin-top:16px;background:#fff;border:2px dashed var(--teal);color:var(--ink);font-weight:900;padding:13px 22px;border-radius:16px;min-height:52px}
+.example-btn:hover{background:#E7F3EF}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px;margin-top:22px}
+.card h2{font-size:24px;margin-bottom:4px}
+.card .hint{color:var(--ink-soft);margin:0 0 18px;font-size:15.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.card{padding:20px}}
+.field label{display:block;font-weight:900;margin-bottom:7px}
+.field label .req{color:var(--coral-dark)}
+.field .note{font-size:14px;color:var(--ink-soft);margin-top:6px}
+select,input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:#FBFEFD;border:2px solid var(--line);border-radius:14px;padding:13px 15px;min-height:52px}
+textarea{min-height:96px;resize:vertical}
+select:focus,input:focus,textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(20,160,133,.18)}
+::placeholder{color:#9DB8B4;font-style:italic}
+.field.missing select,.field.missing input{border-color:var(--coral);background:#FFF6F3}
+.field.missing label::after{content:" ←";color:var(--coral-dark)}
+.cicle[hidden]{display:none}
+.cicle{display:inline-block;margin-top:8px;background:#E7F3EF;border:1px solid var(--line);color:var(--ink);font-weight:800;font-size:14.5px;padding:6px 14px;border-radius:999px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:24px;font-weight:900;color:var(--teal);flex:none}
+.stepper button:hover{background:#E7F3EF}
+.stepper .num{font-family:"Baloo 2",sans-serif;font-size:30px;font-weight:800;min-width:52px;text-align:center}
+.stepper .unit{color:var(--ink-soft);font-weight:700}
+details{margin-top:22px}
+summary{cursor:pointer;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:21px;padding:14px 4px;min-height:52px;list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary .chev{transition:transform .2s;color:var(--teal);font-size:18px}
+details[open] summary .chev{transform:rotate(90deg)}
+.opt-body{padding-top:6px;display:grid;gap:18px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.checks{grid-template-columns:1fr}}
+.checks label{display:flex;align-items:center;gap:12px;background:#FBFEFD;border:2px solid var(--line);border-radius:14px;padding:13px 15px;font-weight:800;cursor:pointer;min-height:54px;margin:0}
+.checks label:has(input:checked){border-color:var(--teal);background:#EAF6F1}
+.checks input{width:24px;height:24px;accent-color:var(--teal);flex:none}
+.generate{width:100%;margin-top:26px;background:var(--grad);color:#fff;border:0;border-radius:18px;font-family:"Baloo 2",sans-serif;font-size:24px;font-weight:800;padding:19px;min-height:68px;box-shadow:0 14px 30px rgba(20,160,133,.32)}
+.generate:hover{filter:brightness(1.05)}
+.privacy{text-align:center;color:var(--ink-soft);font-size:14.5px;margin:14px 0 0}
+#result{display:none}
+.sample-note{background:#FFF3EE;border:1.5px solid #FFD9CC;border-radius:16px;padding:15px 18px;font-weight:700;margin-bottom:20px}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 4px}
+.dl{flex:1;min-width:200px;border-radius:16px;font-weight:900;font-size:17px;padding:16px;min-height:58px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.dl-pdf{background:var(--ink);color:#fff;border:0}
+.dl-edit{background:#fff;color:var(--ink);border:2px solid var(--teal)}
+.editable{border:2px dashed transparent;border-radius:14px;padding:10px 14px;margin:0 -14px}
+.editable:hover,.editable:focus{border-color:var(--line);background:#FBFEFD;outline:none}
+.edit-hint{font-size:14px;color:var(--ink-soft);font-weight:700}
+.result h3{font-size:21px;margin:26px 0 8px;color:var(--teal)}
+.result ul{margin:6px 0;padding-left:22px}
+.result li{margin:5px 0}
+.session{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:14px;background:#FBFEFD}
+.session h4{font-family:"Baloo 2",sans-serif;font-size:19px;margin:0 0 6px}
+.session p{margin:6px 0}
+.session .meta{font-size:14.5px;color:var(--ink-soft);font-weight:700}
+.regen{margin-top:10px;background:#fff;border:2px solid var(--line);border-radius:999px;font-weight:900;color:var(--teal);padding:10px 18px;min-height:46px}
+.regen:hover{border-color:var(--teal);background:#EAF6F1}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15.5px}
+th,td{border:1.5px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#E7F3EF;font-family:"Baloo 2",sans-serif}
+@media(max-width:640px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;padding:6px}td{border:0;padding:6px 10px}td::before{content:attr(data-l)": ";font-weight:900;color:var(--teal)}}
+footer{color:var(--ink-soft);font-size:14.5px;text-align:center;margin-top:36px}
+@media print{
+  body{background:#fff}
+  header,.hero,.form-card,footer,.result-actions,.regen,.edit-hint,.sample-note{display:none!important}
+  #result{display:block!important;box-shadow:none;border:0;margin:0;padding:0}
+  .session{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="wordmark">apreni<span class="k">k</span>a</div>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="ca" aria-pressed="true">CA</button>
+    <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1><span data-i="title1">Programador de</span> <span class="accent">SA/UD</span></h1>
+  <p class="sub" data-i="subtitle">Omple les finestres i genera la programació referenciada al currículum: objectius, sessions, criteris, rúbrica, autoavaluació i prova imprimible.</p>
+  <div class="mostra-banner" data-i="mostraBanner"></div>
+  <button type="button" class="example-btn" id="exampleBtn" data-i="exampleBtn">✎ Omple amb l'exemple dels oficis</button>
+</section>
+
+<form class="card form-card" id="form" novalidate>
+  <h2 data-i="reqTitle">Les quatre finestres imprescindibles</h2>
+  <p class="hint" data-i="reqHint">Amb això ja en tenim prou. La resta és opcional i serveix per afinar.</p>
+  <div class="grid">
+    <div class="field" id="f-area">
+      <label for="area"><span data-i="area">1 · Àrea</span> <span class="req">*</span></label>
+      <select id="area"></select>
+    </div>
+    <div class="field" id="f-tema">
+      <label for="tema"><span data-i="tema">2 · Tema o títol</span> <span class="req">*</span></label>
+      <input type="text" id="tema" autocomplete="off">
+    </div>
+    <div class="field" id="f-nivell">
+      <label for="nivell"><span data-i="nivell">3 · Nivell</span> <span class="req">*</span></label>
+      <select id="nivell"></select>
+      <div><span class="cicle" id="cicleOut" hidden></span></div>
+    </div>
+    <div class="field">
+      <label><span data-i="sessions">4 · Sessions</span> <span class="req">*</span></label>
+      <div class="stepper">
+        <button type="button" id="minus" aria-label="−">−</button>
+        <span class="num" id="sessNum">5</span>
+        <button type="button" id="plus" aria-label="+">+</button>
+        <span class="unit" data-i="sessUnit">sessions</span>
+      </div>
+      <div class="note" style="margin-top:12px">
+        <label for="durada" style="display:inline;font-weight:800" data-i="durada">Durada orientativa de cada sessió</label>
+        <select id="durada" style="margin-top:6px">
+          <option value="30">30 min</option>
+          <option value="45">45 min</option>
+          <option value="60" selected>60 min</option>
+          <option value="90">90 min</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <details id="optional">
+    <summary><span class="chev">▶</span><span data-i="optTitle">Afina la programació (opcional)</span></summary>
+    <div class="opt-body">
+      <div class="field">
+        <label for="objectius" data-i="objectius">5 · Objectius que vols treballar</label>
+        <textarea id="objectius"></textarea>
+        <div class="note" data-i="objectiusNote">Si els deixes buits, Aprenika els proposa a partir del currículum del nivell.</div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="producte" data-i="producte">6 · Producte final</label>
+          <select id="producte"></select>
+        </div>
+        <div class="field">
+          <label for="producteText" data-i="producteText">O descriu-lo tu</label>
+          <input type="text" id="producteText" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label data-i="nese">7 · Adaptacions NESE de la classe</label>
+        <div class="checks" id="neseChecks"></div>
+        <div class="note" data-i="neseNote">Marca només el tipus d'adaptació. No cal cap dada de cap alumne.</div>
+      </div>
+      <div class="field">
+        <label for="context" data-i="context">8 · Context de la classe</label>
+        <textarea id="context"></textarea>
+        <div class="note" data-i="contextNote">Allò que només sap el mestre: espais, sortides, ritmes del grup…</div>
+      </div>
+      <div class="field">
+        <label for="curriculum" data-i="curriculum">9 · Idioma i currículum de referència</label>
+        <select id="curriculum"></select>
+        <div class="note" id="currNote"></div>
+      </div>
+    </div>
+  </details>
+
+  <button type="submit" class="generate" data-i="generate">Genera la programació</button>
+  <p class="privacy" data-i="privacy">Sense comptes i sense guardar res: el que escriguis no surt d'aquesta pantalla.</p>
+</form>
+
+<section class="card result" id="result" aria-live="polite"></section>
+
+<footer data-i="footer">Aprenika · Recursos, apps i robòtica per a mestres i famílies d'infantil i primària.</footer>
+</div>
+
+<script>
+var LANG = "ca";
+var sessions = 5;
+
+var AREAS = ["medi","mates","llengua","angles","musica","ef","artistica","robotica","infantil"];
+var LEVELS = ["I3","I4","I5","1r","2n","3r","4t","5è","6è"];
+var PRODUCTS = ["proposa","mural","oral","lapbook","maqueta","teatre","video"];
+var NESE = ["tea","visio","baix1","baix2","dislexia","altes"];
+var CURR = ["ca","es","en"];
+
+var T = {
+ca:{
+  title1:"Programador de",
+  subtitle:"Omple les finestres i genera la programació referenciada al currículum: objectius, sessions, criteris, rúbrica, autoavaluació i prova imprimible.",
+  exampleBtn:"✎ Omple amb l'exemple dels oficis",
+  mostraBanner:"Mostra: aquesta pantalla mostra com funcionarà l'eina. Amb l'exemple dels oficis descarregues la programació validada sencera; amb altres temes genera un esquelet editable, i la generació completa amb referències verificades del decret s'activarà amb el compte gratuït.",
+  reqTitle:"Les quatre finestres imprescindibles",
+  reqHint:"Amb això ja en tenim prou. La resta és opcional i serveix per afinar.",
+  area:"1 · Àrea", tema:"2 · Tema o títol", nivell:"3 · Nivell", sessions:"4 · Sessions",
+  sessUnit:"sessions", durada:"Durada orientativa de cada sessió",
+  optTitle:"Afina la programació (opcional)",
+  objectius:"5 · Objectius que vols treballar",
+  objectiusNote:"Si els deixes buits, Aprenika els proposa a partir del currículum del nivell.",
+  producte:"6 · Producte final", producteText:"O descriu-lo tu",
+  nese:"7 · Adaptacions NESE de la classe",
+  neseNote:"Marca només el tipus d'adaptació. No cal cap dada de cap alumne.",
+  context:"8 · Context de la classe",
+  contextNote:"Allò que només sap el mestre: espais, sortides, ritmes del grup…",
+  curriculum:"9 · Idioma i currículum de referència",
+  generate:"Genera la programació",
+  privacy:"Sense comptes i sense guardar res: el que escriguis no surt d'aquesta pantalla.",
+  footer:"Aprenika · Recursos, apps i robòtica per a mestres i famílies d'infantil i primària.",
+  choose:"Tria…",
+  temaPh:"Ex.: Els oficis",
+  objectiusPh:"Ex.: Que identifiquin els oficis de l'entorn i les eines de cada ofici…",
+  productePh:"Ex.: Una galeria d'oficis per a les famílies",
+  contextPh:"Ex.: Tenim l'hort de l'escola; grup mogut a última hora",
+  areas:{medi:"Coneixement del medi",mates:"Matemàtiques",llengua:"Llengua catalana i literatura",angles:"Anglès",musica:"Música i dansa",ef:"Educació física",artistica:"Educació artística",robotica:"Robòtica i pensament computacional",infantil:"Infantil globalitzat"},
+  levels:{I3:"Infantil · I3",I4:"Infantil · I4",I5:"Infantil · I5","1r":"Primària · 1r","2n":"Primària · 2n","3r":"Primària · 3r","4t":"Primària · 4t","5è":"Primària · 5è","6è":"Primària · 6è"},
+  cicles:{infantil:"Segon cicle d'infantil",inicial:"Cicle inicial de primària",mitja:"Cicle mitjà de primària",superior:"Cicle superior de primària"},
+  products:{proposa:"Que el proposi Aprenika",mural:"Mural / galeria",oral:"Exposició oral",lapbook:"Lapbook",maqueta:"Maqueta",teatre:"Obra / teatre",video:"Vídeo"},
+  neseLabels:{tea:"TEA",visio:"Ceguesa o baixa visió",baix1:"Nivell baixat 1 curs",baix2:"Nivell baixat 2 cursos",dislexia:"Dislèxia",altes:"Altes capacitats / ampliació"},
+  curr:{ca:"Català · Currículum de Catalunya",es:"Castellà · Normativa estatal (LOMLOE)",en:"English · Curriculum reference to be confirmed"},
+  currNotes:{caInf:"Referència: Decret 21/2023, currículum d'educació infantil de Catalunya.",caPri:"Referència: Decret 175/2022, currículum d'educació primària de Catalunya.",es:"Referència: normativa estatal LOMLOE i el currículum de la comunitat autònoma corresponent.",en:"La referència curricular en anglès encara s'està preparant; la programació sortirà sense codis fins que estigui verificada."},
+  sampleNote:"Mostra: la generació completa amb referències verificades del decret s'activarà amb el compte gratuït; aquesta pantalla mostra com funcionarà. L'eina ajuda a programar, però no avalua ni qualifica: el criteri és del mestre.",
+  sampleReal:"Aquesta és la mostra validada «Els oficis» (medi, 5 sessions, 1r), amb les referències del Decret 175/2022 verificades. Pots descarregar-la sencera:",
+  editHint:"✎ Tot el text és editable: fes clic a qualsevol apartat i canvia el que vulguis abans de descarregar.",
+  dlPdf:"⬇ Descarrega imprimible (per a PDF)", dlEdit:"⬇ Descarrega editable",
+  dlPdfReal:"⬇ PDF complet de la mostra", dlEditReal:"⬇ Editable (DOCX) de la mostra",
+  regen:"↻ Regenera només aquesta sessió",
+  fitxa:"Fitxa resum", objectiusH:"Objectius concrets", sessionsH:"Sessions", avaluacioH:"Avaluació",
+  rubricaH:"Rúbrica per al mestre", autoH:"Autoavaluació de l'alumne", neseH:"Adaptacions NESE", provaH:"Prova imprimible",
+  producteFinal:"Producte final",
+  crit:"Criteris d'avaluació", critText:"Es seleccionaran del currículum del cicle i es citaran amb el seu codi verificat a la versió completa. En aquesta mostra no s'inventen codis.",
+  sessio:"Sessió", inici:"Inici", desenvolupament:"Desenvolupament", tancament:"Tancament", evidencia:"Evidència que recull el mestre",
+  inicial:"Inicial", proces:"En procés", assolit:"Assolit", criteri:"Criteri",
+  autoItems:["Ja ho sé fer","M'està sortint","Necessito ajuda"],
+  provaText:"Prova curta basada només en les activitats de les sessions i en el nivell del grup, amb pàgina de solucions per al mestre. A la versió completa sortirà llesta per imprimir."
+},
+es:{
+  title1:"Programador de",
+  subtitle:"Rellena las ventanas y genera la programación referenciada al currículo: objetivos, sesiones, criterios, rúbrica, autoevaluación y prueba imprimible.",
+  exampleBtn:"✎ Rellena con el ejemplo de los oficios",
+  mostraBanner:"Muestra: esta pantalla muestra cómo funcionará la herramienta. Con el ejemplo de los oficios descargas la programación validada entera; con otros temas genera un esqueleto editable, y la generación completa con referencias verificadas del currículo se activará con la cuenta gratuita.",
+  reqTitle:"Las cuatro ventanas imprescindibles",
+  reqHint:"Con esto ya tenemos suficiente. El resto es opcional y sirve para afinar.",
+  area:"1 · Área", tema:"2 · Tema o título", nivell:"3 · Nivel", sessions:"4 · Sesiones",
+  sessUnit:"sesiones", durada:"Duración orientativa de cada sesión",
+  optTitle:"Afina la programación (opcional)",
+  objectius:"5 · Objetivos que quieres trabajar",
+  objectiusNote:"Si los dejas vacíos, Aprenika los propone a partir del currículo del nivel.",
+  producte:"6 · Producto final", producteText:"O descríbelo tú",
+  nese:"7 · Adaptaciones NEAE de la clase",
+  neseNote:"Marca solo el tipo de adaptación. No hace falta ningún dato de ningún alumno.",
+  context:"8 · Contexto de la clase",
+  contextNote:"Lo que solo sabe el maestro: espacios, salidas, ritmos del grupo…",
+  curriculum:"9 · Idioma y currículo de referencia",
+  generate:"Genera la programación",
+  privacy:"Sin cuentas y sin guardar nada: lo que escribas no sale de esta pantalla.",
+  footer:"Aprenika · Recursos, apps y robótica para maestros y familias de infantil y primaria.",
+  choose:"Elige…",
+  temaPh:"Ej.: Los oficios",
+  objectiusPh:"Ej.: Que identifiquen los oficios del entorno y las herramientas de cada oficio…",
+  productePh:"Ej.: Una galería de oficios para las familias",
+  contextPh:"Ej.: Tenemos el huerto de la escuela; grupo movido a última hora",
+  areas:{medi:"Conocimiento del medio",mates:"Matemáticas",llengua:"Lengua castellana y literatura",angles:"Inglés",musica:"Música y danza",ef:"Educación física",artistica:"Educación artística",robotica:"Robótica y pensamiento computacional",infantil:"Infantil globalizado"},
+  levels:{I3:"Infantil · 3 años",I4:"Infantil · 4 años",I5:"Infantil · 5 años","1r":"Primaria · 1.º","2n":"Primaria · 2.º","3r":"Primaria · 3.º","4t":"Primaria · 4.º","5è":"Primaria · 5.º","6è":"Primaria · 6.º"},
+  cicles:{infantil:"Segundo ciclo de infantil",inicial:"Primer ciclo de primaria",mitja:"Segundo ciclo de primaria",superior:"Tercer ciclo de primaria"},
+  products:{proposa:"Que lo proponga Aprenika",mural:"Mural / galería",oral:"Exposición oral",lapbook:"Lapbook",maqueta:"Maqueta",teatre:"Obra / teatro",video:"Vídeo"},
+  neseLabels:{tea:"TEA",visio:"Ceguera o baja visión",baix1:"Nivel bajado 1 curso",baix2:"Nivel bajado 2 cursos",dislexia:"Dislexia",altes:"Altas capacidades / ampliación"},
+  curr:{ca:"Català · Currículum de Catalunya",es:"Castellano · Normativa estatal (LOMLOE)",en:"English · Curriculum reference to be confirmed"},
+  currNotes:{caInf:"Referència: Decret 21/2023, currículum d'educació infantil de Catalunya.",caPri:"Referència: Decret 175/2022, currículum d'educació primària de Catalunya.",es:"Referencia: normativa estatal LOMLOE y el currículo de la comunidad autónoma correspondiente.",en:"La referencia curricular en inglés aún se está preparando; la programación saldrá sin códigos hasta que esté verificada."},
+  sampleNote:"Muestra: la generación completa con referencias verificadas del currículo se activará con la cuenta gratuita; esta pantalla muestra cómo funcionará. La herramienta ayuda a programar, pero no evalúa ni califica: el criterio es del maestro.",
+  sampleReal:"Esta es la muestra validada «Els oficis» (medio, 5 sesiones, 1.º), con las referencias del Decret 175/2022 verificadas. Puedes descargarla entera:",
+  editHint:"✎ Todo el texto es editable: haz clic en cualquier apartado y cambia lo que quieras antes de descargar.",
+  dlPdf:"⬇ Descarga imprimible (para PDF)", dlEdit:"⬇ Descarga editable",
+  dlPdfReal:"⬇ PDF completo de la muestra", dlEditReal:"⬇ Editable (DOCX) de la muestra",
+  regen:"↻ Regenera solo esta sesión",
+  fitxa:"Ficha resumen", objectiusH:"Objetivos concretos", sessionsH:"Sesiones", avaluacioH:"Evaluación",
+  rubricaH:"Rúbrica para el maestro", autoH:"Autoevaluación del alumno", neseH:"Adaptaciones NEAE", provaH:"Prueba imprimible",
+  producteFinal:"Producto final",
+  crit:"Criterios de evaluación", critText:"Se seleccionarán del currículo del ciclo y se citarán con su código verificado en la versión completa. En esta muestra no se inventan códigos.",
+  sessio:"Sesión", inici:"Inicio", desenvolupament:"Desarrollo", tancament:"Cierre", evidencia:"Evidencia que recoge el maestro",
+  inicial:"Inicial", proces:"En proceso", assolit:"Logrado", criteri:"Criterio",
+  autoItems:["Ya lo sé hacer","Me está saliendo","Necesito ayuda"],
+  provaText:"Prueba corta basada solo en las actividades de las sesiones y en el nivel del grupo, con página de soluciones para el maestro. En la versión completa saldrá lista para imprimir."
+},
+en:{
+  title1:"Lesson planner for",
+  subtitle:"Fill in the windows and generate a curriculum-referenced programme: objectives, sessions, criteria, rubric, self-assessment and a printable test.",
+  exampleBtn:"✎ Fill in with the jobs example",
+  mostraBanner:"Sample: this screen shows how the tool will work. With the jobs example you download the full validated programme; with other topics it generates an editable skeleton, and full generation with verified curriculum references will switch on with the free account.",
+  reqTitle:"The four essential windows",
+  reqHint:"That is enough to start. Everything else is optional fine-tuning.",
+  area:"1 · Subject area", tema:"2 · Topic or title", nivell:"3 · Level", sessions:"4 · Sessions",
+  sessUnit:"sessions", durada:"Approximate length of each session",
+  optTitle:"Fine-tune the programme (optional)",
+  objectius:"5 · Objectives you want to work on",
+  objectiusNote:"Leave it empty and Aprenika will propose objectives from the level's curriculum.",
+  producte:"6 · Final product", producteText:"Or describe your own",
+  nese:"7 · SEN adaptations for the class",
+  neseNote:"Tick only the type of adaptation. No pupil data is needed.",
+  context:"8 · Class context",
+  contextNote:"What only the teacher knows: spaces, trips, the group's rhythms…",
+  curriculum:"9 · Language and reference curriculum",
+  generate:"Generate the programme",
+  privacy:"No accounts and nothing stored: what you type never leaves this screen.",
+  footer:"Aprenika · Resources, apps and robotics for early-years and primary teachers and families.",
+  choose:"Choose…",
+  temaPh:"E.g. Jobs and professions",
+  objectiusPh:"E.g. Identify local jobs and the tools each job uses…",
+  productePh:"E.g. A jobs gallery for families",
+  contextPh:"E.g. We have the school garden; lively group last period",
+  areas:{medi:"Science / social studies",mates:"Mathematics",llengua:"Language and literature",angles:"English",musica:"Music and dance",ef:"Physical education",artistica:"Arts education",robotica:"Robotics and computational thinking",infantil:"Early years (integrated)"},
+  levels:{I3:"Early years · age 3",I4:"Early years · age 4",I5:"Early years · age 5","1r":"Primary · Year 1","2n":"Primary · Year 2","3r":"Primary · Year 3","4t":"Primary · Year 4","5è":"Primary · Year 5","6è":"Primary · Year 6"},
+  cicles:{infantil:"Early years, second cycle",inicial:"Primary, first cycle",mitja:"Primary, second cycle",superior:"Primary, third cycle"},
+  products:{proposa:"Let Aprenika propose it",mural:"Mural / gallery",oral:"Oral presentation",lapbook:"Lapbook",maqueta:"Model",teatre:"Play / theatre",video:"Video"},
+  neseLabels:{tea:"Autism (ASD)",visio:"Blindness or low vision",baix1:"Working 1 year below level",baix2:"Working 2 years below level",dislexia:"Dyslexia",altes:"High ability / extension"},
+  curr:{ca:"Català · Currículum de Catalunya",es:"Castellano · Normativa estatal (LOMLOE)",en:"English · Curriculum reference to be confirmed"},
+  currNotes:{caInf:"Referència: Decret 21/2023, currículum d'educació infantil de Catalunya.",caPri:"Referència: Decret 175/2022, currículum d'educació primària de Catalunya.",es:"Reference: Spanish state curriculum (LOMLOE) and the corresponding regional curriculum.",en:"The English curriculum reference is still being prepared; the programme will come without codes until it is verified."},
+  sampleNote:"Sample: full generation with verified curriculum references will switch on with the free account; this screen shows how it will work. The tool helps you plan, but it does not assess or grade: that judgement is the teacher's.",
+  sampleReal:"This is the validated sample “Els oficis” (science, 5 sessions, Year 1), with verified Decret 175/2022 references. Download it in full:",
+  editHint:"✎ All the text is editable: click any section and change whatever you like before downloading.",
+  dlPdf:"⬇ Download printable (for PDF)", dlEdit:"⬇ Download editable",
+  dlPdfReal:"⬇ Full sample PDF", dlEditReal:"⬇ Sample editable (DOCX)",
+  regen:"↻ Regenerate only this session",
+  fitxa:"Summary sheet", objectiusH:"Concrete objectives", sessionsH:"Sessions", avaluacioH:"Assessment",
+  rubricaH:"Teacher rubric", autoH:"Pupil self-assessment", neseH:"SEN adaptations", provaH:"Printable test",
+  producteFinal:"Final product",
+  crit:"Assessment criteria", critText:"They will be selected from the cycle curriculum and cited with their verified codes in the full version. No codes are invented in this sample.",
+  sessio:"Session", inici:"Start", desenvolupament:"Main activity", tancament:"Close", evidencia:"Evidence the teacher collects",
+  inicial:"Beginning", proces:"Developing", assolit:"Achieved", criteri:"Criterion",
+  autoItems:["I can do it","I'm getting there","I need help"],
+  provaText:"A short test based only on the session activities and the group's level, with an answer page for the teacher. In the full version it will come ready to print."
+}};
+
+var PHASES = {
+ca:[
+ {t:"Descobrim: què en sabem?", i:"Pregunta guia i pluja d'idees sobre «{tema}»: què en sabem, què volem saber.", m:["Observació guiada de materials i imatges relacionats amb «{tema}», en parelles, i posada en comú.","Conversa en rotllana amb objectes o fotografies de «{tema}»: cada infant diu una cosa que hi veu.","Dibuix inicial «el que jo sé de {tema}» i breu explicació oral a un company."], c:"Recollim les preguntes del grup en un mural de «volem saber».", e:"Llista d'idees prèvies i preguntes del grup."},
+ {t:"Investiguem l'entorn", i:"Recordem les preguntes de la sessió anterior i triem per on començar.", m:["Exploració de l'entorn proper (escola, pati o barri) buscant exemples de «{tema}» amb una fitxa d'observació senzilla.","Treball amb fonts senzilles (contes, vídeos curts, làmines) sobre «{tema}» i registre en dibuix o paraules clau.","Entrevista preparada a una persona de l'escola relacionada amb «{tema}», amb preguntes pensades pel grup."], c:"Cada grup explica una descoberta nova.", e:"Fitxes d'observació i descobertes registrades."},
+ {t:"Classifiquem i relacionem", i:"Joc ràpid de repàs del vocabulari treballat fins ara.", m:["Classificació de targetes de «{tema}» segons criteris que proposa el grup; defensem oralment cada grup.","Joc d'unir parelles (element–característica) de «{tema}» en equips petits.","Construïm una taula o esquema col·lectiu de «{tema}» amb dibuixos i etiquetes."], c:"Què hem après a distingir avui?", e:"Classificacions i justificacions orals observades."},
+ {t:"Practiquem i creem", i:"Presentem el producte final i els criteris de qualitat, en llenguatge del grup.", m:["Tallers rotatius de pràctica sobre «{tema}»: manipulació, joc de rol i fitxa curta.","Creació en equips de la primera versió del producte final sobre «{tema}», amb rols repartits.","Joc de rol guiat sobre «{tema}» i registre de les frases clau treballades."], c:"Autoavaluació ràpida amb cares: com m'està sortint?", e:"Esborranys del producte i autoavaluació intermèdia."},
+ {t:"Presentem i celebrem", i:"Repassem com presentarem i què volem que els altres aprenguin.", m:["Presentació del producte final sobre «{tema}» a la classe (o a una altra classe / famílies).","Galeria visitable: cada equip explica la seva part i respon una pregunta dels visitants.","Exposició oral breu per equips amb suport visual del producte creat."], c:"Tornem a les preguntes inicials: quines hem respost? Autoavaluació final.", e:"Producte final, presentacions i autoavaluació."}
+],
+es:[
+ {t:"Descubrimos: ¿qué sabemos?", i:"Pregunta guía y lluvia de ideas sobre «{tema}»: qué sabemos, qué queremos saber.", m:["Observación guiada de materiales e imágenes relacionados con «{tema}», en parejas, y puesta en común.","Conversación en corro con objetos o fotografías de «{tema}»: cada niño dice una cosa que ve.","Dibujo inicial «lo que yo sé de {tema}» y breve explicación oral a un compañero."], c:"Recogemos las preguntas del grupo en un mural de «queremos saber».", e:"Lista de ideas previas y preguntas del grupo."},
+ {t:"Investigamos el entorno", i:"Recordamos las preguntas de la sesión anterior y elegimos por dónde empezar.", m:["Exploración del entorno cercano (escuela, patio o barrio) buscando ejemplos de «{tema}» con una ficha de observación sencilla.","Trabajo con fuentes sencillas (cuentos, vídeos cortos, láminas) sobre «{tema}» y registro en dibujo o palabras clave.","Entrevista preparada a una persona de la escuela relacionada con «{tema}», con preguntas pensadas por el grupo."], c:"Cada grupo explica un descubrimiento nuevo.", e:"Fichas de observación y descubrimientos registrados."},
+ {t:"Clasificamos y relacionamos", i:"Juego rápido de repaso del vocabulario trabajado hasta ahora.", m:["Clasificación de tarjetas de «{tema}» según criterios que propone el grupo; defendemos oralmente cada grupo.","Juego de unir parejas (elemento–característica) de «{tema}» en equipos pequeños.","Construimos una tabla o esquema colectivo de «{tema}» con dibujos y etiquetas."], c:"¿Qué hemos aprendido a distinguir hoy?", e:"Clasificaciones y justificaciones orales observadas."},
+ {t:"Practicamos y creamos", i:"Presentamos el producto final y los criterios de calidad, en lenguaje del grupo.", m:["Talleres rotativos de práctica sobre «{tema}»: manipulación, juego de rol y ficha corta.","Creación en equipos de la primera versión del producto final sobre «{tema}», con roles repartidos.","Juego de rol guiado sobre «{tema}» y registro de las frases clave trabajadas."], c:"Autoevaluación rápida con caras: ¿cómo me está saliendo?", e:"Borradores del producto y autoevaluación intermedia."},
+ {t:"Presentamos y celebramos", i:"Repasamos cómo presentaremos y qué queremos que los demás aprendan.", m:["Presentación del producto final sobre «{tema}» a la clase (o a otra clase / familias).","Galería visitable: cada equipo explica su parte y responde una pregunta de los visitantes.","Exposición oral breve por equipos con apoyo visual del producto creado."], c:"Volvemos a las preguntas iniciales: ¿cuáles hemos respondido? Autoevaluación final.", e:"Producto final, presentaciones y autoevaluación."}
+],
+en:[
+ {t:"Discover: what do we know?", i:"Guiding question and brainstorm about “{tema}”: what we know, what we want to know.", m:["Guided observation of materials and pictures related to “{tema}”, in pairs, then sharing.","Circle talk with objects or photos of “{tema}”: each child says one thing they can see.","Starter drawing “what I know about {tema}” and a short oral explanation to a partner."], c:"We collect the group's questions on a “we want to know” wall.", e:"List of prior ideas and group questions."},
+ {t:"Explore our surroundings", i:"Recall last session's questions and choose where to start.", m:["Explore the nearby environment (school, playground or neighbourhood) looking for examples of “{tema}” with a simple observation sheet.","Work with simple sources (stories, short videos, picture cards) about “{tema}” and record with drawings or key words.","Prepared interview with someone at school connected to “{tema}”, using questions the group thought of."], c:"Each group shares one new discovery.", e:"Observation sheets and recorded discoveries."},
+ {t:"Sort and connect", i:"Quick vocabulary review game.", m:["Sort “{tema}” cards using criteria the group proposes; defend each group orally.","Matching game (item–feature) about “{tema}” in small teams.","Build a shared table or diagram of “{tema}” with drawings and labels."], c:"What have we learned to tell apart today?", e:"Sortings and oral justifications observed."},
+ {t:"Practise and create", i:"Introduce the final product and quality criteria, in the group's own words.", m:["Rotating practice stations on “{tema}”: hands-on work, role play and a short worksheet.","Teams create the first version of the final product on “{tema}”, with shared roles.","Guided role play about “{tema}” and recording of the key phrases practised."], c:"Quick face-scale self-assessment: how am I doing?", e:"Product drafts and mid-point self-assessment."},
+ {t:"Present and celebrate", i:"Review how we will present and what we want others to learn.", m:["Present the final product on “{tema}” to the class (or another class / families).","Walk-around gallery: each team explains its part and answers one visitor question.","Short team presentations with the created product as visual support."], c:"Back to our first questions: which have we answered? Final self-assessment.", e:"Final product, presentations and self-assessment."}
+]};
+
+var NESE_MEASURES = {
+ca:{tea:"Agenda visual de cada sessió, rutina predictible, instruccions curtes d'una en una, pictogrames de les fases i anticipació de qualsevol canvi (sortida, visita, canvi d'espai).",
+visio:"Descripció verbal de tot el material visual, materials tàctils i manipulatius, lletra gran i alt contrast a les fitxes, orientació prèvia a l'espai i mai codificar la informació només amb colors.",
+baix1:"Mateixa activitat que el grup amb objectius i càrrega adaptats un curs per sota: menys lectoescriptura, més oral i manipulatiu, consignes amb suport visual.",
+baix2:"Mateixa activitat que el grup amb objectius adaptats dos cursos per sota: participació oral i manipulativa, tasques molt guiades pas a pas i èxit assegurat en cada sessió.",
+dislexia:"Lletra clara i gran amb bon espaiat, consignes llegides en veu alta, poc text per pàgina, temps extra i ortografia no penalitzada fora de l'àrea de llengua.",
+altes:"Ampliació amb preguntes d'investigació pròpies, rol d'expert o tutor d'equip i una tasca de repte opcional a cada sessió."},
+es:{tea:"Agenda visual de cada sesión, rutina predecible, instrucciones cortas de una en una, pictogramas de las fases y anticipación de cualquier cambio (salida, visita, cambio de espacio).",
+visio:"Descripción verbal de todo el material visual, materiales táctiles y manipulativos, letra grande y alto contraste en las fichas, orientación previa en el espacio y nunca codificar la información solo con colores.",
+baix1:"Misma actividad que el grupo con objetivos y carga adaptados un curso por debajo: menos lectoescritura, más oral y manipulativo, consignas con apoyo visual.",
+baix2:"Misma actividad que el grupo con objetivos adaptados dos cursos por debajo: participación oral y manipulativa, tareas muy guiadas paso a paso y éxito asegurado en cada sesión.",
+dislexia:"Letra clara y grande con buen espaciado, consignas leídas en voz alta, poco texto por página, tiempo extra y ortografía no penalizada fuera del área de lengua.",
+altes:"Ampliación con preguntas de investigación propias, rol de experto o tutor de equipo y una tarea de reto opcional en cada sesión."},
+en:{tea:"Visual agenda for every session, predictable routine, short one-at-a-time instructions, pictograms for each phase and advance warning of any change (trip, visitor, room change).",
+visio:"Verbal description of all visual material, tactile and hands-on materials, large high-contrast print on worksheets, orientation to the space beforehand and never coding information by colour alone.",
+baix1:"Same activity as the group with objectives and workload adapted one year below: less reading/writing, more oral and hands-on work, instructions with visual support.",
+baix2:"Same activity as the group with objectives adapted two years below: oral and hands-on participation, closely guided step-by-step tasks and guaranteed success in every session.",
+dislexia:"Clear large type with good spacing, instructions read aloud, little text per page, extra time and spelling not penalised outside language lessons.",
+altes:"Extension with own research questions, expert or team-tutor role and an optional challenge task in every session."}};
+
+var OBJECTIVE_TEMPLATES = {
+ca:["Identificar els elements clau de «{tema}» en l'entorn proper i anomenar-los amb el vocabulari treballat.",
+"Descriure oralment, amb frases senzilles, què ha après sobre «{tema}» i com ho ha descobert.",
+"Classificar i relacionar elements de «{tema}» segons criteris observables, justificant la tria.",
+"Participar en el treball en equip respectant torns i rols, i presentar el producte final al grup."],
+es:["Identificar los elementos clave de «{tema}» en el entorno cercano y nombrarlos con el vocabulario trabajado.",
+"Describir oralmente, con frases sencillas, qué ha aprendido sobre «{tema}» y cómo lo ha descubierto.",
+"Clasificar y relacionar elementos de «{tema}» según criterios observables, justificando la elección.",
+"Participar en el trabajo en equipo respetando turnos y roles, y presentar el producto final al grupo."],
+en:["Identify the key elements of “{tema}” in the nearby environment and name them with the vocabulary learned.",
+"Describe orally, in simple sentences, what they have learned about “{tema}” and how they discovered it.",
+"Sort and connect elements of “{tema}” using observable criteria, justifying their choices.",
+"Take part in team work respecting turns and roles, and present the final product to the group."]};
+
+var $ = function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function fill(s,tema){return s.split("{tema}").join(tema)}
+function cicleOf(level){
+  if(level[0]==="I")return "infantil";
+  if(level==="1r"||level==="2n")return "inicial";
+  if(level==="3r"||level==="4t")return "mitja";
+  return "superior";
+}
+
+function buildSelect(el, keys, labels, withChoose){
+  var cur = el.value;
+  el.innerHTML = "";
+  if(withChoose){
+    var o=document.createElement("option");o.value="";o.textContent=T[LANG].choose;el.appendChild(o);
+  }
+  keys.forEach(function(k){
+    var o=document.createElement("option");o.value=k;o.textContent=labels[k];el.appendChild(o);
+  });
+  if(cur) el.value=cur;
+}
+
+function applyLang(){
+  var t=T[LANG];
+  document.documentElement.lang=LANG;
+  document.querySelectorAll("[data-i]").forEach(function(el){ el.textContent=t[el.getAttribute("data-i")]; });
+  document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang")===LANG?"true":"false"); });
+  buildSelect($("area"),AREAS,t.areas,true);
+  buildSelect($("nivell"),LEVELS,t.levels,true);
+  buildSelect($("producte"),PRODUCTS,t.products,false);
+  if(!$("producte").value)$("producte").value="proposa";
+  buildSelect($("curriculum"),CURR,t.curr,false);
+  if(!$("curriculum").value)$("curriculum").value=LANG;
+  $("tema").placeholder=t.temaPh;
+  $("objectius").placeholder=t.objectiusPh;
+  $("producteText").placeholder=t.productePh;
+  $("context").placeholder=t.contextPh;
+  var checked={};
+  document.querySelectorAll("#neseChecks input").forEach(function(c){checked[c.value]=c.checked});
+  $("neseChecks").innerHTML=NESE.map(function(k){
+    return '<label><input type="checkbox" value="'+k+'"'+(checked[k]?" checked":"")+'>'+esc(t.neseLabels[k])+"</label>";
+  }).join("");
+  updateCicle(); updateCurrNote();
+}
+
+function updateCicle(){
+  var v=$("nivell").value, out=$("cicleOut");
+  if(!v){out.hidden=true;return}
+  out.hidden=false;
+  out.textContent=T[LANG].levels[v]+" · "+T[LANG].cicles[cicleOf(v)];
+}
+function updateCurrNote(){
+  var c=$("curriculum").value, t=T[LANG], note="";
+  if(c==="ca"){
+    var lvl=$("nivell").value;
+    note=(lvl&&lvl[0]==="I")?t.currNotes.caInf:t.currNotes.caPri;
+  } else note=t.currNotes[c];
+  $("currNote").textContent=note;
+}
+
+document.querySelectorAll(".lang button").forEach(function(b){
+  b.addEventListener("click",function(){LANG=b.getAttribute("data-lang");applyLang();});
+});
+$("nivell").addEventListener("change",function(){updateCicle();updateCurrNote();$("f-nivell").classList.remove("missing")});
+$("area").addEventListener("change",function(){$("f-area").classList.remove("missing")});
+$("tema").addEventListener("input",function(){$("f-tema").classList.remove("missing")});
+$("curriculum").addEventListener("change",updateCurrNote);
+$("minus").addEventListener("click",function(){sessions=Math.max(1,sessions-1);$("sessNum").textContent=sessions});
+$("plus").addEventListener("click",function(){sessions=Math.min(15,sessions+1);$("sessNum").textContent=sessions});
+
+$("exampleBtn").addEventListener("click",function(){
+  $("area").value="medi";
+  $("tema").value = LANG==="es"?"Los oficios":(LANG==="en"?"Jobs and professions":"Els oficis");
+  $("nivell").value="1r";
+  sessions=5;$("sessNum").textContent=5;
+  $("durada").value="60";
+  $("curriculum").value="ca";
+  ["f-area","f-tema","f-nivell"].forEach(function(id){$(id).classList.remove("missing")});
+  updateCicle();updateCurrNote();
+  $("form").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+function phaseFor(i,n){
+  if(n===1)return 4;
+  var f=i/(n-1);
+  if(f<0.18)return 0;
+  if(f<0.42)return 1;
+  if(f<0.64)return 2;
+  if(f<0.86)return 3;
+  return 4;
+}
+
+var currentSessions=[];
+var currentTema="";
+
+function sessionHTML(idx){
+  var t=T[LANG], s=currentSessions[idx], ph=PHASES[LANG][s.phase];
+  return '<div class="session" id="sess-'+idx+'">'
+    +'<h4>'+esc(t.sessio)+" "+(idx+1)+" · "+esc(ph.t)+"</h4>"
+    +'<div class="editable" contenteditable="true">'
+    +"<p><strong>"+esc(t.inici)+":</strong> "+esc(fill(ph.i,currentTema))+"</p>"
+    +"<p><strong>"+esc(t.desenvolupament)+":</strong> "+esc(fill(ph.m[s.variant % ph.m.length],currentTema))+"</p>"
+    +"<p><strong>"+esc(t.tancament)+":</strong> "+esc(fill(ph.c,currentTema))+"</p>"
+    +'<p class="meta">'+esc(t.evidencia)+": "+esc(fill(ph.e,currentTema))+"</p>"
+    +"</div>"
+    +'<button type="button" class="regen" data-sess="'+idx+'">'+esc(t.regen)+"</button>"
+    +"</div>";
+}
+
+function bindRegen(scope){
+  scope.querySelectorAll(".regen").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var idx=parseInt(btn.getAttribute("data-sess"),10);
+      currentSessions[idx].variant++;
+      var old=$("sess-"+idx);
+      var tmp=document.createElement("div");
+      tmp.innerHTML=sessionHTML(idx);
+      var fresh=tmp.firstChild;
+      old.parentNode.replaceChild(fresh,old);
+      bindRegen(fresh);
+    });
+  });
+}
+
+function generate(){
+  var t=T[LANG];
+  var area=$("area").value, tema=$("tema").value.trim(), nivell=$("nivell").value;
+  var missing=[];
+  if(!area)missing.push("f-area");
+  if(!tema)missing.push("f-tema");
+  if(!nivell)missing.push("f-nivell");
+  ["f-area","f-tema","f-nivell"].forEach(function(id){$(id).classList.toggle("missing",missing.indexOf(id)>=0)});
+  if(missing.length){
+    $(missing[0]).scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  currentTema=tema;
+  var durada=$("durada").value;
+  var producteText=$("producteText").value.trim();
+  var producte=producteText||t.products[$("producte").value];
+  var objectiusUser=$("objectius").value.trim();
+  var context=$("context").value.trim();
+  var neseChecked=[];
+  document.querySelectorAll("#neseChecks input:checked").forEach(function(c){neseChecked.push(c.value)});
+
+  var isSample = area==="medi" && nivell==="1r" && /oficis|oficios|jobs/i.test(tema);
+
+  currentSessions=[];
+  for(var i=0;i<sessions;i++) currentSessions.push({phase:phaseFor(i,sessions),variant:0});
+
+  var objectives = objectiusUser
+    ? objectiusUser.split(/\n+/).filter(Boolean)
+    : OBJECTIVE_TEMPLATES[LANG].map(function(o){return fill(o,tema)});
+
+  var html="";
+  html+='<div class="sample-note">'+esc(isSample?t.sampleReal:t.sampleNote)+"</div>";
+  html+="<h2>"+esc(tema)+"</h2>";
+  html+='<p class="edit-hint">'+esc(t.editHint)+"</p>";
+  html+='<div class="result-actions">';
+  if(isSample){
+    html+='<a class="dl dl-pdf" href="assets/sa-els-oficis-mostra.pdf" download>'+esc(t.dlPdfReal)+"</a>";
+    html+='<a class="dl dl-edit" href="assets/sa-els-oficis-mostra-editable.docx" download>'+esc(t.dlEditReal)+"</a>";
+  }else{
+    html+='<button type="button" class="dl dl-pdf" id="dlPdf">'+esc(t.dlPdf)+"</button>";
+    html+='<button type="button" class="dl dl-edit" id="dlEdit">'+esc(t.dlEdit)+"</button>";
+  }
+  html+="</div>";
+
+  html+="<h3>"+esc(t.fitxa)+"</h3>";
+  html+='<div class="editable" contenteditable="true"><ul>'
+    +"<li><strong>"+esc(t.area.replace(/^\d+ · /,""))+":</strong> "+esc(t.areas[area])+"</li>"
+    +"<li><strong>"+esc(t.nivell.replace(/^\d+ · /,""))+":</strong> "+esc(t.levels[nivell])+" · "+esc(t.cicles[cicleOf(nivell)])+"</li>"
+    +"<li><strong>"+esc(t.sessions.replace(/^\d+ · /,""))+":</strong> "+sessions+" × "+durada+" min</li>"
+    +"<li><strong>"+esc(t.producteFinal)+":</strong> "+esc(producte)+"</li>"
+    +(context?"<li><strong>"+esc(t.context.replace(/^\d+ · /,""))+":</strong> "+esc(context)+"</li>":"")
+    +"</ul></div>";
+
+  html+="<h3>"+esc(t.objectiusH)+"</h3>";
+  html+='<div class="editable" contenteditable="true"><ul>'
+    +objectives.map(function(o){return "<li>"+esc(o)+"</li>"}).join("")+"</ul></div>";
+
+  html+="<h3>"+esc(t.sessionsH)+"</h3>";
+  html+='<div id="sessionsBox">'+currentSessions.map(function(_,i){return sessionHTML(i)}).join("")+"</div>";
+
+  html+="<h3>"+esc(t.avaluacioH)+"</h3>";
+  html+='<div class="editable" contenteditable="true"><p><strong>'+esc(t.crit)+":</strong> "+esc(t.critText)+"</p></div>";
+
+  html+="<h3>"+esc(t.rubricaH)+"</h3>";
+  var rubRows=objectives.slice(0,4).map(function(o){
+    var short=o.length>90?o.slice(0,90)+"…":o;
+    return "<tr><td data-l=\""+esc(t.criteri)+"\">"+esc(short)+"</td>"
+      +"<td data-l=\""+esc(t.inicial)+"\">—</td>"
+      +"<td data-l=\""+esc(t.proces)+"\">—</td>"
+      +"<td data-l=\""+esc(t.assolit)+"\">—</td></tr>";
+  }).join("");
+  html+='<div class="editable" contenteditable="true"><table><thead><tr><th>'+esc(t.criteri)+"</th><th>"+esc(t.inicial)+"</th><th>"+esc(t.proces)+"</th><th>"+esc(t.assolit)+"</th></tr></thead><tbody>"+rubRows+"</tbody></table></div>";
+
+  html+="<h3>"+esc(t.autoH)+"</h3>";
+  html+='<div class="editable" contenteditable="true"><ul>'
+    +objectives.slice(0,4).map(function(o){
+      var short=o.length>80?o.slice(0,80)+"…":o;
+      return "<li>"+esc(short)+" — 🙂 "+esc(t.autoItems[0])+" · 😐 "+esc(t.autoItems[1])+" · 🙁 "+esc(t.autoItems[2])+"</li>";
+    }).join("")+"</ul></div>";
+
+  if(neseChecked.length){
+    html+="<h3>"+esc(t.neseH)+"</h3>";
+    html+='<div class="editable" contenteditable="true"><ul>'
+      +neseChecked.map(function(k){return "<li><strong>"+esc(t.neseLabels[k])+":</strong> "+esc(NESE_MEASURES[LANG][k])+"</li>"}).join("")
+      +"</ul></div>";
+  }
+
+  html+="<h3>"+esc(t.provaH)+"</h3>";
+  html+='<div class="editable" contenteditable="true"><p>'+esc(t.provaText)+"</p></div>";
+
+  var res=$("result");
+  res.innerHTML=html;
+  res.style.display="block";
+  res.scrollIntoView({behavior:"smooth",block:"start"});
+  bindRegen(res);
+
+  var dlPdf=$("dlPdf"), dlEdit=$("dlEdit");
+  if(dlPdf) dlPdf.addEventListener("click",function(){
+    var clone=res.cloneNode(true);
+    clone.querySelectorAll(".result-actions,.regen,.edit-hint,.sample-note").forEach(function(el){el.remove()});
+    var doc="<!doctype html><html lang=\""+LANG+"\"><head><meta charset=\"utf-8\"><title>"+esc(tema)+"</title>"
+      +"<style>body{font-family:Calibri,Arial,sans-serif;color:#123B3C;line-height:1.55;max-width:760px;margin:32px auto;padding:0 20px}h3{color:#14A085}.session{border:1px solid #DCEBE6;border-radius:12px;padding:14px 18px;margin:12px 0;break-inside:avoid}table{border-collapse:collapse;width:100%}th,td{border:1px solid #DCEBE6;padding:8px;text-align:left}</style></head><body>"
+      +clone.innerHTML
+      +"</body></html>";
+    var blob=new Blob([doc],{type:"text/html"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="sa-"+tema.toLowerCase().replace(/[^a-z0-9à-ÿ]+/gi,"-")+"-imprimible.html";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  });
+  if(dlEdit) dlEdit.addEventListener("click",function(){
+    var clone=res.cloneNode(true);
+    clone.querySelectorAll(".result-actions,.regen,.edit-hint,.sample-note").forEach(function(el){el.remove()});
+    var doc="<!doctype html><html lang=\""+LANG+"\"><head><meta charset=\"utf-8\"><title>"+esc(tema)+"</title>"
+      +"<style>body{font-family:Calibri,Arial,sans-serif;color:#123B3C;line-height:1.5}h3{color:#14A085}.session{border:1px solid #DCEBE6;padding:12px;margin:10px 0}table{border-collapse:collapse}th,td{border:1px solid #DCEBE6;padding:8px}</style></head><body>"
+      +clone.innerHTML+"</body></html>";
+    var blob=new Blob(["\ufeff"+doc],{type:"application/msword"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="sa-"+tema.toLowerCase().replace(/[^a-z0-9à-ÿ]+/gi,"-")+".doc";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  });
+}
+
+$("form").addEventListener("submit",function(e){e.preventDefault();generate()});
+applyLang();
+</script>
+</body>
+</html>
