@@ -92,9 +92,75 @@ th,td{border:1.5px solid var(--line);padding:10px 12px;text-align:left;vertical-
 th{background:#E7F3EF;font-family:"Baloo 2",sans-serif}
 @media(max-width:640px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;padding:6px}td{border:0;padding:6px 10px}td::before{content:attr(data-l)": ";font-weight:900;color:var(--teal)}}
 footer{color:var(--ink-soft);font-size:14.5px;text-align:center;margin-top:36px}
+.hero-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-nav a{color:var(--ink);font-weight:900;text-decoration:none;background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 16px;min-height:46px;display:inline-flex;align-items:center}
+.hero-nav a:hover{border-color:var(--teal);background:#EAF6F1}
+.core-strip{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:22px}
+@media(max-width:760px){.core-strip{grid-template-columns:1fr}}
+.core-box{border-radius:24px;padding:24px;border:1px solid var(--line);background:var(--ink);color:#fff;box-shadow:var(--shadow)}
+.core-box h2{font-size:25px;margin-bottom:8px}
+.core-box p{margin:0;color:#D9ECE8}
+.core-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.core-tags span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 11px;font-weight:800;font-size:14px}
+.paths-box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.paths-box h2{font-size:25px;margin-bottom:10px}
+.paths-box ol{margin:0;padding-left:22px}
+.paths-box li{margin:7px 0}
+.method-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 14px}
+@media(max-width:820px){.method-grid{grid-template-columns:repeat(2,1fr)}.method-grid button:last-child{grid-column:span 2}}
+@media(max-width:460px){.method-grid{grid-template-columns:1fr}.method-grid button:last-child{grid-column:auto}}
+.method-btn{text-align:left;background:#FBFEFD;border:2px solid var(--line);border-radius:18px;padding:15px;color:var(--ink);min-height:118px}
+.method-btn strong{font-family:"Baloo 2",sans-serif;font-size:19px;display:block;line-height:1.15}
+.method-btn span{display:block;color:var(--ink-soft);font-size:14px;margin-top:6px;line-height:1.35}
+.method-btn[aria-pressed="true"]{border-color:var(--teal);background:#EAF6F1;box-shadow:inset 0 0 0 1px var(--teal)}
+.method-info{background:#F0F7F4;border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.method-info h3{font-size:21px;margin-bottom:8px}
+.step-flow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.step-flow span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:900;font-size:14.5px}
+.step-flow b{color:var(--coral-dark)}
+.method-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media(max-width:640px){.method-meta{grid-template-columns:1fr}}
+.method-meta div{background:#fff;border-radius:14px;padding:12px 14px}
+.method-meta strong{display:block;color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chip{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:11px 16px;font-weight:900;min-height:48px}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.strand-note{color:var(--ink-soft);font-size:15px;margin:10px 0 0}
+.method-switch{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 6px}
+.method-switch button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 15px;font-weight:900;min-height:46px;color:var(--ink)}
+.method-switch button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.compare-note{background:#EAF6F1;border:1.5px solid var(--line);border-radius:16px;padding:14px 17px;font-weight:700}
+.session .chips{margin:8px 0 12px}
+.session .tag{background:#E7F3EF;border-radius:999px;padding:5px 11px;font-weight:900;font-size:13.5px}
+.quality{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.quality{grid-template-columns:1fr}}
+.quality li{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#FBFEFD}
+.quality .ok{border-color:#BFE3D2;background:#F0FAF4}
+.quality .todo{border-color:#FFD9CC;background:#FFF8F4}
+.quality b{margin-right:7px}
+.matrix-wrap{overflow:visible}
+.converter-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+@media(max-width:760px){.converter-grid{grid-template-columns:1fr}}
+.detect-list{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.detect-list li{border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;background:#FBFEFD}
+.detect-list .found{border-color:#BFE3D2;background:#F0FAF4}
+.detect-list .missing-item{border-color:#FFD9CC;background:#FFF8F4}
+.secondary-btn{background:#fff;border:2px solid var(--teal);color:var(--ink);border-radius:16px;font-weight:900;padding:14px 20px;min-height:54px;margin-top:14px}
+.primary-btn{background:var(--ink);color:#fff;border:0;border-radius:16px;font-weight:900;padding:14px 20px;min-height:54px;margin-top:14px}
+.annual{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:760px){.annual{grid-template-columns:1fr}}
+.term{border:1.5px solid var(--line);border-radius:18px;padding:16px;background:#FBFEFD}
+.term h3{margin:0 0 12px;color:var(--ink)}
+.block{border-radius:14px;padding:12px 14px;margin:10px 0;font-weight:800}
+.block small{display:block;font-weight:700;opacity:.82;margin-top:3px}
+.block.sa{background:#DFF2EA}.block.project{background:#E3EEF9}.block.centre{background:#FFF0E8}.block.ud{background:#F1EAFB}
+.systematic{border:2px dashed var(--teal);border-radius:14px;padding:11px 14px;margin:10px 0;font-weight:900;background:#fff}
+.gap{border:1.5px solid #FFC9B5;background:#FFF3EE;border-radius:14px;padding:12px 14px;margin-top:14px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--ink-soft);font-weight:800;font-size:14.5px;margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
 @media print{
   body{background:#fff}
-  header,.hero,.form-card,footer,.result-actions,.regen,.edit-hint,.sample-note{display:none!important}
+  header,.hero,.form-card,footer,.result-actions,.regen,.edit-hint,.sample-note,.method-switch,.compare-note,.extra-card,.core-strip{display:none!important}
   #result{display:block!important;box-shadow:none;border:0;margin:0;padding:0}
   .session{break-inside:avoid}
 }
@@ -112,14 +178,42 @@ footer{color:var(--ink-soft);font-size:14.5px;text-align:center;margin-top:36px}
 </header>
 
 <section class="hero">
-  <h1><span data-i="title1">Programador de</span> <span class="accent">SA/UD</span></h1>
+  <h1><span data-i="title1">Programador de</span> <span class="accent">SA</span></h1>
   <p class="sub" data-i="subtitle">Omple les finestres i genera la programació referenciada al currículum: objectius, sessions, criteris, rúbrica, autoavaluació i prova imprimible.</p>
   <div class="mostra-banner" data-i="mostraBanner"></div>
   <button type="button" class="example-btn" id="exampleBtn" data-i="exampleBtn">✎ Omple amb l'exemple dels oficis</button>
+  <nav class="hero-nav" aria-label="Apartats">
+    <a href="#form" data-i="navProgram">Programa</a>
+    <a href="#convertidor" data-i="navConvert">Converteix el que ja tens</a>
+    <a href="#mapa-anual" data-i="navAnnual">Mapa anual</a>
+  </nav>
+</section>
+
+<section class="core-strip" aria-label="Model Aprenika">
+  <div class="core-box">
+    <h2 data-i="coreTitle">Un sol nucli curricular</h2>
+    <p data-i="coreText"></p>
+    <div class="core-tags" id="coreTags"></div>
+  </div>
+  <div class="paths-box">
+    <h2 data-i="pathsTitle">Quatre camins, mateixa sortida</h2>
+    <ol id="pathsList"></ol>
+  </div>
 </section>
 
 <form class="card form-card" id="form" novalidate>
-  <h2 data-i="reqTitle">Les quatre finestres imprescindibles</h2>
+  <h2 data-i="methodTitle">Com treballa la teva escola?</h2>
+  <p class="hint" data-i="methodHint"></p>
+  <div class="method-grid" id="methodGrid" role="group" aria-label="Metodologia"></div>
+  <div class="method-info" id="methodInfo" aria-live="polite"></div>
+
+  <div class="field" style="margin-top:24px">
+    <label data-i="strandTitle">Treball sistemàtic en paral·lel</label>
+    <div class="chips" id="strandChips"></div>
+    <p class="strand-note" data-i="strandNote"></p>
+  </div>
+
+  <h2 style="margin-top:30px" data-i="reqTitle">Les quatre finestres imprescindibles</h2>
   <p class="hint" data-i="reqHint">Amb això ja en tenim prou. La resta és opcional i serveix per afinar.</p>
   <div class="grid">
     <div class="field" id="f-area">
@@ -197,6 +291,10 @@ footer{color:var(--ink-soft);font-size:14.5px;text-align:center;margin-top:36px}
 
 <section class="card result" id="result" aria-live="polite"></section>
 
+<section class="card extra-card" id="convertidor"></section>
+
+<section class="card extra-card" id="mapa-anual"></section>
+
 <footer data-i="footer">Aprenika · Recursos, apps i robòtica per a mestres i famílies d'infantil i primària.</footer>
 </div>
 
@@ -209,11 +307,63 @@ var LEVELS = ["I3","I4","I5","1r","2n","3r","4t","5è","6è"];
 var PRODUCTS = ["proposa","mural","oral","lapbook","maqueta","teatre","video"];
 var NESE = ["tea","visio","baix1","baix2","dislexia","altes"];
 var CURR = ["ca","es","en"];
+var METHODS = ["sa","projecte","centre","ud","barreja"];
+var STRANDS = ["lectura","escriptura","calcul","problemes"];
+var currentMethod = "sa";
+var selectedStrands = {lectura:true,escriptura:true,calcul:true,problemes:false};
+var converterText = "";
+var converterAnalysed = false;
+var generatedOnce = false;
 
 var T = {
 ca:{
   title1:"Programador de",
-  subtitle:"Omple les finestres i genera la programació referenciada al currículum: objectius, sessions, criteris, rúbrica, autoavaluació i prova imprimible.",
+  subtitle:"La SA és el contenidor curricular, no una etiqueta obligatòria: tria si la teva escola treballa per repte, projectes, centre d'interès o unitats didàctiques, i Aprenika manté el mateix nucli i la mateixa sortida oficial.",
+  navProgram:"Programa", navConvert:"Converteix el que ja tens", navAnnual:"Mapa anual",
+  coreTitle:"Un sol nucli curricular",
+  coreText:"Canvia la metodologia, no el rigor: curs, àrea, context, sabers, competències, objectius, criteris, evidències, vectors i mesures d'inclusió es programen una vegada i surten sempre en els 11 apartats de la plantilla de SA.",
+  coreTags:["Curs i àrea","Context","Sabers","Competències","Objectius","Criteris","Evidències","Vectors","NESE / inclusió","11 apartats"],
+  pathsTitle:"Quatre camins, mateixa sortida",
+  pathsList:["SA / repte: context proper, problema i producte amb sentit.","Projecte: cinc passos tancats, de la pregunta a la comunicació.","Centre d'interès: preguntes del grup, racons i tallers, síntesi.","UD sistemàtica: seqüència de sabers amb transferència, mai un bolet."],
+  methodTitle:"Com treballa la teva escola?",
+  methodHint:"Tria el camí real del centre. No cal canviar el nom del que ja funciona: Aprenika l'ancora al currículum i el converteix en SA a la sortida.",
+  strandTitle:"Treball sistemàtic en paral·lel",
+  strandNote:"Els sabers instrumentals no queden a l'atzar: rutines curtes i planificades que conviuen amb la SA, el projecte, el centre d'interès o la UD.",
+  strands:{lectura:"Lectura",escriptura:"Escriptura",calcul:"Càlcul",problemes:"Resolució de problemes"},
+  methods:{
+    sa:{name:"SA / repte",tag:"Context real, repte i producte final.",grouping:"Gran grup → parelles → equips",timing:"2–4 setmanes, també SA breu d'una àrea",product:"Producte que respon al repte",frame:"Context proper i repte: l'alumnat ha de resoldre una necessitat real relacionada amb «{tema}» i mostrar què ha après amb un producte final."},
+    projecte:{name:"Projecte",tag:"Cinc passos molt ben estructurats.",grouping:"Equips estables amb rols rotatius",timing:"3–6 setmanes; mínim 5 sessions",product:"Producte públic comunicable",frame:"Pregunta o necessitat que obre el projecte sobre «{tema}»: què volem esbrinar o crear, per a qui i com sabrem que ho hem aconseguit?"},
+    centre:{name:"Centre d'interès",tag:"Preguntes del grup, racons i tallers.",grouping:"Racons, tallers i gran grup",timing:"2–5 setmanes segons preguntes",product:"Síntesi col·lectiva del que hem descobert",frame:"Centre d'interès «{tema}»: partim del que el grup ja sap i del que vol saber, i organitzem l'exploració en racons i tallers amb rigor curricular."},
+    ud:{name:"UD sistemàtica",tag:"Seqüència de sabers amb transferència.",grouping:"Modelatge → parelles → treball autònom",timing:"1–3 setmanes; mínim 6 sessions",product:"Mini-repte de transferència",frame:"Unitat didàctica sistemàtica sobre «{tema}»: seqüència ordenada de sabers, pràctica guiada i autònoma, consolidació i un mini-repte final perquè no sigui un bolet del dia a dia."},
+    barreja:{name:"Barreja del centre",tag:"El millor de cada camí, amb un sol fil.",grouping:"Flexible segons la fase",timing:"Ajustable al calendari del centre",product:"Producte o síntesi a triar",frame:"Combinació pròpia del centre al voltant de «{tema}»: repte que dona sentit, investigació organitzada, treball sistemàtic planificat i comunicació final."}
+  },
+  groupingLabel:"Agrupaments", timingLabel:"Temporització", productLabel:"Producte / tancament",
+  compareTitle:"Compara el mateix exemple en els quatre camins",
+  compareNote:"El nucli curricular i els 11 apartats no canvien. Canvien el desenvolupament, les activitats, els agrupaments, la temporització i el producte.",
+  matrixH:"Matriu d'alineació", matrixIntro:"Cada objectiu queda lligat a un criteri, un saber, una activitat i una evidència. Sense codis inventats: a la versió completa s'hi afegeix la referència verificada del decret.",
+  matrixCols:["Objectiu","Criteri d'avaluació","Saber","Activitat","Evidència"],
+  qualityH:"Control de qualitat abans de tancar la programació",
+  qualityOk:"Fet", qualityTodo:"A revisar",
+  converterTitle:"Converteix un projecte o una UD que ja tens",
+  converterHint:"Enganxa el text actual (projecte, centre d'interès o unitat didàctica). L'anàlisi és local, en aquesta pantalla: detecta què ja hi és i què falta per convertir-lo en SA sense refer-lo tot.",
+  converterPh:"Enganxa aquí la teva programació actual…",
+  converterBtn:"Analitza i detecta buits", converterUse:"Passa-ho al programador",
+  converterEmpty:"Enganxa primer un text per analitzar-lo.",
+  foundLabel:"Detectat", missingLabel:"Falta o no es veu",
+  annualTitle:"Mapa anual: SA i blocs sistemàtics",
+  annualHint:"Vista mínima de mostra per veure el curs sencer: les SA/projectes donen sentit i els blocs sistemàtics asseguren lectura, escriptura, càlcul i problemes. Els buits es marquen per revisar-los, no per omplir fitxes.",
+  annualGap:"Buits a comprovar en aquesta mostra: sabers de mesura i geometria sense SA assignada al 2n trimestre, i escriptura de textos llargs concentrada només al 3r. Revisa-ho contra el currículum del cicle abans de tancar el mapa.",
+  terms:["1r trimestre","2n trimestre","3r trimestre"],
+  strandPlanH:"Blocs sistemàtics en paral·lel",
+  strandPlanText:"Rutines curtes (10–20 min) diverses vegades per setmana, connectades amb el vocabulari i les necessitats de «{tema}», amb registre senzill de progrés. No substitueixen la SA: l'alimenten.",
+  sectionNames:["Títol i nivell","Context i repte","Competències específiques i transversals","Objectius d'aprenentatge","Criteris d'avaluació","Sabers","Vectors","Desenvolupament","Mesures i suports","Avaluació i evidències","Bibliografia i recursos"],
+  competText:"Selecció de competències específiques de l'àrea i transversals que mobilitza «{tema}». A la versió completa es citen amb la redacció i el codi verificats del decret corresponent; en aquesta mostra no s'inventen codis.",
+  sabersText:"Sabers de l'àrea relacionats amb «{tema}», seqüenciats segons el cicle. A la versió completa s'hi copia la redacció del decret i es marca quins es treballen de manera sistemàtica en paral·lel.",
+  vectorsText:"Tria els vectors amb més pes en aquesta programació i justifica'ls en una frase: aprenentatge competencial, perspectiva de gènere, universalitat del currículum, qualitat lingüística, benestar emocional i ciutadania democràtica i consciència global.",
+  universalText:"Mesures universals: consignes clares i visuals, temps de treball variats, agrupaments flexibles, materials manipulatius i diferents maneres de mostrar l'aprenentatge.",
+  biblioText:"Documents de referència: currículum del cicle, materials del centre i fonts utilitzades a les sessions. Afegeix-hi les referències concretes del teu centre.",
+  stepLabel:"Pas", sessionOf:"de",
+  sampleCompare:"Mostra comparativa: el mateix «Els oficis» canvia de desenvolupament segons el camí, però manté nucli curricular i sortida en 11 apartats. La descàrrega validada completa correspon a la versió SA / repte.",
   exampleBtn:"✎ Omple amb l'exemple dels oficis",
   mostraBanner:"Mostra: aquesta pantalla mostra com funcionarà l'eina. Amb l'exemple dels oficis descarregues la programació validada sencera; amb altres temes genera un esquelet editable, i la generació completa amb referències verificades del decret s'activarà amb el compte gratuït.",
   reqTitle:"Les quatre finestres imprescindibles",
@@ -261,7 +411,52 @@ ca:{
 },
 es:{
   title1:"Programador de",
-  subtitle:"Rellena las ventanas y genera la programación referenciada al currículo: objetivos, sesiones, criterios, rúbrica, autoevaluación y prueba imprimible.",
+  subtitle:"La SA es el contenedor curricular, no una etiqueta obligatoria: elige si tu escuela trabaja por reto, proyectos, centro de interés o unidades didácticas, y Aprenika mantiene el mismo núcleo y la misma salida oficial.",
+  navProgram:"Programa", navConvert:"Convierte lo que ya tienes", navAnnual:"Mapa anual",
+  coreTitle:"Un solo núcleo curricular",
+  coreText:"Cambia la metodología, no el rigor: curso, área, contexto, saberes, competencias, objetivos, criterios, evidencias, vectores e inclusión se programan una vez y salen siempre en los 11 apartados de la plantilla de SA.",
+  coreTags:["Curso y área","Contexto","Saberes","Competencias","Objetivos","Criterios","Evidencias","Vectores","NEAE / inclusión","11 apartados"],
+  pathsTitle:"Cuatro caminos, misma salida",
+  pathsList:["SA / reto: contexto cercano, problema y producto con sentido.","Proyecto: cinco pasos cerrados, de la pregunta a la comunicación.","Centro de interés: preguntas del grupo, rincones y talleres, síntesis.","UD sistemática: secuencia de saberes con transferencia, nunca suelta."],
+  methodTitle:"¿Cómo trabaja tu escuela?",
+  methodHint:"Elige el camino real del centro. No hace falta cambiar el nombre de lo que ya funciona: Aprenika lo ancla al currículo y lo convierte en SA a la salida.",
+  strandTitle:"Trabajo sistemático en paralelo",
+  strandNote:"Los saberes instrumentales no quedan al azar: rutinas cortas y planificadas que conviven con la SA, el proyecto, el centro de interés o la UD.",
+  strands:{lectura:"Lectura",escriptura:"Escritura",calcul:"Cálculo",problemes:"Resolución de problemas"},
+  methods:{
+    sa:{name:"SA / reto",tag:"Contexto real, reto y producto final.",grouping:"Gran grupo → parejas → equipos",timing:"2–4 semanas, también SA breve de un área",product:"Producto que responde al reto",frame:"Contexto cercano y reto: el alumnado debe resolver una necesidad real relacionada con «{tema}» y mostrar lo aprendido con un producto final."},
+    projecte:{name:"Proyecto",tag:"Cinco pasos muy bien estructurados.",grouping:"Equipos estables con roles rotativos",timing:"3–6 semanas; mínimo 5 sesiones",product:"Producto público comunicable",frame:"Pregunta o necesidad que abre el proyecto sobre «{tema}»: qué queremos averiguar o crear, para quién y cómo sabremos que lo hemos logrado."},
+    centre:{name:"Centro de interés",tag:"Preguntas del grupo, rincones y talleres.",grouping:"Rincones, talleres y gran grupo",timing:"2–5 semanas según preguntas",product:"Síntesis colectiva de lo descubierto",frame:"Centro de interés «{tema}»: partimos de lo que el grupo ya sabe y quiere saber, y organizamos la exploración en rincones y talleres con rigor curricular."},
+    ud:{name:"UD sistemática",tag:"Secuencia de saberes con transferencia.",grouping:"Modelado → parejas → trabajo autónomo",timing:"1–3 semanas; mínimo 6 sesiones",product:"Mini-reto de transferencia",frame:"Unidad didáctica sistemática sobre «{tema}»: secuencia ordenada de saberes, práctica guiada y autónoma, consolidación y un mini-reto final para que no quede suelta."},
+    barreja:{name:"Mezcla del centro",tag:"Lo mejor de cada camino, con un solo hilo.",grouping:"Flexible según la fase",timing:"Ajustable al calendario del centro",product:"Producto o síntesis a elegir",frame:"Combinación propia del centro en torno a «{tema}»: reto que da sentido, investigación organizada, trabajo sistemático planificado y comunicación final."}
+  },
+  groupingLabel:"Agrupamientos", timingLabel:"Temporalización", productLabel:"Producto / cierre",
+  compareTitle:"Compara el mismo ejemplo en los cuatro caminos",
+  compareNote:"El núcleo curricular y los 11 apartados no cambian. Cambian el desarrollo, las actividades, los agrupamientos, la temporalización y el producto.",
+  matrixH:"Matriz de alineación", matrixIntro:"Cada objetivo queda ligado a un criterio, un saber, una actividad y una evidencia. Sin códigos inventados: en la versión completa se añade la referencia verificada del currículo.",
+  matrixCols:["Objetivo","Criterio de evaluación","Saber","Actividad","Evidencia"],
+  qualityH:"Control de calidad antes de cerrar la programación",
+  qualityOk:"Hecho", qualityTodo:"A revisar",
+  converterTitle:"Convierte un proyecto o una UD que ya tienes",
+  converterHint:"Pega el texto actual (proyecto, centro de interés o unidad didáctica). El análisis es local, en esta pantalla: detecta qué ya está y qué falta para convertirlo en SA sin rehacerlo todo.",
+  converterPh:"Pega aquí tu programación actual…",
+  converterBtn:"Analiza y detecta vacíos", converterUse:"Pásalo al programador",
+  converterEmpty:"Pega primero un texto para analizarlo.",
+  foundLabel:"Detectado", missingLabel:"Falta o no se ve",
+  annualTitle:"Mapa anual: SA y bloques sistemáticos",
+  annualHint:"Vista mínima de muestra para ver el curso entero: las SA/proyectos dan sentido y los bloques sistemáticos aseguran lectura, escritura, cálculo y problemas. Los vacíos se marcan para revisarlos, no para rellenar fichas.",
+  annualGap:"Vacíos a comprobar en esta muestra: saberes de medida y geometría sin SA asignada en el 2.º trimestre, y escritura de textos largos concentrada solo en el 3.º. Revísalo contra el currículo del ciclo antes de cerrar el mapa.",
+  terms:["1.er trimestre","2.º trimestre","3.er trimestre"],
+  strandPlanH:"Bloques sistemáticos en paralelo",
+  strandPlanText:"Rutinas cortas (10–20 min) varias veces por semana, conectadas con el vocabulario y las necesidades de «{tema}», con registro sencillo de progreso. No sustituyen la SA: la alimentan.",
+  sectionNames:["Título y nivel","Contexto y reto","Competencias específicas y transversales","Objetivos de aprendizaje","Criterios de evaluación","Saberes","Vectores","Desarrollo","Medidas y apoyos","Evaluación y evidencias","Bibliografía y recursos"],
+  competText:"Selección de competencias específicas del área y transversales que moviliza «{tema}». En la versión completa se citan con la redacción y el código verificados del currículo; en esta muestra no se inventan códigos.",
+  sabersText:"Saberes del área relacionados con «{tema}», secuenciados según el ciclo. En la versión completa se copia la redacción curricular y se marca cuáles se trabajan sistemáticamente en paralelo.",
+  vectorsText:"Elige los vectores con más peso y justifícalos en una frase: aprendizaje competencial, perspectiva de género, universalidad del currículo, calidad lingüística, bienestar emocional y ciudadanía democrática y conciencia global.",
+  universalText:"Medidas universales: consignas claras y visuales, tiempos variados, agrupamientos flexibles, materiales manipulativos y diferentes maneras de mostrar el aprendizaje.",
+  biblioText:"Documentos de referencia: currículo del ciclo, materiales del centro y fuentes utilizadas en las sesiones. Añade las referencias concretas de tu centro.",
+  stepLabel:"Paso", sessionOf:"de",
+  sampleCompare:"Muestra comparativa: el mismo «Los oficios» cambia de desarrollo según el camino, pero mantiene núcleo curricular y salida en 11 apartados. La descarga validada completa corresponde a la versión SA / reto.",
   exampleBtn:"✎ Rellena con el ejemplo de los oficios",
   mostraBanner:"Muestra: esta pantalla muestra cómo funcionará la herramienta. Con el ejemplo de los oficios descargas la programación validada entera; con otros temas genera un esqueleto editable, y la generación completa con referencias verificadas del currículo se activará con la cuenta gratuita.",
   reqTitle:"Las cuatro ventanas imprescindibles",
@@ -309,7 +504,52 @@ es:{
 },
 en:{
   title1:"Lesson planner for",
-  subtitle:"Fill in the windows and generate a curriculum-referenced programme: objectives, sessions, criteria, rubric, self-assessment and a printable test.",
+  subtitle:"The learning situation is the curricular container, not a compulsory label: choose challenge-based, project, centre-of-interest or systematic unit work, and Aprenika keeps the same core and the same official output.",
+  navProgram:"Plan", navConvert:"Convert what you have", navAnnual:"Annual map",
+  coreTitle:"One curricular core",
+  coreText:"The methodology changes, the rigour does not: year group, subject, context, knowledge, competences, objectives, criteria, evidence, vectors and inclusion are planned once and always come out in the 11 sections of the SA template.",
+  coreTags:["Year & subject","Context","Knowledge","Competences","Objectives","Criteria","Evidence","Vectors","SEN / inclusion","11 sections"],
+  pathsTitle:"Four paths, same output",
+  pathsList:["SA / challenge: real context, problem and meaningful product.","Project: five tight steps, from question to communication.","Centre of interest: group questions, corners and workshops, synthesis.","Systematic unit: sequenced knowledge with transfer, never a one-off."],
+  methodTitle:"How does your school work?",
+  methodHint:"Choose the school's real path. There is no need to rename what already works: Aprenika anchors it to the curriculum and turns it into an SA at output.",
+  strandTitle:"Systematic work in parallel",
+  strandNote:"Instrumental knowledge is not left to chance: short planned routines that live alongside the SA, project, centre of interest or unit.",
+  strands:{lectura:"Reading",escriptura:"Writing",calcul:"Calculation",problemes:"Problem solving"},
+  methods:{
+    sa:{name:"SA / challenge",tag:"Real context, challenge and final product.",grouping:"Whole class → pairs → teams",timing:"2–4 weeks, or a short single-subject SA",product:"Product that answers the challenge",frame:"Close context and challenge: pupils must solve a real need connected to “{tema}” and show their learning through a final product."},
+    projecte:{name:"Project",tag:"Five very well-structured steps.",grouping:"Stable teams with rotating roles",timing:"3–6 weeks; minimum 5 sessions",product:"Public, communicable product",frame:"Question or need opening the project on “{tema}”: what do we want to find out or create, for whom, and how will we know we succeeded?"},
+    centre:{name:"Centre of interest",tag:"Group questions, corners and workshops.",grouping:"Corners, workshops and whole class",timing:"2–5 weeks depending on questions",product:"Shared synthesis of discoveries",frame:"Centre of interest “{tema}”: we start from what the group knows and wants to know, and organise exploration in corners and workshops with curricular rigour."},
+    ud:{name:"Systematic unit",tag:"Sequenced knowledge with transfer.",grouping:"Modelling → pairs → independent work",timing:"1–3 weeks; minimum 6 sessions",product:"Transfer mini-challenge",frame:"Systematic teaching unit on “{tema}”: ordered knowledge sequence, guided and independent practice, consolidation and a final mini-challenge so it is never a one-off."},
+    barreja:{name:"School blend",tag:"The best of each path, one single thread.",grouping:"Flexible by phase",timing:"Adjustable to the school calendar",product:"Product or synthesis to choose",frame:"The school's own blend around “{tema}”: a meaningful challenge, organised inquiry, planned systematic work and final communication."}
+  },
+  groupingLabel:"Groupings", timingLabel:"Timing", productLabel:"Product / close",
+  compareTitle:"Compare the same example across the four paths",
+  compareNote:"The curricular core and the 11 sections do not change. Development, activities, groupings, timing and product do.",
+  matrixH:"Alignment matrix", matrixIntro:"Every objective is tied to a criterion, a piece of knowledge, an activity and evidence. No invented codes: the full version adds the verified curriculum reference.",
+  matrixCols:["Objective","Assessment criterion","Knowledge","Activity","Evidence"],
+  qualityH:"Quality check before closing the programme",
+  qualityOk:"Done", qualityTodo:"To review",
+  converterTitle:"Convert a project or unit you already have",
+  converterHint:"Paste your current text (project, centre of interest or teaching unit). Analysis is local, on this screen: it detects what is already there and what is missing to turn it into an SA without redoing everything.",
+  converterPh:"Paste your current programme here…",
+  converterBtn:"Analyse and find gaps", converterUse:"Send it to the planner",
+  converterEmpty:"Paste a text first to analyse it.",
+  foundLabel:"Detected", missingLabel:"Missing or not visible",
+  annualTitle:"Annual map: SAs and systematic blocks",
+  annualHint:"A minimal sample view of the whole year: SAs/projects give meaning and systematic blocks secure reading, writing, calculation and problem solving. Gaps are flagged for review, not for filling worksheets.",
+  annualGap:"Gaps to check in this sample: measurement and geometry knowledge with no SA assigned in term 2, and longer writing concentrated only in term 3. Check against the cycle curriculum before closing the map.",
+  terms:["Term 1","Term 2","Term 3"],
+  strandPlanH:"Systematic blocks in parallel",
+  strandPlanText:"Short routines (10–20 min) several times a week, connected to the vocabulary and needs of “{tema}”, with a simple progress record. They do not replace the SA: they feed it.",
+  sectionNames:["Title and level","Context and challenge","Specific and transversal competences","Learning objectives","Assessment criteria","Knowledge","Vectors","Development","Measures and support","Assessment and evidence","Bibliography and resources"],
+  competText:"Selection of subject-specific and transversal competences mobilised by “{tema}”. In the full version they are quoted with verified curriculum wording and codes; no codes are invented in this sample.",
+  sabersText:"Subject knowledge connected to “{tema}”, sequenced by cycle. In the full version the curriculum wording is copied and parallel systematic work is marked.",
+  vectorsText:"Choose the vectors with most weight and justify each in one sentence: competence-based learning, gender perspective, curriculum universality, language quality, emotional wellbeing, and democratic citizenship and global awareness.",
+  universalText:"Universal measures: clear visual instructions, varied work times, flexible groupings, hands-on materials and different ways to show learning.",
+  biblioText:"Reference documents: cycle curriculum, school materials and sources used in sessions. Add your school's concrete references.",
+  stepLabel:"Step", sessionOf:"of",
+  sampleCompare:"Comparative sample: the same jobs example changes its development by path, but keeps the curricular core and 11-section output. The full validated download is the SA / challenge version.",
   exampleBtn:"✎ Fill in with the jobs example",
   mostraBanner:"Sample: this screen shows how the tool will work. With the jobs example you download the full validated programme; with other topics it generates an editable skeleton, and full generation with verified curriculum references will switch on with the free account.",
   reqTitle:"The four essential windows",
@@ -379,6 +619,95 @@ en:[
  {t:"Present and celebrate", i:"Review how we will present and what we want others to learn.", m:["Present the final product on “{tema}” to the class (or another class / families).","Walk-around gallery: each team explains its part and answers one visitor question.","Short team presentations with the created product as visual support."], c:"Back to our first questions: which have we answered? Final self-assessment.", e:"Final product, presentations and self-assessment."}
 ]};
 
+var METHOD_STEPS = {
+ca:{
+projecte:[
+ {t:"Pregunta o necessitat",a:"Presentem una necessitat real vinculada a «{tema}» i formulem la pregunta guia del projecte. Cada equip escriu què vol esbrinar o crear i per a qui.",alt:"Sortida curta o visita que fa néixer la pregunta sobre «{tema}»; recollim preguntes i en triem una de comuna.",g:"Gran grup → equips",e:"Pregunta guia i propòsit de cada equip."},
+ {t:"Planificació i hipòtesis",a:"Cada equip fa hipòtesis sobre «{tema}», reparteix rols, decideix fonts i materials i dibuixa el pla de treball amb terminis.",alt:"Mapa de planificació col·lectiu: què sabem, què suposem i com ho comprovarem.",g:"Equips amb rols",e:"Hipòtesis, rols i pla de treball."},
+ {t:"Investigació",a:"Recerca guiada sobre «{tema}» amb fonts adequades al nivell: observació, entrevista, experiments o consulta. Registre sistemàtic de dades i contrast amb les hipòtesis.",alt:"Estacions d'investigació rotatives sobre «{tema}» amb fitxa de registre comuna.",g:"Equips / estacions",e:"Registres d'investigació i hipòtesis revisades."},
+ {t:"Creació",a:"Construcció del producte del projecte sobre «{tema}» aplicant el que s'ha investigat. Revisió entre equips amb criteris de qualitat acordats.",alt:"Prototip ràpid, prova amb usuaris reals de l'escola i millora del producte.",g:"Equips amb rols",e:"Producte en procés i revisions fetes."},
+ {t:"Comunicació i reflexió",a:"Presentació pública del producte sobre «{tema}» a l'audiència prevista. Reflexió final: què hem après, què canviaríem i com ho aplicaríem a un altre context.",alt:"Galeria de projectes amb preguntes dels visitants i diari de reflexió individual.",g:"Gran grup / audiència",e:"Producte final, presentació i reflexió."}
+],
+centre:[
+ {t:"Què sabem i què volem saber",a:"Conversa i dibuix inicial sobre «{tema}»: recollim coneixements previs i curiositats del grup sense corregir encara.",alt:"Caixa de curiositats sobre «{tema}»: objectes i imatges que provoquen preguntes.",g:"Gran grup",e:"Idees prèvies i curiositats recollides."},
+ {t:"Mapa de preguntes",a:"Organitzem les preguntes sobre «{tema}» en un mapa visible, les agrupem per temes i decidim quines explorarem i amb quins sabers del currículum es connecten.",alt:"Votació de preguntes prioritàries i calendari d'exploració del centre d'interès.",g:"Gran grup → petits grups",e:"Mapa de preguntes prioritzat."},
+ {t:"Racons i tallers d'exploració",a:"Racons i tallers rotatius sobre «{tema}»: observació, manipulació, joc simbòlic, lectura i creació. Cada racó té una pregunta, un material i una manera de registrar.",alt:"Taller amb expert o família convidada que respon preguntes del mapa.",g:"Racons / tallers",e:"Registres de cada racó i respostes parcials."},
+ {t:"Síntesi i comunicació",a:"Posada en comú: responem les preguntes del mapa sobre «{tema}», construïm la síntesi col·lectiva i decidim com la compartim amb altres classes o famílies.",alt:"Llibre col·lectiu o exposició del centre d'interès amb les descobertes clau.",g:"Gran grup",e:"Síntesi col·lectiva i preguntes respostes."}
+],
+ud:[
+ {t:"Seqüència de sabers",a:"Presentem el mapa de la unitat sobre «{tema}»: quins sabers treballarem, en quin ordre i per a què serviran al mini-repte final. Activació de coneixements previs.",alt:"Diagnòstic curt i lúdic per situar el punt de partida de cada alumne.",g:"Gran grup",e:"Mapa de la unitat i punt de partida."},
+ {t:"Modelatge",a:"El mestre modela en veu alta el procediment clau de «{tema}» amb exemples i contraexemples, i el grup construeix la pauta de referència.",alt:"Modelatge entre iguals: un alumne explica el procediment i el grup el millora.",g:"Gran grup",e:"Pauta de referència construïda."},
+ {t:"Pràctica guiada",a:"Pràctica guiada sobre «{tema}» en parelles amb suport decreixent: primer amb pauta, després amb pistes, finalment sense ajuda.",alt:"Estacions de pràctica amb nivells de dificultat triables.",g:"Parelles",e:"Exercicis guiats i errors freqüents detectats."},
+ {t:"Pràctica autònoma",a:"Treball autònom sobre «{tema}» amb tria de nivell de repte i autocorrecció. El mestre atén el grup que necessita més suport.",alt:"Repte autònom amb targetes de nivell i registre de progrés personal.",g:"Individual / petit grup de suport",e:"Treball autònom i autocorreccions."},
+ {t:"Consolidació",a:"Consolidació dels sabers de «{tema}» amb jocs de repàs, recuperació espaiada i connexió amb sabers anteriors del curs.",alt:"Torneig cooperatiu de repàs amb preguntes creades pel grup.",g:"Equips",e:"Resultats de consolidació per saber."},
+ {t:"Transferència: mini-repte",a:"Mini-repte de transferència: aplicar el que s'ha après de «{tema}» a una situació nova i propera, amb producte breu i criteris coneguts. Així la UD deixa de ser un bolet.",alt:"Problema real de l'escola resolt amb els sabers de la unitat i presentat en 2 minuts.",g:"Parelles / equips",e:"Mini-repte resolt i justificació oral."}
+],
+barreja:[
+ {t:"Context i repte",a:"Context proper i repte sobre «{tema}» que dona sentit a tot el que vindrà, amb producte o síntesi final anunciats.",alt:"Pregunta guia del centre amb calendari visible de les fases.",g:"Gran grup",e:"Repte i criteris coneguts."},
+ {t:"Preguntes i planificació",a:"Mapa de preguntes i planificació d'equips sobre «{tema}»: hipòtesis, rols, fonts i terminis.",alt:"Planificació en racons segons els interessos del grup.",g:"Equips",e:"Pla de treball d'equip."},
+ {t:"Investigació i treball sistemàtic",a:"Investigació sobre «{tema}» en tallers, combinada amb els blocs sistemàtics en paral·lel que asseguren els sabers instrumentals.",alt:"Estacions mixtes: investigació, pràctica guiada i racó de lectura.",g:"Tallers / equips",e:"Registres i pràctica sistemàtica."},
+ {t:"Creació i consolidació",a:"Creació del producte sobre «{tema}» amb revisió entre iguals i consolidació dels sabers clau abans de tancar.",alt:"Prototip, prova i millora amb criteris de qualitat.",g:"Equips",e:"Producte revisat."},
+ {t:"Comunicació i reflexió",a:"Comunicació del producte o síntesi sobre «{tema}» i reflexió sobre l'aprenentatge i la transferència a altres contextos.",alt:"Galeria visitable i autoavaluació final.",g:"Gran grup / audiència",e:"Comunicació i reflexió final."}
+]},
+es:{
+projecte:[
+ {t:"Pregunta o necesidad",a:"Presentamos una necesidad real vinculada a «{tema}» y formulamos la pregunta guía. Cada equipo escribe qué quiere averiguar o crear y para quién.",alt:"Salida corta o visita que hace nacer la pregunta sobre «{tema}».",g:"Gran grupo → equipos",e:"Pregunta guía y propósito."},
+ {t:"Planificación e hipótesis",a:"Cada equipo formula hipótesis sobre «{tema}», reparte roles, decide fuentes y materiales y dibuja su plan con plazos.",alt:"Mapa de planificación colectivo.",g:"Equipos con roles",e:"Hipótesis, roles y plan."},
+ {t:"Investigación",a:"Investigación guiada sobre «{tema}» con fuentes adecuadas: observación, entrevista, experimentos o consulta, con registro sistemático.",alt:"Estaciones de investigación rotativas.",g:"Equipos / estaciones",e:"Registros e hipótesis revisadas."},
+ {t:"Creación",a:"Construcción del producto sobre «{tema}» aplicando lo investigado, con revisión entre equipos y criterios de calidad.",alt:"Prototipo rápido, prueba y mejora.",g:"Equipos con roles",e:"Producto en proceso y revisiones."},
+ {t:"Comunicación y reflexión",a:"Presentación pública del producto sobre «{tema}» y reflexión final sobre lo aprendido y su transferencia.",alt:"Galería de proyectos con preguntas de visitantes.",g:"Gran grupo / audiencia",e:"Producto final y reflexión."}
+],
+centre:[
+ {t:"Qué sabemos y qué queremos saber",a:"Conversación y dibujo inicial sobre «{tema}»: conocimientos previos y curiosidades sin corregir todavía.",alt:"Caja de curiosidades sobre «{tema}».",g:"Gran grupo",e:"Ideas previas recogidas."},
+ {t:"Mapa de preguntas",a:"Organizamos las preguntas sobre «{tema}» en un mapa visible, las agrupamos y decidimos cuáles explorar y con qué saberes se conectan.",alt:"Votación de preguntas prioritarias.",g:"Gran grupo → pequeños grupos",e:"Mapa de preguntas priorizado."},
+ {t:"Rincones y talleres de exploración",a:"Rincones y talleres rotativos sobre «{tema}»: observación, manipulación, juego simbólico, lectura y creación, cada uno con pregunta y registro.",alt:"Taller con experto o familia invitada.",g:"Rincones / talleres",e:"Registros de cada rincón."},
+ {t:"Síntesis y comunicación",a:"Puesta en común: respondemos las preguntas del mapa sobre «{tema}» y construimos la síntesis colectiva para compartirla.",alt:"Libro colectivo o exposición del centro de interés.",g:"Gran grupo",e:"Síntesis colectiva."}
+],
+ud:[
+ {t:"Secuencia de saberes",a:"Presentamos el mapa de la unidad sobre «{tema}»: saberes, orden y para qué servirán en el mini-reto final.",alt:"Diagnóstico corto y lúdico de partida.",g:"Gran grupo",e:"Mapa de la unidad."},
+ {t:"Modelado",a:"El maestro modela en voz alta el procedimiento clave de «{tema}» con ejemplos y contraejemplos; el grupo construye la pauta.",alt:"Modelado entre iguales.",g:"Gran grupo",e:"Pauta de referencia."},
+ {t:"Práctica guiada",a:"Práctica guiada sobre «{tema}» en parejas con apoyo decreciente.",alt:"Estaciones de práctica por niveles.",g:"Parejas",e:"Ejercicios guiados."},
+ {t:"Práctica autónoma",a:"Trabajo autónomo sobre «{tema}» con elección de nivel y autocorrección.",alt:"Reto autónomo con registro de progreso.",g:"Individual / apoyo",e:"Trabajo autónomo."},
+ {t:"Consolidación",a:"Consolidación de los saberes de «{tema}» con repaso y recuperación espaciada.",alt:"Torneo cooperativo de repaso.",g:"Equipos",e:"Resultados por saber."},
+ {t:"Transferencia: mini-reto",a:"Mini-reto de transferencia: aplicar lo aprendido de «{tema}» a una situación nueva y cercana. Así la UD no queda suelta.",alt:"Problema real de la escuela resuelto con los saberes de la unidad.",g:"Parejas / equipos",e:"Mini-reto resuelto."}
+],
+barreja:[
+ {t:"Contexto y reto",a:"Contexto cercano y reto sobre «{tema}» que da sentido a todo, con producto o síntesis anunciados.",alt:"Pregunta guía con calendario visible.",g:"Gran grupo",e:"Reto y criterios conocidos."},
+ {t:"Preguntas y planificación",a:"Mapa de preguntas y planificación de equipos sobre «{tema}».",alt:"Planificación en rincones por intereses.",g:"Equipos",e:"Plan de equipo."},
+ {t:"Investigación y trabajo sistemático",a:"Investigación sobre «{tema}» en talleres, con bloques sistemáticos en paralelo.",alt:"Estaciones mixtas de investigación y práctica.",g:"Talleres / equipos",e:"Registros y práctica."},
+ {t:"Creación y consolidación",a:"Creación del producto sobre «{tema}» con revisión entre iguales y consolidación.",alt:"Prototipo, prueba y mejora.",g:"Equipos",e:"Producto revisado."},
+ {t:"Comunicación y reflexión",a:"Comunicación del producto o síntesis sobre «{tema}» y reflexión final.",alt:"Galería visitable y autoevaluación.",g:"Gran grupo / audiencia",e:"Comunicación y reflexión."}
+]},
+en:{
+projecte:[
+ {t:"Question or need",a:"Present a real need linked to “{tema}” and frame the guiding question. Each team writes what it wants to find out or create, and for whom.",alt:"Short trip or visitor that sparks the question about “{tema}”.",g:"Whole class → teams",e:"Guiding question and purpose."},
+ {t:"Planning and hypotheses",a:"Each team makes hypotheses about “{tema}”, shares roles, chooses sources and materials and draws its work plan with deadlines.",alt:"Shared planning map.",g:"Teams with roles",e:"Hypotheses, roles and plan."},
+ {t:"Inquiry",a:"Guided inquiry into “{tema}” with level-appropriate sources: observation, interview, experiments or research, systematically recorded.",alt:"Rotating inquiry stations.",g:"Teams / stations",e:"Inquiry records and revised hypotheses."},
+ {t:"Creation",a:"Build the project product on “{tema}” applying the inquiry, with peer review against agreed quality criteria.",alt:"Quick prototype, test and improve.",g:"Teams with roles",e:"Product in progress and revisions."},
+ {t:"Communication and reflection",a:"Public presentation of the product on “{tema}” and final reflection on learning and transfer.",alt:"Project gallery with visitor questions.",g:"Whole class / audience",e:"Final product and reflection."}
+],
+centre:[
+ {t:"What we know and want to know",a:"Talk and starter drawing about “{tema}”: prior knowledge and curiosities, not corrected yet.",alt:"Curiosity box about “{tema}”.",g:"Whole class",e:"Prior ideas collected."},
+ {t:"Question map",a:"Organise questions about “{tema}” on a visible map, group them and decide which to explore and which knowledge they connect to.",alt:"Vote on priority questions.",g:"Whole class → small groups",e:"Prioritised question map."},
+ {t:"Exploration corners and workshops",a:"Rotating corners and workshops on “{tema}”: observation, hands-on work, role play, reading and creation, each with a question and a record.",alt:"Workshop with an expert or family guest.",g:"Corners / workshops",e:"Records from each corner."},
+ {t:"Synthesis and communication",a:"Sharing session: answer the map questions about “{tema}” and build the shared synthesis to communicate.",alt:"Class book or centre-of-interest exhibition.",g:"Whole class",e:"Shared synthesis."}
+],
+ud:[
+ {t:"Knowledge sequence",a:"Present the unit map for “{tema}”: which knowledge, in what order, and what it will be for in the final mini-challenge.",alt:"Short playful starting diagnostic.",g:"Whole class",e:"Unit map."},
+ {t:"Modelling",a:"The teacher models the key procedure for “{tema}” aloud with examples and non-examples; the class builds the reference guide.",alt:"Peer modelling.",g:"Whole class",e:"Reference guide."},
+ {t:"Guided practice",a:"Guided practice on “{tema}” in pairs with fading support.",alt:"Levelled practice stations.",g:"Pairs",e:"Guided exercises."},
+ {t:"Independent practice",a:"Independent work on “{tema}” with choice of challenge level and self-correction.",alt:"Independent challenge with progress record.",g:"Individual / support group",e:"Independent work."},
+ {t:"Consolidation",a:"Consolidate the knowledge of “{tema}” with review games and spaced retrieval.",alt:"Cooperative review tournament.",g:"Teams",e:"Results by knowledge area."},
+ {t:"Transfer mini-challenge",a:"Transfer mini-challenge: apply what was learned about “{tema}” to a new, close situation. That is how the unit stops being a one-off.",alt:"Real school problem solved with the unit knowledge.",g:"Pairs / teams",e:"Solved mini-challenge."}
+],
+barreja:[
+ {t:"Context and challenge",a:"Close context and challenge on “{tema}” giving meaning to everything, with final product or synthesis announced.",alt:"Guiding question with visible phase calendar.",g:"Whole class",e:"Challenge and criteria known."},
+ {t:"Questions and planning",a:"Question map and team planning on “{tema}”.",alt:"Corner planning by group interests.",g:"Teams",e:"Team plan."},
+ {t:"Inquiry and systematic work",a:"Inquiry into “{tema}” in workshops, with parallel systematic blocks securing instrumental knowledge.",alt:"Mixed inquiry and practice stations.",g:"Workshops / teams",e:"Records and practice."},
+ {t:"Creation and consolidation",a:"Create the product on “{tema}” with peer review and consolidation of key knowledge.",alt:"Prototype, test and improve.",g:"Teams",e:"Revised product."},
+ {t:"Communication and reflection",a:"Communicate the product or synthesis on “{tema}” and reflect on learning and transfer.",alt:"Walk-around gallery and self-assessment.",g:"Whole class / audience",e:"Communication and reflection."}
+]}};
+
 var NESE_MEASURES = {
 ca:{tea:"Agenda visual de cada sessió, rutina predictible, instruccions curtes d'una en una, pictogrames de les fases i anticipació de qualsevol canvi (sortida, visita, canvi d'espai).",
 visio:"Descripció verbal de tot el material visual, materials tàctils i manipulatius, lletra gran i alt contrast a les fitxes, orientació prèvia a l'espai i mai codificar la informació només amb colors.",
@@ -435,6 +764,141 @@ function buildSelect(el, keys, labels, withChoose){
   if(cur) el.value=cur;
 }
 
+function stepsFor(method,lang){
+  lang=lang||LANG;
+  if(method==="sa"){
+    return PHASES[lang].map(function(ph){
+      return {t:ph.t,a:ph.m[0],alt:ph.m[1]||ph.m[0],g:T[lang].methods.sa.grouping,e:ph.e,i:ph.i,c:ph.c,variants:ph.m};
+    });
+  }
+  return METHOD_STEPS[lang][method];
+}
+function minSessions(method){
+  if(method==="projecte"||method==="barreja"||method==="sa")return 5;
+  if(method==="centre")return 4;
+  if(method==="ud")return 6;
+  return 1;
+}
+function renderMethod(){
+  var t=T[LANG];
+  $("coreTags").innerHTML=t.coreTags.map(function(x){return "<span>"+esc(x)+"</span>"}).join("");
+  $("pathsList").innerHTML=t.pathsList.map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+  $("methodGrid").innerHTML=METHODS.map(function(m){
+    var mm=t.methods[m];
+    return '<button type="button" class="method-btn" data-method="'+m+'" aria-pressed="'+(m===currentMethod)+'"><strong>'+esc(mm.name)+"</strong><span>"+esc(mm.tag)+"</span></button>";
+  }).join("");
+  document.querySelectorAll("#methodGrid .method-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){setMethod(btn.getAttribute("data-method"),true)});
+  });
+  var mm=t.methods[currentMethod], steps=stepsFor(currentMethod);
+  $("methodInfo").innerHTML="<h3>"+esc(mm.name)+"</h3>"
+    +'<div class="step-flow">'+steps.map(function(s,i){return "<span><b>"+(i+1)+"</b> "+esc(s.t)+"</span>"}).join("")+"</div>"
+    +'<div class="method-meta">'
+    +"<div><strong>"+esc(t.groupingLabel)+"</strong>"+esc(mm.grouping)+"</div>"
+    +"<div><strong>"+esc(t.timingLabel)+"</strong>"+esc(mm.timing)+"</div>"
+    +"<div><strong>"+esc(t.productLabel)+"</strong>"+esc(mm.product)+"</div>"
+    +"</div>";
+  $("strandChips").innerHTML=STRANDS.map(function(s){
+    return '<button type="button" class="chip" data-strand="'+s+'" aria-pressed="'+!!selectedStrands[s]+'">'+esc(t.strands[s])+"</button>";
+  }).join("");
+  document.querySelectorAll("#strandChips .chip").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var s=btn.getAttribute("data-strand");
+      selectedStrands[s]=!selectedStrands[s];
+      btn.setAttribute("aria-pressed",!!selectedStrands[s]);
+      if(generatedOnce)generate(true);
+    });
+  });
+}
+function setMethod(method,regenerate){
+  currentMethod=method;
+  var min=minSessions(method);
+  if(sessions<min){sessions=min;$("sessNum").textContent=sessions;}
+  renderMethod();
+  if(regenerate&&generatedOnce)generate(true);
+}
+
+var CONVERTER_CHECKS=[
+ {key:"context",ca:["Context proper","Hi ha un context proper que dona sentit."],es:["Contexto cercano","Hay un contexto cercano que da sentido."],en:["Close context","There is a close context giving meaning."],re:/(context|entorn|barri|escola|pati|famíl|famil|contexto|entorno|barrio|escuela|context|neighbourhood|neighborhood|school|famil)/i},
+ {key:"repte",ca:["Repte o pregunta guia","Hi ha repte o pregunta que orienta tot el procés."],es:["Reto o pregunta guía","Hay reto o pregunta que orienta el proceso."],en:["Challenge or guiding question","There is a challenge or question guiding the process."],re:/(repte|pregunta|problema|necessitat|reto|pregunta guía|necesidad|challenge|question|problem|need)/i},
+ {key:"producte",ca:["Producte final","Hi ha un producte o síntesi final comunicable."],es:["Producto final","Hay un producto o síntesis final comunicable."],en:["Final product","There is a communicable final product or synthesis."],re:/(producte|mural|exposició|presentació|maqueta|lapbook|vídeo|video|síntesi|producto|exposición|presentación|síntesis|product|presentation|exhibition|model|synthesis)/i},
+ {key:"sabers",ca:["Sabers / continguts","Els sabers estan explicitats."],es:["Saberes / contenidos","Los saberes están explicitados."],en:["Knowledge / content","The knowledge is made explicit."],re:/(saber|contingut|contenido|knowledge|content|vocabulari|vocabulario|vocabulary)/i},
+ {key:"criteris",ca:["Criteris d'avaluació","Els criteris d'avaluació hi consten."],es:["Criterios de evaluación","Los criterios de evaluación constan."],en:["Assessment criteria","Assessment criteria are present."],re:/(criteri|criterio|criteria|avaluació|evaluación|assessment)/i},
+ {key:"evidencies",ca:["Evidències i instruments","Es diu quines evidències es recullen i amb què."],es:["Evidencias e instrumentos","Se dice qué evidencias se recogen y con qué."],en:["Evidence and instruments","It says what evidence is collected and how."],re:/(evidència|evidencia|evidence|rúbrica|rubrica|rubric|observació|observación|observation|autoavaluació|autoevaluación|self-assessment)/i},
+ {key:"temporitzacio",ca:["Temporització i agrupaments","Sessions, temps i agrupaments estan planificats."],es:["Temporalización y agrupamientos","Sesiones, tiempos y agrupamientos están planificados."],en:["Timing and groupings","Sessions, timing and groupings are planned."],re:/(sessió|sesión|session|setmana|semana|week|grup|grupo|group|parelles|parejas|pairs|equip|equipo|team)/i},
+ {key:"inclusio",ca:["Inclusió / NESE","Hi ha mesures d'inclusió o adaptacions."],es:["Inclusión / NEAE","Hay medidas de inclusión o adaptaciones."],en:["Inclusion / SEN","There are inclusion measures or adaptations."],re:/(inclus|nese|neae|sen|adaptaci|adaptación|adaptation|suport|apoyo|support|diversitat|diversidad|diversity)/i},
+ {key:"sistematic",ca:["Treball sistemàtic en paral·lel","Lectura, escriptura, càlcul o problemes tenen espai planificat."],es:["Trabajo sistemático en paralelo","Lectura, escritura, cálculo o problemas tienen espacio planificado."],en:["Parallel systematic work","Reading, writing, calculation or problem solving has planned space."],re:/(lectura|escriptura|càlcul|calcul|problemes|escritura|cálculo|problemas|reading|writing|calculation|problem solving|rutina|routine)/i}
+];
+function renderConverter(){
+  var t=T[LANG], box=$("convertidor");
+  var analysis="";
+  if(converterAnalysed){
+    if(!converterText.trim()){
+      analysis='<p class="gap">'+esc(t.converterEmpty)+"</p>";
+    }else{
+      analysis='<ul class="detect-list">'+CONVERTER_CHECKS.map(function(c){
+        var found=c.re.test(converterText), label=c[LANG][0], desc=c[LANG][1];
+        var gapText={
+          ca:"Afegeix-ho en convertir-la en SA: és part del nucli curricular comú.",
+          es:"Añádelo al convertirla en SA: forma parte del núcleo curricular común.",
+          en:"Add it when converting to an SA: it is part of the common curricular core."
+        }[LANG];
+        return '<li class="'+(found?"found":"missing-item")+'"><strong>'+(found?"✓ ":"○ ")+esc(label)+"</strong> — "+esc(found?desc:gapText)+"</li>";
+      }).join("")+"</ul>";
+    }
+  }
+  box.innerHTML="<h2>"+esc(t.converterTitle)+"</h2>"
+    +'<p class="hint">'+esc(t.converterHint)+"</p>"
+    +'<div class="converter-grid"><div>'
+    +'<textarea id="converterText" placeholder="'+esc(t.converterPh)+'" style="min-height:220px">'+esc(converterText)+"</textarea>"
+    +'<button type="button" class="primary-btn" id="converterBtn">'+esc(t.converterBtn)+"</button> "
+    +'<button type="button" class="secondary-btn" id="converterUse">'+esc(t.converterUse)+"</button>"
+    +"</div><div>"+analysis+"</div></div>";
+  $("converterText").addEventListener("input",function(){converterText=this.value});
+  $("converterBtn").addEventListener("click",function(){
+    converterText=$("converterText").value;converterAnalysed=true;renderConverter();
+  });
+  $("converterUse").addEventListener("click",function(){
+    converterText=$("converterText").value;
+    var first=converterText.split(/\n+/).map(function(x){return x.trim()}).filter(Boolean)[0]||"";
+    if(first&&first.length<=90)$("tema").value=first.replace(/^#+\s*/,"");
+    $("context").value=converterText.slice(0,1200);
+    document.getElementById("optional").open=true;
+    $("form").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+function renderAnnual(){
+  var t=T[LANG];
+  var data={
+    ca:[
+      [{c:"sa",t:"SA / repte · Els oficis",s:"Medi · producte: galeria per a famílies"},{c:"ud",t:"UD sistemàtica · Nombres fins a 99",s:"Mates · mini-repte de botiga"}],
+      [{c:"projecte",t:"Projecte · L'hort de l'escola",s:"5 passos · producte públic"},{c:"centre",t:"Centre d'interès · Els animals",s:"Racons i síntesi col·lectiva"}],
+      [{c:"sa",t:"SA / repte · El barri",s:"Medi i llengua · exposició oral"},{c:"projecte",t:"Projecte · Teatre de contes",s:"Creació i comunicació"}]
+    ],
+    es:[
+      [{c:"sa",t:"SA / reto · Los oficios",s:"Medio · galería para familias"},{c:"ud",t:"UD sistemática · Números hasta 99",s:"Mates · mini-reto de tienda"}],
+      [{c:"projecte",t:"Proyecto · El huerto escolar",s:"5 pasos · producto público"},{c:"centre",t:"Centro de interés · Los animales",s:"Rincones y síntesis"}],
+      [{c:"sa",t:"SA / reto · El barrio",s:"Medio y lengua · exposición oral"},{c:"projecte",t:"Proyecto · Teatro de cuentos",s:"Creación y comunicación"}]
+    ],
+    en:[
+      [{c:"sa",t:"SA / challenge · Jobs",s:"Science · gallery for families"},{c:"ud",t:"Systematic unit · Numbers to 99",s:"Maths · shop mini-challenge"}],
+      [{c:"projecte",t:"Project · The school garden",s:"5 steps · public product"},{c:"centre",t:"Centre of interest · Animals",s:"Corners and shared synthesis"}],
+      [{c:"sa",t:"SA / challenge · Our neighbourhood",s:"Science and language · oral presentation"},{c:"projecte",t:"Project · Story theatre",s:"Creation and communication"}]
+    ]
+  }[LANG];
+  var strandLine=STRANDS.map(function(s){return t.strands[s]}).join(" · ");
+  $("mapa-anual").innerHTML="<h2>"+esc(t.annualTitle)+"</h2>"
+    +'<p class="hint">'+esc(t.annualHint)+"</p>"
+    +'<div class="annual">'+data.map(function(term,i){
+      return '<div class="term"><h3>'+esc(t.terms[i])+"</h3>"
+        +term.map(function(b){return '<div class="block '+b.c+'">'+esc(b.t)+"<small>"+esc(b.s)+"</small></div>"}).join("")
+        +'<div class="systematic">'+esc(t.strandPlanH)+"<small style='display:block;font-weight:700'>"+esc(strandLine)+"</small></div>"
+        +"</div>";
+    }).join("")+"</div>"
+    +'<div class="legend"><span><i style="background:#DFF2EA"></i>SA</span><span><i style="background:#E3EEF9"></i>'+esc(t.methods.projecte.name)+'</span><span><i style="background:#FFF0E8"></i>'+esc(t.methods.centre.name)+'</span><span><i style="background:#F1EAFB"></i>'+esc(t.methods.ud.name)+"</span></div>"
+    +'<p class="gap">'+esc(t.annualGap)+"</p>";
+}
+
 function applyLang(){
   var t=T[LANG];
   document.documentElement.lang=LANG;
@@ -456,6 +920,7 @@ function applyLang(){
     return '<label><input type="checkbox" value="'+k+'"'+(checked[k]?" checked":"")+'>'+esc(t.neseLabels[k])+"</label>";
   }).join("");
   updateCicle(); updateCurrNote();
+  renderMethod(); renderConverter(); renderAnnual();
 }
 
 function updateCicle(){
@@ -474,7 +939,7 @@ function updateCurrNote(){
 }
 
 document.querySelectorAll(".lang button").forEach(function(b){
-  b.addEventListener("click",function(){LANG=b.getAttribute("data-lang");applyLang();});
+  b.addEventListener("click",function(){LANG=b.getAttribute("data-lang");applyLang();if(generatedOnce)generate(true);});
 });
 $("nivell").addEventListener("change",function(){updateCicle();updateCurrNote();$("f-nivell").classList.remove("missing")});
 $("area").addEventListener("change",function(){$("f-area").classList.remove("missing")});
@@ -487,7 +952,7 @@ $("exampleBtn").addEventListener("click",function(){
   $("area").value="medi";
   $("tema").value = LANG==="es"?"Los oficios":(LANG==="en"?"Jobs and professions":"Els oficis");
   $("nivell").value="1r";
-  sessions=5;$("sessNum").textContent=5;
+  sessions=Math.max(5,minSessions(currentMethod));$("sessNum").textContent=sessions;
   $("durada").value="60";
   $("curriculum").value="ca";
   ["f-area","f-tema","f-nivell"].forEach(function(id){$(id).classList.remove("missing")});
@@ -495,27 +960,38 @@ $("exampleBtn").addEventListener("click",function(){
   $("form").scrollIntoView({behavior:"smooth",block:"start"});
 });
 
-function phaseFor(i,n){
-  if(n===1)return 4;
-  var f=i/(n-1);
-  if(f<0.18)return 0;
-  if(f<0.42)return 1;
-  if(f<0.64)return 2;
-  if(f<0.86)return 3;
-  return 4;
+function phaseFor(i,n,steps){
+  steps=steps||5;
+  if(n<=steps)return Math.min(i,steps-1);
+  return Math.min(steps-1,Math.floor(i*steps/n));
 }
 
 var currentSessions=[];
 var currentTema="";
+var currentDurada="60";
 
 function sessionHTML(idx){
-  var t=T[LANG], s=currentSessions[idx], ph=PHASES[LANG][s.phase];
+  var t=T[LANG], s=currentSessions[idx], steps=stepsFor(currentMethod), ph=steps[s.phase];
+  var activity;
+  if(ph.variants) activity=ph.variants[s.variant % ph.variants.length];
+  else activity=(s.variant%2===0)?ph.a:(ph.alt||ph.a);
+  var inici=ph.i||{
+    ca:"Recordem el repte o la pregunta i què farem avui dins el pas «"+ph.t+"».",
+    es:"Recordamos el reto o la pregunta y qué haremos hoy dentro del paso «"+ph.t+"».",
+    en:"Recall the challenge or question and what we will do today in the “"+ph.t+"” step."
+  }[LANG];
+  var tancament=ph.c||{
+    ca:"Tancament curt: què hem avançat en aquest pas i què queda per a la sessió següent.",
+    es:"Cierre corto: qué hemos avanzado en este paso y qué queda para la siguiente sesión.",
+    en:"Short close: what we advanced in this step and what remains for next session."
+  }[LANG];
   return '<div class="session" id="sess-'+idx+'">'
-    +'<h4>'+esc(t.sessio)+" "+(idx+1)+" · "+esc(ph.t)+"</h4>"
+    +'<h4>'+esc(t.sessio)+" "+(idx+1)+" · "+esc(t.stepLabel)+" "+(s.phase+1)+" "+esc(t.sessionOf)+" "+steps.length+": "+esc(ph.t)+"</h4>"
+    +'<div class="chips"><span class="tag">'+esc(t.methods[currentMethod].name)+'</span><span class="tag">'+esc(ph.g||t.methods[currentMethod].grouping)+'</span><span class="tag">'+esc(currentDurada+" min")+"</span></div>"
     +'<div class="editable" contenteditable="true">'
-    +"<p><strong>"+esc(t.inici)+":</strong> "+esc(fill(ph.i,currentTema))+"</p>"
-    +"<p><strong>"+esc(t.desenvolupament)+":</strong> "+esc(fill(ph.m[s.variant % ph.m.length],currentTema))+"</p>"
-    +"<p><strong>"+esc(t.tancament)+":</strong> "+esc(fill(ph.c,currentTema))+"</p>"
+    +"<p><strong>"+esc(t.inici)+":</strong> "+esc(fill(inici,currentTema))+"</p>"
+    +"<p><strong>"+esc(t.desenvolupament)+":</strong> "+esc(fill(activity,currentTema))+"</p>"
+    +"<p><strong>"+esc(t.tancament)+":</strong> "+esc(fill(tancament,currentTema))+"</p>"
     +'<p class="meta">'+esc(t.evidencia)+": "+esc(fill(ph.e,currentTema))+"</p>"
     +"</div>"
     +'<button type="button" class="regen" data-sess="'+idx+'">'+esc(t.regen)+"</button>"
@@ -537,7 +1013,7 @@ function bindRegen(scope){
   });
 }
 
-function generate(){
+function generate(keepScroll){
   var t=T[LANG];
   var area=$("area").value, tema=$("tema").value.trim(), nivell=$("nivell").value;
   var missing=[];
@@ -551,8 +1027,12 @@ function generate(){
   }
   currentTema=tema;
   var durada=$("durada").value;
+  currentDurada=durada;
+  var method=t.methods[currentMethod];
+  var steps=stepsFor(currentMethod);
   var producteText=$("producteText").value.trim();
-  var producte=producteText||t.products[$("producte").value];
+  var producte=producteText||($("producte").value==="proposa"?method.product:t.products[$("producte").value]);
+  var strands=STRANDS.filter(function(s){return selectedStrands[s]});
   var objectiusUser=$("objectius").value.trim();
   var context=$("context").value.trim();
   var neseChecked=[];
@@ -561,18 +1041,25 @@ function generate(){
   var isSample = area==="medi" && nivell==="1r" && /oficis|oficios|jobs/i.test(tema);
 
   currentSessions=[];
-  for(var i=0;i<sessions;i++) currentSessions.push({phase:phaseFor(i,sessions),variant:0});
+  for(var i=0;i<sessions;i++) currentSessions.push({phase:phaseFor(i,sessions,steps.length),variant:0});
 
   var objectives = objectiusUser
     ? objectiusUser.split(/\n+/).filter(Boolean)
     : OBJECTIVE_TEMPLATES[LANG].map(function(o){return fill(o,tema)});
 
+  var S=t.sectionNames;
+  function sec(n){return "<h3>"+n+" · "+esc(S[n-1])+"</h3>"}
   var html="";
-  html+='<div class="sample-note">'+esc(isSample?t.sampleReal:t.sampleNote)+"</div>";
+  html+='<div class="sample-note">'+esc(isSample?(currentMethod==="sa"?t.sampleReal:t.sampleCompare):t.sampleNote)+"</div>";
   html+="<h2>"+esc(tema)+"</h2>";
   html+='<p class="edit-hint">'+esc(t.editHint)+"</p>";
+  html+="<h3>"+esc(t.compareTitle)+"</h3>";
+  html+='<p class="compare-note">'+esc(t.compareNote)+"</p>";
+  html+='<div class="method-switch" role="group" aria-label="'+esc(t.compareTitle)+'">'
+    +METHODS.map(function(m){return '<button type="button" data-switch-method="'+m+'" aria-pressed="'+(m===currentMethod)+'">'+esc(t.methods[m].name)+"</button>"}).join("")
+    +"</div>";
   html+='<div class="result-actions">';
-  if(isSample){
+  if(isSample&&currentMethod==="sa"){
     html+='<a class="dl dl-pdf" href="assets/sa-els-oficis-mostra.pdf" download>'+esc(t.dlPdfReal)+"</a>";
     html+='<a class="dl dl-edit" href="assets/sa-els-oficis-mostra-editable.docx" download>'+esc(t.dlEditReal)+"</a>";
   }else{
@@ -581,25 +1068,53 @@ function generate(){
   }
   html+="</div>";
 
-  html+="<h3>"+esc(t.fitxa)+"</h3>";
+  html+=sec(1);
   html+='<div class="editable" contenteditable="true"><ul>'
     +"<li><strong>"+esc(t.area.replace(/^\d+ · /,""))+":</strong> "+esc(t.areas[area])+"</li>"
     +"<li><strong>"+esc(t.nivell.replace(/^\d+ · /,""))+":</strong> "+esc(t.levels[nivell])+" · "+esc(t.cicles[cicleOf(nivell)])+"</li>"
-    +"<li><strong>"+esc(t.sessions.replace(/^\d+ · /,""))+":</strong> "+sessions+" × "+durada+" min</li>"
+    +"<li><strong>"+esc(t.methodTitle)+"</strong> "+esc(method.name)+" — "+esc(method.tag)+"</li>"
+    +"<li><strong>"+esc(t.sessions.replace(/^\d+ · /,""))+":</strong> "+sessions+" × "+durada+" min · "+esc(method.timing)+"</li>"
+    +"<li><strong>"+esc(t.groupingLabel)+":</strong> "+esc(method.grouping)+"</li>"
     +"<li><strong>"+esc(t.producteFinal)+":</strong> "+esc(producte)+"</li>"
-    +(context?"<li><strong>"+esc(t.context.replace(/^\d+ · /,""))+":</strong> "+esc(context)+"</li>":"")
     +"</ul></div>";
 
-  html+="<h3>"+esc(t.objectiusH)+"</h3>";
+  html+=sec(2);
+  html+='<div class="editable" contenteditable="true"><p>'+esc(fill(method.frame,tema))+"</p>"
+    +(context?"<p><strong>"+esc(t.context.replace(/^\d+ · /,""))+":</strong> "+esc(context)+"</p>":"")
+    +"</div>";
+
+  html+=sec(3);
+  html+='<div class="editable" contenteditable="true"><p>'+esc(fill(t.competText,tema))+"</p></div>";
+
+  html+=sec(4);
   html+='<div class="editable" contenteditable="true"><ul>'
     +objectives.map(function(o){return "<li>"+esc(o)+"</li>"}).join("")+"</ul></div>";
 
-  html+="<h3>"+esc(t.sessionsH)+"</h3>";
-  html+='<div id="sessionsBox">'+currentSessions.map(function(_,i){return sessionHTML(i)}).join("")+"</div>";
-
-  html+="<h3>"+esc(t.avaluacioH)+"</h3>";
+  html+=sec(5);
   html+='<div class="editable" contenteditable="true"><p><strong>'+esc(t.crit)+":</strong> "+esc(t.critText)+"</p></div>";
 
+  html+=sec(6);
+  html+='<div class="editable" contenteditable="true"><p>'+esc(fill(t.sabersText,tema))+"</p></div>";
+
+  html+=sec(7);
+  html+='<div class="editable" contenteditable="true"><p>'+esc(t.vectorsText)+"</p></div>";
+
+  html+=sec(8);
+  html+='<div class="step-flow">'+steps.map(function(s,i){return "<span><b>"+(i+1)+"</b> "+esc(s.t)+"</span>"}).join("")+"</div>";
+  html+='<div id="sessionsBox">'+currentSessions.map(function(_,i){return sessionHTML(i)}).join("")+"</div>";
+  if(strands.length){
+    html+="<h3>"+esc(t.strandPlanH)+"</h3>";
+    html+='<div class="editable" contenteditable="true"><p><strong>'
+      +esc(strands.map(function(s){return t.strands[s]}).join(" · "))
+      +".</strong> "+esc(fill(t.strandPlanText,tema))+"</p></div>";
+  }
+
+  html+=sec(9);
+  html+='<div class="editable" contenteditable="true"><p>'+esc(t.universalText)+"</p>"
+    +(neseChecked.length?"<ul>"+neseChecked.map(function(k){return "<li><strong>"+esc(t.neseLabels[k])+":</strong> "+esc(NESE_MEASURES[LANG][k])+"</li>"}).join("")+"</ul>":"")
+    +"</div>";
+
+  html+=sec(10);
   html+="<h3>"+esc(t.rubricaH)+"</h3>";
   var rubRows=objectives.slice(0,4).map(function(o){
     var short=o.length>90?o.slice(0,90)+"…":o;
@@ -609,34 +1124,75 @@ function generate(){
       +"<td data-l=\""+esc(t.assolit)+"\">—</td></tr>";
   }).join("");
   html+='<div class="editable" contenteditable="true"><table><thead><tr><th>'+esc(t.criteri)+"</th><th>"+esc(t.inicial)+"</th><th>"+esc(t.proces)+"</th><th>"+esc(t.assolit)+"</th></tr></thead><tbody>"+rubRows+"</tbody></table></div>";
-
   html+="<h3>"+esc(t.autoH)+"</h3>";
   html+='<div class="editable" contenteditable="true"><ul>'
     +objectives.slice(0,4).map(function(o){
       var short=o.length>80?o.slice(0,80)+"…":o;
       return "<li>"+esc(short)+" — 🙂 "+esc(t.autoItems[0])+" · 😐 "+esc(t.autoItems[1])+" · 🙁 "+esc(t.autoItems[2])+"</li>";
     }).join("")+"</ul></div>";
-
-  if(neseChecked.length){
-    html+="<h3>"+esc(t.neseH)+"</h3>";
-    html+='<div class="editable" contenteditable="true"><ul>'
-      +neseChecked.map(function(k){return "<li><strong>"+esc(t.neseLabels[k])+":</strong> "+esc(NESE_MEASURES[LANG][k])+"</li>"}).join("")
-      +"</ul></div>";
-  }
-
   html+="<h3>"+esc(t.provaH)+"</h3>";
   html+='<div class="editable" contenteditable="true"><p>'+esc(t.provaText)+"</p></div>";
+
+  html+=sec(11);
+  html+='<div class="editable" contenteditable="true"><p>'+esc(t.biblioText)+"</p></div>";
+
+  html+="<h3>"+esc(t.matrixH)+"</h3>";
+  html+="<p>"+esc(t.matrixIntro)+"</p>";
+  var matrixRows=objectives.slice(0,4).map(function(o,i){
+    var step=steps[Math.min(steps.length-1,i+1)]||steps[0];
+    var critText={
+      ca:"Demostra l'objectiu en context, amb l'evidència indicada.",
+      es:"Demuestra el objetivo en contexto, con la evidencia indicada.",
+      en:"Shows the objective in context, through the stated evidence."
+    }[LANG];
+    var saberText={
+      ca:"Sabers de "+t.areas[area]+" vinculats a «"+tema+"» (redacció del decret a la versió completa).",
+      es:"Saberes de "+t.areas[area]+" vinculados a «"+tema+"» (redacción curricular en la versión completa).",
+      en:t.areas[area]+" knowledge linked to “"+tema+"” (curriculum wording in the full version)."
+    }[LANG];
+    return "<tr>"
+      +"<td data-l=\""+esc(t.matrixCols[0])+"\">"+esc(o)+"</td>"
+      +"<td data-l=\""+esc(t.matrixCols[1])+"\">"+esc(critText)+"</td>"
+      +"<td data-l=\""+esc(t.matrixCols[2])+"\">"+esc(saberText)+"</td>"
+      +"<td data-l=\""+esc(t.matrixCols[3])+"\">"+esc(step.t)+"</td>"
+      +"<td data-l=\""+esc(t.matrixCols[4])+"\">"+esc(fill(step.e,tema))+"</td>"
+      +"</tr>";
+  }).join("");
+  html+='<div class="matrix-wrap"><table><thead><tr>'
+    +t.matrixCols.map(function(c){return "<th>"+esc(c)+"</th>"}).join("")
+    +"</tr></thead><tbody>"+matrixRows+"</tbody></table></div>";
+
+  var quality=[
+    [true,{ca:"Context proper i repte o pregunta que dona sentit",es:"Contexto cercano y reto o pregunta que da sentido",en:"Close context and meaningful challenge or question"}[LANG]],
+    [!!producte,{ca:"Producte final o síntesi comunicable",es:"Producto final o síntesis comunicable",en:"Communicable final product or synthesis"}[LANG]],
+    [objectives.length>=3,{ca:"Objectius concrets lligats a criteris i evidències",es:"Objetivos concretos ligados a criterios y evidencias",en:"Concrete objectives tied to criteria and evidence"}[LANG]],
+    [sessions>=minSessions(currentMethod),{ca:"Seqüència completa del camí triat, sense sessions bolet",es:"Secuencia completa del camino elegido, sin sesiones sueltas",en:"Complete sequence for the chosen path, no one-off sessions"}[LANG]],
+    [strands.length>0,{ca:"Treball sistemàtic en paral·lel planificat",es:"Trabajo sistemático en paralelo planificado",en:"Planned parallel systematic work"}[LANG]],
+    [neseChecked.length>0,{ca:"Mesures NESE concretes marcades per a la classe",es:"Medidas NEAE concretas marcadas para la clase",en:"Concrete SEN measures selected for the class"}[LANG]],
+    [!!context,{ca:"Context real de la classe incorporat",es:"Contexto real de la clase incorporado",en:"Real class context included"}[LANG]],
+    [currentMethod==="ud"||currentMethod==="barreja"||true,{ca:"Transferència prevista a una situació nova",es:"Transferencia prevista a una situación nueva",en:"Transfer to a new situation planned"}[LANG]]
+  ];
+  html+="<h3>"+esc(t.qualityH)+"</h3>";
+  html+='<ul class="quality">'+quality.map(function(q){
+    return '<li class="'+(q[0]?"ok":"todo")+'"><b>'+(q[0]?"✓":"○")+"</b>"+esc(q[1])
+      +" <span>("+esc(q[0]?t.qualityOk:t.qualityTodo)+")</span></li>";
+  }).join("")+"</ul>";
+
 
   var res=$("result");
   res.innerHTML=html;
   res.style.display="block";
-  res.scrollIntoView({behavior:"smooth",block:"start"});
+  generatedOnce=true;
+  if(!keepScroll)res.scrollIntoView({behavior:"smooth",block:"start"});
   bindRegen(res);
+  res.querySelectorAll("[data-switch-method]").forEach(function(btn){
+    btn.addEventListener("click",function(){setMethod(btn.getAttribute("data-switch-method"),true)});
+  });
 
   var dlPdf=$("dlPdf"), dlEdit=$("dlEdit");
   if(dlPdf) dlPdf.addEventListener("click",function(){
     var clone=res.cloneNode(true);
-    clone.querySelectorAll(".result-actions,.regen,.edit-hint,.sample-note").forEach(function(el){el.remove()});
+    clone.querySelectorAll(".result-actions,.regen,.edit-hint,.sample-note,.method-switch,.compare-note").forEach(function(el){el.remove()});
     var doc="<!doctype html><html lang=\""+LANG+"\"><head><meta charset=\"utf-8\"><title>"+esc(tema)+"</title>"
       +"<style>body{font-family:Calibri,Arial,sans-serif;color:#123B3C;line-height:1.55;max-width:760px;margin:32px auto;padding:0 20px}h3{color:#14A085}.session{border:1px solid #DCEBE6;border-radius:12px;padding:14px 18px;margin:12px 0;break-inside:avoid}table{border-collapse:collapse;width:100%}th,td{border:1px solid #DCEBE6;padding:8px;text-align:left}</style></head><body>"
       +clone.innerHTML
@@ -650,7 +1206,7 @@ function generate(){
   });
   if(dlEdit) dlEdit.addEventListener("click",function(){
     var clone=res.cloneNode(true);
-    clone.querySelectorAll(".result-actions,.regen,.edit-hint,.sample-note").forEach(function(el){el.remove()});
+    clone.querySelectorAll(".result-actions,.regen,.edit-hint,.sample-note,.method-switch,.compare-note").forEach(function(el){el.remove()});
     var doc="<!doctype html><html lang=\""+LANG+"\"><head><meta charset=\"utf-8\"><title>"+esc(tema)+"</title>"
       +"<style>body{font-family:Calibri,Arial,sans-serif;color:#123B3C;line-height:1.5}h3{color:#14A085}.session{border:1px solid #DCEBE6;padding:12px;margin:10px 0}table{border-collapse:collapse}th,td{border:1px solid #DCEBE6;padding:8px}</style></head><body>"
       +clone.innerHTML+"</body></html>";
