@@ -1,0 +1,2006 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Aprenika · Generador de vocabulari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1D6FB8; --teal:#14A085; --green:#3CB371; --coral:#FF7A59;
+  --ink:#123B3C; --bg:#F4FAF8; --card:#ffffff; --soft:#E7F3F0; --soft-blue:#E3F0F9;
+  --line:#CFE3DE; --muted:#4A6B6C; --warn-bg:#FFF3E4; --warn:#8A5A12; --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip}
+svg{max-width:100%}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px; line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+body.clear-font{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.015em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:20px 16px 56px}
+
+/* Capçalera de contingut */
+.hero{
+  background:linear-gradient(120deg,var(--blue),var(--teal) 60%,var(--green));
+  color:#fff;border-radius:24px;padding:26px 24px 22px;margin-bottom:20px;
+}
+.hero h1{margin:0 0 6px;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.12;font-weight:900}
+.hero p{margin:0;max-width:44rem;font-size:1.05rem}
+.hero .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero .pill{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);
+  border-radius:999px;padding:4px 14px;font-weight:800;font-size:.9rem}
+.hero .font-toggle{margin-left:auto;background:#fff;color:var(--ink);border:none;
+  border-radius:999px;padding:6px 16px;font-weight:800;font-size:.9rem}
+.hero .font-toggle[aria-pressed="true"]{background:var(--coral);color:#fff}
+
+/* Passos */
+.step{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:20px;margin-bottom:20px}
+.step-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.step-num{margin-top:2px}
+.step-num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;
+  display:grid;place-items:center;font-weight:900;font-size:1.1rem}
+.step:nth-of-type(2) .step-num{background:var(--teal)}
+.step-head h2{margin:0;font-size:1.35rem;font-weight:900}
+.step-head p{margin:0;color:var(--muted);font-size:.95rem}
+
+.field-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+@media(min-width:720px){.field-grid{grid-template-columns:2fr 1fr}}
+label.f-label{display:block;font-weight:800;margin-bottom:6px}
+input[type="text"],select,textarea{
+  width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;
+}
+textarea{min-height:190px;resize:vertical;line-height:1.65;font-size:1.05rem}
+input[type="text"]:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;
+  box-shadow:0 0 0 3px rgba(20,160,133,.25)}
+.hint{color:var(--muted);font-size:.92rem;margin:6px 0 0}
+
+.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
+.examples span{font-weight:800;color:var(--muted)}
+.chip{border:2px solid var(--blue);background:var(--soft-blue);color:var(--blue);
+  border-radius:999px;padding:6px 16px;font-weight:800}
+.chip:hover{background:var(--blue);color:#fff}
+.chip[aria-pressed="true"]{background:var(--blue);color:#fff}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{border:none;border-radius:999px;padding:11px 26px;font-weight:900;font-size:1.02rem}
+.btn-primary{background:var(--coral);color:#fff}
+.btn-primary:hover{filter:brightness(.95)}
+.btn-ghost{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.count{margin-left:auto;font-weight:800;color:var(--muted)}
+.count.over{color:#B3261E}
+.note{border-radius:12px;padding:12px 16px;margin-top:14px;font-size:.96rem}
+.note-warn{background:var(--warn-bg);color:var(--warn);border:1.5px solid #F0D9AE}
+.note-soft{background:var(--soft);border:1.5px solid var(--line)}
+[hidden]{display:none!important}
+
+/* Revisió de síl·labes */
+.review-list{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:820px){.review-list{grid-template-columns:1fr 1fr}}
+.review-row{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);
+  border-radius:14px;padding:10px 12px;background:#FBFDFC}
+.review-row .mini{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:var(--soft);
+  display:grid;place-items:center;overflow:hidden}
+.review-row .mini svg{width:46px;height:46px}
+.review-row .mini .initial{font-size:1.6rem;font-weight:900;color:var(--blue)}
+.review-main{flex:1 1 auto;min-width:0}
+.review-word{font-weight:900;font-size:1.08rem;line-height:1.25}
+.review-main input{width:100%;border:1.5px solid var(--line);border-radius:9px;
+  padding:6px 10px;font-weight:700;letter-spacing:.03em;background:#fff;min-height:44px}
+.review-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.tag{font-size:.78rem;font-weight:800;border-radius:999px;padding:2px 10px}
+.tag-revisa{background:var(--warn-bg);color:var(--warn);border:1px solid #F0D9AE}
+.tag-ok{background:var(--soft);color:#0E6B57;border:1px solid var(--line)}
+.tag-initial{background:var(--soft-blue);color:var(--blue);border:1px solid #BCD8EE}
+.review-row .remove{flex:0 0 auto;width:44px;height:44px;border-radius:50%;
+  border:1.5px solid var(--line);background:#fff;font-size:1.15rem;line-height:1;color:var(--muted)}
+.review-row .remove:hover{border-color:var(--coral);color:#C2451E}
+.letter-mismatch{color:#B3261E;font-size:.85rem;font-weight:700;margin-top:4px}
+
+/* Pestanyes */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{border:2px solid var(--teal);background:#fff;color:#0E6B57;border-radius:999px;
+  padding:9px 22px;font-weight:900;font-size:1rem}
+.tab[aria-selected="true"]{background:var(--teal);color:#fff}
+
+/* Targetes */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.vocab-card{background:#fff;border:1.5px solid var(--line);border-top:8px solid var(--blue);
+  border-radius:16px;padding:16px 12px 14px;text-align:center}
+.vocab-card .pic{height:104px;display:grid;place-items:center;margin-bottom:8px}
+.vocab-card .pic svg{width:100px;height:100px}
+.vocab-card .pic .initial-tile{width:92px;height:92px;border-radius:22px;display:grid;
+  place-items:center;font-size:3rem;font-weight:900;color:#fff}
+.vocab-card .word{font-size:1.65rem;font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+.syl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:9px 0 4px}
+.syl-chips span{border-radius:9px;padding:2px 11px;font-weight:900;font-size:1.12rem;color:#fff}
+.letters{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:9px}
+.letters span{width:27px;height:32px;display:grid;place-items:center;border:1.5px solid var(--line);
+  border-radius:7px;font-weight:900;background:#FBFDFC}
+.card-note{font-size:.8rem;color:var(--muted);margin-top:8px;font-weight:700}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:34px 20px;text-align:center;
+  color:var(--muted);font-weight:700;background:#FBFDFC}
+
+/* Làmines */
+.sheet-picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sheet-btn{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;
+  padding:8px 18px;font-weight:900}
+.sheet-btn[aria-pressed="true"]{background:var(--blue);color:#fff}
+.sheet-scroll{background:#DCE9E5;border-radius:16px;padding:16px 10px}
+.sheet{background:#fff;width:min(760px,100%);margin:0 auto;border-radius:6px;
+  box-shadow:0 4px 22px rgba(18,59,60,.18);padding:30px 32px 34px;color:var(--ink)}
+.sheet-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  border-bottom:3px solid var(--teal);padding-bottom:10px;margin-bottom:16px;flex-wrap:wrap}
+.sheet-head .sheet-theme{font-size:1.45rem;font-weight:900;overflow-wrap:anywhere}
+.sheet-head .sheet-kind{color:var(--muted);font-weight:800;font-size:.95rem}
+.sheet .name-line{color:var(--muted);font-weight:700;margin-bottom:16px;
+  display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.sheet .name-line .fill{flex:1 1 130px;min-width:90px;border-bottom:2px solid #9DB8B2;height:1.15em}
+.sheet .name-line .fill-date{flex:0 1 120px;min-width:80px}
+.sheet .instruction{font-weight:800;font-size:1.08rem;margin:0 0 16px}
+.cut-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.cut-card{border:2px dashed #9DB8B2;padding:14px 8px 12px;text-align:center;min-height:158px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.cut-card svg{width:76px;height:76px}
+.cut-card .initial-tile{width:70px;height:70px;border-radius:16px;display:grid;place-items:center;
+  font-size:2.2rem;font-weight:900;color:#fff}
+.cut-card .word{font-size:1.5rem;font-weight:900;overflow-wrap:anywhere;line-height:1.15}
+.cut-card .syl{font-weight:800;color:var(--muted);letter-spacing:.04em;overflow-wrap:anywhere}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 42px}
+.match-item{display:flex;align-items:center;gap:12px;min-height:58px;
+  border-bottom:1.5px solid var(--line);padding:4px 2px}
+.match-item .num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--soft-blue);
+  color:var(--blue);display:grid;place-items:center;font-weight:900}
+.match-item .word{font-size:1.3rem;font-weight:900;overflow-wrap:anywhere}
+.match-item svg{width:50px;height:50px;flex:0 0 auto}
+.match-item .initial-tile{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
+  font-size:1.5rem;font-weight:900;color:#fff;flex:0 0 auto}
+.match-item .dot{margin-left:auto;width:11px;height:11px;border-radius:50%;background:var(--coral);flex:0 0 auto}
+.match-item.pic .dot{margin-left:0;margin-right:auto;background:var(--blue)}
+.syl-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.syl-bank span{border:2px solid var(--teal);border-radius:10px;padding:3px 14px;
+  font-weight:900;font-size:1.1rem;background:var(--soft)}
+.syl-row{display:flex;align-items:center;gap:14px;border-bottom:1.5px solid var(--line);
+  padding:9px 2px;min-height:64px;flex-wrap:wrap}
+.syl-row svg{width:52px;height:52px;flex:0 0 auto}
+.syl-row .initial-tile{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;
+  font-size:1.6rem;font-weight:900;color:#fff;flex:0 0 auto}
+.syl-row .word{font-size:1.35rem;font-weight:900;min-width:7.5rem;overflow-wrap:anywhere}
+.syl-row .gap-word{font-size:1.3rem;font-weight:900;letter-spacing:.03em}
+.syl-row .gap{display:inline-block;min-width:3.2rem;border-bottom:3.5px solid var(--coral);
+  text-align:center;color:transparent}
+.count-circles{display:flex;gap:7px;align-items:center;margin-left:auto}
+.count-circles i{width:30px;height:30px;border:2.5px solid var(--blue);border-radius:50%;display:block}
+.count-box{width:44px;height:44px;border:2.5px solid var(--ink);border-radius:9px;display:grid;
+  place-items:center;font-weight:900;color:#B9CFC9;font-size:1.1rem}
+.booklet-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.book-page{border:2px solid var(--line);border-radius:12px;padding:18px 14px;text-align:center;
+  min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative}
+.book-page.cover{background:linear-gradient(150deg,var(--soft-blue),var(--soft));border-color:var(--teal)}
+.book-page .cover-title{font-size:1.7rem;font-weight:900;line-height:1.2;overflow-wrap:anywhere}
+.book-page .cover-sub{color:var(--muted);font-weight:800}
+.book-page svg{width:96px;height:96px}
+.book-page .initial-tile{width:88px;height:88px;border-radius:20px;display:grid;place-items:center;
+  font-size:2.8rem;font-weight:900;color:#fff}
+.book-page .word{font-size:1.8rem;font-weight:900;overflow-wrap:anywhere;line-height:1.15}
+.book-page .syl{font-weight:800;color:var(--muted);overflow-wrap:anywhere}
+.book-page .trace{font-size:1.9rem;font-weight:900;color:#C4DAD3;letter-spacing:.14em;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+.book-page .write-line{width:82%;border-bottom:3px dotted #9DB8B2;height:1.9rem}
+.book-page .page-num{position:absolute;bottom:8px;right:14px;color:#9DB8B2;font-weight:900;font-size:.85rem}
+.book-page .task{font-size:.88rem;color:var(--muted);font-weight:800}
+@media(max-width:560px){
+  .cards-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .vocab-card{padding:12px 8px 10px}
+  .vocab-card .pic{height:86px}
+  .vocab-card .pic svg{width:82px;height:82px}
+  .vocab-card .pic .initial-tile{width:76px;height:76px;font-size:2.4rem}
+  .vocab-card .word{font-size:1.32rem}
+  .syl-chips span{font-size:1rem;padding:2px 8px}
+  .letters span{width:24px;height:29px}
+  .sheet{padding:20px 16px 24px}
+  .cut-card{min-height:132px}.cut-card svg{width:60px;height:60px}
+  .cut-card .word{font-size:1.2rem}
+  .match-grid{gap:4px 18px}.match-item{min-height:50px}.match-item .word{font-size:1.08rem}
+  .match-item svg{width:42px;height:42px}
+  .book-page{min-height:196px}.book-page svg{width:74px;height:74px}
+  .book-page .word{font-size:1.4rem}.book-page .trace{font-size:1.45rem}
+  .syl-row .word{min-width:5.5rem;font-size:1.15rem}
+}
+
+/* Planificador de mida exacta de targetes (A4) */
+.planner{border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;background:#FBFDFC}
+.planner h3{margin:0 0 4px;font-size:1.15rem;font-weight:900}
+.planner .plan-intro{margin:0 0 14px;color:var(--muted);font-size:.96rem}
+.plan-group{margin-bottom:14px}
+.plan-group>span{display:block;font-weight:800;margin-bottom:7px}
+.plan-btns{display:flex;flex-wrap:wrap;gap:8px}
+.plan-btn{border:2px solid var(--teal);background:#fff;color:#0E6B57;border-radius:999px;
+  padding:8px 18px;font-weight:900;min-height:48px}
+.plan-btn[aria-pressed="true"]{background:var(--teal);color:#fff}
+.plan-btn.preset{border-color:var(--blue);color:var(--blue);min-width:64px}
+.plan-btn.preset[aria-pressed="true"]{background:var(--blue);color:#fff}
+.plan-fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:720px){.plan-fields{grid-template-columns:repeat(4,1fr)}}
+.plan-fields label{display:block;font-weight:800;font-size:.95rem}
+.plan-fields input{width:100%;border:2px solid var(--line);border-radius:12px;
+  padding:11px 12px;background:#fff;min-height:52px;margin-top:5px}
+.plan-fields input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(20,160,133,.25)}
+.plan-summary{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.plan-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px}
+@media(min-width:720px){.plan-stats{grid-template-columns:repeat(4,1fr)}}
+.plan-stat span{display:block;color:var(--muted);font-weight:800;font-size:.85rem}
+.plan-stat b{font-size:1.18rem;font-weight:900;line-height:1.25}
+.plan-note{margin:12px 0 0;font-size:.95rem}
+.plan-warn{background:var(--warn-bg);border:1.5px solid #F0D9AE;color:var(--warn);
+  border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:700}
+.plan-warn .plan-btn{margin-top:10px;border-color:var(--warn);color:var(--warn);background:#fff}
+.plan-tip{margin-top:12px;font-weight:700}
+.plan-tip .plan-btn{margin-left:8px;padding:5px 14px;min-height:44px}
+
+/* Full A4 a mida exacta: es construeix en mm reals i a pantalla
+   s'escala sencer amb transform perquè càpiga al mòbil sense deformar-se.
+   En imprimir, l'escala desapareix i mana el mm. */
+.sheet.exact-mode{width:100%;padding:0;background:transparent;box-shadow:none;border-radius:0}
+.exact-page-block{margin-bottom:18px}
+.exact-page-block:last-child{margin-bottom:0}
+.exact-page-label{font-weight:900;color:var(--ink);margin:0 auto 8px;max-width:760px}
+.exact-scale{position:relative;overflow:hidden;margin:0 auto}
+.exact-page{background:#fff;box-shadow:0 4px 22px rgba(18,59,60,.18);position:relative;
+  overflow:hidden;transform-origin:top left;color:var(--ink)}
+.exact-grid{position:absolute;display:grid}
+.exact-card{border:2px dashed #9DB8B2;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;position:relative;overflow:hidden;padding:2mm}
+.exact-card.no-cut{border-color:transparent}
+.exact-card.wide{flex-direction:row;gap:4mm;text-align:left}
+.exact-card .pic{flex:0 0 auto;display:grid;place-items:center}
+.exact-card .pic svg{width:100%;height:100%}
+.exact-card .pic .initial-tile{width:100%;height:100%;border-radius:22%;display:grid;
+  place-items:center;font-weight:900;color:#fff}
+.exact-card .word{font-weight:900;line-height:1.08;overflow-wrap:anywhere}
+.exact-card .syl{font-weight:800;color:var(--muted);letter-spacing:.03em;overflow-wrap:anywhere}
+.exact-card.empty-slot{border-color:#D8E6E1;background:#FBFDFC}
+.exact-card.empty-slot span{color:#B9CFC9;font-weight:800;font-size:3.4mm}
+.exact-card.overflow-card{position:absolute;border-color:#B3261E}
+
+/* Joc */
+.game-modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.game-prompt{text-align:center;margin-bottom:18px}
+.game-prompt .ask{font-size:1.15rem;font-weight:800;color:var(--muted);margin:0 0 6px}
+.game-prompt .big-word{font-size:clamp(2rem,7vw,3rem);font-weight:900;line-height:1.15}
+.game-prompt .big-pic{display:grid;place-items:center}
+.game-prompt .big-pic svg{width:132px;height:132px}
+.game-prompt .big-pic .initial-tile{width:118px;height:118px;border-radius:26px;display:grid;
+  place-items:center;font-size:3.6rem;font-weight:900;color:#fff}
+.game-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;
+  max-width:640px;margin:0 auto}
+.game-opt{background:#fff;border:3px solid var(--line);border-radius:18px;padding:16px 10px;
+  display:grid;place-items:center;min-height:128px;font-weight:900;font-size:1.3rem;
+  overflow-wrap:anywhere;line-height:1.2;text-align:center}
+.game-opt svg{width:96px;height:96px}
+.game-opt:hover{border-color:var(--teal)}
+.game-opt.correct{border-color:var(--green);background:#EAF7EF}
+.game-opt.wrong{border-color:var(--coral);background:#FFF0EA;opacity:.75}
+.game-feedback{text-align:center;font-size:1.15rem;font-weight:900;min-height:2.2rem;margin:18px 0 6px}
+.game-feedback .explain{display:block;font-size:1rem;color:var(--muted);font-weight:700}
+.game-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.game-progress{font-weight:800;color:var(--muted);text-align:center;margin-bottom:14px}
+
+/* Peu informatiu */
+.info-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
+@media(min-width:820px){.info-grid{grid-template-columns:1fr 1fr}}
+.info-box{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.info-box h3{margin:0 0 8px;font-size:1.12rem;font-weight:900}
+.info-box p,.info-box li{font-size:.96rem}
+.info-box p{margin:0 0 8px}
+.info-box ul{margin:0;padding-left:1.2rem}
+footer{color:var(--muted);font-size:.9rem;text-align:center;margin-top:26px;font-weight:700}
+
+/* Mòbil primer: la majoria de mestres i famílies ho obren des del telèfon,
+   sovint dins WhatsApp. Sense desplaçament lateral, sense fer zoom amb els
+   dits i amb botons grans. Només pantalla: la impressió A4 no canvia. */
+@media screen and (max-width:640px){
+  .wrap{padding:12px 10px 48px}
+  .hero{padding:20px 18px 18px;border-radius:20px;margin-bottom:14px}
+  .hero h1{font-size:1.72rem}
+  .hero p{font-size:1rem;line-height:1.45}
+  .hero .pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .hero .pill{padding:7px 10px;font-size:.88rem;text-align:center;line-height:1.25;
+    display:grid;place-items:center}
+  .hero .font-toggle{grid-column:1 / -1;margin-left:0;min-height:50px;
+    padding:8px 18px;font-size:.98rem}
+  .step{padding:16px 14px;border-radius:16px;margin-bottom:14px}
+  .step-head{gap:10px;margin-bottom:12px}
+  .step-num{width:34px;height:34px;font-size:1rem}
+  .step-head h2{font-size:1.25rem;line-height:1.2}
+  .step-head p{font-size:.96rem;line-height:1.4}
+  .field-grid{gap:12px}
+  input[type="text"],select{min-height:52px;padding:12px 14px;font-size:1rem}
+  textarea{min-height:168px;padding:12px 14px;font-size:1.06rem}
+  .hint{font-size:.94rem;line-height:1.45}
+  .examples{gap:8px}
+  .examples span{flex:1 1 100%}
+  .chip{flex:1 1 29%;min-height:48px;padding:9px 8px;font-size:.98rem;line-height:1.2}
+  .actions{gap:10px}
+  .btn{flex:1 1 138px;min-height:54px;padding:12px 14px;font-size:1.04rem;line-height:1.2}
+  .count{flex:1 1 100%;margin-left:0;text-align:right}
+  .note{padding:12px 14px;font-size:.97rem;line-height:1.45}
+  .review-row{gap:8px;padding:10px}
+  .review-row .mini{width:46px;height:46px;border-radius:10px}
+  .review-row .mini svg{width:40px;height:40px}
+  .review-word{font-size:1.06rem;overflow-wrap:anywhere}
+  .review-main input{min-height:48px;padding:8px 10px;font-size:1rem}
+  .tag{font-size:.8rem;padding:3px 9px}
+  .review-row .remove{width:48px;height:48px}
+  .tabs{gap:8px;margin-bottom:14px}
+  .tab{flex:1 1 138px;min-height:54px;padding:10px 12px;font-size:1rem;line-height:1.2}
+  .cards-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .vocab-card{padding:14px 8px 12px;border-radius:14px}
+  .vocab-card .pic{height:92px}
+  .vocab-card .pic svg{width:88px;height:88px}
+  .vocab-card .pic .initial-tile{width:80px;height:80px;font-size:2.5rem}
+  .vocab-card .word{font-size:1.38rem}
+  .syl-chips span{font-size:1.04rem;padding:3px 9px}
+  .letters span{width:25px;height:30px}
+  .card-note{font-size:.84rem;line-height:1.35}
+  .planner{padding:14px 12px}
+  .plan-btn{flex:1 1 118px;padding:9px 10px;line-height:1.2}
+  .plan-btn.preset{flex:1 1 30%;min-width:0}
+  .plan-summary{padding:12px}
+  .plan-stat b{font-size:1.08rem}
+  .sheet-picker,.game-modes{gap:8px}
+  .sheet-btn{flex:1 1 138px;min-height:54px;padding:10px 12px;font-size:1rem;line-height:1.2}
+  .sheet-scroll{padding:8px;border-radius:14px}
+  .sheet{padding:18px 14px 20px}
+  .sheet-head{gap:2px 12px;padding-bottom:8px;margin-bottom:12px}
+  .sheet-head .sheet-theme{font-size:1.3rem;line-height:1.2}
+  .sheet .name-line{flex-wrap:nowrap;gap:8px;font-size:.95rem;margin-bottom:12px}
+  .sheet .name-line .fill{flex:1 1 60px;min-width:36px}
+  .sheet .name-line .fill-date{flex:0 1 64px;min-width:34px}
+  .sheet .instruction{font-size:1.02rem;line-height:1.4}
+  .cut-card{min-height:140px;padding:12px 6px 10px}
+  .cut-card svg{width:64px;height:64px}
+  .cut-card .initial-tile{width:62px;height:62px;font-size:2rem}
+  .cut-card .word{font-size:1.22rem}
+  .cut-card .syl{font-size:.96rem}
+  /* Vista prèvia de làmina adaptada a l'amplada del mòbil: una columna
+     llegible en lloc de dues columnes A4 comprimides. Imprès, torna a
+     dues columnes (vegeu el bloc @media print). */
+  .match-grid{grid-template-columns:1fr;gap:0}
+  .match-item{min-height:56px;gap:10px}
+  .match-item .word{font-size:1.25rem}
+  .match-item svg{width:48px;height:48px}
+  .match-item .initial-tile{width:46px;height:46px}
+  .syl-bank{gap:7px;margin-bottom:14px}
+  .syl-bank span{font-size:1.05rem;padding:5px 12px}
+  .syl-row{gap:8px 10px;padding:10px 2px;min-height:0}
+  .syl-row svg{width:46px;height:46px}
+  .syl-row .initial-tile{width:46px;height:46px;font-size:1.45rem}
+  .syl-row .word{min-width:0;flex:1 1 6.5rem;font-size:1.2rem}
+  .syl-row .gap-word{font-size:1.18rem;overflow-wrap:anywhere}
+  .syl-row .gap{min-width:2.8rem}
+  .count-circles{gap:6px}
+  .count-circles i{width:26px;height:26px}
+  .count-box{width:40px;height:40px}
+  .booklet-grid{grid-template-columns:1fr;gap:12px}
+  .book-page{min-height:0;padding:20px 14px 26px}
+  .book-page svg{width:92px;height:92px}
+  .book-page .initial-tile{width:84px;height:84px}
+  .book-page .word{font-size:1.7rem}
+  .book-page .trace{font-size:1.6rem;letter-spacing:.1em}
+  .book-page .cover-title{font-size:1.55rem}
+  .book-page .task{font-size:.92rem;overflow-wrap:anywhere}
+  .game-progress{font-size:.98rem;margin-bottom:10px}
+  .game-prompt{margin-bottom:14px}
+  .game-prompt .ask{font-size:1.05rem;line-height:1.35}
+  .game-prompt .big-word{font-size:clamp(1.95rem,9vw,2.6rem);overflow-wrap:anywhere}
+  .game-prompt .big-pic svg{width:118px;height:118px}
+  .game-prompt .big-pic .initial-tile{width:106px;height:106px}
+  .game-options{gap:10px}
+  .game-options-picture{grid-template-columns:repeat(3,1fr);gap:8px}
+  .game-options-picture .game-opt{min-height:108px;padding:12px 4px;border-radius:16px}
+  .game-options-picture .game-opt svg{width:76px;height:76px}
+  .game-options-syllables{grid-template-columns:1fr}
+  .game-options-syllables .game-opt{min-height:64px;padding:12px 14px;font-size:1.32rem}
+  .game-feedback{font-size:1.12rem;line-height:1.4}
+  .game-bar .btn{flex:0 1 auto;min-width:min(240px,100%)}
+  .info-grid{gap:12px;margin-top:14px}
+  .info-box{padding:16px;border-radius:16px}
+  .info-box p,.info-box li{font-size:.98rem;line-height:1.5}
+  footer{font-size:.92rem;line-height:1.45;padding:0 6px}
+}
+@media screen and (max-width:380px){
+  .wrap{padding-left:8px;padding-right:8px}
+  .step{padding:14px 12px}
+  .hero{padding:18px 16px 16px}
+  .hero h1{font-size:1.58rem}
+  .tab,.sheet-btn,.btn{flex-basis:126px}
+  .vocab-card .word{font-size:1.28rem}
+  .vocab-card .pic{height:84px}
+  .vocab-card .pic svg{width:80px;height:80px}
+  .cut-card .word{font-size:1.12rem}
+  .cut-card svg{width:56px;height:56px}
+  .game-options-picture .game-opt{min-height:98px}
+  .game-options-picture .game-opt svg{width:66px;height:66px}
+}
+
+/* Impressió A4: només el full triat */
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:#fff;padding:0}
+  .no-print{display:none!important}
+  .wrap{max-width:none;padding:0}
+  #panel-sheets{display:block!important}
+  #panel-cards{display:none!important}
+  .step{border:none;padding:0;margin:0}
+  .sheet-scroll{background:#fff;padding:0;border-radius:0}
+  .sheet{width:100%;box-shadow:none;border-radius:0;padding:0}
+  .cut-grid,.match-grid,.booklet-grid{grid-template-columns:1fr 1fr}
+  .match-grid{gap:6px 42px}
+  .booklet-grid{gap:14px}
+  .cut-card{min-height:47mm;break-inside:avoid}
+  .match-item{min-height:23mm;break-inside:avoid}
+  .syl-row{min-height:24mm;break-inside:avoid}
+  .book-page{min-height:118mm;break-inside:avoid}
+  .sheet-head,.syl-bank{break-after:avoid}
+  /* Targetes a mida exacta: sense escala de pantalla, cada full A4
+     és una pàgina i les targetes mesuren els mm triats. La regla
+     @page (marge 0 i orientació) la posa el planificador. */
+  .sheet.exact-mode{width:100%;padding:0}
+  .exact-page-block{margin:0}
+  .exact-scale{height:auto!important;width:auto!important;overflow:visible}
+  .exact-page{transform:none!important;box-shadow:none;break-after:page;page-break-after:always}
+  .exact-page-block:last-child .exact-page{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero no-print">
+  <h1>Generador de vocabulari propi</h1>
+  <p>Escriu les paraules de la teva unitat o projecte i Aprenika en fa targetes amb dibuix i síl·labes, làmines per imprimir, un quadernet i un joc de pràctica. Pensat per a mestres i famílies.</p>
+  <div class="pills">
+    <span class="pill">Mostra gratuïta</span>
+    <span class="pill">Sense compte ni anuncis</span>
+    <span class="pill">Fins a 12 paraules</span>
+    <span class="pill">200 pictogrames propis</span>
+    <button type="button" class="font-toggle" id="fontToggle" aria-pressed="false">Lletra clara</button>
+  </div>
+</header>
+
+<section class="step no-print" aria-labelledby="step1Title">
+  <div class="step-head">
+    <div class="step-num" aria-hidden="true">1</div>
+    <div>
+      <h2 id="step1Title">Escriu les paraules</h2>
+      <p>Una per línia, o separades per comes. Pots enganxar la llista sencera.</p>
+    </div>
+  </div>
+
+  <div class="field-grid">
+    <div>
+      <label class="f-label" for="themeInput">Tema o nom de la carpeta</label>
+      <input type="text" id="themeInput" value="L'escola" maxlength="60" autocomplete="off">
+    </div>
+    <div>
+      <label class="f-label" for="langSelect">Llengua</label>
+      <select id="langSelect">
+        <option value="ca" selected>Català</option>
+        <option value="es" disabled>Castellà (més endavant)</option>
+        <option value="en" disabled>English (més endavant)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="examples" role="group" aria-label="Llistes d'exemple">
+    <span>Exemples:</span>
+    <button type="button" class="chip" data-example="escola" aria-pressed="true">Escola</button>
+    <button type="button" class="chip" data-example="animals" aria-pressed="false">Animals</button>
+    <button type="button" class="chip" data-example="cos" aria-pressed="false">Cos humà</button>
+    <button type="button" class="chip" data-example="emocions" aria-pressed="false">Emocions</button>
+    <button type="button" class="chip" data-example="oficis" aria-pressed="false">Oficis</button>
+  </div>
+
+  <label class="f-label" for="wordsInput">Paraules de la unitat</label>
+  <textarea id="wordsInput" rows="8" spellcheck="false" aria-describedby="wordsHint wordCount"></textarea>
+  <p class="hint" id="wordsHint">A la mostra gratuïta hi caben fins a 12 paraules i tot queda només en aquesta sessió: si recarregues la pàgina, la llista es perd.</p>
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" id="generateBtn">Genera el material</button>
+    <button type="button" class="btn btn-ghost" id="clearBtn">Buida la llista</button>
+    <span class="count" id="wordCount" aria-live="polite"></span>
+  </div>
+  <div class="note note-warn" id="parseNote" hidden></div>
+</section>
+
+<section class="step no-print" aria-labelledby="step2Title">
+  <div class="step-head">
+    <div class="step-num" aria-hidden="true">2</div>
+    <div>
+      <h2 id="step2Title">Revisa les síl·labes</h2>
+      <p>La separació és automàtica: corregeix-la amb guionets si cal, abans d'imprimir.</p>
+    </div>
+  </div>
+  <div class="review-list" id="reviewList"></div>
+  <div class="note note-soft" id="coverageNote"></div>
+</section>
+
+<section class="step" aria-labelledby="step3Title">
+  <div class="step-head no-print">
+    <div class="step-num" aria-hidden="true">3</div>
+    <div>
+      <h2 id="step3Title">El teu material</h2>
+      <p>Targetes per mirar, làmines per imprimir i joc per practicar.</p>
+    </div>
+  </div>
+
+  <div class="tabs no-print" role="tablist" aria-label="Tipus de material">
+    <button type="button" class="tab" role="tab" id="tab-cards" aria-selected="true" aria-controls="panel-cards" data-tab="cards">Targetes</button>
+    <button type="button" class="tab" role="tab" id="tab-sheets" aria-selected="false" aria-controls="panel-sheets" data-tab="sheets">Làmines per imprimir</button>
+    <button type="button" class="tab" role="tab" id="tab-game" aria-selected="false" aria-controls="panel-game" data-tab="game">Joc de pràctica</button>
+  </div>
+
+  <div id="panel-cards" role="tabpanel" aria-labelledby="tab-cards">
+    <div class="cards-grid" id="cardsGrid"></div>
+  </div>
+
+  <div id="panel-sheets" role="tabpanel" aria-labelledby="tab-sheets" hidden>
+    <div class="sheet-picker no-print" role="group" aria-label="Tria la làmina">
+      <button type="button" class="sheet-btn" data-sheet="cut" aria-pressed="true">Targetes retallables</button>
+      <button type="button" class="sheet-btn" data-sheet="match" aria-pressed="false">Relaciona paraula i dibuix</button>
+      <button type="button" class="sheet-btn" data-sheet="syllables" aria-pressed="false">Activitat de síl·labes</button>
+      <button type="button" class="sheet-btn" data-sheet="booklet" aria-pressed="false">Quadernet</button>
+    </div>
+
+    <div class="planner no-print" id="cardPlanner">
+      <h3>Mida de les targetes a l'A4</h3>
+      <p class="plan-intro">Tria quantes targetes vols per full, o escriu la mida exacta de cada targeta (per exemple 9 × 6 cm) i Aprenika les col·loca respectant els marges, sense deformar-les mai. A la mostra ho pots provar tot: les disposicions per full serien gratuïtes, i les mides exactes amb disposicions guardades i reutilitzables, valor de subscripció.</p>
+
+      <div class="plan-group">
+        <span>Com vols la mida?</span>
+        <div class="plan-btns" role="group" aria-label="Mode de mida">
+          <button type="button" class="plan-btn" data-plan-mode="preset" aria-pressed="true">Targetes per full</button>
+          <button type="button" class="plan-btn" data-plan-mode="custom" aria-pressed="false">Mida exacta en cm</button>
+        </div>
+      </div>
+
+      <div class="plan-group" id="presetRow">
+        <span>Targetes per full A4</span>
+        <div class="plan-btns" role="group" aria-label="Targetes per full">
+          <button type="button" class="plan-btn preset" data-preset="4" aria-pressed="false">4</button>
+          <button type="button" class="plan-btn preset" data-preset="6" aria-pressed="false">6</button>
+          <button type="button" class="plan-btn preset" data-preset="8" aria-pressed="true">8</button>
+          <button type="button" class="plan-btn preset" data-preset="9" aria-pressed="false">9</button>
+          <button type="button" class="plan-btn preset" data-preset="12" aria-pressed="false">12</button>
+          <button type="button" class="plan-btn preset" data-preset="16" aria-pressed="false">16</button>
+        </div>
+      </div>
+
+      <div class="plan-group" id="customRow" hidden>
+        <span>Mida de cada targeta</span>
+        <div class="plan-fields">
+          <label>Ample (cm)
+            <input type="number" id="cardWcm" value="9" min="2" max="29" step="0.1" inputmode="decimal">
+          </label>
+          <label>Alt (cm)
+            <input type="number" id="cardHcm" value="6" min="2" max="29" step="0.1" inputmode="decimal">
+          </label>
+        </div>
+        <div class="plan-btns" style="margin-top:10px">
+          <button type="button" class="plan-btn" id="swapCardBtn">Gira la targeta (ample ↔ alt)</button>
+        </div>
+      </div>
+
+      <div class="plan-group">
+        <span>Full A4 i marges</span>
+        <div class="plan-btns" role="group" aria-label="Orientació del full" style="margin-bottom:12px">
+          <button type="button" class="plan-btn" data-orient="portrait" aria-pressed="true">Vertical</button>
+          <button type="button" class="plan-btn" data-orient="landscape" aria-pressed="false">Horitzontal</button>
+          <button type="button" class="plan-btn" id="cutToggle" aria-pressed="true">Línies de tall: sí</button>
+        </div>
+        <div class="plan-fields">
+          <label>Marges del full (mm)
+            <input type="number" id="marginMm" value="10" min="0" max="30" step="1" inputmode="numeric">
+          </label>
+          <label>Espai entre targetes (mm)
+            <input type="number" id="gapMm" value="4" min="0" max="20" step="1" inputmode="numeric">
+          </label>
+        </div>
+      </div>
+
+      <div class="plan-summary" id="planSummary" aria-live="polite"></div>
+
+      <p class="plan-note"><strong>Perquè la mida impresa sigui l'exacta:</strong> imprimeix en A4, amb l'orientació triada, a escala <strong>100%</strong> («mida real»), sense «ajusta a la pàgina» ni reduccions. La mida final depèn d'aquests ajustos de la impressora: comprova el primer full amb un regle i, si una targeta no mesura el que diu aquí, és l'escala de la impressora, no la disposició.</p>
+    </div>
+    <div class="note note-soft no-print" style="margin:0 0 14px">
+      <strong>Per imprimir o desar en PDF:</strong> deixa visible la làmina que vols i fes servir el menú del navegador (Imprimir, o Compartir → Imprimir al mòbil). Només s'imprimeix el full blanc, en A4. Les targetes i les pàgines del quadernet es retallen per la línia de punts o de vora.<br>
+      <strong>Al mòbil</strong> la vista prèvia s'adapta a l'amplada de la pantalla perquè es llegeixi sense fer zoom amb els dits; el full imprès en A4 manté la disposició completa de la làmina, amb les seves columnes.
+    </div>
+    <div class="sheet-scroll">
+      <div class="sheet" id="printSheet"></div>
+    </div>
+    <div class="note note-warn no-print" id="sheetNote" hidden></div>
+  </div>
+
+  <div id="panel-game" class="no-print" role="tabpanel" aria-labelledby="tab-game" hidden>
+    <div class="game-modes" role="group" aria-label="Mode de joc">
+      <button type="button" class="sheet-btn" data-gamemode="picture" aria-pressed="true">Toca el dibuix</button>
+      <button type="button" class="sheet-btn" data-gamemode="syllables" aria-pressed="false">Quines síl·labes?</button>
+    </div>
+    <div id="gameArea"></div>
+  </div>
+</section>
+
+<div class="info-grid no-print">
+  <div class="info-box">
+    <h3>Què és gratuït i què seria subscripció</h3>
+    <p><strong>Ara, gratuït:</strong> generar targetes, làmines, quadernet i joc amb llistes curtes (fins a 12 paraules), només durant la sessió. A les targetes retallables pots triar quantes en van per full A4 (4, 6, 8, 9, 12 o 16) i provar també la mida exacta en centímetres.</p>
+    <p><strong>Amb subscripció (quan existeixi):</strong> carpetes guardades per classe i unitat, sincronització entre dispositius, quadernets complets, historial de pràctica, mides exactes de targeta amb disposicions guardades i reutilitzables, i enllaç o codi per compartir amb famílies pel canal de l'escola.</p>
+    <p>Aprenika no té missatgeria interna i no guarda contactes de famílies ni comptes d'alumnes: l'enllaç o el codi l'envia el mestre pel canal habitual de l'escola.</p>
+  </div>
+  <div class="info-box">
+    <h3>Límits honestos d'aquesta mostra</h3>
+    <ul>
+      <li>Les icones són dibuixos originals d'Aprenika, d'estil pictogràfic clar. El banc té 200 pictogrames del vocabulari més habitual de primària —escola, casa, família, cos, emocions, animals, menjar, roba, transport, natura, oficis, verbs d'acció i adjectius bàsics—, amb plurals i variants habituals (ulls, cames, conte, bici). Si una paraula no té icona, es mostra la seva inicial en una fitxa neta, sense inventar cap pictograma.</li>
+      <li>La separació en síl·labes segueix les regles del català, però pot dubtar amb hiats (alegria), grups com tx/tg (cotxe, metge), la x o paraules estrangeres. Les paraules dubtoses van marcades «revisa» i totes es poden corregir a mà al pas 2.</li>
+      <li>De moment només en català; castellà i anglès vindran més endavant, amb les seves regles de síl·labes.</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="no-print">Aprenika · Recursos, apps i eines per a mestres i famílies · Sense anuncis</footer>
+</div>
+<script>
+"use strict";
+/* ============ Icones originals d'Aprenika (estil pictogràfic clar) ============ */
+var INK = "#123B3C";
+function face(eyes, mouth, extra, skin){
+  return '<circle cx="50" cy="52" r="34" fill="' + (skin || "#F6C89F") + '"/>' +
+    '<path d="M22 40 Q50 12 78 40 Q64 26 50 27 Q36 26 22 40Z" fill="#6B4A2F"/>' +
+    eyes + mouth + (extra || "");
+}
+var EYES_DOT = '<circle cx="38" cy="50" r="3.6" fill="' + INK + '" stroke="none"/><circle cx="62" cy="50" r="3.6" fill="' + INK + '" stroke="none"/>';
+var EYES_CLOSED = '<path d="M31 50 Q38 55 45 50" fill="none"/><path d="M55 50 Q62 55 69 50" fill="none"/>';
+function person(shirt, extra, skin, hair){
+  return '<circle cx="50" cy="34" r="17" fill="' + (skin || "#F6C89F") + '"/>' +
+    (hair === false ? "" : '<path d="M34 30 Q50 12 66 30 Q58 21 50 21 Q42 21 34 30Z" fill="#4A3220"/>') +
+    '<circle cx="44" cy="34" r="2.4" fill="' + INK + '" stroke="none"/><circle cx="56" cy="34" r="2.4" fill="' + INK + '" stroke="none"/>' +
+    '<path d="M44 42 Q50 46 56 42" fill="none"/>' +
+    '<path d="M28 90 Q28 58 50 58 Q72 58 72 90Z" fill="' + shirt + '"/>' + (extra || "");
+}
+var ICONS = {
+  /* Escola */
+  escola:'<path d="M14 42 L50 18 L86 42Z" fill="#FF7A59"/><rect x="22" y="42" width="56" height="44" fill="#FDF3E3"/><rect x="43" y="62" width="14" height="24" fill="#1D6FB8"/><rect x="28" y="50" width="10" height="10" fill="#BFE0F2"/><rect x="62" y="50" width="10" height="10" fill="#BFE0F2"/><path d="M50 18 V8" fill="none"/><path d="M50 8 L64 12 L50 16Z" fill="#3CB371"/>',
+  llibre:'<path d="M50 30 Q36 20 16 24 V78 Q36 74 50 84 Q64 74 84 78 V24 Q64 20 50 30Z" fill="#fff"/><path d="M50 30 V84" fill="none"/><path d="M24 36 Q36 33 44 38 M24 48 Q36 45 44 50 M56 38 Q64 33 76 36 M56 50 Q64 45 76 48" fill="none" stroke="#1D6FB8"/>',
+  llapis:'<path d="M24 76 L30 56 L66 20 L80 34 L44 70Z" fill="#FFC857"/><path d="M24 76 L34 72 L28 62Z" fill="#F6C89F"/><path d="M24 76 L27 71 L29 73Z" fill="' + INK + '"/><path d="M66 20 L74 12 Q82 12 82 20 L80 34Z" fill="#FF7A59"/><path d="M36 62 L52 46" stroke="#E09A2B" fill="none"/>',
+  motxilla:'<path d="M38 22 Q50 10 62 22" fill="none"/><rect x="26" y="22" width="48" height="64" rx="16" fill="#14A085"/><path d="M26 44 Q50 56 74 44 L74 38 Q74 22 58 22 H42 Q26 22 26 38Z" fill="#1D6FB8"/><rect x="38" y="60" width="24" height="18" rx="6" fill="#FFC857"/>',
+  taula:'<rect x="12" y="36" width="76" height="10" rx="3" fill="#B07A45"/><path d="M22 46 V84 M78 46 V84 M22 70 H78" fill="none" stroke="#8A5A30"/>',
+  cadira:'<rect x="30" y="14" width="9" height="38" rx="4" fill="#1D6FB8"/><rect x="30" y="20" width="34" height="9" rx="4" fill="#1D6FB8"/><rect x="30" y="38" width="34" height="9" rx="4" fill="#1D6FB8"/><rect x="26" y="52" width="50" height="9" rx="4" fill="#14A085"/><path d="M32 61 V86 M70 61 V86" fill="none" stroke="#8A5A30"/>',
+  pissarra:'<rect x="12" y="18" width="76" height="54" rx="5" fill="#1E5B52"/><rect x="12" y="18" width="76" height="54" rx="5" fill="none" stroke="#B07A45" stroke-width="6"/><path d="M24 36 Q36 30 46 36 M24 52 H58" stroke="#fff" fill="none"/><path d="M66 44 l4 4 M70 44 l-4 4" stroke="#FFC857" fill="none"/><path d="M30 72 V86 M70 72 V86" fill="none" stroke="#8A5A30"/>',
+  mestre: person("#1D6FB8", '<rect x="36" y="66" width="28" height="20" rx="3" fill="#fff"/><path d="M50 66 V86" fill="none" stroke="#1D6FB8"/>'),
+  mestra: person("#FF7A59", '<rect x="36" y="66" width="28" height="20" rx="3" fill="#fff"/><path d="M50 66 V86" fill="none" stroke="#FF7A59"/>', "#C68863"),
+  alumne: person("#3CB371", '<path d="M34 62 Q50 54 66 62" fill="none" stroke="#FFC857" stroke-width="6"/>', "#F6C89F"),
+  alumna: person("#14A085", '<path d="M34 62 Q50 54 66 62" fill="none" stroke="#FFC857" stroke-width="6"/>', "#8A5A3B"),
+  porta:'<rect x="28" y="10" width="44" height="80" rx="4" fill="#B07A45"/><rect x="36" y="20" width="28" height="26" rx="3" fill="#C98F57"/><rect x="36" y="54" width="28" height="26" rx="3" fill="#C98F57"/><circle cx="65" cy="52" r="4" fill="#FFC857"/>',
+  finestra:'<rect x="18" y="14" width="64" height="66" rx="4" fill="#BFE0F2"/><path d="M50 14 V80 M18 47 H82" fill="none" stroke="#fff" stroke-width="7"/><circle cx="66" cy="30" r="8" fill="#FFC857"/><path d="M12 86 H88" stroke="#B07A45" fill="none" stroke-width="6"/>',
+  pati:'<circle cx="76" cy="24" r="11" fill="#FFC857"/><path d="M10 84 H90" stroke="#3CB371" fill="none" stroke-width="7"/><path d="M26 84 V52 M58 84 V52 M26 52 H58" fill="none" stroke="#1D6FB8"/><path d="M42 52 V68" fill="none"/><rect x="34" y="68" width="16" height="6" rx="3" fill="#FF7A59"/>',
+  /* Animals */
+  gos:'<ellipse cx="24" cy="42" rx="10" ry="20" fill="#8A5A30" transform="rotate(14 24 42)"/><ellipse cx="76" cy="42" rx="10" ry="20" fill="#8A5A30" transform="rotate(-14 76 42)"/><circle cx="50" cy="50" r="30" fill="#D9A05B"/><ellipse cx="50" cy="64" rx="15" ry="11" fill="#F3D9B0"/><circle cx="50" cy="58" r="5.5" fill="' + INK + '"/><path d="M50 64 V70 M50 70 Q43 76 37 71 M50 70 Q57 76 63 71" fill="none"/>' + '<circle cx="38" cy="44" r="3.6" fill="' + INK + '" stroke="none"/><circle cx="62" cy="44" r="3.6" fill="' + INK + '" stroke="none"/>',
+  gat:'<path d="M28 34 L24 14 L44 24Z" fill="#F29B4A"/><path d="M72 34 L76 14 L56 24Z" fill="#F29B4A"/><path d="M30 30 L28 20 L38 25Z" fill="#F7B8C4" stroke="none"/><path d="M70 30 L72 20 L62 25Z" fill="#F7B8C4" stroke="none"/><circle cx="50" cy="54" r="30" fill="#F7B267"/><circle cx="39" cy="50" r="3.6" fill="' + INK + '" stroke="none"/><circle cx="61" cy="50" r="3.6" fill="' + INK + '" stroke="none"/><path d="M46 60 H54 L50 65Z" fill="#E56B8C"/><path d="M50 65 Q44 71 38 67 M50 65 Q56 71 62 67" fill="none"/><path d="M14 58 H30 M16 68 L31 64 M86 58 H70 M84 68 L69 64" fill="none"/>',
+  ocell:'<path d="M22 62 L8 78 L26 78Z" fill="#1D6FB8"/><ellipse cx="50" cy="56" rx="28" ry="24" fill="#4FA8DC"/><circle cx="68" cy="36" r="15" fill="#4FA8DC"/><path d="M81 34 L94 39 L81 45Z" fill="#FFC857"/><circle cx="70" cy="34" r="3.2" fill="' + INK + '" stroke="none"/><ellipse cx="48" cy="58" rx="15" ry="10" fill="#1D6FB8" transform="rotate(-18 48 58)"/><path d="M46 79 V88 M58 79 V88 M40 88 H52 M52 88 H64" fill="none" stroke="#E09A2B"/>',
+  peix:'<path d="M14 50 Q38 24 64 50 Q38 76 14 50Z" fill="#FF9E57"/><path d="M64 50 L88 30 Q84 50 88 70Z" fill="#FF7A59"/><circle cx="32" cy="45" r="4" fill="' + INK + '" stroke="none"/><path d="M44 36 Q50 50 44 64" fill="none" stroke="#E56B2E"/><circle cx="20" cy="26" r="5" fill="#BFE0F2"/><circle cx="32" cy="16" r="4" fill="#BFE0F2"/>',
+  cavall:'<path d="M34 88 L38 46 Q36 26 52 16 L62 10 L66 24 Q84 30 86 46 L84 56 Q82 64 72 62 L56 58 L52 88Z" fill="#B07A45"/><path d="M52 16 Q38 30 38 52 L46 50 Q46 32 58 20Z" fill="#6B4A2F"/><circle cx="64" cy="36" r="3.6" fill="' + INK + '" stroke="none"/><ellipse cx="76" cy="55" rx="4" ry="3" fill="#8A5A30"/><path d="M58 12 L56 4 L66 10Z" fill="#B07A45"/>',
+  vaca:'<path d="M26 30 Q14 22 12 10 Q26 12 32 22Z" fill="#F3D9B0"/><path d="M74 30 Q86 22 88 10 Q74 12 68 22Z" fill="#F3D9B0"/><ellipse cx="18" cy="42" rx="9" ry="6" fill="#F7B8C4" transform="rotate(-30 18 42)"/><ellipse cx="82" cy="42" rx="9" ry="6" fill="#F7B8C4" transform="rotate(30 82 42)"/><rect x="26" y="22" width="48" height="52" rx="20" fill="#fff"/><ellipse cx="38" cy="36" rx="9" ry="7" fill="#5B4A42" stroke="none"/><circle cx="40" cy="46" r="3.6" fill="' + INK + '" stroke="none"/><circle cx="62" cy="46" r="3.6" fill="' + INK + '" stroke="none"/><ellipse cx="50" cy="66" rx="17" ry="11" fill="#F7B8C4"/><circle cx="43" cy="66" r="3" fill="#C25E7C" stroke="none"/><circle cx="57" cy="66" r="3" fill="#C25E7C" stroke="none"/>',
+  porc:'<path d="M28 30 L24 14 L42 22Z" fill="#F2A0B5"/><path d="M72 30 L76 14 L58 22Z" fill="#F2A0B5"/><circle cx="50" cy="54" r="31" fill="#F7B8C4"/><circle cx="38" cy="48" r="3.6" fill="' + INK + '" stroke="none"/><circle cx="62" cy="48" r="3.6" fill="' + INK + '" stroke="none"/><ellipse cx="50" cy="63" rx="13" ry="9.5" fill="#F28CA8"/><circle cx="45" cy="63" r="2.8" fill="#C25E7C" stroke="none"/><circle cx="55" cy="63" r="2.8" fill="#C25E7C" stroke="none"/>',
+  gallina:'<path d="M24 44 Q8 34 10 18 Q22 24 26 34 Q24 18 34 10 Q38 24 34 36Z" fill="#E56B2E"/><ellipse cx="50" cy="58" rx="27" ry="23" fill="#fff"/><circle cx="72" cy="38" r="14" fill="#fff"/><path d="M62 27 Q60 16 68 18 Q68 10 75 15 Q80 8 83 17 Q89 16 86 26 Q74 21 62 27Z" fill="#E53935"/><path d="M84 38 L96 43 L84 49Z" fill="#FFC857"/><circle cx="74" cy="36" r="3.2" fill="' + INK + '" stroke="none"/><ellipse cx="48" cy="60" rx="14" ry="10" fill="#F3D9B0" transform="rotate(-16 48 60)"/><path d="M44 80 V90 M58 80 V90 M38 90 H50 M52 90 H64" fill="none" stroke="#E09A2B"/>',
+  conill:'<ellipse cx="36" cy="26" rx="9" ry="24" fill="#C9D4DC" transform="rotate(-8 36 26)"/><ellipse cx="64" cy="26" rx="9" ry="24" fill="#C9D4DC" transform="rotate(8 64 26)"/><ellipse cx="36" cy="28" rx="4" ry="16" fill="#F7B8C4" stroke="none" transform="rotate(-8 36 28)"/><ellipse cx="64" cy="28" rx="4" ry="16" fill="#F7B8C4" stroke="none" transform="rotate(8 64 28)"/><circle cx="50" cy="64" r="26" fill="#E4EBF0"/><circle cx="40" cy="60" r="3.4" fill="' + INK + '" stroke="none"/><circle cx="60" cy="60" r="3.4" fill="' + INK + '" stroke="none"/><path d="M46 68 H54 L50 72Z" fill="#E56B8C"/><rect x="46" y="74" width="8" height="8" fill="#fff"/><path d="M50 74 V82" fill="none"/>',
+  papallona:'<ellipse cx="30" cy="36" rx="19" ry="14" fill="#8E7CC3" transform="rotate(-28 30 36)"/><ellipse cx="70" cy="36" rx="19" ry="14" fill="#8E7CC3" transform="rotate(28 70 36)"/><ellipse cx="32" cy="64" rx="16" ry="12" fill="#FF9E57" transform="rotate(24 32 64)"/><ellipse cx="68" cy="64" rx="16" ry="12" fill="#FF9E57" transform="rotate(-24 68 64)"/><ellipse cx="50" cy="52" rx="7" ry="24" fill="#4A3220"/><circle cx="50" cy="26" r="7" fill="#4A3220"/><path d="M46 21 Q36 8 28 10 M54 21 Q64 8 72 10" fill="none"/><circle cx="28" cy="10" r="3.4" fill="#FF7A59"/><circle cx="72" cy="10" r="3.4" fill="#FF7A59"/><circle cx="30" cy="36" r="5" fill="#FFC857" stroke="none"/><circle cx="70" cy="36" r="5" fill="#FFC857" stroke="none"/>',
+  abella:'<ellipse cx="36" cy="30" rx="15" ry="10" fill="#BFE0F2" transform="rotate(-24 36 30)"/><ellipse cx="66" cy="28" rx="15" ry="10" fill="#BFE0F2" transform="rotate(24 66 28)"/><ellipse cx="50" cy="58" rx="26" ry="24" fill="#FFC857"/><path d="M36 40 Q32 58 36 76 M52 35 Q48 58 52 81 M68 42 Q65 58 68 74" fill="none" stroke="#4A3220" stroke-width="7"/><circle cx="34" cy="52" r="3.4" fill="' + INK + '" stroke="none"/><path d="M26 64 Q32 69 38 65" fill="none"/><path d="M40 36 Q34 24 26 22 M56 34 Q54 21 46 17" fill="none"/>',
+  tortuga:'<path d="M16 70 Q18 36 50 34 Q82 36 84 70Z" fill="#3CB371"/><path d="M34 44 Q50 36 66 44 L62 62 Q50 68 38 62Z" fill="#2E8B57"/><path d="M50 38 V64 M38 50 H64" fill="none" stroke="#1E6B45"/><circle cx="88" cy="62" r="9" fill="#8FD0A8"/><circle cx="90" cy="60" r="2.4" fill="' + INK + '" stroke="none"/><path d="M12 84 H88" stroke="#3CB371" fill="none" stroke-width="6"/><ellipse cx="30" cy="78" rx="9" ry="6" fill="#8FD0A8"/><ellipse cx="68" cy="78" rx="9" ry="6" fill="#8FD0A8"/>',
+  /* Cos humà */
+  cap: face(EYES_DOT, '<path d="M38 66 Q50 75 62 66" fill="none"/>',
+    '<circle cx="17" cy="54" r="7" fill="#F6C89F"/><circle cx="83" cy="54" r="7" fill="#F6C89F"/>'),
+  ull:'<path d="M8 50 Q50 14 92 50 Q50 86 8 50Z" fill="#fff"/><circle cx="50" cy="50" r="17" fill="#1D6FB8"/><circle cx="50" cy="50" r="8" fill="' + INK + '"/><circle cx="56" cy="43" r="3.4" fill="#fff" stroke="none"/><path d="M26 30 L20 20 M50 24 V13 M74 30 L80 20" fill="none"/>',
+  nas:'<path d="M56 12 Q50 40 38 58 Q32 68 42 72 Q50 75 58 70 Q66 75 74 70" fill="#F6C89F"/><circle cx="48" cy="68" r="2.6" fill="#C68863" stroke="none"/><circle cx="66" cy="68" r="2.6" fill="#C68863" stroke="none"/>',
+  boca:'<path d="M18 46 Q36 30 50 42 Q64 30 82 46 Q76 74 50 76 Q24 74 18 46Z" fill="#E56B8C"/><path d="M26 48 Q50 58 74 48 Q70 66 50 67 Q30 66 26 48Z" fill="#8E2F47"/><path d="M32 50 Q50 57 68 50 L66 58 Q50 63 34 58Z" fill="#fff"/>',
+  orella:'<path d="M62 14 Q86 22 82 48 Q78 72 58 84 Q44 90 38 76 Q34 64 44 56 Q30 48 38 30 Q44 14 62 14Z" fill="#F6C89F"/><path d="M58 30 Q70 36 66 50 Q62 62 52 66" fill="none" stroke="#C68863"/>',
+  ma:'<path d="M34 88 V46 Q34 38 40 38 Q45 38 45 46 V30 Q45 22 51 22 Q57 22 57 30 V44 V26 Q57 18 63 18 Q69 18 69 26 V48 Q76 40 81 45 Q86 50 79 62 Q72 76 68 88Z" fill="#F6C89F"/>',
+  peu:'<path d="M36 12 V52 Q36 66 24 74 Q12 82 16 88 Q20 93 34 92 H78 Q88 92 87 83 Q86 75 72 73 Q56 70 54 56 V12Z" fill="#F6C89F"/><circle cx="82" cy="80" r="4" fill="#F6C89F"/><path d="M36 30 H54" stroke="#E8A87C" fill="none"/>',
+  cama:'<path d="M38 10 H62 L58 58 H42Z" fill="#1D6FB8"/><rect x="40" y="58" width="20" height="12" fill="#F6C89F"/><path d="M40 70 H60 Q84 70 86 80 Q87 88 76 88 H40Z" fill="#FF7A59"/><path d="M40 82 H86" stroke="#fff" fill="none"/>',
+  brac:'<path d="M20 22 Q44 14 58 34 L74 56 Q80 66 70 72 Q60 77 52 66 L40 48 Q30 58 24 72 L12 64 Q18 40 20 22Z" fill="#F6C89F"/><path d="M20 22 Q36 16 48 26 L38 44 Q26 38 16 40Z" fill="#14A085"/>',
+  cor:'<path d="M50 86 Q14 60 16 34 Q18 14 36 14 Q47 14 50 26 Q53 14 64 14 Q82 14 84 34 Q86 60 50 86Z" fill="#E53935"/><path d="M24 50 H40 L46 38 L54 60 L60 50 H76" fill="none" stroke="#fff" stroke-width="5"/>',
+  cabell:'<circle cx="50" cy="56" r="30" fill="#F6C89F"/><path d="M20 56 Q14 18 50 16 Q86 18 80 56 Q76 36 62 34 Q66 46 58 40 Q44 28 32 38 Q24 44 20 56Z" fill="#6B4A2F"/>' + EYES_DOT.replace(/cy="50"/g,'cy="58"') + '<path d="M40 72 Q50 78 60 72" fill="none"/>',
+  dent:'<path d="M28 16 Q50 8 72 16 Q86 22 82 42 Q79 58 74 78 Q70 90 62 86 Q56 82 54 66 Q52 56 46 56 Q40 56 38 66 Q36 82 30 86 Q22 90 18 78 Q13 58 10 42 Q6 22 28 16Z" fill="#fff" transform="translate(4 2)"/><path d="M30 30 Q40 24 50 28" fill="none" stroke="#BFE0F2"/>',
+  dit:'<path d="M42 90 V34 Q42 16 52 16 Q62 16 62 34 V58 Q72 52 77 60 Q81 68 72 78 Q66 86 64 90Z" fill="#F6C89F"/><path d="M46 30 Q52 26 58 30" fill="none" stroke="#E8A87C"/>',
+  /* Emocions */
+  alegria: face(EYES_DOT, '<path d="M34 62 Q50 80 66 62 Q62 78 50 79 Q38 78 34 62Z" fill="#8E2F47"/>',
+    '<circle cx="28" cy="62" r="6" fill="#F7A8A8" stroke="none" opacity=".8"/><circle cx="72" cy="62" r="6" fill="#F7A8A8" stroke="none" opacity=".8"/>'),
+  tristesa: face(EYES_DOT, '<path d="M38 72 Q50 62 62 72" fill="none"/>',
+    '<path d="M30 38 L44 43 M70 38 L56 43" fill="none"/><path d="M70 56 Q77 66 70 71 Q63 66 70 56Z" fill="#4FA8DC"/>'),
+  por: face('<circle cx="38" cy="50" r="6" fill="#fff"/><circle cx="62" cy="50" r="6" fill="#fff"/><circle cx="38" cy="51" r="2.8" fill="' + INK + '" stroke="none"/><circle cx="62" cy="51" r="2.8" fill="' + INK + '" stroke="none"/>',
+    '<ellipse cx="50" cy="70" rx="7" ry="9" fill="#8E2F47"/>',
+    '<path d="M30 36 Q38 31 46 35 M54 35 Q62 31 70 36" fill="none"/>'),
+  rabia: face('<circle cx="38" cy="52" r="3.4" fill="' + INK + '" stroke="none"/><circle cx="62" cy="52" r="3.4" fill="' + INK + '" stroke="none"/>',
+    '<path d="M38 74 Q50 65 62 74" fill="none"/>',
+    '<path d="M28 38 L46 47 M72 38 L54 47" fill="none" stroke-width="5"/><path d="M16 26 Q12 18 18 12 M84 26 Q88 18 82 12" fill="none" stroke="#FF7A59"/>', "#F2A68F"),
+  calma: face(EYES_CLOSED, '<path d="M40 66 Q50 72 60 66" fill="none"/>',
+    '<path d="M74 20 Q86 8 92 10 Q90 24 78 28 Q72 26 74 20Z" fill="#3CB371"/><path d="M76 26 Q84 18 90 12" fill="none" stroke="#1E6B45"/>'),
+  sorpresa: face('<circle cx="38" cy="50" r="5.5" fill="#fff"/><circle cx="62" cy="50" r="5.5" fill="#fff"/><circle cx="38" cy="50" r="2.6" fill="' + INK + '" stroke="none"/><circle cx="62" cy="50" r="2.6" fill="' + INK + '" stroke="none"/>',
+    '<circle cx="50" cy="71" r="7.5" fill="#8E2F47"/>',
+    '<path d="M30 34 Q38 29 46 33 M54 33 Q62 29 70 34" fill="none"/>'),
+  amor: face('<path d="M38 56 Q28 47 31 40 Q34 34 38 39 Q42 34 45 40 Q48 47 38 56Z" fill="#E53935"/><path d="M62 56 Q52 47 55 40 Q58 34 62 39 Q66 34 69 40 Q72 47 62 56Z" fill="#E53935"/>',
+    '<path d="M40 67 Q50 74 60 67" fill="none"/>',
+    '<circle cx="28" cy="63" r="6" fill="#F7A8A8" stroke="none" opacity=".8"/><circle cx="72" cy="63" r="6" fill="#F7A8A8" stroke="none" opacity=".8"/>'),
+  vergonya: face('<path d="M31 48 Q38 52 45 48 M55 48 Q62 52 69 48" fill="none"/>',
+    '<path d="M43 70 Q50 66 57 70" fill="none"/>',
+    '<ellipse cx="27" cy="62" rx="8" ry="6" fill="#F28CA8" stroke="none" opacity=".85"/><ellipse cx="73" cy="62" rx="8" ry="6" fill="#F28CA8" stroke="none" opacity=".85"/>'),
+  cansament: face(EYES_CLOSED, '<ellipse cx="50" cy="70" rx="8" ry="6" fill="#8E2F47"/>',
+    '<path d="M72 18 H84 L72 30 H84" fill="none" stroke="#1D6FB8" stroke-width="4.5"/><path d="M80 36 H89 L80 45 H89" fill="none" stroke="#4FA8DC" stroke-width="4"/>'),
+  orgull: face(EYES_DOT, '<path d="M38 64 Q50 73 62 64" fill="none"/>',
+    '<path d="M50 6 L54 15 L64 16 L56 22 L59 32 L50 26 L41 32 L44 22 L36 16 L46 15Z" fill="#FFC857"/>'),
+  /* Oficis */
+  metge: person("#FFFFFF", '<path d="M38 58 Q38 76 50 76 Q62 76 62 58" fill="none" stroke="' + INK + '"/><circle cx="62" cy="80" r="6" fill="#14A085"/><path d="M50 84 V92 M46 88 H54" stroke="#E53935" fill="none" stroke-width="4.5"/>'),
+  metgessa: person("#FFFFFF", '<path d="M38 58 Q38 76 50 76 Q62 76 62 58" fill="none" stroke="' + INK + '"/><circle cx="62" cy="80" r="6" fill="#14A085"/>', "#C68863"),
+  infermer: person("#BFE0F2", '<path d="M50 68 V86 M41 77 H59" stroke="#E53935" fill="none" stroke-width="7"/>'),
+  infermera: person("#BFE0F2", '<path d="M50 68 V86 M41 77 H59" stroke="#E53935" fill="none" stroke-width="7"/>', "#8A5A3B"),
+  bomber: person("#E53935", '<path d="M44 66 H56 L54 84 H46Z" fill="#FFC857"/>', "#F6C89F", false) +
+    '<path d="M30 30 Q32 10 50 10 Q68 10 70 30 L82 36 Q84 42 76 42 H24 Q16 42 18 36Z" fill="#FFC857"/><rect x="43" y="16" width="14" height="14" rx="3" fill="#E53935"/>',
+  policia: person("#1D6FB8", '<path d="M50 66 L54 72 L61 73 L56 78 L57 85 L50 81 L43 85 L44 78 L39 73 L46 72Z" fill="#FFC857"/>', "#C68863", false) +
+    '<path d="M32 28 Q34 12 50 12 Q66 12 68 28Z" fill="#144A7A"/><path d="M28 30 Q50 24 72 30 Q72 37 50 36 Q28 37 28 30Z" fill="#0E3557"/><circle cx="50" cy="21" r="4.5" fill="#FFC857"/>',
+  cuiner: person("#FFFFFF", '<path d="M40 64 H60 L58 86 H42Z" fill="#14A085"/>', "#F6C89F", false) +
+    '<path d="M34 30 Q22 28 24 18 Q26 9 36 11 Q40 3 50 5 Q60 3 64 11 Q74 9 76 18 Q78 28 66 30 L66 36 H34Z" fill="#fff"/>',
+  cuinera: person("#FFFFFF", '<path d="M40 64 H60 L58 86 H42Z" fill="#FF7A59"/>', "#8A5A3B", false) +
+    '<path d="M34 30 Q22 28 24 18 Q26 9 36 11 Q40 3 50 5 Q60 3 64 11 Q74 9 76 18 Q78 28 66 30 L66 36 H34Z" fill="#fff"/>',
+  pages: person("#3CB371", '<path d="M64 62 Q78 54 84 62 Q76 74 64 72Z" fill="#8FD0A8"/>', "#C68863", false) +
+    '<ellipse cx="50" cy="28" rx="30" ry="8" fill="#FFC857"/><path d="M34 27 Q36 12 50 12 Q64 12 66 27Z" fill="#F2B544"/>',
+  pagesa: person("#3CB371", '<path d="M64 62 Q78 54 84 62 Q76 74 64 72Z" fill="#8FD0A8"/>', "#F6C89F", false) +
+    '<ellipse cx="50" cy="28" rx="30" ry="8" fill="#FFC857"/><path d="M34 27 Q36 12 50 12 Q64 12 66 27Z" fill="#F2B544"/>',
+  pintor: person("#8E7CC3", '<ellipse cx="66" cy="76" rx="15" ry="12" fill="#F3D9B0"/><circle cx="60" cy="71" r="3.6" fill="#E53935" stroke="none"/><circle cx="70" cy="70" r="3.6" fill="#1D6FB8" stroke="none"/><circle cx="66" cy="80" r="3.6" fill="#FFC857" stroke="none"/>', "#F6C89F", false) +
+    '<path d="M30 28 Q34 12 54 13 Q70 14 70 26 Q50 20 30 28Z" fill="#E53935"/><circle cx="54" cy="12" r="4" fill="#E53935"/>',
+  pintora: person("#8E7CC3", '<ellipse cx="66" cy="76" rx="15" ry="12" fill="#F3D9B0"/><circle cx="60" cy="71" r="3.6" fill="#E53935" stroke="none"/><circle cx="70" cy="70" r="3.6" fill="#1D6FB8" stroke="none"/><circle cx="66" cy="80" r="3.6" fill="#FFC857" stroke="none"/>', "#C68863", false) +
+    '<path d="M30 28 Q34 12 54 13 Q70 14 70 26 Q50 20 30 28Z" fill="#E53935"/><circle cx="54" cy="12" r="4" fill="#E53935"/>',
+  music: person("#14A085", '<path d="M66 62 V84 M66 62 Q76 58 80 64 V86" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="60" cy="85" rx="7" ry="5.5" fill="#FFC857"/><ellipse cx="74" cy="87" rx="7" ry="5.5" fill="#FFC857"/>'),
+  musica: person("#14A085", '<path d="M66 62 V84 M66 62 Q76 58 80 64 V86" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="60" cy="85" rx="7" ry="5.5" fill="#FFC857"/><ellipse cx="74" cy="87" rx="7" ry="5.5" fill="#FFC857"/>', "#8A5A3B"),
+  conductor: person("#FF7A59", '<circle cx="50" cy="78" r="14" fill="none" stroke="' + INK + '" stroke-width="5"/><path d="M36 78 H64 M50 78 V92" fill="none" stroke="' + INK + '"/>', "#F6C89F", false) +
+    '<path d="M32 28 Q34 13 50 13 Q66 13 68 28Z" fill="#1D6FB8"/><path d="M30 30 H70" stroke="#144A7A" fill="none" stroke-width="6"/>',
+  conductora: person("#FF7A59", '<circle cx="50" cy="78" r="14" fill="none" stroke="' + INK + '" stroke-width="5"/><path d="M36 78 H64 M50 78 V92" fill="none" stroke="' + INK + '"/>', "#C68863", false) +
+    '<path d="M32 28 Q34 13 50 13 Q66 13 68 28Z" fill="#1D6FB8"/><path d="M30 30 H70" stroke="#144A7A" fill="none" stroke-width="6"/>',
+  forner: person("#FFFFFF", '<ellipse cx="50" cy="78" rx="17" ry="10" fill="#D9A05B"/><path d="M40 73 L45 79 M50 71 L55 77 M60 73 L65 79" fill="none" stroke="#B07A45"/>', "#F6C89F", false) +
+    '<path d="M33 29 Q35 14 50 14 Q65 14 67 29Z" fill="#F3D9B0"/><path d="M31 31 H69" stroke="#D9A05B" fill="none" stroke-width="6"/>',
+  fornera: person("#FFFFFF", '<ellipse cx="50" cy="78" rx="17" ry="10" fill="#D9A05B"/><path d="M40 73 L45 79 M50 71 L55 77 M60 73 L65 79" fill="none" stroke="#B07A45"/>', "#8A5A3B", false) +
+    '<path d="M33 29 Q35 14 50 14 Q65 14 67 29Z" fill="#F3D9B0"/><path d="M31 31 H69" stroke="#D9A05B" fill="none" stroke-width="6"/>',
+  perruquer: person("#4FA8DC", '<circle cx="38" cy="84" r="6" fill="none"/><circle cx="38" cy="68" r="6" fill="none"/><path d="M43 80 L68 62 M43 72 L68 88" fill="none" stroke="' + INK + '"/>'),
+  /* Paraules habituals d'aula i de casa */
+  casa:'<path d="M12 46 L50 16 L88 46Z" fill="#FF7A59"/><rect x="24" y="46" width="52" height="40" fill="#FDF3E3"/><rect x="43" y="62" width="14" height="24" fill="#1D6FB8"/><rect x="30" y="54" width="10" height="10" fill="#BFE0F2"/><rect x="61" y="54" width="10" height="10" fill="#BFE0F2"/>',
+  arbre:'<path d="M45 88 L48 58 H52 L55 88Z" fill="#8A5A30"/><circle cx="50" cy="36" r="24" fill="#3CB371"/><circle cx="30" cy="48" r="15" fill="#2E8B57"/><circle cx="70" cy="48" r="15" fill="#2E8B57"/><circle cx="42" cy="34" r="4.5" fill="#E53935" stroke="none"/><circle cx="60" cy="44" r="4.5" fill="#E53935" stroke="none"/><circle cx="52" cy="24" r="4.5" fill="#E53935" stroke="none"/>',
+  sol:'<circle cx="50" cy="50" r="21" fill="#FFC857"/><path d="M50 12 V22 M50 78 V88 M12 50 H22 M78 50 H88 M23 23 L30 30 M70 70 L77 77 M77 23 L70 30 M30 70 L23 77" fill="none" stroke="#F2B544" stroke-width="6"/><circle cx="43" cy="47" r="3" fill="' + INK + '" stroke="none"/><circle cx="57" cy="47" r="3" fill="' + INK + '" stroke="none"/><path d="M42 56 Q50 62 58 56" fill="none"/>',
+  lluna:'<path d="M66 10 Q34 22 34 52 Q34 82 66 92 Q40 88 26 68 Q12 48 24 28 Q38 8 66 10Z" fill="#FFC857"/><path d="M76 24 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5Z" fill="#F2B544"/><circle cx="80" cy="62" r="3.4" fill="#F2B544" stroke="none"/>',
+  aigua:'<path d="M50 8 Q76 42 76 62 Q76 86 50 86 Q24 86 24 62 Q24 42 50 8Z" fill="#4FA8DC"/><path d="M38 58 Q36 72 46 78" fill="none" stroke="#D6EDFA" stroke-width="6"/>',
+  poma:'<path d="M50 34 Q40 22 28 28 Q12 36 18 58 Q24 82 38 86 Q46 88 50 84 Q54 88 62 86 Q76 82 82 58 Q88 36 72 28 Q60 22 50 34Z" fill="#E53935"/><path d="M50 32 Q50 20 58 14" fill="none" stroke="#6B4A2F"/><path d="M58 14 Q74 8 80 16 Q72 28 58 24Z" fill="#3CB371"/><path d="M32 44 Q30 58 36 68" fill="none" stroke="#F2A0A0" stroke-width="6"/>',
+  cotxe:'<path d="M18 62 L26 40 Q28 32 38 32 H62 Q72 32 76 42 L84 62Z" fill="#1D6FB8"/><rect x="12" y="58" width="76" height="16" rx="7" fill="#144A7A"/><path d="M50 34 V58 M30 44 H44 M56 44 H70" fill="none" stroke="#BFE0F2" stroke-width="6"/><circle cx="30" cy="76" r="9" fill="' + INK + '"/><circle cx="70" cy="76" r="9" fill="' + INK + '"/><circle cx="30" cy="76" r="4" fill="#C9D4DC" stroke="none"/><circle cx="70" cy="76" r="4" fill="#C9D4DC" stroke="none"/>',
+  pilota:'<circle cx="50" cy="50" r="38" fill="#fff"/><path d="M50 34 L64 44 L59 60 H41 L36 44Z" fill="' + INK + '"/><path d="M50 34 V14 M64 44 L84 38 M59 60 L72 76 M41 60 L28 76 M36 44 L16 38" fill="none"/>',
+  flor:'<circle cx="50" cy="26" r="13" fill="#F28CA8"/><circle cx="28" cy="42" r="13" fill="#F28CA8"/><circle cx="72" cy="42" r="13" fill="#F28CA8"/><circle cx="36" cy="62" r="13" fill="#F28CA8"/><circle cx="64" cy="62" r="13" fill="#F28CA8"/><circle cx="50" cy="45" r="11" fill="#FFC857"/><path d="M50 56 V90" stroke="#2E8B57" fill="none" stroke-width="6"/><path d="M50 76 Q34 70 30 58 Q46 60 50 76Z" fill="#3CB371"/>',
+  nen: person("#1D6FB8", "", "#F6C89F"),
+  nena: person("#FF7A59", '<circle cx="32" cy="26" r="8" fill="#4A3220"/><circle cx="68" cy="26" r="8" fill="#4A3220"/>', "#C68863"),
+  familia:'<circle cx="30" cy="32" r="13" fill="#F6C89F"/><path d="M14 88 Q14 54 30 54 Q46 54 46 88Z" fill="#1D6FB8"/><circle cx="70" cy="32" r="13" fill="#C68863"/><path d="M54 88 Q54 54 70 54 Q86 54 86 88Z" fill="#FF7A59"/><circle cx="50" cy="52" r="10" fill="#8A5A3B"/><path d="M37 88 Q37 68 50 68 Q63 68 63 88Z" fill="#3CB371"/>',
+  amic:'<circle cx="34" cy="42" r="20" fill="#F6C89F"/><circle cx="66" cy="42" r="20" fill="#8A5A3B"/><circle cx="28" cy="40" r="2.8" fill="' + INK + '" stroke="none"/><circle cx="40" cy="40" r="2.8" fill="' + INK + '" stroke="none"/><circle cx="60" cy="40" r="2.8" fill="#fff" stroke="none"/><circle cx="72" cy="40" r="2.8" fill="#fff" stroke="none"/><path d="M27 50 Q34 56 41 50 M59 50 Q66 56 73 50" fill="none"/><path d="M16 88 Q20 68 34 68 Q46 68 48 84 M52 84 Q54 68 66 68 Q80 68 84 88" fill="none" stroke="#14A085" stroke-width="7"/>',
+  pa:'<path d="M16 58 Q12 34 50 32 Q88 34 84 58 Q82 70 70 72 H30 Q18 70 16 58Z" fill="#D9A05B"/><path d="M30 44 L38 52 M48 42 L56 50 M66 44 L74 52" fill="none" stroke="#B07A45"/><path d="M22 72 H78 L74 86 H26Z" fill="#C98F57"/>',
+  llet:'<path d="M36 26 L50 12 L64 26 V86 H36Z" fill="#fff"/><path d="M36 26 H64 M50 12 V26" fill="none" stroke="#BFE0F2"/><rect x="36" y="48" width="28" height="24" fill="#4FA8DC"/><path d="M50 54 Q58 62 58 66 Q58 71 50 71 Q42 71 42 66 Q42 62 50 54Z" fill="#fff" stroke="none"/>',
+  ou:'<ellipse cx="50" cy="54" rx="27" ry="36" fill="#fff"/><circle cx="50" cy="58" r="13" fill="#FFC857"/>',
+  plat:'<circle cx="50" cy="52" r="38" fill="#fff"/><circle cx="50" cy="52" r="26" fill="#E3F0F9"/><circle cx="50" cy="52" r="13" fill="#FFC857"/>',
+  got:'<path d="M30 16 H70 L64 86 H36Z" fill="#BFE0F2"/><path d="M33 40 H67 L64 82 H36Z" fill="#4FA8DC" stroke="none" opacity=".75"/><path d="M40 24 L44 74" stroke="#fff" fill="none" stroke-width="5"/>',
+  cullera:'<ellipse cx="50" cy="28" rx="14" ry="19" fill="#C9D4DC"/><path d="M50 47 V88" stroke="#9DB8B2" fill="none" stroke-width="8"/>',
+  clau:'<circle cx="34" cy="34" r="17" fill="none" stroke="#F2B544" stroke-width="8"/><path d="M46 46 L80 80 M66 66 L78 56 M76 76 L88 66" fill="none" stroke="#F2B544" stroke-width="8"/>',
+  rellotge:'<circle cx="50" cy="52" r="36" fill="#fff"/><path d="M50 52 V32 M50 52 L66 60" fill="none" stroke-width="6"/><circle cx="50" cy="52" r="4.5" fill="#FF7A59"/><path d="M50 22 V27 M50 77 V82 M20 52 H25 M75 52 H80" fill="none"/>',
+  ordinador:'<rect x="16" y="20" width="68" height="46" rx="6" fill="#1D6FB8"/><rect x="23" y="27" width="54" height="32" fill="#BFE0F2"/><path d="M42 80 H58 M34 88 H66" fill="none" stroke-width="6"/>',
+  telefon:'<rect x="34" y="10" width="32" height="80" rx="8" fill="' + INK + '"/><rect x="39" y="20" width="22" height="52" fill="#BFE0F2"/><circle cx="50" cy="81" r="3.6" fill="#fff" stroke="none"/>',
+  bicicleta:'<circle cx="28" cy="68" r="17" fill="none"/><circle cx="74" cy="68" r="17" fill="none"/><path d="M28 68 L46 44 H64 L74 68 L48 68 L38 46 M64 44 L70 34 M62 34 H76 M38 46 L34 36 M28 36 H42" fill="none" stroke="#E53935" stroke-width="5"/>',
+  tren:'<rect x="24" y="14" width="52" height="56" rx="12" fill="#14A085"/><rect x="32" y="24" width="36" height="20" rx="5" fill="#BFE0F2"/><circle cx="38" cy="58" r="5" fill="#FFC857"/><circle cx="62" cy="58" r="5" fill="#FFC857"/><path d="M34 70 L24 90 M66 70 L76 90 M30 82 H70" fill="none"/>',
+  avio:'<path d="M10 58 Q40 48 78 40 Q92 38 90 48 Q88 58 70 60 L30 66 Q12 67 10 58Z" fill="#4FA8DC"/><path d="M46 52 L34 76 L48 76 L60 56Z" fill="#1D6FB8"/><path d="M16 58 L8 40 L20 42 L28 54Z" fill="#1D6FB8"/><circle cx="66" cy="50" r="3.4" fill="#fff" stroke="none"/><circle cx="54" cy="52" r="3.4" fill="#fff" stroke="none"/>',
+  muntanya:'<path d="M6 86 L38 30 L54 56 L66 38 L94 86Z" fill="#7FA8B8"/><path d="M38 30 L46 44 L38 50 L30 44Z" fill="#fff"/><path d="M66 38 L72 48 L66 52 L60 48Z" fill="#fff"/><circle cx="80" cy="18" r="9" fill="#FFC857"/>',
+  mar:'<path d="M6 38 Q20 26 34 38 Q48 50 62 38 Q76 26 94 38 L94 88 L6 88Z" fill="#4FA8DC"/><path d="M6 58 Q20 46 34 58 Q48 70 62 58 Q76 46 94 58" fill="none" stroke="#D6EDFA" stroke-width="6"/><circle cx="78" cy="18" r="10" fill="#FFC857"/>',
+  pluja:'<ellipse cx="42" cy="34" rx="24" ry="17" fill="#C9D4DC"/><ellipse cx="62" cy="38" rx="20" ry="15" fill="#AFC6D4"/><path d="M30 60 L25 74 M50 62 L45 76 M70 60 L65 74" fill="none" stroke="#1D6FB8" stroke-width="6"/>',
+  neu:'<path d="M50 10 V90 M16 30 L84 70 M84 30 L16 70" fill="none" stroke="#4FA8DC" stroke-width="6"/><path d="M50 10 L40 22 M50 10 L60 22 M50 90 L40 78 M50 90 L60 78" fill="none" stroke="#4FA8DC" stroke-width="5"/>',
+  foc:'<path d="M50 6 Q66 30 76 44 Q86 60 76 76 Q66 90 50 90 Q34 90 24 76 Q14 60 26 42 Q30 52 38 54 Q34 34 50 6Z" fill="#FF7A59"/><path d="M50 44 Q62 58 60 72 Q58 84 50 84 Q42 84 40 72 Q38 58 50 44Z" fill="#FFC857"/>',
+  /* Col·lecció de pictogrames Aprenika, ampliació: escola i aula */
+  aula:'<rect x="10" y="14" width="80" height="62" rx="4" fill="#FDF3E3"/><rect x="20" y="24" width="38" height="26" rx="3" fill="#1E5B52"/><path d="M27 34 Q34 30 41 34 M27 43 H46" stroke="#fff" fill="none"/><rect x="66" y="24" width="16" height="20" fill="#BFE0F2"/><path d="M74 24 V44 M66 34 H82" stroke="#fff" fill="none"/><rect x="24" y="62" width="30" height="7" rx="3" fill="#B07A45"/><path d="M29 69 V82 M49 69 V82" stroke="#8A5A30" fill="none"/><rect x="64" y="58" width="7" height="16" rx="3" fill="#1D6FB8"/><rect x="64" y="72" width="18" height="6" rx="3" fill="#14A085"/><path d="M67 78 V86 M79 78 V86" stroke="#8A5A30" fill="none"/>',
+  quadern:'<rect x="26" y="12" width="52" height="76" rx="6" fill="#fff"/><rect x="26" y="12" width="52" height="16" rx="6" fill="#FF7A59"/><path d="M38 44 H66 M38 58 H66 M38 72 H58" stroke="#BFE0F2" fill="none" stroke-width="5"/><circle cx="26" cy="24" r="4" fill="#fff"/><circle cx="26" cy="40" r="4" fill="#fff"/><circle cx="26" cy="56" r="4" fill="#fff"/><circle cx="26" cy="72" r="4" fill="#fff"/>',
+  goma:'<path d="M18 66 L52 30 Q58 24 66 30 L82 44 Q88 50 82 56 L48 86 Q42 90 34 84 L20 76 Q14 72 18 66Z" fill="#F7B8C4"/><path d="M40 52 L64 74 L48 86 Q42 90 34 84 L20 76 Q14 72 18 66 L28 56Z" fill="#4FA8DC"/><path d="M28 56 L40 52 L64 74" fill="none"/>',
+  tisores:'<path d="M36 62 L74 16 M64 62 L26 16" fill="none" stroke="#9DB8B2" stroke-width="6"/><circle cx="32" cy="76" r="13" fill="none" stroke="#E53935" stroke-width="6"/><circle cx="68" cy="76" r="13" fill="none" stroke="#E53935" stroke-width="6"/><circle cx="50" cy="44" r="4" fill="' + INK + '"/>',
+  pegament:'<path d="M42 30 L50 12 L58 30Z" fill="#FF7A59"/><rect x="38" y="30" width="24" height="10" fill="#1D6FB8"/><path d="M34 40 H66 L70 84 Q70 90 62 90 H38 Q30 90 30 84Z" fill="#fff"/><rect x="38" y="54" width="24" height="22" rx="4" fill="#FFC857"/><path d="M44 65 H56" stroke="#fff" fill="none" stroke-width="5"/>',
+  colors:'<path d="M30 84 L24 34 L34 18 L42 34 L40 84Z" fill="#E53935"/><path d="M48 86 L46 30 L56 14 L64 30 L62 86Z" fill="#FFC857"/><path d="M66 84 L66 36 L76 20 L84 36 L80 84Z" fill="#1D6FB8"/><path d="M24 46 H41 M46 42 H63 M66 48 H83" stroke="#fff" fill="none"/>',
+  calendari:'<rect x="16" y="20" width="68" height="66" rx="7" fill="#fff"/><path d="M16 27 Q16 20 23 20 H77 Q84 20 84 27 V40 H16Z" fill="#E53935"/><path d="M32 12 V28 M68 12 V28" stroke="#9DB8B2" fill="none" stroke-width="6"/><circle cx="30" cy="54" r="4" fill="#1D6FB8" stroke="none"/><circle cx="50" cy="54" r="4" fill="#14A085" stroke="none"/><circle cx="70" cy="54" r="4" fill="#FFC857" stroke="none"/><circle cx="30" cy="72" r="4" fill="#FF7A59" stroke="none"/><circle cx="50" cy="72" r="6" fill="none" stroke="#E53935" stroke-width="4"/><circle cx="70" cy="72" r="4" fill="#8E7CC3" stroke="none"/>',
+  mapa:'<path d="M14 24 L38 16 L62 24 L86 16 V76 L62 84 L38 76 L14 84Z" fill="#EAF7EF"/><path d="M38 16 V76 M62 24 V84" fill="none" stroke="#B9D8C9"/><path d="M22 66 Q38 44 54 52 Q66 58 74 38" fill="none" stroke="#FF7A59" stroke-width="5" stroke-dasharray="1 9"/><path d="M74 18 Q84 18 84 28 Q84 38 74 46 Q64 38 64 28 Q64 18 74 18Z" fill="#E53935"/><circle cx="74" cy="28" r="4.5" fill="#fff" stroke="none"/>',
+  /* Casa */
+  cuina:'<rect x="14" y="52" width="72" height="36" rx="5" fill="#BFE0F2"/><path d="M14 52 H86" stroke="#1D6FB8" fill="none" stroke-width="6"/><path d="M30 52 V38 H64 V52" fill="#5B4A42"/><ellipse cx="47" cy="38" rx="17" ry="5" fill="#8A6A55"/><path d="M38 28 Q34 20 40 14 M54 28 Q50 20 56 14" fill="none" stroke="#9DB8B2"/><circle cx="28" cy="68" r="5" fill="#fff"/><circle cx="50" cy="68" r="5" fill="#fff"/><circle cx="72" cy="68" r="5" fill="#fff"/><path d="M24 80 H76" stroke="#fff" fill="none"/>',
+  bany:'<path d="M64 12 V30 Q64 38 56 38" fill="none" stroke="#9DB8B2" stroke-width="6"/><path d="M44 38 H68 L64 48 H48Z" fill="#4FA8DC"/><path d="M46 56 L43 64 M56 56 L53 64 M66 56 L63 64" stroke="#4FA8DC" fill="none" stroke-width="5"/><path d="M12 68 H88 L82 86 Q80 90 74 90 H26 Q20 90 18 86Z" fill="#fff"/><path d="M12 68 Q24 60 36 68 Q48 60 60 68 Q72 60 88 68" fill="#BFE0F2"/>',
+  habitacio:'<rect x="10" y="12" width="80" height="76" rx="4" fill="#FDF3E3"/><rect x="58" y="22" width="22" height="24" fill="#BFE0F2"/><path d="M69 22 V46 M58 34 H80" stroke="#fff" fill="none"/><path d="M18 70 V52 M18 62 H56 V78 M18 78 H56" fill="none" stroke="#8A5A30" stroke-width="6"/><rect x="20" y="54" width="16" height="9" rx="4" fill="#fff"/><path d="M36 62 H56 V72 H20" fill="#FF7A59"/><circle cx="30" cy="30" r="9" fill="#FFC857"/>',
+  llit:'<path d="M12 82 V34 M12 58 H88 V82 M12 74 H88" fill="none" stroke="#8A5A30" stroke-width="7"/><rect x="16" y="46" width="22" height="13" rx="6" fill="#fff"/><path d="M38 58 H88 V74 H12" fill="#4FA8DC"/><path d="M52 58 Q60 66 52 74 M70 58 Q78 66 70 74" fill="none" stroke="#BFE0F2"/>',
+  sofa:'<rect x="18" y="34" width="64" height="34" rx="12" fill="#14A085"/><rect x="10" y="50" width="18" height="28" rx="9" fill="#0E6B57"/><rect x="72" y="50" width="18" height="28" rx="9" fill="#0E6B57"/><path d="M28 62 H72 V78 H28Z" fill="#3CB371"/><path d="M50 40 V62" stroke="#0E6B57" fill="none"/><path d="M24 84 V90 M76 84 V90" stroke="#8A5A30" fill="none" stroke-width="6"/>',
+  nevera:'<rect x="28" y="8" width="44" height="84" rx="7" fill="#E4EBF0"/><path d="M28 38 H72" fill="none"/><path d="M64 18 V30 M64 48 V64" stroke="#9DB8B2" fill="none" stroke-width="6"/><circle cx="42" cy="24" r="5" fill="#E53935" stroke="none"/><circle cx="52" cy="58" r="5" fill="#FFC857" stroke="none"/><circle cx="40" cy="72" r="5" fill="#3CB371" stroke="none"/>',
+  mirall:'<ellipse cx="50" cy="44" rx="28" ry="34" fill="#BFE0F2"/><ellipse cx="50" cy="44" rx="28" ry="34" fill="none" stroke="#B07A45" stroke-width="7"/><path d="M38 62 L56 28 M46 68 L62 38" stroke="#fff" fill="none" stroke-width="6"/><path d="M50 78 V88 M34 90 H66" stroke="#8A5A30" fill="none" stroke-width="6"/>',
+  /* Família i persones */
+  mare: person("#FF7A59", '<path d="M50 66 Q40 58 42 50 Q44 44 50 49 Q56 44 58 50 Q60 58 50 66Z" fill="#E53935"/>', "#F6C89F", false) +
+    '<circle cx="50" cy="13" r="8" fill="#4A3220"/><path d="M33 34 Q32 16 50 15 Q68 16 67 34 Q60 24 50 24 Q40 24 33 34Z" fill="#4A3220"/>',
+  pare: person("#1D6FB8", "", "#C68863", false) +
+    '<path d="M33 32 Q34 15 50 15 Q66 15 67 32 Q58 23 50 23 Q42 23 33 32Z" fill="#2E2A26"/><path d="M38 44 Q50 56 62 44 Q60 58 50 59 Q40 58 38 44Z" fill="#2E2A26"/>',
+  germa:'<g transform="translate(11 16) scale(.78)">' + person("#1D6FB8", "", "#F6C89F") + '</g>',
+  germana:'<g transform="translate(11 16) scale(.78)">' + person("#FF7A59", "", "#8A5A3B") + '</g><circle cx="31" cy="34" r="7" fill="#E53935"/><circle cx="69" cy="34" r="7" fill="#E53935"/>',
+  avi: person("#7FA8B8", '<path d="M74 62 V90" stroke="#8A5A30" fill="none" stroke-width="6"/><path d="M74 62 Q84 58 84 50" fill="none" stroke="#8A5A30" stroke-width="6"/>', "#F6C89F", false) +
+    '<path d="M33 30 Q38 15 50 15 Q62 15 67 30 Q60 21 50 21 Q40 21 33 30Z" fill="#C9D4DC"/><circle cx="43" cy="34" r="7" fill="none"/><circle cx="57" cy="34" r="7" fill="none"/><path d="M50 34 H50" fill="none"/>',
+  avia: person("#8E7CC3", "", "#C68863", false) +
+    '<circle cx="50" cy="12" r="8" fill="#C9D4DC"/><path d="M33 34 Q32 16 50 15 Q68 16 67 34 Q60 24 50 24 Q40 24 33 34Z" fill="#C9D4DC"/><circle cx="43" cy="34" r="7" fill="none"/><circle cx="57" cy="34" r="7" fill="none"/>',
+  bebe:'<circle cx="50" cy="42" r="27" fill="#F6C89F"/><path d="M50 16 Q58 6 66 12 Q58 14 56 22" fill="none" stroke="#6B4A2F" stroke-width="5"/><circle cx="40" cy="40" r="3.2" fill="' + INK + '" stroke="none"/><circle cx="60" cy="40" r="3.2" fill="' + INK + '" stroke="none"/><circle cx="32" cy="50" r="5.5" fill="#F7A8A8" stroke="none" opacity=".85"/><circle cx="68" cy="50" r="5.5" fill="#F7A8A8" stroke="none" opacity=".85"/><circle cx="50" cy="56" r="8" fill="#4FA8DC"/><circle cx="50" cy="56" r="3.5" fill="#BFE0F2" stroke="none"/><path d="M22 90 Q26 68 50 68 Q74 68 78 90Z" fill="#BFE0F2"/><path d="M30 80 Q50 72 70 80" fill="none" stroke="#fff"/>',
+  tia: person("#14A085", "", "#8A5A3B", false) +
+    '<path d="M32 52 Q26 16 50 14 Q74 16 68 52 L60 52 Q64 28 50 26 Q36 28 40 52Z" fill="#2E2A26"/>',
+  /* Cos */
+  llengua:'<path d="M16 40 Q36 26 50 36 Q64 26 84 40 Q78 58 62 60 L62 74 Q62 88 50 88 Q38 88 38 74 L38 60 Q22 58 16 40Z" fill="#E56B8C"/><path d="M38 62 Q50 68 62 62 L62 74 Q62 88 50 88 Q38 88 38 74Z" fill="#F28CA8"/><path d="M50 68 V82" stroke="#C25E7C" fill="none"/>',
+  coll:'<circle cx="50" cy="30" r="19" fill="#F6C89F"/><path d="M34 26 Q50 8 66 26 Q58 17 50 17 Q42 17 34 26Z" fill="#6B4A2F"/><circle cx="43" cy="30" r="2.6" fill="' + INK + '" stroke="none"/><circle cx="57" cy="30" r="2.6" fill="' + INK + '" stroke="none"/><path d="M44 38 Q50 42 56 38" fill="none"/><rect x="41" y="46" width="18" height="18" fill="#FFB59A"/><path d="M22 90 Q26 64 41 62 H59 Q74 64 78 90Z" fill="#1D6FB8"/>',
+  panxa:'<path d="M32 14 H68 L72 44 Q84 58 76 76 Q68 90 50 90 Q32 90 24 76 Q16 58 28 44Z" fill="#F6C89F"/><path d="M32 14 H68 L70 34 H30Z" fill="#3CB371"/><circle cx="50" cy="66" r="4" fill="#C68863" stroke="none"/><ellipse cx="50" cy="66" rx="19" ry="16" fill="none" stroke="#FF7A59" stroke-width="5"/>',
+  genoll:'<path d="M36 10 H58 L54 42 L74 58 Q82 66 74 74 L46 88 L38 72 L56 60 L40 48Z" fill="#F6C89F"/><path d="M36 10 H58 L56 30 H38Z" fill="#1D6FB8"/><circle cx="52" cy="52" r="11" fill="#FFB59A"/><circle cx="52" cy="52" r="11" fill="none" stroke="#FF7A59" stroke-width="4"/>',
+  ungla:'<path d="M38 90 V38 Q38 16 50 16 Q62 16 62 38 V90Z" fill="#F6C89F"/><ellipse cx="50" cy="34" rx="10" ry="14" fill="#F7D9E2"/><path d="M42 30 Q50 24 58 30" fill="none" stroke="#E8A8BC"/>',
+  os:'<g transform="rotate(-35 50 50)"><rect x="25" y="42" width="50" height="16" fill="#fff"/><circle cx="25" cy="41" r="11" fill="#fff"/><circle cx="25" cy="59" r="11" fill="#fff"/><circle cx="75" cy="41" r="11" fill="#fff"/><circle cx="75" cy="59" r="11" fill="#fff"/></g>',
+  /* Emocions */
+  content: face(EYES_DOT, '<path d="M36 63 Q50 76 64 63" fill="none"/>',
+    '<circle cx="27" cy="61" r="6" fill="#F7A8A8" stroke="none" opacity=".8"/><circle cx="73" cy="61" r="6" fill="#F7A8A8" stroke="none" opacity=".8"/><path d="M50 2 L53 9 L61 10 L55 15 L57 23 L50 18 L43 23 L45 15 L39 10 L47 9Z" fill="#FFC857"/>'),
+  enfadat: face('<circle cx="38" cy="53" r="3.4" fill="' + INK + '" stroke="none"/><circle cx="62" cy="53" r="3.4" fill="' + INK + '" stroke="none"/>',
+    '<path d="M38 74 L46 68 L54 74 L62 68" fill="none"/>',
+    '<path d="M27 38 L47 48 M73 38 L53 48" fill="none" stroke-width="5"/>', "#F2A68F"),
+  /* Animals */
+  lleo:'<circle cx="50" cy="50" r="38" fill="#E07B39"/><circle cx="50" cy="22" r="11" fill="#E07B39"/><circle cx="24" cy="36" r="11" fill="#E07B39"/><circle cx="76" cy="36" r="11" fill="#E07B39"/><circle cx="24" cy="64" r="11" fill="#E07B39"/><circle cx="76" cy="64" r="11" fill="#E07B39"/><circle cx="50" cy="80" r="11" fill="#E07B39"/><circle cx="50" cy="52" r="27" fill="#F6C89F"/><circle cx="40" cy="48" r="3.4" fill="' + INK + '" stroke="none"/><circle cx="60" cy="48" r="3.4" fill="' + INK + '" stroke="none"/><path d="M44 58 H56 L50 64Z" fill="#8A5A30"/><path d="M50 64 Q44 70 38 66 M50 64 Q56 70 62 66" fill="none"/>',
+  elefant:'<ellipse cx="24" cy="46" rx="15" ry="22" fill="#9DB8C9"/><ellipse cx="76" cy="46" rx="15" ry="22" fill="#9DB8C9"/><circle cx="50" cy="42" r="27" fill="#B9CFDE"/><path d="M42 58 Q40 82 50 88 Q60 82 58 58" fill="#B9CFDE"/><path d="M43 70 Q50 74 57 70" fill="none" stroke="#7FA8B8"/><circle cx="39" cy="40" r="3.4" fill="' + INK + '" stroke="none"/><circle cx="61" cy="40" r="3.4" fill="' + INK + '" stroke="none"/><path d="M30 62 Q24 72 30 78 M70 62 Q76 72 70 78" fill="none" stroke="#fff" stroke-width="6"/>',
+  girafa:'<path d="M42 90 L46 44 Q46 30 58 24 L74 18 Q84 16 84 26 Q84 36 72 38 L60 40 L60 90Z" fill="#FFC857"/><circle cx="54" cy="58" r="7" fill="#E07B39" stroke="none"/><circle cx="50" cy="78" r="6" fill="#E07B39" stroke="none"/><circle cx="68" cy="30" r="3.2" fill="' + INK + '" stroke="none"/><path d="M56 22 L50 10 M66 20 L64 8" stroke="#B07A45" fill="none" stroke-width="5"/><circle cx="50" cy="9" r="5" fill="#B07A45"/><circle cx="64" cy="7" r="5" fill="#B07A45"/><ellipse cx="79" cy="33" rx="4" ry="3" fill="#E07B39" stroke="none"/>',
+  mico:'<circle cx="18" cy="48" r="12" fill="#8A5A30"/><circle cx="82" cy="48" r="12" fill="#8A5A30"/><circle cx="18" cy="48" r="6" fill="#F6C89F" stroke="none"/><circle cx="82" cy="48" r="6" fill="#F6C89F" stroke="none"/><circle cx="50" cy="50" r="32" fill="#8A5A30"/><ellipse cx="50" cy="58" rx="23" ry="20" fill="#F6C89F"/><circle cx="40" cy="46" r="3.6" fill="' + INK + '" stroke="none"/><circle cx="60" cy="46" r="3.6" fill="' + INK + '" stroke="none"/><ellipse cx="50" cy="58" rx="5" ry="3.6" fill="#C68863" stroke="none"/><path d="M40 68 Q50 75 60 68" fill="none"/>',
+  pingui:'<ellipse cx="50" cy="54" rx="30" ry="40" fill="#2E3A45"/><ellipse cx="50" cy="62" rx="19" ry="28" fill="#fff"/><circle cx="40" cy="34" r="3.6" fill="#fff" stroke="none"/><circle cx="60" cy="34" r="3.6" fill="#fff" stroke="none"/><path d="M43 42 H57 L50 50Z" fill="#FF9E57"/><path d="M22 52 Q10 66 18 78 Q26 70 27 58 M78 52 Q90 66 82 78 Q74 70 73 58" fill="#2E3A45"/><ellipse cx="38" cy="94" rx="9" ry="4.5" fill="#FF9E57"/><ellipse cx="62" cy="94" rx="9" ry="4.5" fill="#FF9E57"/>',
+  balena:'<path d="M12 58 Q14 34 44 30 Q74 28 84 44 L94 32 Q96 48 88 58 Q84 76 56 80 Q22 82 12 58Z" fill="#4FA8DC"/><path d="M16 64 Q44 78 82 60 Q76 78 54 80 Q28 80 16 64Z" fill="#D6EDFA"/><circle cx="32" cy="50" r="3.6" fill="' + INK + '" stroke="none"/><path d="M22 60 Q30 65 38 61" fill="none"/><path d="M50 28 Q44 16 34 14 M56 27 Q56 13 48 8 M62 28 Q68 16 78 14" fill="none" stroke="#4FA8DC" stroke-width="5"/>',
+  formiga:'<circle cx="72" cy="38" r="14" fill="#5B4A42"/><ellipse cx="48" cy="52" rx="13" ry="11" fill="#5B4A42"/><ellipse cx="24" cy="62" rx="16" ry="13" fill="#5B4A42"/><circle cx="76" cy="34" r="3" fill="#fff" stroke="none"/><path d="M78 26 Q86 14 94 16 M68 25 Q68 12 60 8" fill="none"/><path d="M44 62 L36 80 M52 62 L52 82 M58 58 L68 76 M40 44 L28 30" fill="none" stroke="#5B4A42" stroke-width="5"/>',
+  cargol:'<path d="M14 82 Q12 68 30 66 L74 62 Q88 62 88 50 Q88 38 76 38 Q68 38 68 46" fill="#8FD0A8"/><circle cx="42" cy="52" r="27" fill="#FF9E57"/><path d="M42 52 m-17 0 a17 17 0 1 1 17 17 a11 11 0 1 0 -11 -11 a5 5 0 1 1 5 5" fill="none" stroke="#E56B2E" stroke-width="5"/><path d="M80 40 L86 24 M70 42 L68 26" fill="none" stroke="#2E8B57" stroke-width="5"/><circle cx="87" cy="22" r="5" fill="#2E8B57"/><circle cx="68" cy="24" r="5" fill="#2E8B57"/><path d="M10 88 H92" stroke="#3CB371" fill="none" stroke-width="6"/>',
+  /* Menjar */
+  platan:'<path d="M24 16 Q20 62 62 82 Q82 90 90 80 Q62 76 42 54 Q26 36 30 14Z" fill="#FFC857"/><path d="M30 22 Q32 54 62 74" fill="none" stroke="#E09A2B"/><path d="M27 15 L34 8" stroke="#8A5A30" fill="none" stroke-width="6"/>',
+  taronja:'<circle cx="50" cy="56" r="34" fill="#FF9E57"/><path d="M50 24 Q50 14 58 10" fill="none" stroke="#6B4A2F" stroke-width="5"/><path d="M58 12 Q76 4 84 14 Q74 26 58 22Z" fill="#3CB371"/><circle cx="38" cy="48" r="3" fill="#E56B2E" stroke="none"/><circle cx="58" cy="64" r="3" fill="#E56B2E" stroke="none"/><circle cx="64" cy="42" r="3" fill="#E56B2E" stroke="none"/>',
+  maduixa:'<path d="M50 88 Q22 66 24 44 Q26 28 50 28 Q74 28 76 44 Q78 66 50 88Z" fill="#E53935"/><path d="M28 32 Q38 18 50 28 Q62 18 72 32 Q60 34 50 30 Q40 34 28 32Z" fill="#3CB371"/><path d="M50 26 V14" stroke="#2E8B57" fill="none" stroke-width="5"/><ellipse cx="40" cy="48" rx="3" ry="5" fill="#FFD9D9" stroke="none"/><ellipse cx="58" cy="54" rx="3" ry="5" fill="#FFD9D9" stroke="none"/><ellipse cx="47" cy="68" rx="3" ry="5" fill="#FFD9D9" stroke="none"/>',
+  pastanaga:'<path d="M38 34 Q66 30 70 44 Q66 62 34 90 Q30 60 38 34Z" fill="#FF9E57"/><path d="M44 34 Q36 16 24 12 M50 32 Q50 14 42 6 M56 32 Q64 16 76 14" fill="none" stroke="#2E8B57" stroke-width="6"/><path d="M46 52 H60 M42 66 H54" stroke="#E56B2E" fill="none"/>',
+  tomaquet:'<circle cx="50" cy="58" r="33" fill="#E53935"/><path d="M30 34 Q42 22 50 32 Q58 22 70 34 Q60 36 50 33 Q40 36 30 34Z" fill="#3CB371"/><path d="M50 30 V18" stroke="#2E8B57" fill="none" stroke-width="5"/><path d="M34 48 Q32 62 40 72" fill="none" stroke="#F2A0A0" stroke-width="6"/>',
+  formatge:'<path d="M12 66 L84 30 Q90 28 90 38 V66 Q90 74 82 74 H20 Q12 74 12 66Z" fill="#FFC857"/><circle cx="40" cy="58" r="8" fill="#F2B544" stroke="none"/><circle cx="66" cy="48" r="6" fill="#F2B544" stroke="none"/><circle cx="76" cy="64" r="5" fill="#F2B544" stroke="none"/><circle cx="24" cy="66" r="4.5" fill="#F2B544" stroke="none"/>',
+  pollastre:'<path d="M64 16 Q86 28 78 52 Q70 74 46 73 Q26 72 23 52 Q20 32 41 24 Q53 13 64 16Z" fill="#D9A05B"/><path d="M36 64 L21 82" stroke="#F3D9B0" fill="none" stroke-width="9"/><circle cx="16" cy="85" r="7" fill="#fff"/><circle cx="27" cy="89" r="6" fill="#fff"/><path d="M42 34 Q56 28 66 38" fill="none" stroke="#B07A45"/>',
+  pizza:'<path d="M16 22 H84 L50 90Z" fill="#FFC857"/><path d="M14 22 Q50 10 86 22 Q86 34 74 34 H26 Q14 34 14 22Z" fill="#D9A05B"/><circle cx="42" cy="44" r="8" fill="#E53935"/><circle cx="62" cy="42" r="7" fill="#E53935"/><circle cx="52" cy="62" r="7" fill="#E53935"/><path d="M34 34 Q36 46 30 52 M70 34 Q72 44 78 48" fill="none" stroke="#F2B544" stroke-width="5"/>',
+  xocolata:'<rect x="24" y="16" width="52" height="68" rx="7" fill="#6B4A2F"/><path d="M50 16 V84 M24 38 H76 M24 61 H76" stroke="#4A3220" fill="none" stroke-width="5"/><circle cx="70" cy="14" r="11" fill="#F4FAF8"/><path d="M24 76 L76 76 L76 84 Q76 90 68 90 H32 Q24 90 24 84Z" fill="#E53935"/>',
+  suc:'<path d="M34 34 L50 20 L66 34 V88 H34Z" fill="#FF9E57"/><path d="M34 34 H66 M50 20 V34" fill="none" stroke="#E56B2E"/><path d="M56 22 L70 8" stroke="#E53935" fill="none" stroke-width="6"/><circle cx="50" cy="62" r="13" fill="#fff"/><circle cx="50" cy="62" r="8" fill="#FFC857" stroke="none"/>',
+  /* Roba */
+  samarreta:'<path d="M36 16 Q50 26 64 16 L86 34 L72 50 L72 86 H28 V50 L14 34Z" fill="#4FA8DC"/><path d="M36 16 Q50 28 64 16" fill="none" stroke="#1D6FB8" stroke-width="5"/><path d="M28 76 H72" stroke="#BFE0F2" fill="none"/>',
+  pantalo:'<path d="M30 12 H70 L76 88 H58 L50 44 L42 88 H24Z" fill="#1D6FB8"/><path d="M30 24 H70" stroke="#144A7A" fill="none" stroke-width="6"/><path d="M36 34 Q42 40 46 34 M64 34 Q58 40 54 34" fill="none" stroke="#BFE0F2"/>',
+  vestit:'<path d="M38 12 Q50 20 62 12 L58 38 L76 86 Q50 94 24 86 L42 38Z" fill="#F28CA8"/><path d="M42 38 H58" stroke="#C25E7C" fill="none" stroke-width="6"/><circle cx="42" cy="64" r="4" fill="#fff" stroke="none"/><circle cx="60" cy="74" r="4" fill="#fff" stroke="none"/><circle cx="54" cy="56" r="3.4" fill="#fff" stroke="none"/>',
+  jaqueta:'<path d="M36 14 L18 26 L24 62 L32 58 V88 H68 V58 L76 62 L82 26 L64 14 Q50 24 36 14Z" fill="#3CB371"/><path d="M50 24 V88" stroke="#1E6B45" fill="none" stroke-width="5"/><path d="M36 66 H46 M54 66 H64" stroke="#1E6B45" fill="none"/><path d="M36 14 L50 30 L64 14" fill="none" stroke="#1E6B45"/>',
+  sabata:'<path d="M14 66 Q14 52 30 50 L48 34 Q54 28 62 34 L70 44 Q88 50 88 64 V74 H14Z" fill="#E53935"/><path d="M14 74 H88 V84 H14Z" fill="#fff"/><path d="M44 44 L56 38 M50 52 L62 46" stroke="#fff" fill="none" stroke-width="5"/>',
+  gorra:'<path d="M22 58 Q24 26 50 24 Q76 26 78 58Z" fill="#1D6FB8"/><path d="M14 58 H86 Q92 58 90 66 Q88 72 78 72 H22 Q12 72 10 66 Q8 58 14 58Z" fill="#FF7A59"/><circle cx="50" cy="22" r="6" fill="#FFC857"/><path d="M50 26 V56 M32 32 Q36 44 36 56 M68 32 Q64 44 64 56" fill="none" stroke="#144A7A"/>',
+  bufanda:'<path d="M28 30 Q50 18 72 30 L72 46 Q50 56 28 46Z" fill="#8E7CC3"/><path d="M58 48 L66 84 L50 88 L42 52Z" fill="#8E7CC3"/><path d="M30 36 Q50 46 70 36 M48 66 L62 63 M46 78 L64 75" stroke="#FFC857" fill="none" stroke-width="5"/><path d="M52 88 L50 96 M60 86 L60 95 M66 84 L68 93" stroke="#8E7CC3" fill="none" stroke-width="4"/>',
+  pijama:'<path d="M36 10 Q50 18 64 10 L80 24 L70 36 L70 52 H30 V36 L20 24Z" fill="#BFE0F2"/><path d="M34 56 H66 L70 90 H54 L50 68 L46 90 H30Z" fill="#4FA8DC"/><path d="M44 30 l2 5 5 1 -4 3 1 5 -4 -3 -4 3 1 -5 -4 -3 5 -1Z" fill="#FFC857" stroke="none"/><circle cx="60" cy="42" r="3.4" fill="#FFC857" stroke="none"/>',
+  /* Transport */
+  autobus:'<rect x="16" y="14" width="68" height="58" rx="10" fill="#FFC857"/><rect x="24" y="24" width="52" height="22" rx="5" fill="#BFE0F2"/><path d="M50 24 V46" stroke="#fff" fill="none" stroke-width="5"/><circle cx="30" cy="60" r="5" fill="#fff"/><circle cx="70" cy="60" r="5" fill="#fff"/><path d="M16 52 H84" stroke="#E09A2B" fill="none"/><circle cx="30" cy="78" r="9" fill="' + INK + '"/><circle cx="70" cy="78" r="9" fill="' + INK + '"/><circle cx="30" cy="78" r="4" fill="#C9D4DC" stroke="none"/><circle cx="70" cy="78" r="4" fill="#C9D4DC" stroke="none"/>',
+  vaixell:'<path d="M50 10 V58 M50 14 L74 52 H50 M50 24 L32 52 H50" fill="#fff"/><path d="M50 10 L66 15 L50 21Z" fill="#E53935"/><path d="M14 60 H86 L76 80 Q50 88 24 80Z" fill="#B07A45"/><path d="M8 90 Q20 82 32 90 Q44 98 56 90 Q68 82 80 90 Q88 96 94 90" fill="none" stroke="#4FA8DC" stroke-width="6"/>',
+  moto:'<circle cx="26" cy="72" r="15" fill="none"/><circle cx="76" cy="72" r="15" fill="none"/><path d="M26 72 L44 50 H60 L76 72 M44 50 L38 38 H54 M60 50 L70 34 M62 34 H78" fill="none" stroke="#E53935" stroke-width="6"/><path d="M38 44 Q52 38 62 46 L56 54 H42Z" fill="#2E3A45"/>',
+  camio:'<rect x="10" y="26" width="48" height="40" rx="4" fill="#4FA8DC"/><path d="M58 40 H76 L90 56 V66 H58Z" fill="#1D6FB8"/><path d="M64 46 H74 L84 56 H64Z" fill="#BFE0F2"/><circle cx="28" cy="74" r="10" fill="' + INK + '"/><circle cx="72" cy="74" r="10" fill="' + INK + '"/><circle cx="28" cy="74" r="4.5" fill="#C9D4DC" stroke="none"/><circle cx="72" cy="74" r="4.5" fill="#C9D4DC" stroke="none"/><path d="M20 40 H48 M20 52 H48" stroke="#D6EDFA" fill="none"/>',
+  metro:'<rect x="22" y="22" width="56" height="50" rx="12" fill="#E53935"/><rect x="30" y="32" width="40" height="20" rx="5" fill="#BFE0F2"/><circle cx="36" cy="62" r="4.5" fill="#FFC857"/><circle cx="64" cy="62" r="4.5" fill="#FFC857"/><path d="M32 72 L22 90 M68 72 L78 90 M28 82 H72" fill="none"/><circle cx="50" cy="12" r="10" fill="#E53935"/><path d="M44 17 V7 L50 13 L56 7 V17" fill="none" stroke="#fff" stroke-width="3.5"/>',
+  tractor:'<path d="M44 52 V22 H68 L74 52" fill="#BFE0F2"/><path d="M38 52 H82 L88 66 H62" fill="#3CB371"/><path d="M14 58 H44 V70 H14Z" fill="#2E8B57"/><circle cx="32" cy="72" r="19" fill="' + INK + '"/><circle cx="32" cy="72" r="9" fill="#FFC857"/><circle cx="78" cy="78" r="12" fill="' + INK + '"/><circle cx="78" cy="78" r="5.5" fill="#FFC857"/><path d="M50 22 V12" stroke="#5B4A42" fill="none" stroke-width="6"/>',
+  /* Natura i temps */
+  nuvol:'<path d="M30 76 a16 16 0 0 1 -3 -32 a21 21 0 0 1 39 -9 a17 17 0 0 1 13 41Z" fill="#fff"/>',
+  vent:'<path d="M12 34 H58 Q74 34 72 22 Q70 12 58 14" fill="none" stroke="#4FA8DC" stroke-width="7"/><path d="M8 54 H74 Q90 54 88 68 Q86 80 72 76" fill="none" stroke="#1D6FB8" stroke-width="7"/><path d="M16 74 H48" fill="none" stroke="#BFE0F2" stroke-width="7"/><path d="M82 30 q6 -6 12 0 M20 20 q6 -6 12 0" fill="none" stroke="#9DB8B2"/>',
+  llampec:'<ellipse cx="42" cy="30" rx="25" ry="17" fill="#C9D4DC"/><ellipse cx="62" cy="34" rx="20" ry="15" fill="#AFC6D4"/><path d="M54 42 L36 72 H50 L42 92 L70 58 H55 L64 42Z" fill="#FFC857"/>',
+  estrella:'<path d="M50 8 L61 38 L93 39 L68 59 L77 90 L50 71 L23 90 L32 59 L7 39 L39 38Z" fill="#FFC857"/><circle cx="43" cy="50" r="3.2" fill="' + INK + '" stroke="none"/><circle cx="57" cy="50" r="3.2" fill="' + INK + '" stroke="none"/><path d="M43 59 Q50 64 57 59" fill="none"/>',
+  riu:'<path d="M38 8 Q62 28 44 48 Q26 68 48 92 L72 92 Q52 68 68 48 Q84 28 62 8Z" fill="#4FA8DC"/><path d="M50 20 Q62 34 52 48 M48 66 Q58 78 62 88" fill="none" stroke="#D6EDFA" stroke-width="5"/><circle cx="22" cy="30" r="13" fill="#3CB371"/><path d="M22 42 V58" stroke="#8A5A30" fill="none" stroke-width="6"/><path d="M78 66 q8 -10 16 0 M74 80 q8 -10 16 0" fill="none" stroke="#3CB371"/>',
+  platja:'<path d="M50 18 Q78 18 88 42 Q74 34 64 42 Q50 32 36 42 Q26 34 12 42 Q22 18 50 18Z" fill="#FF7A59"/><path d="M50 18 V72" stroke="#8A5A30" fill="none" stroke-width="6"/><path d="M6 78 Q24 68 42 78 Q60 88 78 78 Q88 72 96 78 L96 92 L6 92Z" fill="#F3D9B0"/><path d="M6 64 Q20 56 34 64 Q48 72 62 64" fill="none" stroke="#4FA8DC" stroke-width="6"/><circle cx="84" cy="16" r="9" fill="#FFC857"/>',
+  /* Oficis */
+  veterinari: person("#14A085", '<circle cx="50" cy="74" r="11" fill="#fff"/><circle cx="45" cy="71" r="2.6" fill="#E53935" stroke="none"/><circle cx="52" cy="69" r="2.6" fill="#E53935" stroke="none"/><ellipse cx="49" cy="78" rx="4.5" ry="3.6" fill="#E53935" stroke="none"/>'),
+  electricista: person("#FFC857", '<path d="M54 62 L42 80 H52 L46 92 L64 72 H53 L60 62Z" fill="#FF9E57"/>', "#C68863", false) +
+    '<path d="M31 30 Q33 12 50 12 Q67 12 69 30Z" fill="#FFC857"/><path d="M27 32 H73" stroke="#E09A2B" fill="none" stroke-width="6"/>',
+  mecanic: person("#1D6FB8", '<circle cx="66" cy="66" r="8" fill="none" stroke="#C9D4DC" stroke-width="6"/><path d="M60 72 L44 88" stroke="#C9D4DC" fill="none" stroke-width="7"/>', "#F6C89F", false) +
+    '<path d="M32 28 Q34 13 50 13 Q66 13 68 28Z" fill="#E53935"/><path d="M30 30 H72" stroke="#B3261E" fill="none" stroke-width="6"/>',
+  jardiner: person("#3CB371", '<path d="M66 90 V70 M66 76 Q56 74 54 64 Q64 64 66 76 M66 72 Q76 70 78 60 Q68 60 66 72" fill="none" stroke="#1E6B45" stroke-width="5"/><circle cx="66" cy="58" r="7" fill="#F28CA8"/>', "#8A5A3B", false) +
+    '<ellipse cx="50" cy="28" rx="29" ry="8" fill="#FFC857"/><path d="M35 27 Q37 13 50 13 Q63 13 65 27Z" fill="#F2B544"/>',
+  /* Verbs d'acció */
+  menjar: person("#3CB371", '<ellipse cx="50" cy="80" rx="19" ry="9" fill="#fff"/><ellipse cx="50" cy="78" rx="12" ry="5.5" fill="#FF9E57" stroke="none"/><path d="M68 62 L58 76" stroke="#9DB8B2" fill="none" stroke-width="5"/>'),
+  beure: person("#4FA8DC", '<path d="M60 56 L76 52 L72 76 L62 76Z" fill="#BFE0F2"/><path d="M62 64 L74 61 L72 74 L63 74Z" fill="#FF9E57" stroke="none"/><path d="M70 52 L78 38" stroke="#E53935" fill="none" stroke-width="5"/>'),
+  dormir: face(EYES_CLOSED, '<path d="M42 68 Q50 72 58 68" fill="none"/>',
+    '<path d="M78 8 Q62 16 64 32 Q66 46 80 50 Q68 52 60 42 Q52 30 58 18 Q64 8 78 8Z" fill="#FFC857"/><path d="M24 22 H34 L24 32 H34" fill="none" stroke="#1D6FB8" stroke-width="4.5"/>'),
+  llegir: person("#8E7CC3", '<path d="M50 64 Q38 56 24 60 V86 Q38 82 50 90 Q62 82 76 86 V60 Q62 56 50 64Z" fill="#FF7A59"/><path d="M50 64 V90" fill="none" stroke="#fff"/><path d="M30 68 Q39 66 45 70 M55 70 Q61 66 70 68" fill="none" stroke="#fff"/>'),
+  escriure:'<rect x="16" y="18" width="52" height="66" rx="5" fill="#fff"/><path d="M26 36 H56 M26 50 H56 M26 64 H44" stroke="#BFE0F2" fill="none" stroke-width="5"/><path d="M52 78 L58 58 L82 34 L92 44 L68 68Z" fill="#FFC857"/><path d="M52 78 L62 74 L56 64Z" fill="#F6C89F"/><path d="M82 34 L88 28 Q94 28 94 34 L92 44Z" fill="#FF7A59"/>',
+  jugar: person("#FF7A59", '<circle cx="68" cy="76" r="15" fill="#fff"/><path d="M68 66 L76 72 L73 82 H63 L60 72Z" fill="' + INK + '"/>', "#C68863"),
+  correr:'<circle cx="62" cy="18" r="11" fill="#F6C89F"/><path d="M54 14 Q62 6 72 12 Q64 10 58 16Z" fill="#4A3220"/><path d="M56 30 L44 52 M52 36 L70 44 L80 36 M48 42 L32 38 L24 48" fill="none" stroke="#E53935" stroke-width="8"/><path d="M44 52 L62 64 L58 86 M44 52 L28 66 L14 62" fill="none" stroke="#1D6FB8" stroke-width="8"/><path d="M8 34 H24 M4 48 H18" stroke="#9DB8B2" fill="none" stroke-width="5"/>',
+  saltar:'<circle cx="50" cy="24" r="12" fill="#8A5A3B"/><path d="M50 36 V58 M50 42 L30 26 M50 42 L70 26" fill="none" stroke="#14A085" stroke-width="8"/><path d="M50 58 L36 74 L28 66 M50 58 L64 74 L72 66" fill="none" stroke="#1D6FB8" stroke-width="8"/><path d="M22 90 Q50 80 78 90" fill="none" stroke="#FF7A59" stroke-width="6"/><path d="M18 52 Q12 40 20 30 M82 52 Q88 40 80 30" fill="none" stroke="#FFC857" stroke-width="5"/>',
+  nedar:'<circle cx="34" cy="36" r="13" fill="#F6C89F"/><path d="M22 32 Q34 18 47 30 Q38 24 30 28Z" fill="#1D6FB8"/><circle cx="30" cy="36" r="2.6" fill="' + INK + '" stroke="none"/><path d="M44 44 Q62 30 78 40" fill="none" stroke="#F6C89F" stroke-width="9"/><path d="M6 62 Q20 50 34 62 Q48 74 62 62 Q76 50 94 62 L94 90 L6 90Z" fill="#4FA8DC"/><path d="M6 76 Q20 66 34 76 Q48 86 62 76 Q76 66 94 76" fill="none" stroke="#D6EDFA" stroke-width="6"/>',
+  ballar:'<circle cx="50" cy="18" r="11" fill="#C68863"/><path d="M40 14 Q50 4 60 14 Q52 10 46 16Z" fill="#2E2A26"/><path d="M50 30 L46 52 M48 36 L28 24 M48 36 L68 22" fill="none" stroke="#F28CA8" stroke-width="8"/><path d="M46 52 L32 82 Q50 90 66 82 L52 52Z" fill="#F28CA8"/><path d="M42 84 L36 94 M58 84 L66 92" stroke="#C68863" fill="none" stroke-width="6"/><path d="M78 44 V62 M78 44 Q86 40 90 46 V64" fill="none" stroke="#1D6FB8" stroke-width="4.5"/><ellipse cx="73" cy="63" rx="5.5" ry="4.5" fill="#1D6FB8"/><ellipse cx="85" cy="65" rx="5.5" ry="4.5" fill="#1D6FB8"/>',
+  cantar: person("#FFC857", '<path d="M64 58 L76 78" stroke="#5B4A42" fill="none" stroke-width="7"/><circle cx="62" cy="54" r="10" fill="#2E3A45"/><path d="M56 48 Q62 44 68 48" fill="none" stroke="#C9D4DC"/>', "#F6C89F") +
+    '<path d="M84 26 V42 M84 26 Q91 23 94 28 V44" fill="none" stroke="#E53935" stroke-width="4"/><ellipse cx="80" cy="43" rx="5" ry="4" fill="#E53935"/><ellipse cx="90" cy="45" rx="5" ry="4" fill="#E53935"/>',
+  dibuixar:'<rect x="14" y="14" width="58" height="70" rx="5" fill="#fff"/><circle cx="34" cy="36" r="10" fill="#FFC857"/><path d="M34 18 V23 M34 49 V54 M16 36 H21 M47 36 H52 M22 24 L25 27 M43 45 L46 48" stroke="#F2B544" fill="none" stroke-width="4"/><path d="M20 74 Q32 60 44 70 Q54 60 66 70" fill="none" stroke="#3CB371" stroke-width="5"/><path d="M58 84 L64 64 L86 42 L94 50 L72 72Z" fill="#E53935"/><path d="M58 84 L68 80 L62 70Z" fill="#F6C89F"/>',
+  escoltar:'<path d="M60 16 Q84 24 80 48 Q76 70 58 82 Q45 88 40 75 Q36 64 45 56 Q32 48 39 31 Q45 16 60 16Z" fill="#F6C89F"/><path d="M57 32 Q68 38 64 50 Q61 61 52 65" fill="none" stroke="#C68863"/><path d="M86 34 Q94 50 86 66 M94 24 Q106 50 94 76" fill="none" stroke="#1D6FB8" stroke-width="5" transform="translate(-11 0)"/>',
+  riure: face('<path d="M31 48 Q38 42 45 48 M55 48 Q62 42 69 48" fill="none"/>',
+    '<path d="M33 61 Q50 82 67 61 Q63 79 50 80 Q37 79 33 61Z" fill="#8E2F47"/><path d="M40 72 Q50 66 60 72 Q56 79 50 79 Q44 79 40 72Z" fill="#F28CA8" stroke="none"/>',
+    '<path d="M18 44 Q10 56 16 62 Q24 56 20 44Z" fill="#4FA8DC"/><path d="M82 44 Q90 56 84 62 Q76 56 80 44Z" fill="#4FA8DC"/>'),
+  plorar: face(EYES_CLOSED, '<path d="M40 74 Q50 66 60 74" fill="none"/>',
+    '<path d="M32 54 Q26 70 30 80 Q38 72 36 56Z" fill="#4FA8DC"/><path d="M68 54 Q74 70 70 80 Q62 72 64 56Z" fill="#4FA8DC"/><path d="M30 40 L44 45 M70 40 L56 45" fill="none"/>'),
+  rentar: face(EYES_CLOSED, '<path d="M41 67 Q50 72 59 67" fill="none"/>',
+    '<circle cx="30" cy="26" r="10" fill="#D6EDFA"/><circle cx="50" cy="16" r="12" fill="#BFE0F2"/><circle cx="70" cy="26" r="10" fill="#D6EDFA"/><circle cx="20" cy="44" r="7" fill="#BFE0F2"/><circle cx="80" cy="44" r="7" fill="#D6EDFA"/><circle cx="44" cy="12" r="3.4" fill="#fff" stroke="none"/><circle cx="66" cy="22" r="3" fill="#fff" stroke="none"/>'),
+  /* Adjectius */
+  gran:'<path d="M50 6 L62 38 L96 39 L69 59 L79 92 L50 72 L21 92 L31 59 L4 39 L38 38Z" fill="#FFC857"/>',
+  petit:'<path d="M50 36 L55 47 L67 48 L58 55 L61 67 L50 60 L39 67 L42 55 L33 48 L45 47Z" fill="#FFC857"/><circle cx="50" cy="52" r="40" fill="none" stroke="#CFE3DE" stroke-width="4" stroke-dasharray="2 8"/>',
+  calent:'<circle cx="36" cy="38" r="19" fill="#FFC857"/><path d="M36 8 V15 M36 61 V68 M6 38 H13 M59 38 H66 M15 17 L20 22 M52 54 L57 59 M57 17 L52 22 M20 54 L15 59" stroke="#F2B544" fill="none" stroke-width="5"/><rect x="76" y="14" width="12" height="52" rx="6" fill="#fff"/><rect x="79" y="24" width="6" height="42" fill="#E53935" stroke="none"/><circle cx="82" cy="74" r="11" fill="#E53935"/>',
+  fred:'<path d="M36 12 V64 M14 25 L58 51 M58 25 L14 51" fill="none" stroke="#4FA8DC" stroke-width="6"/><rect x="76" y="14" width="12" height="52" rx="6" fill="#fff"/><rect x="79" y="52" width="6" height="14" fill="#4FA8DC" stroke="none"/><circle cx="82" cy="74" r="11" fill="#4FA8DC"/><circle cx="82" cy="74" r="5" fill="#BFE0F2" stroke="none"/>',
+  ple:'<path d="M30 12 H70 L64 88 H36Z" fill="#E4EBF0"/><path d="M32 20 H68 L64 84 H36Z" fill="#4FA8DC" stroke="none"/><path d="M34 30 Q50 22 66 30" fill="none" stroke="#D6EDFA" stroke-width="5"/>',
+  buit:'<path d="M30 12 H70 L64 88 H36Z" fill="#fff"/><path d="M33 34 H67" stroke="#CFE3DE" fill="none" stroke-width="4" stroke-dasharray="2 7"/><path d="M40 24 L44 76" stroke="#E4EBF0" fill="none" stroke-width="5"/>',
+  net:'<path d="M36 22 Q50 30 64 22 L84 38 L72 52 L72 86 H28 V52 L16 38Z" fill="#fff"/><path d="M36 22 Q50 32 64 22" fill="none" stroke="#BFE0F2" stroke-width="5"/><path d="M78 12 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5Z" fill="#FFC857"/><path d="M16 66 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z" fill="#4FA8DC"/>',
+  brut:'<path d="M36 22 Q50 30 64 22 L84 38 L72 52 L72 86 H28 V52 L16 38Z" fill="#E4EBF0"/><path d="M36 22 Q50 32 64 22" fill="none" stroke="#9DB8B2" stroke-width="5"/><ellipse cx="44" cy="56" rx="10" ry="8" fill="#8A5A30" stroke="none" opacity=".85"/><ellipse cx="62" cy="72" rx="8" ry="6" fill="#6B4A2F" stroke="none" opacity=".85"/><circle cx="58" cy="44" r="4.5" fill="#8A5A30" stroke="none"/><circle cx="36" cy="76" r="4" fill="#6B4A2F" stroke="none"/>',
+  rapid:'<ellipse cx="56" cy="62" rx="26" ry="19" fill="#C9D4DC"/><circle cx="80" cy="48" r="13" fill="#C9D4DC"/><ellipse cx="72" cy="24" rx="6" ry="17" fill="#C9D4DC" transform="rotate(-14 72 24)"/><ellipse cx="84" cy="26" rx="6" ry="16" fill="#C9D4DC" transform="rotate(10 84 26)"/><circle cx="83" cy="46" r="2.8" fill="' + INK + '" stroke="none"/><path d="M40 78 L24 86 M58 80 L48 90" stroke="#9DB8B2" fill="none" stroke-width="7"/><path d="M6 44 H28 M2 60 H24 M10 76 H28" stroke="#4FA8DC" fill="none" stroke-width="6"/>',
+  lent:'<path d="M18 84 Q16 70 34 68 L72 64 Q86 64 86 52 Q86 40 74 40 Q66 40 66 48" fill="#8FD0A8"/><circle cx="44" cy="54" r="26" fill="#FF9E57"/><path d="M44 54 m-16 0 a16 16 0 1 1 16 16 a10 10 0 1 0 -10 -10 a5 5 0 1 1 5 5" fill="none" stroke="#E56B2E" stroke-width="5"/><path d="M78 42 L84 26 M68 44 L66 28" fill="none" stroke="#2E8B57" stroke-width="5"/><circle cx="85" cy="24" r="5" fill="#2E8B57"/><circle cx="66" cy="26" r="5" fill="#2E8B57"/><circle cx="17" cy="23" r="11" fill="#fff"/><path d="M17 23 V16 M17 23 L22 26" fill="none" stroke-width="4"/>',
+  /* Objectes i joguines */
+  globus:'<ellipse cx="50" cy="36" rx="27" ry="31" fill="#E53935"/><path d="M38 16 Q32 34 38 52" fill="none" stroke="#F2A0A0" stroke-width="6"/><path d="M44 66 H56 L50 74Z" fill="#B3261E"/><path d="M50 74 Q42 82 50 88 Q58 94 50 98" fill="none" stroke="#9DB8B2"/>',
+  nina:'<circle cx="50" cy="28" r="17" fill="#F6C89F"/><path d="M33 30 Q30 10 50 10 Q70 10 67 30 L60 30 Q62 18 50 17 Q38 18 40 30Z" fill="#B07A45"/><circle cx="44" cy="28" r="2.4" fill="' + INK + '" stroke="none"/><circle cx="56" cy="28" r="2.4" fill="' + INK + '" stroke="none"/><path d="M44 35 Q50 39 56 35" fill="none"/><path d="M42 46 H58 L72 84 Q50 92 28 84Z" fill="#F28CA8"/><path d="M42 52 L28 64 M58 52 L72 64" stroke="#F6C89F" fill="none" stroke-width="7"/><path d="M42 88 L40 96 M58 88 L60 96" stroke="#F6C89F" fill="none" stroke-width="6"/>'
+};
+/* Variants i sinònims habituals en català que apunten a un pictograma del banc */
+var ICON_ALIASES = {
+  conte:"llibre", llibreta:"quadern", retolador:"llapis", boligraf:"llapis",
+  classe:"aula", collegi:"escola",
+  mama:"mare", papa:"pare", iaio:"avi", iaia:"avia", nado:"bebe", infant:"bebe",
+  trist:"tristesa", espantat:"por", espantada:"por", cansat:"cansament",
+  cansada:"cansament", enamorat:"amor", enamorada:"amor", avergonyit:"vergonya",
+  avergonyida:"vergonya", orgullos:"orgull", orgullosa:"orgull",
+  bombera:"bomber", perruquera:"perruquer", veterinaria:"veterinari",
+  mecanica:"mecanic", jardinera:"jardiner",
+  gossa:"gos", gata:"gat",
+  bici:"bicicleta", auto:"cotxe", mobil:"telefon", portatil:"ordinador",
+  bracos:"brac", ossos:"os", llengues:"llengua", autobusos:"autobus",
+  platans:"platan", taronges:"taronja", platges:"platja"
+};
+function iconSVG(key, label){
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="Icona de ' + label + '" fill="none" stroke="' + INK +
+    '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' + ICONS[key] + '</svg>';
+}
+
+/* ============ Separació en síl·labes (català) ============ */
+/* Paraules conegudes: separació revisada a mà. */
+var SYL_DICT = {
+  "escola":"es-co-la","llibre":"lli-bre","llapis":"lla-pis","motxilla":"mot-xi-lla",
+  "taula":"tau-la","cadira":"ca-di-ra","pissarra":"pis-sar-ra","mestre":"mes-tre",
+  "mestra":"mes-tra","porta":"por-ta","finestra":"fi-nes-tra","pati":"pa-ti",
+  "alumne":"a-lum-ne","alumna":"a-lum-na",
+  "gos":"gos","gat":"gat","ocell":"o-cell","peix":"peix","cavall":"ca-vall",
+  "vaca":"va-ca","porc":"porc","gallina":"ga-lli-na","conill":"co-nill",
+  "papallona":"pa-pa-llo-na","abella":"a-be-lla","tortuga":"tor-tu-ga",
+  "cap":"cap","ull":"ull","nas":"nas","boca":"bo-ca","orella":"o-re-lla",
+  "mà":"mà","peu":"peu","cama":"ca-ma","braç":"braç","cor":"cor",
+  "cabell":"ca-bell","dent":"dent","dit":"dit","mans":"mans","ulls":"ulls",
+  "alegria":"a-le-gri-a","tristesa":"tris-te-sa","por":"por","ràbia":"rà-bi-a",
+  "calma":"cal-ma","sorpresa":"sor-pre-sa","amor":"a-mor","vergonya":"ver-go-nya",
+  "cansament":"can-sa-ment","orgull":"or-gull",
+  "metge":"met-ge","metgessa":"met-ges-sa","bomber":"bom-ber","policia":"po-li-ci-a",
+  "cuiner":"cui-ner","cuinera":"cui-ne-ra","pagès":"pa-gès","pagesa":"pa-ge-sa",
+  "pintor":"pin-tor","pintora":"pin-to-ra","músic":"mú-sic","música":"mú-si-ca",
+  "conductor":"con-duc-tor","conductora":"con-duc-to-ra","forner":"for-ner",
+  "fornera":"for-ne-ra","infermer":"in-fer-mer","infermera":"in-fer-me-ra",
+  "perruquer":"per-ru-quer",
+  "casa":"ca-sa","arbre":"ar-bre","sol":"sol","lluna":"llu-na","aigua":"ai-gua",
+  "poma":"po-ma","cotxe":"cot-xe","pilota":"pi-lo-ta","flor":"flor","nen":"nen",
+  "nena":"ne-na","família":"fa-mí-li-a","amic":"a-mic","amiga":"a-mi-ga",
+  "pa":"pa","llet":"llet","ou":"ou","plat":"plat","got":"got","cullera":"cu-lle-ra",
+  "clau":"clau","rellotge":"re-llot-ge","ordinador":"or-di-na-dor","telèfon":"te-lè-fon",
+  "bicicleta":"bi-ci-cle-ta","tren":"tren","avió":"a-vi-ó","muntanya":"mun-ta-nya",
+  "mar":"mar","pluja":"plu-ja","neu":"neu","foc":"foc",
+  "història":"his-tò-ri-a","ciència":"ci-èn-ci-a","diumenge":"diu-men-ge",
+  "ciutat":"ciu-tat","quatre":"qua-tre","guerra":"guer-ra","caixa":"cai-xa",
+  "col·legi":"col-le-gi","examen":"e-xa-men","taxi":"ta-xi","piano":"pi-a-no",
+  "diari":"di-a-ri","viatge":"vi-at-ge","país":"pa-ís","desig":"de-sig",
+  "hola":"ho-la","llibreta":"lli-bre-ta","goma":"go-ma","regle":"re-gle",
+  "tisores":"ti-so-res","cola":"co-la","paper":"pa-per","color":"co-lor",
+  "colors":"co-lors","animal":"a-ni-mal","animals":"a-ni-mals","cos":"cos",
+  "emocions":"e-mo-ci-ons","oficis":"o-fi-cis","ofici":"o-fi-ci",
+  "setmana":"set-ma-na","dilluns":"di-lluns","dimarts":"di-marts",
+  "dimecres":"di-me-cres","dijous":"di-jous","divendres":"di-ven-dres",
+  "dissabte":"dis-sab-te","diumenge":"diu-men-ge","gener":"ge-ner",
+  "febrer":"fe-brer","març":"març","abril":"a-bril","maig":"maig","juny":"juny",
+  "juliol":"ju-li-ol","agost":"a-gost","setembre":"se-tem-bre","octubre":"oc-tu-bre",
+  "novembre":"no-vem-bre","desembre":"de-sem-bre","hivern":"hi-vern",
+  "primavera":"pri-ma-ve-ra","estiu":"es-tiu","tardor":"tar-dor",
+  /* Vocabulari del banc de pictogrames ampliat */
+  "aula":"au-la","quadern":"qua-dern","pegament":"pe-ga-ment",
+  "calendari":"ca-len-da-ri","mapa":"ma-pa","cuina":"cui-na","bany":"bany",
+  "habitació":"ha-bi-ta-ci-ó","llit":"llit","sofà":"so-fà","nevera":"ne-ve-ra",
+  "mirall":"mi-rall","mare":"ma-re","pare":"pa-re","germà":"ger-mà",
+  "germana":"ger-ma-na","avi":"a-vi","àvia":"à-vi-a","bebè":"be-bè","tia":"ti-a",
+  "llengua":"llen-gua","coll":"coll","panxa":"pan-xa","genoll":"ge-noll",
+  "ungla":"un-gla","os":"os","content":"con-tent","enfadat":"en-fa-dat",
+  "lleó":"lle-ó","elefant":"e-le-fant","girafa":"gi-ra-fa","mico":"mi-co",
+  "pingüí":"pin-gü-í","balena":"ba-le-na","formiga":"for-mi-ga","cargol":"car-gol",
+  "plàtan":"plà-tan","taronja":"ta-ron-ja","maduixa":"ma-dui-xa",
+  "pastanaga":"pas-ta-na-ga","tomàquet":"to-mà-quet","formatge":"for-mat-ge",
+  "pollastre":"po-llas-tre","pizza":"pit-za","xocolata":"xo-co-la-ta","suc":"suc",
+  "samarreta":"sa-mar-re-ta","pantaló":"pan-ta-ló","vestit":"ves-tit",
+  "jaqueta":"ja-que-ta","sabata":"sa-ba-ta","gorra":"gor-ra","bufanda":"bu-fan-da",
+  "pijama":"pi-ja-ma","autobús":"au-to-bús","vaixell":"vai-xell","moto":"mo-to",
+  "camió":"ca-mi-ó","metro":"me-tro","tractor":"trac-tor","núvol":"nú-vol",
+  "vent":"vent","llampec":"llam-pec","estrella":"es-tre-lla","riu":"riu",
+  "platja":"plat-ja","veterinari":"ve-te-ri-na-ri","electricista":"e-lec-tri-cis-ta",
+  "mecànic":"me-cà-nic","jardiner":"jar-di-ner","menjar":"men-jar","beure":"beu-re",
+  "dormir":"dor-mir","llegir":"lle-gir","escriure":"es-criu-re","jugar":"ju-gar",
+  "córrer":"cór-rer","saltar":"sal-tar","nedar":"ne-dar","ballar":"ba-llar",
+  "cantar":"can-tar","dibuixar":"di-bui-xar","escoltar":"es-col-tar","riure":"riu-re",
+  "plorar":"plo-rar","rentar":"ren-tar","gran":"gran","petit":"pe-tit",
+  "calent":"ca-lent","fred":"fred","ple":"ple","buit":"buit","net":"net",
+  "brut":"brut","ràpid":"rà-pid","lent":"lent","globus":"glo-bus","nina":"ni-na"
+};
+var VOWELS = "aeiouàèéíïòóúü";
+var STRONG = "aeoàèéòó";
+var WEAK_ACC = "íú";
+function isVowel(ch){ return VOWELS.indexOf(ch) >= 0; }
+function isStrong(ch){ return STRONG.indexOf(ch) >= 0; }
+
+/* Separa una paraula (sense espais). Retorna {syl:[...], uncertain:bool, reason:str} */
+function syllabifyWord(rawWord){
+  var word = rawWord.toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(SYL_DICT, word)){
+    return { syl: SYL_DICT[word].split("-"), uncertain:false, reason:"" };
+  }
+  var reasons = [];
+  function flag(r){ if (reasons.indexOf(r) < 0) reasons.push(r); }
+  if (/[kw]/.test(word) || /y/.test(word.replace(/ny/g, ""))) flag("lletra poc habitual en català");
+  if (/uir$/.test(word)) flag("possible hiat en verb acabat en -uir");
+
+  /* 1) Tokenitza en unitats: nuclis vocàlics (V) i consonants (C) */
+  var units = []; /* {t:'V'|'C', s:str} */
+  var i = 0, n = word.length;
+  while (i < n){
+    var ch = word[i], next = i + 1 < n ? word[i+1] : "";
+    /* qu / gu amb u muda davant e,i */
+    if ((ch === "q" || ch === "g") && next === "u" && i + 2 < n && "eièéí".indexOf(word[i+2]) >= 0){
+      units.push({t:"C", s:ch + "u"}); i += 2; continue;
+    }
+    if (ch === "l" && next === "l"){ units.push({t:"C", s:"ll"}); i += 2; continue; }
+    if (ch === "n" && next === "y"){ units.push({t:"C", s:"ny"}); i += 2; continue; }
+    if (ch === "·"){ /* ela geminada: el punt queda amb la l anterior */
+      if (units.length && units[units.length-1].t === "C") units[units.length-1].s += "·";
+      flag("ela geminada"); i += 1; continue;
+    }
+    if (isVowel(ch)){
+      /* recull la seqüència vocàlica sencera i parteix-la en nuclis */
+      var seq = "";
+      while (i < n && isVowel(word[i])){ seq += word[i]; i += 1; }
+      var prevUnit = units.length ? units[units.length-1].s : "";
+      var afterGQ = (prevUnit === "g" || prevUnit === "q");
+      var nuclei = splitVowelSeq(seq, afterGQ, units.length === 0, flag);
+      for (var k = 0; k < nuclei.length; k++) units.push({t:"V", s:nuclei[k]});
+      continue;
+    }
+    if (ch === "h" && units.length && units[units.length-1].t === "V") flag("h entre vocals");
+    if ((ch === "t") && (next === "x" || next === "g" || next === "j")) flag("grup t" + next);
+    if (ch === "x" && units.length && units[units.length-1].t === "V" && i + 1 < n && isVowel(word[i+1])) flag("x entre vocals");
+    units.push({t:"C", s:ch}); i += 1;
+  }
+
+  var vowelIdx = [];
+  units.forEach(function(u, idx){ if (u.t === "V") vowelIdx.push(idx); });
+  if (!vowelIdx.length){
+    return { syl:[word], uncertain:true, reason:"sense vocal clara" };
+  }
+
+  /* 2) Reparteix les consonants entre nuclis */
+  var syllables = [];
+  var start = 0;
+  for (var v = 0; v < vowelIdx.length; v++){
+    var end; /* índex exclusiu on acaba aquesta síl·laba */
+    if (v === vowelIdx.length - 1){
+      end = units.length;
+    } else {
+      var between = units.slice(vowelIdx[v] + 1, vowelIdx[v+1]);
+      var codaCount = codaSize(between, flag);
+      end = vowelIdx[v] + 1 + codaCount;
+    }
+    var s = "";
+    for (var u2 = start; u2 < end; u2++) s += units[u2].s;
+    syllables.push(s.replace(/·$/, ""));
+    start = end;
+  }
+  return { syl:syllables, uncertain:reasons.length > 0, reason:reasons.join(", ") };
+}
+
+/* Quantes consonants queden com a coda de la síl·laba anterior */
+function codaSize(between, flag){
+  var k = between.length;
+  if (k <= 1) return 0; /* una consonant (o cap): comença la següent */
+  function inseparable(a, b){
+    return "pbtdcgf".indexOf(a) >= 0 && (b === "l" || b === "r");
+  }
+  var last = between[k-1].s, prev = between[k-2].s;
+  if (prev === "t" && last === "l") flag("grup tl");
+  if (k === 2) return inseparable(prev, last) ? 0 : 1;
+  if (k === 3){
+    if (inseparable(prev, last)) return 1;
+    flag("grup de tres consonants");
+    return 2;
+  }
+  flag("grup llarg de consonants");
+  return inseparable(prev, last) ? k - 2 : k - 1;
+}
+
+/* Parteix una seqüència de vocals en nuclis (diftongs i hiats del català) */
+function splitVowelSeq(seq, afterGQ, wordStart, flag){
+  var nuclei = [], cur = seq[0];
+  for (var i = 1; i < seq.length; i++){
+    var prev = seq[i-1], ch = seq[i];
+    var join = false;
+    if (cur.length === 1){
+      if (prev === "ü" && afterGQ){
+        join = true; /* güí, qüestió: la ü sona i fa diftong */
+      } else if (WEAK_ACC.indexOf(prev) >= 0 || WEAK_ACC.indexOf(ch) >= 0){
+        join = false; flag("hiat amb vocal accentuada");
+      } else if (prev === "ï" || prev === "ü" || ch === "ï" || ch === "ü"){
+        join = false; flag("dièresi");
+      } else if (isStrong(prev) && !isStrong(ch)){
+        join = true; /* diftong decreixent: ai, ei, oi, au, eu, ou */
+      } else if (!isStrong(prev) && !isStrong(ch)){
+        join = true; /* iu, ui */
+      } else if (prev === "u" && isStrong(ch) && afterGQ){
+        join = true; /* qua, gua, quo, guo */
+      } else if (prev === "i" && isStrong(ch) && wordStart && nuclei.length === 0 && cur === seq[0] && i === 1){
+        join = true; flag("i inicial davant vocal"); /* ioga, iogurt */
+      } else {
+        join = false;
+        if (!isStrong(prev) && isStrong(ch)) flag("possible hiat");
+        if (isStrong(prev) && isStrong(ch)) flag("hiat de vocals fortes");
+      }
+    } else if (cur.length === 2){
+      /* triftong només tipus guai / quau */
+      if (cur[0] === "u" && afterGQ && isStrong(cur[1]) && !isStrong(ch) && WEAK_ACC.indexOf(ch) < 0){
+        join = true;
+      } else {
+        join = false;
+        if (!isStrong(prev) && isStrong(ch)) flag("possible hiat");
+      }
+    } else {
+      join = false; flag("seqüència de vocals llarga");
+    }
+    if (join){ cur += ch; }
+    else { nuclei.push(cur); cur = ch; }
+  }
+  nuclei.push(cur);
+  return nuclei;
+}
+
+/* Paraula o expressió curta */
+function syllabify(text){
+  var parts = text.trim().toLowerCase().split(/\s+/);
+  var all = [], uncertain = false, reasons = [];
+  parts.forEach(function(p){
+    var r = syllabifyWord(p.replace(/[.,;:!?¡¿"«»()]/g, ""));
+    all = all.concat(r.syl);
+    if (r.uncertain){ uncertain = true; if (r.reason) reasons.push(r.reason); }
+  });
+  return { syl:all, uncertain:uncertain, reason:reasons.join(", ") };
+}
+
+/* ============ Estat i utilitats ============ */
+var EXAMPLES = {
+  escola:   { theme:"L'escola",     words:["escola","llibre","llapis","motxilla","taula","cadira","pissarra","mestre","porta","finestra"] },
+  animals:  { theme:"Els animals",  words:["gos","gat","ocell","peix","cavall","vaca","porc","gallina","conill","papallona"] },
+  cos:      { theme:"El cos humà",  words:["cap","ull","nas","boca","orella","mà","peu","cama","braç","cor"] },
+  emocions: { theme:"Les emocions", words:["alegria","tristesa","por","ràbia","calma","sorpresa","amor","vergonya","cansament","orgull"] },
+  oficis:   { theme:"Els oficis",   words:["mestre","metge","bomber","policia","cuiner","pagès","pintor","músic","conductor","forner"] }
+};
+var MAX_WORDS = 12;
+var PALETTE = ["#1D6FB8","#14A085","#3CB371","#FF7A59"];
+var state = { words:[], sheet:"cut", gameMode:"picture",
+  plan:{ mode:"preset", preset:8, orient:"portrait", cut:true } };
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function capitalize(s){
+  s = s.trim();
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+function normalizeKey(word){
+  return word.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/ç/g, "c").replace(/[^a-z]/g, "");
+}
+/* Busca icona al banc de pictogrames: paraula exacta, variants i sinònims
+   (conte→llibre, bici→bicicleta) i plurals habituals (ulls→ull, cames→cama,
+   vaques→vaca, germans→germà, pantalons→pantaló) */
+function findIcon(word){
+  var phrase = normalizeKey(word);
+  var key = normalizeKey(word.split(/\s+/)[0]);
+  var candidates = [phrase, key];
+  if (/ques$/.test(key)) candidates.push(key.replace(/ques$/, "ca"));
+  if (/gues$/.test(key)) candidates.push(key.replace(/gues$/, "ga"));
+  if (/es$/.test(key)) candidates.push(key.replace(/es$/, "a"));
+  if (/ns$/.test(key)) candidates.push(key.replace(/ns$/, "")); /* mans→mà, pans→pa */
+  if (/s$/.test(key)) candidates.push(key.slice(0, -1));
+  for (var i = 0; i < candidates.length; i++){
+    var c = candidates[i];
+    if (Object.prototype.hasOwnProperty.call(ICONS, c)) return c;
+    if (Object.prototype.hasOwnProperty.call(ICON_ALIASES, c)) return ICON_ALIASES[c];
+  }
+  return null;
+}
+function initialTile(word, cls){
+  var letter = capitalize(word).charAt(0);
+  var sum = 0;
+  for (var i = 0; i < word.length; i++) sum += word.charCodeAt(i);
+  var color = PALETTE[sum % PALETTE.length];
+  return '<div class="initial-tile ' + (cls || "") + '" style="background:' + color +
+    '" aria-label="Inicial de ' + esc(capitalize(word)) + '">' + esc(letter) + '</div>';
+}
+function pictureHTML(w){
+  return w.icon ? iconSVG(w.icon, esc(w.display)) : initialTile(w.display);
+}
+function seededShuffle(arr, seedText){
+  var seed = 0;
+  for (var i = 0; i < seedText.length; i++) seed = (seed * 31 + seedText.charCodeAt(i)) >>> 0;
+  function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  var a = arr.slice();
+  for (var j = a.length - 1; j > 0; j--){
+    var k = Math.floor(rnd() * (j + 1));
+    var t = a[j]; a[j] = a[k]; a[k] = t;
+  }
+  return a;
+}
+function shuffle(arr){
+  var a = arr.slice();
+  for (var j = a.length - 1; j > 0; j--){
+    var k = Math.floor(Math.random() * (j + 1));
+    var t = a[j]; a[j] = a[k]; a[k] = t;
+  }
+  return a;
+}
+
+/* ============ Anàlisi de la llista ============ */
+function parseWords(text){
+  var raw = text.split(/[\n,;]+/).map(function(s){ return s.trim(); })
+    .filter(function(s){ return s.length > 0; });
+  var seen = {}, unique = [], dupes = 0;
+  raw.forEach(function(w){
+    var k = w.toLowerCase();
+    if (seen[k]){ dupes++; return; }
+    seen[k] = true; unique.push(w);
+  });
+  return { all:unique, dupes:dupes };
+}
+function buildWord(raw){
+  var clean = raw.replace(/\s+/g, " ").trim();
+  var display = capitalize(clean.toLowerCase());
+  var r = syllabify(clean);
+  return {
+    raw: clean, display: display, syl: r.syl,
+    uncertain: r.uncertain, reason: r.reason,
+    icon: findIcon(clean), edited: false
+  };
+}
+function generate(scroll){
+  var parsed = parseWords($("wordsInput").value);
+  var notes = [];
+  var list = parsed.all;
+  if (list.length > MAX_WORDS){
+    notes.push("La llista té " + list.length + " paraules i la mostra gratuïta n'admet fins a " +
+      MAX_WORDS + ": s'han generat les " + MAX_WORDS + " primeres. Amb subscripció, les carpetes guardades no tindrien aquest límit de mostra.");
+    list = list.slice(0, MAX_WORDS);
+  }
+  if (parsed.dupes > 0){
+    notes.push("S'han tret " + parsed.dupes + (parsed.dupes === 1 ? " paraula repetida." : " paraules repetides."));
+  }
+  var noteEl = $("parseNote");
+  if (notes.length){ noteEl.textContent = notes.join(" "); noteEl.hidden = false; }
+  else noteEl.hidden = true;
+
+  state.words = list.map(buildWord);
+  renderReview();
+  renderCards();
+  renderSheet();
+  startGame();
+  updateCount();
+  if (scroll){
+    document.querySelector('[aria-labelledby="step2Title"]').scrollIntoView({behavior:"smooth", block:"start"});
+  }
+}
+function updateCount(){
+  var parsed = parseWords($("wordsInput").value);
+  var el = $("wordCount");
+  el.textContent = parsed.all.length + " / " + MAX_WORDS + " paraules";
+  el.className = "count" + (parsed.all.length > MAX_WORDS ? " over" : "");
+}
+function themeName(){
+  var t = $("themeInput").value.trim();
+  return t || "El meu vocabulari";
+}
+
+/* ============ Pas 2: revisió ============ */
+function lettersOf(word){
+  return word.toLowerCase().replace(/[^a-zàèéíïòóúüç·]/g, "").replace(/·/g, "");
+}
+function renderReview(){
+  var box = $("reviewList");
+  if (!state.words.length){
+    box.innerHTML = '<div class="empty">Encara no hi ha paraules. Escriu-ne al pas 1 o tria una llista d\'exemple.</div>';
+  } else {
+    box.innerHTML = state.words.map(function(w, idx){
+      var tags = "";
+      if (w.uncertain && !w.edited){
+        tags += '<span class="tag tag-revisa">revisa' + (w.reason ? ": " + esc(w.reason) : "") + '</span>';
+      } else {
+        tags += '<span class="tag tag-ok">' + (w.edited ? "corregida per tu" : "síl·labes clares") + '</span>';
+      }
+      tags += w.icon
+        ? '<span class="tag tag-ok">amb icona pròpia</span>'
+        : '<span class="tag tag-initial">sense icona: inicial</span>';
+      var mismatch = lettersOf(w.syl.join("")) !== lettersOf(w.raw);
+      return '<div class="review-row">' +
+        '<div class="mini">' + (w.icon ? iconSVG(w.icon, esc(w.display))
+          : '<span class="initial">' + esc(capitalize(w.display).charAt(0)) + '</span>') + '</div>' +
+        '<div class="review-main">' +
+          '<div class="review-word">' + esc(w.display) + '</div>' +
+          '<input type="text" data-syl="' + idx + '" value="' + esc(w.syl.join("-")) + '"' +
+            ' aria-label="Síl·labes de ' + esc(w.display) + ', separades amb guionets" autocomplete="off" spellcheck="false">' +
+          (mismatch ? '<div class="letter-mismatch">Atenció: les lletres de les síl·labes no coincideixen amb la paraula.</div>' : "") +
+          '<div class="review-tags">' + tags + '</div>' +
+        '</div>' +
+        '<button type="button" class="remove" data-remove="' + idx + '" aria-label="Treu ' + esc(w.display) + ' de la llista">×</button>' +
+      '</div>';
+    }).join("");
+  }
+  var withIcon = state.words.filter(function(w){ return w.icon; }).length;
+  var toReview = state.words.filter(function(w){ return w.uncertain && !w.edited; }).length;
+  $("coverageNote").innerHTML = state.words.length
+    ? "<strong>Icones:</strong> " + withIcon + " de " + state.words.length +
+      " paraules d'aquesta llista tenen icona pròpia d'Aprenika" +
+      (withIcon < state.words.length ? "; la resta mostra la inicial, sense inventar cap pictograma." : ".") +
+      (toReview ? " <strong>Síl·labes:</strong> " + toReview + (toReview === 1 ? " paraula marcada" : " paraules marcades") +
+        " «revisa» perquè la separació automàtica hi dubta: confirma-la o corregeix-la amb guionets." :
+        " <strong>Síl·labes:</strong> cap dubte automàtic en aquesta llista, però la revisió del mestre mana.")
+    : "Quan generis una llista, aquí veuràs quantes paraules tenen icona i quines síl·labes cal revisar.";
+  /* Esdeveniments de la llista de revisió */
+  box.querySelectorAll("input[data-syl]").forEach(function(input){
+    input.addEventListener("change", function(){
+      var idx = Number(input.getAttribute("data-syl"));
+      var parts = input.value.split("-").map(function(s){ return s.trim().toLowerCase(); })
+        .filter(function(s){ return s.length > 0; });
+      if (!parts.length) return;
+      state.words[idx].syl = parts;
+      state.words[idx].edited = true;
+      renderReview(); renderCards(); renderSheet(); startGame();
+    });
+  });
+  box.querySelectorAll("button[data-remove]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var idx = Number(btn.getAttribute("data-remove"));
+      state.words.splice(idx, 1);
+      $("wordsInput").value = state.words.map(function(w){ return w.raw; }).join("\n");
+      renderReview(); renderCards(); renderSheet(); startGame(); updateCount();
+    });
+  });
+}
+
+/* ============ Targetes ============ */
+function sylChips(w){
+  return '<div class="syl-chips">' + w.syl.map(function(s, i){
+    return '<span style="background:' + PALETTE[i % PALETTE.length] + '">' + esc(s) + '</span>';
+  }).join("") + '</div>';
+}
+function renderCards(){
+  var grid = $("cardsGrid");
+  if (!state.words.length){
+    grid.innerHTML = '<div class="empty">Les targetes apareixeran aquí quan generis una llista de paraules.</div>';
+    return;
+  }
+  grid.innerHTML = state.words.map(function(w, idx){
+    var letters = lettersOf(w.raw).split("").map(function(ch, i){
+      return '<span>' + esc(i === 0 ? ch.toUpperCase() : ch) + '</span>';
+    }).join("");
+    return '<article class="vocab-card" style="border-top-color:' + PALETTE[idx % PALETTE.length] + '">' +
+      '<div class="pic">' + pictureHTML(w) + '</div>' +
+      '<div class="word">' + esc(w.display) + '</div>' +
+      sylChips(w) +
+      '<div class="letters" aria-label="Lletres de ' + esc(w.display) + '">' + letters + '</div>' +
+      (w.icon ? "" : '<div class="card-note">Inicial: encara no hi ha icona per a aquesta paraula</div>') +
+    '</article>';
+  }).join("");
+}
+
+/* ============ Làmines per imprimir ============ */
+function sheetHead(kind){
+  return '<div class="sheet-head"><div class="sheet-theme">' + esc(themeName()) + '</div>' +
+    '<div class="sheet-kind">' + esc(kind) + '</div></div>' +
+    '<div class="name-line"><span>Nom:</span><span class="fill"></span>' +
+    '<span>Data:</span><span class="fill fill-date"></span></div>';
+}
+/* ============ Planificador de mida exacta (A4 en mm) ============
+   A4 vertical 210×297 mm, horitzontal 297×210 mm. L'àrea útil és el
+   full menys els marges; les targetes mai no es deformen: o hi caben
+   a la mida triada, o s'avisa i es proposa la mida més propera. */
+function fmtMm(v){
+  var r = Math.round(v * 10) / 10;
+  return (r % 1 === 0 ? String(r) : r.toFixed(1).replace(".", ",")) + " mm";
+}
+function fmtCmFromMm(v){
+  var r = Math.round(v) / 10;
+  return (r % 1 === 0 ? String(r) : r.toFixed(1).replace(".", ",")) + " cm";
+}
+function planNumber(id, fallback, min, max){
+  var v = parseFloat(String($(id).value).replace(",", "."));
+  if (!isFinite(v)) return fallback;
+  return Math.min(max, Math.max(min, v));
+}
+function computePlan(){
+  var p = state.plan;
+  var pageW = p.orient === "landscape" ? 297 : 210;
+  var pageH = p.orient === "landscape" ? 210 : 297;
+  var margin = planNumber("marginMm", 10, 0, 30);
+  var gap = planNumber("gapMm", 4, 0, 20);
+  var usableW = pageW - 2 * margin, usableH = pageH - 2 * margin;
+  var cols, rows, cardW, cardH;
+  if (p.mode === "preset"){
+    /* Factorització de N amb la proporció de targeta més equilibrada */
+    var best = null;
+    for (var c = 1; c <= p.preset; c++){
+      if (p.preset % c !== 0) continue;
+      var r = p.preset / c;
+      var w = (usableW - (c - 1) * gap) / c;
+      var h = (usableH - (r - 1) * gap) / r;
+      if (w <= 0 || h <= 0) continue;
+      var score = Math.abs(Math.log((w / h) / 1.15));
+      if (!best || score < best.score) best = { cols:c, rows:r, w:w, h:h, score:score };
+    }
+    cols = best.cols; rows = best.rows; cardW = best.w; cardH = best.h;
+  } else {
+    cardW = planNumber("cardWcm", 9, 2, 29) * 10;
+    cardH = planNumber("cardHcm", 6, 2, 29) * 10;
+    cols = Math.floor((usableW + gap + 0.001) / (cardW + gap));
+    rows = Math.floor((usableH + gap + 0.001) / (cardH + gap));
+  }
+  var fits = cols > 0 && rows > 0;
+  var perPage = fits ? cols * rows : 0;
+  var usedW = fits ? cols * cardW + (cols - 1) * gap : 0;
+  var usedH = fits ? rows * cardH + (rows - 1) * gap : 0;
+  var plan = {
+    pageW:pageW, pageH:pageH, margin:margin, gap:gap,
+    usableW:usableW, usableH:usableH, cols:cols, rows:rows,
+    cardW:cardW, cardH:cardH, fits:fits, perPage:perPage,
+    leftoverW:fits ? usableW - usedW : 0,
+    leftoverH:fits ? usableH - usedH : 0,
+    pages:(fits && state.words.length) ? Math.ceil(state.words.length / perPage) : 0
+  };
+  if (!fits){
+    /* Mida més propera: mateixa proporció, reduïda just perquè hi càpiga */
+    var scale = Math.min(usableW / cardW, usableH / cardH);
+    plan.suggestW = Math.floor(cardW * scale);
+    plan.suggestH = Math.floor(cardH * scale);
+    /* Alternativa: reduir marges, si la targeta hi cap amb marge segur */
+    var needMargin = Math.min((pageW - cardW) / 2, (pageH - cardH) / 2);
+    plan.suggestMargin = (needMargin >= 3 && needMargin < margin)
+      ? Math.floor(needMargin) : null;
+  } else if (p.mode === "custom"){
+    /* Gairebé hi cap una columna o fila més reduint una mica els marges? */
+    var tips = [];
+    var needW = (pageW - ((cols + 1) * cardW + cols * gap)) / 2;
+    if (needW >= 3 && needW < margin)
+      tips.push({ margin:Math.floor(needW), gain:"una columna més (" + (cols + 1) + " × " + rows + " = " + ((cols + 1) * rows) + " per full)" });
+    var needH = (pageH - ((rows + 1) * cardH + rows * gap)) / 2;
+    if (needH >= 3 && needH < margin)
+      tips.push({ margin:Math.floor(needH), gain:"una fila més (" + cols + " × " + (rows + 1) + " = " + (cols * (rows + 1)) + " per full)" });
+    if (tips.length) plan.tip = tips.sort(function(a, b){ return b.margin - a.margin; })[0];
+  }
+  return plan;
+}
+function renderPlanSummary(plan){
+  var n = state.words.length;
+  var html = '<div class="plan-stats">' +
+    '<div class="plan-stat"><span>Cada targeta mesurarà</span><b>' +
+      fmtMm(plan.cardW) + " × " + fmtMm(plan.cardH) + "</b></div>" +
+    '<div class="plan-stat"><span>Disposició al full</span><b>' +
+      (plan.fits ? plan.cols + " columnes × " + plan.rows + " files" : "no hi cap") + "</b></div>" +
+    '<div class="plan-stat"><span>Targetes per full</span><b>' +
+      (plan.fits ? plan.perPage : 0) + "</b></div>" +
+    '<div class="plan-stat"><span>Fulls per a ' + n + (n === 1 ? " paraula" : " paraules") + "</span><b>" +
+      (plan.fits ? plan.pages : "—") + "</b></div>" +
+    "</div>" +
+    '<p class="plan-note">Àrea útil: ' + fmtMm(plan.usableW) + " × " + fmtMm(plan.usableH) +
+    " (A4 " + (state.plan.orient === "landscape" ? "horitzontal" : "vertical") +
+    ", marges de " + fmtMm(plan.margin) + ", espai de " + fmtMm(plan.gap) + " entre targetes).";
+  if (plan.fits && (plan.leftoverW > 0.05 || plan.leftoverH > 0.05)){
+    html += " Espai sobrant: " + fmtMm(plan.leftoverW) + " d'ample i " + fmtMm(plan.leftoverH) +
+      " d'alt, repartit entre els marges perquè la graella quedi centrada. Les targetes no s'estiren per omplir-lo.";
+  } else if (plan.fits){
+    html += " La graella omple l'àrea útil sense espai sobrant.";
+  }
+  html += "</p>";
+  if (plan.margin < 5){
+    html += '<p class="plan-note"><strong>Atenció:</strong> amb marges de menys de 5 mm, moltes impressores no arriben a imprimir fins a la vora i poden retallar les targetes exteriors.</p>';
+  }
+  if (!plan.fits){
+    html += '<div class="plan-warn">Aquesta targeta (' + fmtMm(plan.cardW) + " × " + fmtMm(plan.cardH) +
+      ") no hi cap a l'àrea útil (" + fmtMm(plan.usableW) + " × " + fmtMm(plan.usableH) +
+      "). No l'hem encongit sense dir-t'ho. La mida més propera amb la mateixa proporció que sí que hi cap és <strong>" +
+      fmtCmFromMm(plan.suggestW) + " × " + fmtCmFromMm(plan.suggestH) + "</strong>." +
+      (plan.suggestMargin !== null
+        ? " O bé redueix els marges a " + fmtMm(plan.suggestMargin) + " i la mida triada hi cabrà."
+        : "") +
+      '<br><button type="button" class="plan-btn" data-apply-size="' + plan.suggestW + "x" + plan.suggestH +
+      '">Fes servir ' + fmtCmFromMm(plan.suggestW) + " × " + fmtCmFromMm(plan.suggestH) + "</button>" +
+      (plan.suggestMargin !== null
+        ? ' <button type="button" class="plan-btn" data-apply-margin="' + plan.suggestMargin +
+          '">Redueix els marges a ' + fmtMm(plan.suggestMargin) + "</button>"
+        : "") +
+      "</div>";
+  } else if (plan.tip){
+    html += '<p class="plan-tip">Gairebé hi cap ' + plan.tip.gain + ": amb marges de " +
+      fmtMm(plan.tip.margin) + ' en lloc de ' + fmtMm(plan.margin) + " hi cabria." +
+      '<button type="button" class="plan-btn" data-apply-margin="' + plan.tip.margin +
+      '">Prova marges de ' + fmtMm(plan.tip.margin) + "</button></p>";
+  }
+  $("planSummary").innerHTML = html;
+}
+function exactCardHTML(w, plan){
+  var wide = plan.cardW / plan.cardH >= 1.9;
+  var iconMm = wide
+    ? Math.max(8, Math.min(plan.cardH * 0.72, plan.cardW * 0.3))
+    : Math.max(8, Math.min(plan.cardW * 0.52, plan.cardH * 0.46));
+  var len = Math.max(3, w.display.length);
+  var wordMm = Math.max(3.2, Math.min(plan.cardH * (wide ? 0.34 : 0.2),
+    plan.cardW * 1.55 / len, 16));
+  var sylMm = Math.max(2.6, wordMm * 0.52);
+  var showSyl = plan.cardH >= 26;
+  var pic = '<div class="pic" style="width:' + iconMm.toFixed(1) + "mm;height:" + iconMm.toFixed(1) +
+    "mm;font-size:" + (iconMm * 0.55).toFixed(1) + 'mm">' + pictureHTML(w) + "</div>";
+  var text = '<div><div class="word" style="font-size:' + wordMm.toFixed(1) + 'mm">' +
+    esc(w.display) + "</div>" +
+    (showSyl ? '<div class="syl" style="font-size:' + sylMm.toFixed(1) + 'mm">' +
+      esc(w.syl.join(" · ")) + "</div>" : "") + "</div>";
+  return '<div class="exact-card' + (wide ? " wide" : "") + (state.plan.cut ? "" : " no-cut") +
+    '" style="width:' + plan.cardW.toFixed(2) + "mm;height:" + plan.cardH.toFixed(2) + 'mm">' +
+    pic + text + "</div>";
+}
+function exactPageHTML(cardsHTML, plan, label){
+  var left = plan.margin + plan.leftoverW / 2;
+  var top = plan.margin + plan.leftoverH / 2;
+  return '<div class="exact-page-block">' +
+    '<p class="exact-page-label no-print">' + esc(label) + "</p>" +
+    '<div class="exact-scale"><div class="exact-page" style="width:' + (plan.pageW - 0.4) +
+    "mm;height:" + (plan.pageH - 0.4) + 'mm">' +
+    '<div class="exact-grid" style="left:' + left.toFixed(2) + "mm;top:" + top.toFixed(2) +
+    "mm;grid-template-columns:repeat(" + plan.cols + "," + plan.cardW.toFixed(2) +
+    "mm);gap:" + plan.gap + 'mm">' + cardsHTML + "</div></div></div></div>";
+}
+function renderExactCards(plan){
+  var words = state.words;
+  if (!plan.fits){
+    var sample = words[0];
+    return '<div class="exact-page-block">' +
+      '<p class="exact-page-label no-print">La targeta triada no hi cap: es veu en vermell com sobresurt de l\'àrea útil. Tria la mida suggerida abans d\'imprimir.</p>' +
+      '<div class="exact-scale"><div class="exact-page" style="width:' + (plan.pageW - 0.4) +
+      "mm;height:" + (plan.pageH - 0.4) + 'mm">' +
+      exactCardHTML(sample, plan).replace('class="exact-card',
+        'class="exact-card overflow-card').replace('style="width:',
+        'style="left:' + plan.margin + "mm;top:" + plan.margin + "mm;width:") +
+      "</div></div></div>";
+  }
+  var html = "";
+  for (var pg = 0; pg < plan.pages; pg++){
+    var slice = words.slice(pg * plan.perPage, (pg + 1) * plan.perPage);
+    var cards = slice.map(function(w){ return exactCardHTML(w, plan); }).join("");
+    var empties = plan.perPage - slice.length;
+    for (var e = 0; e < empties; e++){
+      cards += '<div class="exact-card empty-slot' + (state.plan.cut ? "" : " no-cut") +
+        '" style="width:' + plan.cardW.toFixed(2) + "mm;height:" + plan.cardH.toFixed(2) +
+        'mm"><span class="no-print">buida</span></div>';
+    }
+    var label = "Full " + (pg + 1) + " de " + plan.pages + " · " + slice.length +
+      (slice.length === 1 ? " targeta" : " targetes") +
+      (empties ? " + " + empties + (empties === 1 ? " espai buit" : " espais buits") : "") +
+      " · A4 " + (state.plan.orient === "landscape" ? "horitzontal" : "vertical");
+    html += exactPageHTML(cards, plan, label);
+  }
+  return html;
+}
+/* Escala la vista prèvia A4 sencera perquè càpiga a la pantalla
+   (mòbil inclòs) sense deformar-la; en imprimir no s'aplica. */
+function scaleExactPages(){
+  document.querySelectorAll(".exact-scale").forEach(function(box){
+    var page = box.firstElementChild;
+    if (!page) return;
+    var avail = box.parentElement.clientWidth;
+    if (!avail) return;
+    var pagePx = page.offsetWidth, pageHpx = page.offsetHeight;
+    var s = Math.min(1, avail / pagePx);
+    box.style.width = Math.floor(pagePx * s) + "px";
+    box.style.height = Math.floor(pageHpx * s) + "px";
+    page.style.transform = "scale(" + s + ")";
+  });
+}
+var pageRuleEl = null;
+function setPageRule(plan){
+  if (!pageRuleEl){
+    pageRuleEl = document.createElement("style");
+    document.head.appendChild(pageRuleEl);
+  }
+  pageRuleEl.textContent = plan
+    ? "@page{size:A4 " + state.plan.orient + ";margin:0}"
+    : "@page{size:A4;margin:12mm}";
+}
+function renderSheet(){
+  var sheet = $("printSheet");
+  var note = $("sheetNote");
+  note.hidden = true;
+  var isCut = state.sheet === "cut";
+  $("cardPlanner").hidden = !isCut;
+  sheet.classList.toggle("exact-mode", isCut && state.words.length > 0);
+  if (isCut){
+    var plan = computePlan();
+    renderPlanSummary(plan);
+    setPageRule(plan);
+  } else {
+    setPageRule(null);
+  }
+  if (!state.words.length){
+    sheet.classList.remove("exact-mode");
+    sheet.innerHTML = sheetHead("Làmina") +
+      '<p class="instruction">Genera primer una llista de paraules al pas 1 i la làmina es farà sola.</p>';
+    return;
+  }
+  var words = state.words;
+  var noIcon = words.filter(function(w){ return !w.icon; }).length;
+
+  if (isCut){
+    sheet.innerHTML = renderExactCards(plan);
+    scaleExactPages();
+    requestAnimationFrame(scaleExactPages);
+  }
+  else if (state.sheet === "match"){
+    var order = seededShuffle(words.map(function(_, i){ return i; }), themeName() + words.length);
+    /* Evita que un dibuix quedi just davant de la seva paraula */
+    for (var t = 0; t < 12 && order.some(function(v, i){ return v === i; }) && words.length > 2; t++){
+      order = seededShuffle(order, themeName() + "x" + t);
+    }
+    if (words.length === 2 && order[0] === 0) order = [1, 0];
+    var left = words.map(function(w, i){
+      return '<div class="match-item"><span class="num">' + (i + 1) + '</span>' +
+        '<span class="word">' + esc(w.display) + '</span><span class="dot"></span></div>';
+    }).join("");
+    var right = order.map(function(wi){
+      return '<div class="match-item pic"><span class="dot"></span>' + pictureHTML(words[wi]) + '</div>';
+    }).join("");
+    sheet.innerHTML = sheetHead("Relaciona") +
+      '<p class="instruction">Uneix cada paraula amb el seu dibuix.</p>' +
+      '<div class="match-grid"><div>' + left + '</div><div>' + right + '</div></div>';
+    if (noIcon){
+      note.textContent = "Atenció: " + noIcon + (noIcon === 1 ? " paraula no té" : " paraules no tenen") +
+        " icona i a la làmina hi surt la inicial. Si vols, dibuixa-hi tu el pictograma a mà abans de fotocopiar-la.";
+      note.hidden = false;
+    }
+  }
+  else if (state.sheet === "syllables"){
+    var blanks = words.map(function(w){
+      if (w.syl.length < 2) return null;
+      var idx = w.syl.length > 2 ? 1 : w.syl.length - 1;
+      return { idx: idx, syl: w.syl[idx] };
+    });
+    var bank = seededShuffle(blanks.filter(Boolean).map(function(b){ return b.syl; }),
+      themeName() + "banc");
+    var rows = words.map(function(w, i){
+      var circles = w.syl.map(function(){ return "<i></i>"; }).join("");
+      var gapWord;
+      if (blanks[i]){
+        gapWord = w.syl.map(function(s, j){
+          return j === blanks[i].idx
+            ? '<span class="gap">' + esc(s) + '</span>'
+            : esc(j === 0 ? capitalize(s) : s);
+        }).join("-");
+      } else {
+        gapWord = esc(w.display) + ' <span style="color:var(--muted);font-size:.95rem">(una sola síl·laba)</span>';
+      }
+      return '<div class="syl-row">' + pictureHTML(w) +
+        '<span class="word">' + esc(w.display) + '</span>' +
+        '<span class="gap-word">' + gapWord + '</span>' +
+        '<span class="count-circles" aria-hidden="true">' + circles +
+        '<span class="count-box">?</span></span></div>';
+    }).join("");
+    sheet.innerHTML = sheetHead("Activitat de síl·labes") +
+      '<p class="instruction">Pica les síl·labes, pinta un cercle per cada una i escriu quantes n\'hi ha. Després completa cada paraula amb una síl·laba del banc.</p>' +
+      (bank.length ? '<div class="syl-bank">' + bank.map(function(s){
+        return "<span>" + esc(s) + "</span>"; }).join("") + "</div>" : "") +
+      rows;
+  }
+  else if (state.sheet === "booklet"){
+    var pages = '<div class="book-page cover"><div class="cover-title">' + esc(themeName()) + '</div>' +
+      '<div class="cover-sub">El meu quadernet de vocabulari</div>' +
+      '<div class="task">Nom: ______________________</div><span class="page-num">1</span></div>';
+    pages += words.map(function(w, i){
+      return '<div class="book-page">' + pictureHTML(w) +
+        '<div class="word">' + esc(w.display) + '</div>' +
+        '<div class="syl">' + esc(w.syl.join(" · ")) + '</div>' +
+        '<div class="task">Repasa la paraula i escriu-la a sota</div>' +
+        '<div class="trace">' + esc(w.display) + '</div>' +
+        '<div class="write-line"></div>' +
+        '<span class="page-num">' + (i + 2) + '</span></div>';
+    }).join("");
+    sheet.innerHTML = sheetHead("Quadernet") +
+      '<p class="instruction">Retalla les pàgines, ordena-les pel número i grapa-les per fer el quadernet.</p>' +
+      '<div class="booklet-grid">' + pages + '</div>';
+  }
+}
+
+/* ============ Joc de pràctica ============ */
+var game = { queue:[], pos:0, firstTry:0, answered:false, triedWrong:false, current:null, options:[] };
+function gamePool(){
+  if (state.gameMode === "picture") return state.words.filter(function(w){ return w.icon; });
+  return state.words.slice();
+}
+function startGame(){
+  var pool = gamePool();
+  game.queue = shuffle(pool);
+  game.pos = 0; game.firstTry = 0;
+  nextQuestion();
+}
+function syllableDistractors(w){
+  var correct = w.syl.join("-");
+  var variants = [];
+  function add(parts){
+    var v = parts.join("-");
+    if (v !== correct && variants.indexOf(v) < 0 && parts.every(function(p){ return p.length; })) variants.push(v);
+  }
+  if (w.syl.length > 1){
+    add([w.syl.join("")]); /* tot junt */
+    for (var i = 0; i < w.syl.length - 1; i++){
+      /* mou una lletra d'una síl·laba a la següent */
+      if (w.syl[i].length > 1){
+        var a = w.syl.slice();
+        a[i+1] = a[i].slice(-1) + a[i+1]; a[i] = a[i].slice(0, -1);
+        add(a);
+      }
+      if (w.syl[i+1].length > 1){
+        var b = w.syl.slice();
+        b[i] = b[i] + b[i+1].charAt(0); b[i+1] = b[i+1].slice(1);
+        add(b);
+      }
+    }
+  } else {
+    var word = w.syl[0];
+    if (word.length > 2){ add([word.slice(0, -1), word.slice(-1)]); add([word.charAt(0), word.slice(1)]); }
+    else if (word.length === 2){ add([word.charAt(0), word.charAt(1)]); }
+  }
+  return shuffle(variants).slice(0, 2);
+}
+function nextQuestion(){
+  var area = $("gameArea");
+  var pool = gamePool();
+  if (state.gameMode === "picture" && pool.length < 3){
+    area.innerHTML = '<div class="empty">Per jugar a «Toca el dibuix» calen com a mínim 3 paraules amb icona en aquesta llista (ara n\'hi ha ' +
+      pool.length + '). Prova el mode «Quines síl·labes?» o afegeix paraules de les llistes d\'exemple.</div>';
+    return;
+  }
+  if (!pool.length){
+    area.innerHTML = '<div class="empty">Genera una llista de paraules i el joc es farà sol.</div>';
+    return;
+  }
+  if (game.pos >= game.queue.length){
+    area.innerHTML =
+      '<div class="game-prompt"><p class="ask">Has acabat la ronda</p>' +
+      '<div class="big-word">' + game.firstTry + " de " + game.queue.length + ' a la primera</div>' +
+      '<p class="ask">Sense presses: cada paraula que has mirat, ja la coneixes una mica més.</p></div>' +
+      '<div class="game-bar"><button type="button" class="btn btn-primary" id="gameAgain">Torna a jugar</button></div>';
+    $("gameAgain").addEventListener("click", startGame);
+    return;
+  }
+  game.current = game.queue[game.pos];
+  game.answered = false; game.triedWrong = false;
+  var w = game.current;
+  var optionsHTML = "", promptHTML = "";
+  if (state.gameMode === "picture"){
+    var others = shuffle(pool.filter(function(x){ return x !== w; })).slice(0, 2);
+    game.options = shuffle([w].concat(others));
+    promptHTML = '<p class="ask">Toca el dibuix de…</p><div class="big-word">' + esc(w.display) + '</div>';
+    optionsHTML = game.options.map(function(o, i){
+      return '<button type="button" class="game-opt" data-opt="' + i + '" aria-label="Dibuix ' + (i + 1) + '">' +
+        iconSVG(o.icon, "opció " + (i + 1)) + '</button>';
+    }).join("");
+  } else {
+    var correct = w.syl.join("-");
+    game.options = shuffle([correct].concat(syllableDistractors(w)));
+    promptHTML = '<p class="ask">Quines síl·labes formen aquesta paraula?</p>' +
+      '<div class="big-pic">' + pictureHTML(w) + '</div>' +
+      '<div class="big-word">' + esc(w.display) + '</div>';
+    optionsHTML = game.options.map(function(o, i){
+      return '<button type="button" class="game-opt" data-opt="' + i + '">' + esc(o) + '</button>';
+    }).join("");
+  }
+  area.innerHTML =
+    '<div class="game-progress">Paraula ' + (game.pos + 1) + " de " + game.queue.length + '</div>' +
+    '<div class="game-prompt">' + promptHTML + '</div>' +
+    '<div class="game-options game-options-' + state.gameMode + '">' + optionsHTML + '</div>' +
+    '<div class="game-feedback" id="gameFeedback" aria-live="polite"></div>' +
+    '<div class="game-bar"><button type="button" class="btn btn-primary" id="gameNext" hidden>Següent</button></div>';
+  area.querySelectorAll(".game-opt").forEach(function(btn){
+    btn.addEventListener("click", function(){ answerGame(btn); });
+  });
+  $("gameNext").addEventListener("click", function(){ game.pos++; nextQuestion(); });
+}
+function answerGame(btn){
+  if (game.answered) return;
+  var w = game.current;
+  var idx = Number(btn.getAttribute("data-opt"));
+  var isCorrect = state.gameMode === "picture"
+    ? game.options[idx] === w
+    : game.options[idx] === w.syl.join("-");
+  var fb = $("gameFeedback");
+  if (isCorrect){
+    game.answered = true;
+    if (!game.triedWrong) game.firstTry++;
+    btn.classList.add("correct");
+    fb.innerHTML = "Molt bé! " + esc(w.display) +
+      '<span class="explain">' + esc(w.syl.join(" · ")) + " — " + w.syl.length +
+      (w.syl.length === 1 ? " síl·laba." : " síl·labes.") + "</span>";
+    var next = $("gameNext");
+    next.hidden = false;
+    next.textContent = game.pos + 1 >= game.queue.length ? "Acaba" : "Següent";
+    next.focus();
+  } else {
+    game.triedWrong = true;
+    btn.classList.add("wrong");
+    btn.disabled = true;
+    fb.innerHTML = "Gairebé. Mira-ho bé i torna-ho a provar." +
+      (state.gameMode === "syllables"
+        ? '<span class="explain">Pica les síl·labes de «' + esc(w.display) + "» amb les mans, una a una.</span>"
+        : '<span class="explain">Fixa\'t en el dibuix: què hi veus?</span>');
+  }
+}
+
+/* ============ Controls ============ */
+function loadExample(key){
+  var ex = EXAMPLES[key];
+  if (!ex) return;
+  $("themeInput").value = ex.theme;
+  $("wordsInput").value = ex.words.join("\n");
+  document.querySelectorAll("[data-example]").forEach(function(chip){
+    chip.setAttribute("aria-pressed", chip.getAttribute("data-example") === key ? "true" : "false");
+  });
+  generate(false);
+}
+document.querySelectorAll("[data-example]").forEach(function(chip){
+  chip.addEventListener("click", function(){ loadExample(chip.getAttribute("data-example")); });
+});
+$("generateBtn").addEventListener("click", function(){
+  document.querySelectorAll("[data-example]").forEach(function(chip){
+    chip.setAttribute("aria-pressed", "false");
+  });
+  generate(true);
+});
+$("clearBtn").addEventListener("click", function(){
+  $("wordsInput").value = "";
+  document.querySelectorAll("[data-example]").forEach(function(chip){
+    chip.setAttribute("aria-pressed", "false");
+  });
+  generate(false);
+  $("wordsInput").focus();
+});
+$("wordsInput").addEventListener("input", updateCount);
+$("themeInput").addEventListener("input", function(){ renderSheet(); });
+$("fontToggle").addEventListener("click", function(){
+  var on = document.body.classList.toggle("clear-font");
+  this.setAttribute("aria-pressed", on ? "true" : "false");
+});
+document.querySelectorAll("[data-tab]").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    document.querySelectorAll("[data-tab]").forEach(function(t){
+      t.setAttribute("aria-selected", t === tab ? "true" : "false");
+    });
+    ["cards", "sheets", "game"].forEach(function(name){
+      $("panel-" + name).hidden = name !== tab.getAttribute("data-tab");
+    });
+    requestAnimationFrame(scaleExactPages);
+  });
+});
+document.querySelectorAll("[data-sheet]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.sheet = btn.getAttribute("data-sheet");
+    document.querySelectorAll("[data-sheet]").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    renderSheet();
+  });
+});
+document.querySelectorAll("[data-gamemode]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.gameMode = btn.getAttribute("data-gamemode");
+    document.querySelectorAll("[data-gamemode]").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    startGame();
+  });
+});
+
+/* Controls del planificador de mida exacta */
+document.querySelectorAll("[data-plan-mode]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.plan.mode = btn.getAttribute("data-plan-mode");
+    document.querySelectorAll("[data-plan-mode]").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    $("presetRow").hidden = state.plan.mode !== "preset";
+    $("customRow").hidden = state.plan.mode !== "custom";
+    renderSheet();
+  });
+});
+document.querySelectorAll("[data-preset]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.plan.preset = Number(btn.getAttribute("data-preset"));
+    document.querySelectorAll("[data-preset]").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    renderSheet();
+  });
+});
+document.querySelectorAll("[data-orient]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.plan.orient = btn.getAttribute("data-orient");
+    document.querySelectorAll("[data-orient]").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    renderSheet();
+  });
+});
+$("cutToggle").addEventListener("click", function(){
+  state.plan.cut = !state.plan.cut;
+  this.setAttribute("aria-pressed", state.plan.cut ? "true" : "false");
+  this.textContent = "Línies de tall: " + (state.plan.cut ? "sí" : "no");
+  renderSheet();
+});
+$("swapCardBtn").addEventListener("click", function(){
+  var w = $("cardWcm").value;
+  $("cardWcm").value = $("cardHcm").value;
+  $("cardHcm").value = w;
+  renderSheet();
+});
+["cardWcm", "cardHcm", "marginMm", "gapMm"].forEach(function(id){
+  $(id).addEventListener("input", renderSheet);
+  $(id).addEventListener("change", function(){
+    /* Normalitza al rang admès i ho deixa escrit, sense canvis amagats */
+    var min = Number(this.min), max = Number(this.max);
+    var v = parseFloat(String(this.value).replace(",", "."));
+    if (isFinite(v)) this.value = Math.min(max, Math.max(min, v));
+    renderSheet();
+  });
+});
+$("planSummary").addEventListener("click", function(ev){
+  var sizeBtn = ev.target.closest("[data-apply-size]");
+  var marginBtn = ev.target.closest("[data-apply-margin]");
+  if (sizeBtn){
+    var parts = sizeBtn.getAttribute("data-apply-size").split("x");
+    $("cardWcm").value = Number(parts[0]) / 10;
+    $("cardHcm").value = Number(parts[1]) / 10;
+    renderSheet();
+  } else if (marginBtn){
+    $("marginMm").value = marginBtn.getAttribute("data-apply-margin");
+    renderSheet();
+  }
+});
+var resizeTimer = null;
+window.addEventListener("resize", function(){
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(scaleExactPages, 80);
+});
+
+/* Arrencada amb l'exemple de l'escola, perquè es vegi el material de seguida */
+loadExample("escola");
+</script>
+</body>
+</html>

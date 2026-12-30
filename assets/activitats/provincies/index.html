@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Les províncies d'Espanya · Aprenika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1D6FB8;--teal:#14A085;--green:#3CB371;--coral:#FF7A59;--amber:#FFC24B;
+  --ink:#123B3C;--bg:#F4FAF8;--card:#fff;--soft:#E7F3EF;--line:#CFE6DE;--muted:#4A6B6A;
+  --sea:#DDF2F7;--shadow:0 12px 30px rgba(18,59,60,.11);--radius:22px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#EAF5F1;--bg:#0E2426;--card:#163335;--soft:#1B4042;--line:#2A5557;--muted:#A9C8C2;--sea:#123B45;--shadow:0 12px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit}
+button{min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 34px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:4px 0 16px;flex-wrap:wrap}
+.brand{font-family:Fredoka,sans-serif;font-weight:700;letter-spacing:.02em;color:var(--blue);font-size:1rem}
+.brand b{color:var(--coral)}
+h1{font-family:Fredoka,sans-serif;font-size:clamp(2rem,5vw,3.7rem);line-height:1.02;margin:2px 0 8px}
+.lead{margin:0;color:var(--muted);font-size:1.05rem;font-weight:700;max-width:760px}
+.head-side{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.count{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;text-align:center;box-shadow:var(--shadow);min-width:170px}
+.count strong{display:block;font-family:Fredoka,sans-serif;font-size:1.7rem;color:var(--teal);line-height:1}
+.count span{font-weight:800;color:var(--muted);font-size:.86rem}
+.lang{display:flex;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.lang button{border:0;background:transparent;color:var(--ink);border-radius:999px;padding:6px 18px;font-family:Fredoka,sans-serif;font-weight:600;font-size:1rem;min-height:40px}
+.lang button[aria-pressed="true"]{background:var(--coral);color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--soft);border:2px solid var(--line);padding:6px;border-radius:20px;margin-bottom:14px}
+.tab{border:0;border-radius:15px;background:transparent;color:var(--ink);font-family:Fredoka,sans-serif;font-size:1.05rem;font-weight:600;padding:10px 6px}
+.tab[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:0 5px 14px rgba(29,111,184,.3)}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.85fr);gap:16px;align-items:start}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.map-card{padding:12px;position:sticky;top:10px}
+.sticky-prompt{display:none;background:var(--blue);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:10px;font-weight:800}
+.sticky-prompt.show{display:block}
+.sticky-prompt strong{font-family:Fredoka,sans-serif;font-size:1.25rem;margin-right:10px}
+.map-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.chip-toggle,.small-btn,.choice-chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:900;min-height:42px}
+.chip-toggle[aria-pressed="true"],.choice-chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.zoom{margin-left:auto;display:flex;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1.25rem;font-weight:900;line-height:1}
+.map-frame{background:var(--sea);border-radius:18px;overflow:hidden;border:2px solid var(--line)}
+svg.map{display:block;width:100%;height:auto;max-height:82vh;touch-action:none;user-select:none}
+.prov{stroke:#fff;stroke-width:1.6;stroke-linejoin:round;cursor:pointer;transition:filter .15s}
+@media(prefers-color-scheme:dark){.prov{stroke:#0E2426}}
+.prov:hover{filter:brightness(1.06)}
+.prov.dim{opacity:.28}
+.prov.selected{stroke:var(--coral);stroke-width:3.4}
+.prov.correct{fill:var(--green)!important;stroke:#fff;stroke-width:3}
+.prov.wrong{fill:var(--coral)!important;stroke:#fff;stroke-width:3}
+.hit{fill:transparent;cursor:pointer}
+.marker{fill:none;stroke:var(--coral);stroke-width:2.6;pointer-events:none}
+.marker-dot{fill:var(--coral);pointer-events:none}
+.lbl{font-family:Nunito,sans-serif;font-weight:900;font-size:15px;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:3px;stroke-linejoin:round}
+@media(prefers-color-scheme:dark){.lbl{stroke:rgba(14,36,38,.8)}}
+.lbl.small{font-size:12.5px}
+.sea-lbl{font-family:Nunito,sans-serif;font-weight:800;font-style:italic;font-size:17px;fill:var(--blue);opacity:.75;text-anchor:middle;pointer-events:none}
+.inset-box{fill:var(--sea);stroke:var(--blue);stroke-width:2;stroke-dasharray:7 5}
+.inset-lbl{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;fill:var(--blue);pointer-events:none}
+.cap-dot{fill:#fff;stroke:var(--ink);stroke-width:1.6;pointer-events:none}
+.cap-dot.answer{fill:var(--amber)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-weight:800;font-size:.88rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .sw{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--line);display:inline-block}
+.map-note{color:var(--muted);font-weight:700;font-size:.92rem;margin:10px 2px 2px}
+.panel{padding:20px}
+.panel h2,.study h2{font-family:Fredoka,sans-serif;font-size:1.7rem;margin:0 0 6px}
+.panel p{color:var(--muted);font-weight:700;margin:0 0 14px}
+.hidden{display:none!important}
+.info{background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.info .kind{display:inline-block;background:var(--teal);color:#fff;font-weight:900;font-size:.8rem;border-radius:999px;padding:3px 11px;margin-bottom:8px}
+.info .kind.city{background:var(--coral)}
+.info h3{font-family:Fredoka,sans-serif;font-size:2rem;margin:0 0 8px;line-height:1.05}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-weight:800}
+.info dt{color:var(--muted)}
+.info dd{margin:0}
+.search{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);color:var(--ink);font-weight:800;margin-bottom:10px;min-height:48px}
+.filters{display:flex;gap:8px;margin-bottom:10px}
+.filters select{flex:1;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card);color:var(--ink);font-weight:800;min-height:48px;min-width:0}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:430px;overflow:auto;padding-right:2px}
+.list button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:9px 11px;text-align:left;font-weight:900;line-height:1.2}
+.list button small{display:block;color:var(--muted);font-weight:800}
+.list button[aria-current="true"]{border-color:var(--coral);background:var(--soft)}
+.set-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.set-row select{flex:1;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card);color:var(--ink);font-weight:800;min-height:48px;min-width:0}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.dots i{width:13px;height:13px;border-radius:50%;background:var(--line);display:block}
+.dots i.done{background:var(--green)}
+.dots i.now{background:var(--amber);box-shadow:0 0 0 3px var(--soft)}
+.prompt-box{background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:center;margin-bottom:12px}
+.prompt-box small{font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.prompt{font-family:Fredoka,sans-serif;font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.1;margin:4px 0}
+.hint{font-weight:900;color:var(--teal);min-height:1.3em}
+.feedback{font-weight:900;font-size:1.05rem;min-height:2.6em;margin-bottom:10px}
+.feedback.good{color:var(--teal)}
+.feedback.bad{color:var(--coral)}
+.options{display:grid;gap:9px;margin-bottom:12px}
+.options button{border:2.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px;font-family:Fredoka,sans-serif;font-size:1.2rem;font-weight:600}
+.options button.correct{background:var(--green);border-color:var(--green);color:#fff}
+.options button.wrong{background:var(--coral);border-color:var(--coral);color:#fff}
+.options button:disabled{opacity:.85;cursor:default}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.primary{border:0;background:var(--blue);color:#fff;border-radius:999px;padding:12px 26px;font-family:Fredoka,sans-serif;font-size:1.1rem;font-weight:600}
+.secondary{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:12px 22px;font-weight:900}
+.note{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:13px 15px;font-weight:800;margin-bottom:12px}
+.study{padding:22px;margin-top:16px}
+.study-group{margin-top:20px}
+.study-group h3{font-family:Fredoka,sans-serif;font-size:1.35rem;margin:0 0 10px;display:flex;align-items:center;gap:9px}
+.study-group h3 .sw{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);display:inline-block;flex:none}
+.study-group h3 small{color:var(--muted);font-family:Nunito,sans-serif;font-weight:800;font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px}
+.cards button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;text-align:left}
+.cards button strong{font-family:Fredoka,sans-serif;font-size:1.12rem;display:block;line-height:1.15}
+.cards button span{color:var(--muted);font-weight:800;font-size:.92rem}
+.cards button[aria-current="true"]{border-color:var(--coral);background:var(--soft)}
+footer{color:var(--muted);font-weight:700;font-size:.9rem;margin-top:18px;text-align:center}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .map-card{position:static}
+  .tabs{grid-template-columns:1fr 1fr}
+  .head-side{align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+  svg.map{max-height:none}
+}
+@media(max-width:480px){
+  .list{grid-template-columns:1fr}
+  .tab{font-size:.98rem}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <div class="brand">apreni<b>k</b>a</div>
+      <h1 id="uiTitle"></h1>
+      <p class="lead" id="uiLead"></p>
+    </div>
+    <div class="head-side">
+      <div class="lang" role="group" aria-label="Idioma / Idioma">
+        <button id="langCa" aria-pressed="true">Català</button>
+        <button id="langEs" aria-pressed="false">Castellano</button>
+      </div>
+      <div class="count"><strong>50 + 2</strong><span id="uiCount"></span></div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Modes"></nav>
+
+  <div class="layout">
+    <section class="card map-card" id="mapCard">
+      <div class="sticky-prompt" id="stickyPrompt" aria-live="polite"><strong id="stickyTitle"></strong><span id="stickySub"></span></div>
+      <div class="map-tools">
+        <button id="toggleLabels" class="chip-toggle" aria-pressed="true"></button>
+        <button id="toggleColors" class="chip-toggle" aria-pressed="true"></button>
+        <button id="toggleCapitals" class="chip-toggle" aria-pressed="false"></button>
+        <div class="zoom">
+          <button id="zoomOut" aria-label="−">−</button>
+          <button id="zoomReset" aria-label="⌂">⌂</button>
+          <button id="zoomIn" aria-label="+">+</button>
+        </div>
+      </div>
+      <div class="map-frame">
+        <svg id="map" class="map" viewBox="0 0 1000 940" role="group">
+          <rect class="inset-box" x="16" y="706" width="444" height="214" rx="16"></rect>
+          <text class="inset-lbl" id="insetLbl" x="34" y="734"></text>
+          <text class="sea-lbl" id="seaAtl" x="86" y="430" transform="rotate(-90 86 430)"></text>
+          <text class="sea-lbl" id="seaMed" x="838" y="560"></text>
+          <g id="paths"></g><g id="markers"></g><g id="hits"></g><g id="capitalDots"></g><g id="labels"></g>
+        </svg>
+      </div>
+      <div class="legend" id="legend"></div>
+      <p class="map-note" id="mapNote"></p>
+    </section>
+
+    <aside class="card panel">
+      <section id="panel-explora">
+        <h2 data-i18n="exploreH"></h2>
+        <p data-i18n="exploreP"></p>
+        <div id="exploreInfo"></div>
+        <input id="search" class="search" type="search">
+        <div class="filters"><select id="ccaaFilter"></select></div>
+        <div class="list" id="provList"></div>
+      </section>
+
+      <section id="panel-situa" class="hidden">
+        <h2 data-i18n="locateH"></h2>
+        <p data-i18n="locateP"></p>
+        <div class="set-row"><select id="gameSet"></select></div>
+        <button id="toggleHint" class="chip-toggle" aria-pressed="false"></button>
+        <div class="dots" id="gameDots"></div>
+        <div class="prompt-box">
+          <small id="gameProgress"></small>
+          <div class="prompt" id="gamePrompt"></div>
+          <div class="hint" id="gameHint"></div>
+        </div>
+        <div class="feedback" id="gameFeedback"></div>
+        <div class="actions">
+          <button id="gameNext" class="primary hidden"></button>
+          <button id="gameRestart" class="secondary"></button>
+        </div>
+      </section>
+
+      <section id="panel-capitals" class="hidden">
+        <h2 data-i18n="capitalsH"></h2>
+        <p data-i18n="capitalsP"></p>
+        <div class="set-row" id="capitalModes">
+          <button class="choice-chip" data-cmode="mixed" aria-pressed="true"></button>
+          <button class="choice-chip" data-cmode="prov" aria-pressed="false"></button>
+          <button class="choice-chip" data-cmode="cap" aria-pressed="false"></button>
+        </div>
+        <div class="dots" id="capitalDots"></div>
+        <div class="prompt-box">
+          <small id="capitalProgress"></small>
+          <div class="prompt" id="capitalPrompt"></div>
+          <div class="hint" id="capitalHint"></div>
+        </div>
+        <div class="options" id="capitalOptions"></div>
+        <div class="feedback" id="capitalFeedback"></div>
+        <div class="actions">
+          <button id="capitalNext" class="primary hidden"></button>
+          <button id="capitalRestart" class="secondary"></button>
+        </div>
+      </section>
+
+      <section id="panel-apren" class="hidden">
+        <h2 data-i18n="studyH"></h2>
+        <p data-i18n="studyP"></p>
+        <div class="note" id="studyNote"></div>
+        <p data-i18n="studyP2"></p>
+      </section>
+    </aside>
+  </div>
+
+  <section id="studySection" class="card study hidden">
+    <h2 data-i18n="studyListH"></h2>
+    <div id="studyGroups"></div>
+  </section>
+
+  <footer id="uiFooter"></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let lang="ca";
+const STR={
+ca:{
+ title:"Les províncies d'Espanya",
+ lead:"Explora el mapa, situa cada província i aprèn-ne la capital, a poc a poc i sense punts.",
+ count:"50 províncies i 2 ciutats autònomes",
+ tabs:{explora:"Explora el mapa",situa:"Situa-la al mapa",capitals:"Les capitals",apren:"Aprèn per comunitats"},
+ labels:"Noms",colors:"Colors per comunitat",capitalsTgl:"Capitals",
+ zoomIn:"Amplia el mapa",zoomOut:"Redueix el mapa",zoomReset:"Veure tot Espanya",
+ mapLabel:"Mapa interactiu de les 50 províncies d'Espanya i les ciutats autònomes de Ceuta i Melilla",
+ inset:"Illes Canàries",atlantic:"Oceà Atlàntic",mediterranean:"Mar Mediterrània",
+ mapNote:"Toca una província per triar-la. Pots ampliar el mapa amb els botons, la roda del ratolí o dos dits, i arrossegar-lo per moure’t. Ceuta i Melilla són molt petites: tenen un cercle per tocar-les bé, igual que les províncies petites. Les Canàries van en un requadre, com als mapes de l’escola.",
+ exploreH:"Explora el mapa",exploreP:"Toca qualsevol província al mapa o busca-la a la llista.",
+ searchPh:"Busca una província o una capital…",allCcaa:"Totes les comunitats",
+ province:"Província",city:"Ciutat autònoma",capital:"Capital",community:"Comunitat autònoma",
+ capitalOf:"Capital de la província",isCity:"És una ciutat autònoma: no és una província ni forma part de cap comunitat autònoma.",
+ locateH:"Situa-la al mapa",locateP:"Et diem una província i l’has de tocar al mapa. Si t’equivoques, et mostrem on és i continuem quan tu vulguis.",
+ allSpain:"Tot Espanya (10 a l’atzar)",hintBtn:"Pista: la capital",hintIs:c=>"La capital és "+c+".",
+ whereIs:n=>"On és "+n+"?",tapMap:"Toca la província al mapa.",next:"Següent",newRound:"Nova ronda",
+ roundOf:(i,n)=>"Pregunta "+i+" de "+n,ready:"Preparat?",
+ good:n=>"Molt bé! És "+n+".",bad:(tapped,right)=>"Aquesta és "+tapped+". La que buscàvem és "+right+", marcada en verd.",
+ finished:"Ronda acabada. Pots fer-ne una altra quan vulguis, sense presses.",
+ capitalsH:"Les capitals",capitalsP:"Tria la resposta correcta entre tres. El mapa t’ajuda a situar cada província.",
+ mixed:"Barrejat",provToCap:"Província → capital",capToProv:"Capital → província",
+ qCapOf:n=>"Quina és la capital de "+n+"?",qProvOf:c=>c+" és la capital de quina província?",
+ qCityCap:n=>"Quina és la capital de la ciutat autònoma de "+n+"?",
+ choose:"Tria una resposta.",capGood:"Molt bé!",capBad:a=>"La resposta correcta és "+a+".",
+ studyH:"Aprèn per comunitats",studyP:"A sota tens les 50 províncies agrupades per comunitat autònoma, amb la seva capital, i les dues ciutats autònomes. Toca una targeta per veure-la situada al mapa.",
+ studyNote:"Espanya té <strong>17 comunitats autònomes</strong> i <strong>50 províncies</strong>. <strong>Ceuta</strong> i <strong>Melilla</strong> són ciutats autònomes: no són províncies. Per això al mapa hi veus 52 zones.",
+ studyP2:"Set comunitats tenen una sola província: Astúries, Cantàbria, la Rioja, Madrid, Múrcia, Navarra i les Illes Balears. En aquests casos, la província i la comunitat es diuen gairebé igual.",
+ studyListH:"Les províncies, comunitat per comunitat",
+ nProv:n=>n===1?"1 província":n+" províncies",cityGroup:"Ciutat autònoma",
+ footer:"Fet per Aprenika · Mapa amb els límits provincials simplificats per a primària: les formes i les veïnes són les de debò, però alguns illots i exclavaments molt petits no hi surten. Les Canàries es mostren en un requadre, més a prop del que són en realitat.",
+ stickyWhere:n=>"On és "+n+"?",stickyCap:c=>"Capital: "+c
+},
+es:{
+ title:"Las provincias de España",
+ lead:"Explora el mapa, sitúa cada provincia y aprende su capital, poco a poco y sin puntos.",
+ count:"50 provincias y 2 ciudades autónomas",
+ tabs:{explora:"Explora el mapa",situa:"Sitúala en el mapa",capitals:"Las capitales",apren:"Aprende por comunidades"},
+ labels:"Nombres",colors:"Colores por comunidad",capitalsTgl:"Capitales",
+ zoomIn:"Ampliar el mapa",zoomOut:"Reducir el mapa",zoomReset:"Ver toda España",
+ mapLabel:"Mapa interactivo de las 50 provincias de España y las ciudades autónomas de Ceuta y Melilla",
+ inset:"Islas Canarias",atlantic:"Océano Atlántico",mediterranean:"Mar Mediterráneo",
+ mapNote:"Toca una provincia para elegirla. Puedes ampliar el mapa con los botones, la rueda del ratón o dos dedos, y arrastrarlo para moverte. Ceuta y Melilla son muy pequeñas: tienen un círculo para tocarlas bien, igual que las provincias pequeñas. Canarias va en un recuadro, como en los mapas del colegio.",
+ exploreH:"Explora el mapa",exploreP:"Toca cualquier provincia en el mapa o búscala en la lista.",
+ searchPh:"Busca una provincia o una capital…",allCcaa:"Todas las comunidades",
+ province:"Provincia",city:"Ciudad autónoma",capital:"Capital",community:"Comunidad autónoma",
+ capitalOf:"Capital de la provincia",isCity:"Es una ciudad autónoma: no es una provincia ni forma parte de ninguna comunidad autónoma.",
+ locateH:"Sitúala en el mapa",locateP:"Te decimos una provincia y tienes que tocarla en el mapa. Si te equivocas, te mostramos dónde está y seguimos cuando tú quieras.",
+ allSpain:"Toda España (10 al azar)",hintBtn:"Pista: la capital",hintIs:c=>"La capital es "+c+".",
+ whereIs:n=>"¿Dónde está "+n+"?",tapMap:"Toca la provincia en el mapa.",next:"Siguiente",newRound:"Nueva ronda",
+ roundOf:(i,n)=>"Pregunta "+i+" de "+n,ready:"¿Preparado?",
+ good:n=>"¡Muy bien! Es "+n+".",bad:(tapped,right)=>"Esta es "+tapped+". La que buscábamos es "+right+", marcada en verde.",
+ finished:"Ronda terminada. Puedes hacer otra cuando quieras, sin prisas.",
+ capitalsH:"Las capitales",capitalsP:"Elige la respuesta correcta entre tres. El mapa te ayuda a situar cada provincia.",
+ mixed:"Mezclado",provToCap:"Provincia → capital",capToProv:"Capital → provincia",
+ qCapOf:n=>"¿Cuál es la capital de "+n+"?",qProvOf:c=>"¿"+c+" es la capital de qué provincia?",
+ qCityCap:n=>"¿Cuál es la capital de la ciudad autónoma de "+n+"?",
+ choose:"Elige una respuesta.",capGood:"¡Muy bien!",capBad:a=>"La respuesta correcta es "+a+".",
+ studyH:"Aprende por comunidades",studyP:"Abajo tienes las 50 provincias agrupadas por comunidad autónoma, con su capital, y las dos ciudades autónomas. Toca una tarjeta para verla situada en el mapa.",
+ studyNote:"España tiene <strong>17 comunidades autónomas</strong> y <strong>50 provincias</strong>. <strong>Ceuta</strong> y <strong>Melilla</strong> son ciudades autónomas: no son provincias. Por eso en el mapa ves 52 zonas.",
+ studyP2:"Siete comunidades tienen una sola provincia: Asturias, Cantabria, La Rioja, Madrid, Murcia, Navarra y las Islas Baleares. En esos casos, la provincia y la comunidad se llaman casi igual.",
+ studyListH:"Las provincias, comunidad a comunidad",
+ nProv:n=>n===1?"1 provincia":n+" provincias",cityGroup:"Ciudad autónoma",
+ footer:"Hecho por Aprenika · Mapa con los límites provinciales simplificados para primaria: las formas y las vecinas son las de verdad, pero algunos islotes y enclaves muy pequeños no aparecen. Canarias se muestra en un recuadro, más cerca de lo que está en realidad.",
+ stickyWhere:n=>"¿Dónde está "+n+"?",stickyCap:c=>"Capital: "+c
+}};
+const T=()=>STR[lang];
+
+/* Comunitats autònomes: id, nom CA, nom ES, color clar, color fosc */
+const CCAA=[
+["galicia","Galícia","Galicia","#BFE0F5","#2B5F86"],
+["asturies","Astúries","Asturias","#C9ECD3","#2E6B4F"],
+["cantabria","Cantàbria","Cantabria","#FFE3A3","#8A6A25"],
+["paisbasc","País Basc","País Vasco","#FFD2C4","#8A4A3A"],
+["navarra","Navarra","Navarra","#E4D7F5","#5B4A86"],
+["rioja","La Rioja","La Rioja","#F9D5E5","#8A4A68"],
+["arago","Aragó","Aragón","#DDE8A8","#5F7028"],
+["catalunya","Catalunya","Cataluña","#F7C8C8","#8A3A3A"],
+["castellalleo","Castella i Lleó","Castilla y León","#F5E0B8","#8A6A35"],
+["madrid","Comunitat de Madrid","Comunidad de Madrid","#FFB8A5","#94402A"],
+["extremadura","Extremadura","Extremadura","#C4E8D8","#2A6B55"],
+["castellamanxa","Castella-la Manxa","Castilla-La Mancha","#E8DCC4","#7A6A45"],
+["valencia","Comunitat Valenciana","Comunidad Valenciana","#FFD9A8","#8A5A25"],
+["balears","Illes Balears","Islas Baleares","#A8E0E8","#256B75"],
+["andalusia","Andalusia","Andalucía","#D5E8B8","#4A7028"],
+["murcia","Regió de Múrcia","Región de Murcia","#F5C4D8","#8A3A5F"],
+["canaries","Canàries","Canarias","#B8D8F5","#2B5586"],
+["ceuta","Ceuta","Ceuta","#FFC4B8","#94402A"],
+["melilla","Melilla","Melilla","#D8C4F5","#5F3A8A"]
+];
+const ccaaById={};CCAA.forEach(c=>ccaaById[c[0]]={id:c[0],ca:c[1],es:c[2],light:c[3],dark:c[4]});
+
+/* Províncies: codi INE, comunitat, nom CA, nom ES, capital CA, capital ES, lon/lat capital */
+const ROWS=[
+["01","paisbasc","Àlaba","Álava","Vitòria-Gasteiz","Vitoria-Gasteiz",-2.67,42.85],
+["02","castellamanxa","Albacete","Albacete","Albacete","Albacete",-1.86,38.99],
+["03","valencia","Alacant","Alicante","Alacant","Alicante",-0.48,38.35],
+["04","andalusia","Almeria","Almería","Almeria","Almería",-2.46,36.84],
+["05","castellalleo","Àvila","Ávila","Àvila","Ávila",-4.70,40.66],
+["06","extremadura","Badajoz","Badajoz","Badajoz","Badajoz",-6.97,38.88],
+["07","balears","Illes Balears","Islas Baleares","Palma","Palma",2.65,39.57],
+["08","catalunya","Barcelona","Barcelona","Barcelona","Barcelona",2.17,41.39],
+["09","castellalleo","Burgos","Burgos","Burgos","Burgos",-3.70,42.34],
+["10","extremadura","Càceres","Cáceres","Càceres","Cáceres",-6.37,39.48],
+["11","andalusia","Cadis","Cádiz","Cadis","Cádiz",-6.29,36.53],
+["12","valencia","Castelló","Castellón","Castelló de la Plana","Castellón de la Plana",-0.05,39.99],
+["13","castellamanxa","Ciudad Real","Ciudad Real","Ciudad Real","Ciudad Real",-3.93,38.98],
+["14","andalusia","Còrdova","Córdoba","Còrdova","Córdoba",-4.77,37.88],
+["15","galicia","la Corunya","A Coruña","la Corunya","A Coruña",-8.40,43.37],
+["16","castellamanxa","Conca","Cuenca","Conca","Cuenca",-2.13,40.07],
+["17","catalunya","Girona","Girona","Girona","Girona",2.82,41.98],
+["18","andalusia","Granada","Granada","Granada","Granada",-3.60,37.18],
+["19","castellamanxa","Guadalajara","Guadalajara","Guadalajara","Guadalajara",-3.17,40.63],
+["20","paisbasc","Guipúscoa","Gipuzkoa","Donostia / Sant Sebastià","Donostia / San Sebastián",-1.98,43.32],
+["21","andalusia","Huelva","Huelva","Huelva","Huelva",-6.95,37.26],
+["22","arago","Osca","Huesca","Osca","Huesca",-0.41,42.14],
+["23","andalusia","Jaén","Jaén","Jaén","Jaén",-3.79,37.77],
+["24","castellalleo","Lleó","León","Lleó","León",-5.57,42.60],
+["25","catalunya","Lleida","Lleida","Lleida","Lleida",0.62,41.62],
+["26","rioja","la Rioja","La Rioja","Logronyo","Logroño",-2.45,42.47],
+["27","galicia","Lugo","Lugo","Lugo","Lugo",-7.56,43.01],
+["28","madrid","Madrid","Madrid","Madrid","Madrid",-3.70,40.42],
+["29","andalusia","Màlaga","Málaga","Màlaga","Málaga",-4.42,36.72],
+["30","murcia","Múrcia","Murcia","Múrcia","Murcia",-1.13,37.99],
+["31","navarra","Navarra","Navarra","Pamplona","Pamplona / Iruña",-1.64,42.82],
+["32","galicia","Ourense","Ourense","Ourense","Ourense",-7.86,42.34],
+["33","asturies","Astúries","Asturias","Oviedo","Oviedo",-5.85,43.36],
+["34","castellalleo","Palència","Palencia","Palència","Palencia",-4.53,42.01],
+["35","canaries","Las Palmas","Las Palmas","Las Palmas de Gran Canària","Las Palmas de Gran Canaria",-15.41,28.12],
+["36","galicia","Pontevedra","Pontevedra","Pontevedra","Pontevedra",-8.64,42.43],
+["37","castellalleo","Salamanca","Salamanca","Salamanca","Salamanca",-5.66,40.97],
+["38","canaries","Santa Cruz de Tenerife","Santa Cruz de Tenerife","Santa Cruz de Tenerife","Santa Cruz de Tenerife",-16.25,28.47],
+["39","cantabria","Cantàbria","Cantabria","Santander","Santander",-3.81,43.46],
+["40","castellalleo","Segòvia","Segovia","Segòvia","Segovia",-4.11,40.95],
+["41","andalusia","Sevilla","Sevilla","Sevilla","Sevilla",-5.99,37.39],
+["42","castellalleo","Sòria","Soria","Sòria","Soria",-2.47,41.76],
+["43","catalunya","Tarragona","Tarragona","Tarragona","Tarragona",1.24,41.12],
+["44","arago","Terol","Teruel","Terol","Teruel",-1.11,40.35],
+["45","castellamanxa","Toledo","Toledo","Toledo","Toledo",-4.02,39.86],
+["46","valencia","València","Valencia","València","Valencia",-0.38,39.47],
+["47","castellalleo","Valladolid","Valladolid","Valladolid","Valladolid",-4.72,41.65],
+["48","paisbasc","Biscaia","Bizkaia","Bilbao","Bilbao",-2.93,43.26],
+["49","castellalleo","Zamora","Zamora","Zamora","Zamora",-5.75,41.50],
+["50","arago","Saragossa","Zaragoza","Saragossa","Zaragoza",-0.88,41.65],
+["51","ceuta","Ceuta","Ceuta","Ceuta","Ceuta",-5.35,35.89],
+["52","melilla","Melilla","Melilla","Melilla","Melilla",-2.94,35.29]
+];
+const GEO={"07": {"d": "M883.0,351.0L879.4,353.8L877.9,353.5L876.7,355.7L874.8,355.5L875.0,357.7L876.3,359.1L881.6,356.3L882.5,356.6L881.5,357.2L882.0,358.8L880.9,360.5L877.3,361.2L878.2,365.2L885.5,369.5L890.2,367.0L891.4,364.6L896.6,368.2L898.4,368.0L897.9,370.1L899.5,370.6L898.1,371.4L898.1,375.4L897.1,375.4L896.8,377.2L894.4,377.7L893.7,380.5L894.9,381.6L890.4,384.8L890.9,385.2L887.9,388.5L886.8,394.9L886.4,393.9L886.0,394.2L885.0,398.0L883.6,398.3L884.2,399.2L881.5,400.0L880.4,402.1L878.9,401.8L874.1,406.9L872.9,407.0L870.6,403.4L868.9,402.9L869.2,401.3L867.2,399.2L864.4,400.0L862.5,398.9L856.6,399.1L853.8,395.6L854.1,392.8L852.6,390.0L854.2,387.2L849.3,383.0L847.0,382.5L846.2,384.0L847.4,383.8L847.0,384.4L845.1,383.9L844.4,385.5L841.3,386.0L840.1,391.6L837.3,390.8L837.5,388.7L836.1,387.7L837.5,386.6L836.1,385.3L833.8,386.2L833.4,384.9L831.8,386.4L831.9,385.3L830.3,385.4L832.0,384.3L829.3,382.8L829.9,379.5L836.5,375.8L840.5,371.7L844.1,370.6L846.2,367.3L848.9,366.0L849.3,364.4L850.9,364.5L851.2,362.9L855.9,360.6L856.1,359.3L860.2,358.8L866.7,354.1L868.7,355.0L871.5,352.9L873.6,353.0L873.5,354.1L877.3,353.2L880.1,350.8L883.0,351.0ZM937.6,340.5L937.6,342.8L938.2,344.0L940.1,342.5L939.6,345.5L940.5,344.7L940.3,342.2L941.4,342.1L942.5,342.7L941.8,344.9L942.4,344.6L943.1,345.8L943.9,345.0L943.8,346.8L944.5,348.2L944.7,346.5L945.5,347.9L948.5,347.9L947.6,348.2L948.3,349.1L947.6,350.5L948.3,351.7L949.2,351.7L948.8,353.0L951.0,357.3L952.1,357.6L951.0,358.1L950.2,356.3L947.7,355.9L950.9,358.5L949.6,362.6L948.5,363.0L945.4,361.4L944.7,361.8L935.4,355.2L929.3,352.6L925.6,353.9L920.7,353.6L921.6,347.4L919.3,347.8L918.8,346.3L920.8,343.5L925.5,342.8L926.9,343.9L927.7,342.5L930.5,343.5L933.8,342.3L935.1,343.4L937.3,342.0L936.9,340.4L937.6,340.5ZM778.8,418.9L780.3,421.0L783.3,421.1L782.9,421.8L783.6,422.1L782.3,423.4L784.3,426.3L782.1,427.2L781.8,429.4L778.5,429.9L778.6,433.0L777.4,432.8L775.4,435.5L774.0,435.2L774.1,436.3L773.1,435.2L773.0,436.4L771.9,436.3L770.8,438.6L771.0,442.1L769.6,441.3L768.8,442.2L767.1,438.9L765.7,440.2L765.3,439.2L764.2,439.6L764.1,438.4L762.4,438.4L761.2,440.2L759.7,439.0L759.0,436.4L760.5,433.5L759.1,431.9L760.0,430.6L764.8,430.7L763.4,429.0L764.3,427.7L764.0,425.9L768.0,422.5L769.1,423.5L772.2,421.0L773.1,422.0L774.5,420.1L776.1,419.6L776.7,420.5L778.8,418.9ZM772.8,447.8L776.6,453.7L778.7,455.0L781.1,453.4L782.1,455.8L778.3,456.6L773.5,454.0L769.7,457.5L769.4,451.2L770.4,449.9L771.8,450.9L772.7,447.0L772.8,447.8Z", "label": [867.1, 378.8], "bbox": [759.0, 340.4, 952.1, 457.5], "npoly": 4}, "33": {"d": "M321.7,51.5L322.3,53.1L325.2,53.8L324.8,55.2L327.0,57.7L331.9,58.7L330.3,59.1L331.7,61.1L335.5,59.7L343.2,60.9L348.2,60.0L349.7,62.0L355.5,61.6L360.4,66.5L366.1,65.7L371.5,67.6L378.4,67.5L392.4,72.2L403.6,72.9L404.1,74.2L402.7,75.1L402.4,77.1L403.4,77.7L403.5,82.2L401.8,83.2L401.4,81.6L398.2,80.6L396.6,83.2L390.5,84.1L391.2,85.8L389.6,90.0L383.7,90.3L381.8,86.4L379.3,85.7L376.0,87.7L374.0,90.9L369.1,90.2L367.5,96.7L364.6,95.6L356.3,98.6L350.9,97.2L349.6,100.9L344.1,100.5L343.2,103.2L338.5,103.1L330.8,100.3L328.6,101.5L326.4,107.3L324.0,107.9L317.1,105.5L314.5,103.4L313.3,99.6L310.5,100.5L306.7,98.8L305.9,102.4L303.3,103.2L300.7,101.0L298.4,101.1L297.7,104.2L294.1,102.0L291.6,102.4L289.5,100.1L287.2,101.8L287.4,103.6L286.3,103.5L285.5,105.9L282.2,105.6L282.5,107.5L284.9,107.8L284.9,109.8L278.2,112.0L267.0,111.6L263.9,114.4L264.0,113.1L260.0,111.7L260.0,108.3L257.8,105.8L255.4,105.7L252.5,101.9L252.2,105.7L250.0,103.3L250.9,101.6L252.0,102.1L251.7,100.3L253.6,97.9L255.0,99.0L260.5,94.9L259.8,91.5L258.0,89.5L256.9,92.2L252.4,93.9L251.0,91.4L251.6,88.4L249.2,86.9L248.6,87.6L246.0,85.2L246.1,80.2L243.5,80.3L241.7,78.1L241.9,74.8L238.5,73.2L239.1,70.1L243.5,70.3L244.3,68.1L246.8,66.3L248.4,59.6L254.4,58.4L267.0,59.9L273.0,58.6L278.7,60.8L282.4,60.4L282.6,58.7L285.2,60.2L289.7,60.3L295.9,58.2L296.6,56.8L300.1,58.0L300.2,59.3L304.8,60.0L310.7,57.3L312.0,58.5L314.5,58.0L317.1,54.4L320.1,53.8L321.7,51.5Z", "label": [312.3, 81.3], "bbox": [238.5, 51.5, 404.1, 114.4], "npoly": 1}, "15": {"d": "M207.6,41.2L208.7,42.2L206.3,45.3L206.2,49.4L205.2,49.3L207.0,52.0L204.2,54.6L205.3,57.7L203.5,57.9L202.7,60.6L203.6,63.5L198.9,72.4L195.1,71.9L194.1,73.3L194.8,77.6L191.1,81.8L192.6,83.1L190.2,89.5L193.0,97.8L191.3,99.4L193.7,106.1L193.0,110.4L191.3,111.6L191.8,112.7L188.1,117.0L185.0,118.5L183.1,116.8L180.6,117.7L176.4,116.2L174.1,117.5L174.9,119.0L172.0,118.1L170.4,120.2L168.3,117.4L167.6,118.6L166.7,117.8L167.2,121.5L165.8,122.8L163.5,121.9L162.1,123.8L162.5,124.8L158.6,125.6L153.3,124.3L153.4,125.4L150.6,125.7L150.2,127.9L147.4,126.8L143.3,128.7L141.5,133.1L138.5,134.3L136.6,133.5L137.4,131.8L135.4,130.2L135.7,132.3L134.4,133.5L135.9,134.6L134.5,135.1L134.6,136.7L132.8,136.4L133.6,134.6L132.1,133.7L129.7,136.7L130.8,138.3L126.5,140.0L126.1,143.0L123.1,143.9L123.4,140.0L120.1,139.2L123.3,134.2L123.7,129.6L126.4,125.9L128.6,125.2L130.5,122.0L131.8,122.0L131.7,120.0L133.5,118.7L132.8,119.8L131.5,119.0L131.4,121.4L130.1,120.5L128.1,122.8L127.4,121.8L126.9,122.9L124.7,122.6L124.5,121.0L121.8,122.1L122.8,123.5L120.4,126.1L116.4,121.2L118.8,120.0L119.1,118.2L116.5,115.2L118.0,112.5L115.8,112.0L115.1,109.4L114.0,108.8L114.1,111.8L111.3,109.7L111.3,110.8L109.5,111.4L108.9,114.6L108.7,112.2L107.3,111.1L109.9,104.7L107.1,100.9L109.6,101.0L109.8,97.6L112.1,97.7L112.1,95.7L114.0,97.6L115.4,96.4L115.6,92.5L113.9,95.0L112.5,91.8L113.4,92.4L115.0,89.4L116.5,89.1L122.1,89.9L125.0,86.0L126.0,87.4L129.5,86.5L128.7,83.6L126.3,82.7L128.5,81.1L130.3,82.1L131.6,81.1L131.3,78.9L135.2,79.0L135.6,77.0L139.1,80.3L143.7,81.4L150.2,78.8L154.6,79.3L156.4,78.2L157.2,75.7L159.5,75.8L160.5,74.0L162.5,75.0L163.0,73.4L164.6,75.4L162.8,75.5L164.3,76.0L163.8,77.4L165.7,77.1L166.9,74.4L165.8,73.3L168.8,72.1L174.9,78.4L174.0,73.6L177.0,70.9L171.7,71.1L168.2,68.9L172.0,67.2L175.3,67.7L178.4,63.0L175.4,66.3L172.4,66.4L172.5,65.0L171.3,67.1L166.7,67.8L168.0,64.6L167.2,63.4L169.4,61.6L167.8,59.2L171.7,59.8L176.1,54.7L178.2,55.1L182.0,51.0L183.0,52.8L184.5,52.4L183.1,51.5L183.8,47.9L187.8,47.9L191.1,44.7L192.6,44.8L193.7,42.6L196.0,42.3L195.7,45.4L197.1,47.4L195.5,46.4L195.9,47.7L194.5,49.5L195.7,50.5L193.7,50.6L197.3,50.8L196.5,47.7L199.3,48.7L198.4,47.5L199.4,46.1L204.8,44.5L207.6,41.2Z", "label": [159.1, 94.6], "bbox": [107.1, 41.2, 208.7, 143.9], "npoly": 1}, "17": {"d": "M792.2,145.8L796.9,146.4L801.1,149.6L803.9,149.0L805.7,155.0L808.7,157.7L813.0,156.5L817.0,151.8L820.6,152.0L823.7,150.3L834.6,153.9L837.6,158.2L840.7,158.9L843.2,156.8L849.4,158.2L848.2,154.5L849.4,154.5L849.5,153.2L853.3,151.4L857.4,151.9L859.9,148.6L864.7,148.9L866.5,146.8L867.8,148.1L871.9,147.4L875.1,151.3L880.6,150.6L879.4,155.2L881.9,158.6L884.0,157.4L885.3,159.1L886.4,158.3L889.8,160.0L887.6,161.2L888.4,162.8L886.9,162.6L887.6,164.3L885.5,165.4L886.2,166.6L884.0,165.5L883.3,167.0L879.9,164.4L876.7,169.1L877.5,175.4L880.8,176.8L883.1,180.8L881.9,184.7L884.3,189.8L882.4,194.6L878.0,198.6L876.1,198.3L873.3,203.0L868.4,205.4L865.8,208.8L858.6,211.0L856.0,214.1L854.8,211.8L856.0,207.2L848.6,206.2L841.7,208.5L837.1,202.8L829.7,201.3L828.1,195.3L830.7,195.1L831.5,196.2L833.0,194.2L835.2,194.9L837.6,192.6L834.4,188.3L837.2,188.3L838.1,187.0L836.9,186.3L838.7,185.7L839.2,183.2L837.7,181.8L838.2,180.4L836.2,179.4L833.7,180.5L832.3,178.8L832.6,177.5L830.5,176.0L826.1,177.5L826.4,174.9L824.5,174.1L821.1,174.3L820.3,175.7L816.8,175.2L815.6,176.6L813.5,174.1L808.0,173.7L807.3,171.0L805.7,171.3L805.6,169.7L808.3,170.1L808.1,172.7L811.6,171.4L811.1,168.0L809.7,168.3L808.8,167.0L812.1,162.2L801.8,159.6L798.0,161.0L797.6,157.1L798.8,155.9L797.3,154.9L795.8,155.9L795.5,151.4L791.2,150.2L790.7,146.4L792.2,145.8Z", "label": [849.7, 175.5], "bbox": [790.7, 145.8, 889.8, 214.1], "npoly": 1}, "35": {"d": "M376.8,807.9L381.1,811.9L382.1,826.3L378.6,832.9L380.0,840.1L374.6,853.6L367.0,857.6L350.5,861.4L341.5,872.4L329.8,869.4L327.4,870.6L328.7,866.4L332.0,867.4L338.2,865.8L350.2,856.9L351.7,846.7L355.0,843.0L356.2,836.7L360.0,833.4L365.3,822.7L364.9,820.7L367.3,815.0L366.3,812.4L369.9,809.8L376.8,807.9ZM254.5,860.1L255.9,861.3L255.4,864.4L255.4,862.1L254.6,864.8L254.6,863.2L253.8,863.1L255.1,867.3L254.4,871.0L258.1,875.6L258.6,877.3L257.3,879.4L259.3,882.7L257.2,883.0L257.1,889.3L254.7,890.5L254.1,893.8L246.2,896.4L242.9,898.1L242.3,900.2L240.1,900.5L235.3,898.5L234.0,899.1L225.0,891.4L221.3,884.5L221.2,879.1L222.2,875.2L225.1,874.5L231.1,868.9L232.3,862.7L231.3,861.4L234.7,862.1L237.0,860.9L240.0,863.3L245.8,862.4L250.6,865.0L253.0,863.9L253.5,862.7L252.7,861.3L254.5,860.1ZM410.6,765.0L414.1,766.9L414.4,769.1L413.7,771.9L410.8,774.2L412.2,777.8L409.1,786.5L396.7,793.0L389.1,794.3L385.0,800.5L383.9,798.6L377.9,798.6L377.5,796.1L381.7,792.1L381.2,786.8L382.8,782.8L387.5,778.8L391.4,778.6L395.9,775.5L395.4,774.6L397.3,775.3L399.9,773.5L404.2,775.1L406.0,773.0L408.3,766.1L410.6,765.0ZM407.4,759.5L410.3,761.8L407.6,765.4L404.5,766.0L407.4,759.5Z", "label": [240.5, 880.6], "bbox": [221.2, 759.5, 414.4, 900.5], "npoly": 4}, "36": {"d": "M176.6,116.4L180.6,117.7L183.1,116.8L184.9,118.5L189.7,117.1L190.5,117.9L189.0,120.2L189.1,122.8L196.4,128.7L194.6,130.5L194.5,134.9L192.1,139.0L188.3,139.5L186.6,141.9L182.2,140.7L178.7,141.4L177.0,139.5L169.0,146.1L165.1,146.4L166.6,148.1L168.3,155.0L167.7,157.9L171.6,160.3L171.4,165.3L173.6,167.0L177.7,166.0L177.6,167.8L175.9,168.9L177.8,171.3L167.2,179.0L155.3,179.5L153.3,181.6L148.3,182.0L146.7,185.6L141.7,188.6L141.0,191.1L133.8,196.6L132.0,176.7L135.0,175.4L136.6,176.5L137.0,174.4L135.1,173.1L136.8,173.1L137.2,170.6L139.5,169.3L139.7,167.8L143.6,166.3L146.8,162.8L149.9,162.5L149.1,160.7L149.9,157.9L148.3,157.7L148.4,159.4L146.7,160.6L147.4,161.7L145.0,163.1L142.4,162.6L138.7,165.9L134.8,164.7L133.7,165.6L134.7,160.7L137.2,163.3L135.8,158.4L138.8,159.3L141.0,158.3L142.1,155.3L147.4,151.1L145.6,151.7L144.7,150.4L139.8,154.4L137.4,153.3L135.8,154.7L133.2,152.2L133.1,149.0L129.9,149.2L129.7,147.0L132.6,146.9L133.8,145.3L134.8,147.6L133.9,149.6L137.0,149.3L136.3,146.6L137.9,145.3L136.6,144.1L137.4,143.0L136.4,143.9L135.9,140.6L137.0,140.6L136.0,140.1L139.1,137.3L139.9,137.8L139.5,136.1L142.6,131.8L143.3,128.7L147.4,126.8L150.2,127.9L150.6,125.7L153.3,125.4L153.5,124.2L161.1,125.4L162.6,124.8L162.1,123.8L163.5,121.9L165.8,122.8L167.2,121.5L166.7,117.8L167.6,118.6L168.3,117.4L170.5,120.2L172.0,118.1L174.9,119.0L174.1,117.5L176.6,116.4Z", "label": [159.3, 150.6], "bbox": [129.7, 116.4, 196.4, 196.6], "npoly": 1}, "38": {"d": "M195.4,823.1L197.9,824.7L198.4,826.3L197.9,828.2L189.0,832.5L188.2,835.1L188.6,834.0L179.2,842.0L179.1,848.9L174.0,857.9L174.0,862.8L164.2,874.2L160.4,873.8L156.5,876.1L151.8,876.1L151.1,872.2L149.0,871.4L149.0,868.6L145.8,865.8L143.4,860.6L141.0,857.6L140.7,852.5L136.3,846.3L133.9,845.5L134.5,843.7L141.4,840.8L143.3,842.3L147.9,842.8L154.1,840.0L159.7,840.7L163.6,838.5L166.9,838.5L171.5,834.7L173.7,832.1L175.1,828.7L181.3,825.9L181.7,824.2L190.1,825.2L195.4,823.1ZM55.1,798.7L59.4,801.0L63.3,799.9L65.8,800.3L70.0,809.1L66.4,815.1L68.0,819.9L67.2,824.8L60.8,835.4L58.5,833.5L57.6,827.5L53.9,822.4L47.4,807.8L47.5,805.4L50.6,801.5L55.1,798.7ZM107.1,856.7L108.4,858.2L112.3,858.3L113.3,860.1L118.5,862.5L119.7,864.8L120.1,867.8L114.6,873.2L106.4,874.2L100.1,867.5L100.3,862.7L102.4,858.0L107.1,856.7ZM54.0,890.1L55.9,890.7L57.3,894.3L53.8,900.7L51.4,901.8L49.8,909.1L47.2,908.2L44.0,904.3L35.2,902.2L35.9,898.1L37.4,897.2L41.4,898.8L45.1,898.0L48.9,894.6L48.5,892.5L54.0,890.1Z", "label": [163.4, 850.3], "bbox": [35.2, 798.7, 198.4, 909.1], "npoly": 4}, "39": {"d": "M461.2,63.4L471.1,67.5L471.2,69.2L469.0,68.9L467.3,70.5L469.1,70.0L469.0,72.2L469.9,69.6L471.4,71.5L477.7,71.0L477.9,72.3L484.1,73.0L484.7,74.6L488.3,76.3L488.4,80.1L484.8,82.0L483.8,79.9L480.5,81.4L477.2,80.5L476.7,82.4L470.0,85.8L471.9,94.1L460.4,92.8L459.8,91.2L457.4,90.3L454.1,95.5L451.0,96.8L450.4,98.3L445.3,98.1L446.2,99.7L445.1,101.6L442.6,101.5L441.4,103.6L438.7,104.9L436.4,110.5L437.4,112.0L440.2,111.8L439.9,113.0L444.0,108.6L446.3,110.6L444.1,113.1L441.5,111.8L442.4,114.0L440.5,113.9L442.2,114.6L441.1,116.2L443.3,116.9L444.2,113.8L446.0,114.8L447.2,120.2L444.4,122.2L442.3,120.7L441.3,123.6L435.8,123.6L435.6,118.5L432.4,124.1L430.8,124.2L429.3,121.6L426.5,121.9L424.3,119.7L426.0,118.0L427.1,118.7L428.0,116.5L426.5,115.3L422.5,117.3L420.9,108.4L414.2,107.1L411.1,102.1L408.1,100.2L406.3,101.8L403.5,101.1L401.2,103.3L398.2,102.0L396.2,103.6L391.0,103.5L389.7,102.6L389.7,100.3L388.3,100.4L388.3,98.9L383.0,94.7L384.1,92.2L383.2,90.5L390.3,89.5L391.2,85.8L390.5,84.1L396.6,83.2L398.2,80.6L401.4,81.6L401.8,83.2L403.3,82.4L403.4,77.7L402.4,76.1L404.1,73.1L424.9,72.5L430.8,69.4L437.1,69.2L439.2,66.8L449.1,65.1L450.5,67.1L446.6,68.4L447.3,69.5L446.3,69.7L448.0,70.4L446.8,71.4L447.2,72.4L449.5,70.8L448.7,69.9L449.7,68.5L451.5,68.4L449.6,67.8L452.3,67.7L461.2,63.4Z", "label": [433.7, 89.0], "bbox": [383.0, 63.4, 488.4, 124.2], "npoly": 1}, "29": {"d": "M410.6,568.1L412.3,568.1L412.7,572.9L415.8,573.8L415.2,574.8L418.0,580.6L418.9,589.1L421.5,588.9L425.5,593.8L429.6,594.1L433.0,598.2L440.2,599.8L444.0,602.4L446.5,602.0L450.2,606.3L449.6,611.5L445.4,610.2L438.4,612.5L431.6,610.6L424.6,613.4L409.9,613.2L404.1,623.2L398.4,625.7L396.2,630.2L389.9,632.2L382.4,630.1L377.8,630.8L373.5,634.0L362.8,637.7L360.2,640.8L358.4,646.1L356.6,643.9L354.0,644.9L352.3,637.3L347.2,628.1L343.3,627.8L341.3,630.9L336.1,629.8L336.3,626.8L341.4,628.2L345.2,623.6L345.5,621.1L350.2,620.1L353.7,616.7L353.7,612.6L355.8,608.5L352.7,604.9L355.1,600.8L357.1,599.7L363.1,604.6L365.5,603.3L368.4,598.0L367.0,593.6L367.9,592.9L365.0,589.8L366.3,588.0L370.5,587.8L379.5,581.0L379.8,579.1L377.4,577.6L377.5,576.1L379.7,575.6L380.1,577.7L381.5,577.5L382.9,574.2L384.6,574.1L386.6,577.9L391.9,574.3L390.4,572.0L391.3,570.9L390.2,570.5L391.2,569.3L397.7,569.6L398.5,573.4L400.1,573.4L404.9,572.2L405.7,569.9L407.0,569.9L408.2,567.8L410.6,568.1Z", "label": [390.8, 605.4], "bbox": [336.1, 567.8, 450.2, 646.1], "npoly": 1}, "04": {"d": "M548.5,517.6L561.4,520.0L560.1,522.3L559.3,527.6L560.1,531.4L559.0,533.6L561.2,540.2L569.4,553.5L571.6,555.2L571.5,553.8L576.1,554.5L582.7,559.9L579.8,561.8L577.9,565.7L572.4,571.7L569.1,584.8L566.0,591.3L565.8,595.4L563.5,595.4L561.8,598.5L560.3,598.9L559.8,603.2L556.1,605.7L556.1,608.3L553.2,609.5L552.1,612.0L548.4,613.0L541.7,604.9L537.4,603.1L533.4,605.6L530.3,603.5L531.0,604.4L529.9,603.6L525.0,605.2L521.4,612.4L516.4,615.9L512.0,616.1L509.2,614.1L507.1,614.9L502.4,610.4L499.2,611.5L489.8,610.5L489.1,607.5L496.0,602.9L493.3,596.8L495.9,596.4L496.0,594.5L499.3,592.1L496.0,581.1L497.8,582.6L501.0,582.5L502.2,577.6L505.2,575.2L507.4,567.7L511.5,569.1L512.7,572.0L514.4,571.1L518.9,573.1L518.5,567.2L519.2,562.7L520.3,562.5L520.0,558.9L527.9,551.5L531.4,550.6L531.5,549.1L537.6,548.0L535.5,539.1L537.5,540.0L540.6,539.1L539.8,534.2L542.6,527.5L541.1,524.9L541.5,519.4L546.9,516.1L548.5,517.6Z", "label": [538.4, 574.6], "bbox": [489.1, 516.1, 582.7, 616.1], "npoly": 1}, "30": {"d": "M612.5,449.0L614.4,449.7L614.6,451.8L620.2,456.4L621.7,463.1L620.2,467.1L621.0,469.2L616.0,474.0L617.0,474.5L616.6,481.4L622.5,483.4L623.8,487.1L622.5,493.3L619.5,498.3L620.4,503.3L628.0,515.6L632.3,520.4L636.5,521.8L637.2,523.8L637.2,526.5L635.7,524.0L634.4,524.7L634.3,526.8L631.4,529.8L630.7,532.6L634.0,537.1L638.7,538.9L639.2,537.8L637.9,536.9L637.6,533.2L637.6,529.8L638.3,529.9L636.8,527.2L637.5,527.1L639.1,530.4L638.0,530.9L638.4,535.4L641.1,539.1L638.4,541.6L633.0,543.8L629.5,543.6L626.8,545.5L624.3,545.1L623.8,544.2L624.9,544.4L622.3,541.6L622.8,543.0L620.7,544.0L617.2,543.0L615.1,544.2L613.9,545.6L614.9,547.1L611.5,546.4L611.0,544.8L608.6,543.8L606.5,543.7L605.9,545.2L601.6,544.8L593.3,550.9L591.7,556.1L589.6,555.4L582.9,560.1L576.1,554.5L571.5,553.8L571.6,555.2L569.4,553.5L559.1,535.9L560.1,531.4L559.3,527.6L561.4,520.0L553.6,519.3L552.2,517.4L549.1,518.4L544.5,514.7L541.3,509.2L538.6,507.3L539.3,504.1L543.6,500.3L546.6,493.0L552.7,490.1L556.8,484.7L560.9,486.6L565.5,485.3L573.2,480.6L572.5,479.4L575.6,478.6L579.2,479.8L578.9,482.1L580.2,484.2L585.2,484.3L587.2,483.1L592.1,479.0L592.0,470.6L590.9,466.4L591.6,463.8L593.8,462.4L594.0,456.9L595.7,454.6L599.1,452.4L600.5,454.6L606.3,449.6L610.4,448.3L612.5,449.0Z", "label": [591.8, 509.3], "bbox": [538.6, 448.3, 641.1, 560.1], "npoly": 1}, "02": {"d": "M591.8,394.7L591.5,396.1L592.9,396.0L592.2,396.7L593.8,396.3L592.8,397.5L594.0,397.9L593.6,399.3L596.1,397.7L600.9,401.5L602.4,400.7L611.6,403.4L610.6,411.4L605.9,419.9L605.3,424.4L612.7,434.2L624.3,433.0L624.5,435.0L626.5,437.3L626.5,442.8L626.2,446.0L624.2,446.7L627.0,453.1L624.1,456.3L619.7,456.3L614.6,451.8L614.4,449.7L610.4,448.3L606.3,449.6L600.5,454.6L599.1,452.4L598.0,452.8L594.0,456.9L593.8,462.4L591.6,463.8L591.0,465.9L592.1,479.0L587.2,483.1L585.2,484.3L580.2,484.2L578.9,482.1L579.1,479.7L574.1,478.7L574.0,479.9L572.5,479.4L573.2,480.6L565.5,485.3L560.9,486.6L558.4,485.1L555.8,485.3L552.7,490.1L546.6,493.0L543.6,500.3L539.3,504.1L538.6,507.3L533.6,506.7L525.9,502.9L532.1,494.4L531.6,492.0L532.7,487.4L529.7,485.1L529.9,477.3L524.3,475.9L524.7,469.7L523.1,468.1L517.7,469.2L512.4,466.1L513.5,465.2L512.3,463.0L513.3,459.6L512.5,458.6L514.6,459.6L518.3,456.9L520.2,449.9L516.6,446.1L514.4,446.1L512.5,438.1L505.1,433.5L508.2,426.6L509.6,426.6L509.9,422.1L507.6,417.6L515.0,407.1L513.7,402.9L521.4,401.0L525.8,402.3L528.1,400.8L536.6,409.7L538.1,406.0L539.9,405.5L541.9,410.2L549.3,405.8L556.6,406.9L553.9,399.4L558.5,400.0L558.0,401.3L560.4,404.7L566.8,403.8L574.1,405.8L576.0,402.5L591.8,394.7Z", "label": [561.1, 442.6], "bbox": [505.1, 394.7, 627.0, 507.3], "npoly": 1}, "05": {"d": "M372.9,253.4L382.3,259.1L385.3,258.3L385.4,256.2L387.1,255.1L391.0,254.6L391.6,261.7L396.2,264.2L398.2,269.1L400.7,270.2L401.1,275.9L402.8,278.1L401.3,279.9L405.2,280.2L406.4,284.9L409.1,287.5L409.8,296.4L419.9,294.9L418.8,292.6L420.1,291.8L425.9,291.8L425.0,293.1L425.8,297.2L420.6,298.9L417.8,296.8L418.5,298.8L417.9,302.0L415.5,304.4L416.2,310.0L414.6,312.9L415.9,314.4L409.7,314.7L408.3,316.4L407.5,321.8L404.6,322.1L403.1,319.7L401.9,319.9L403.0,323.9L400.5,326.8L400.7,329.9L395.2,331.6L393.2,330.4L392.5,324.8L388.6,326.5L386.0,325.3L385.1,327.0L385.7,328.6L378.5,333.8L378.4,336.6L376.5,336.8L376.6,337.8L373.0,338.6L373.4,337.1L372.1,334.8L369.6,335.4L365.0,340.2L361.4,340.9L360.5,338.9L353.0,338.2L351.0,334.3L350.9,329.9L352.4,326.2L347.2,327.2L344.6,330.8L340.9,331.8L336.0,330.2L335.2,327.7L333.5,327.4L330.9,324.0L328.1,323.8L332.1,319.4L331.2,318.9L330.9,313.5L334.5,310.3L339.0,309.0L338.2,311.7L341.2,313.4L342.1,313.1L342.2,310.1L344.9,309.9L347.2,301.9L341.3,303.9L341.8,300.2L342.7,299.3L342.8,300.5L346.0,300.7L350.1,297.4L351.1,295.1L349.9,293.3L360.5,286.3L360.2,285.1L363.8,281.7L363.6,277.3L366.7,274.6L365.9,270.4L367.3,269.9L368.2,267.0L367.2,264.3L364.7,263.2L364.6,259.2L366.1,255.7L370.1,255.5L372.9,253.4Z", "label": [377.2, 301.4], "bbox": [328.1, 253.4, 425.9, 340.9], "npoly": 1}, "01": {"d": "M496.1,87.4L501.1,91.1L501.8,93.9L499.3,96.9L504.4,101.1L520.5,103.3L520.5,101.3L518.8,98.9L525.9,97.8L527.3,101.2L525.7,103.3L522.8,104.2L522.4,106.3L523.8,107.8L526.2,108.9L526.6,107.0L537.8,108.9L544.8,114.1L545.2,118.2L542.4,122.3L543.5,125.2L540.2,126.0L539.7,127.2L540.2,130.6L541.6,131.0L541.9,132.8L536.1,134.5L536.5,133.2L534.0,132.2L529.8,136.3L528.8,135.9L529.4,138.4L531.1,138.3L531.7,139.9L533.7,136.7L535.2,137.3L535.5,144.0L533.6,144.5L533.7,146.2L527.9,146.1L528.1,143.7L526.5,145.7L526.9,146.7L524.6,145.8L522.8,147.5L522.3,145.1L519.6,146.7L517.9,143.3L516.0,144.0L517.6,137.7L513.9,135.4L512.4,135.4L511.6,138.8L508.7,140.9L507.7,138.8L509.0,137.9L509.0,136.2L507.6,136.6L507.5,134.9L504.3,132.8L503.8,129.7L499.0,128.9L496.7,125.8L495.2,126.0L494.7,123.9L488.6,124.6L490.2,121.9L487.9,120.7L490.8,116.1L490.7,113.9L487.7,116.5L486.0,115.5L484.0,118.0L485.1,118.9L480.3,115.0L480.6,112.9L482.4,112.0L483.9,109.0L488.8,110.2L488.5,111.6L492.1,113.1L496.6,112.3L498.9,109.9L495.0,107.0L500.5,105.0L498.7,105.5L498.7,103.9L495.8,103.3L496.6,101.9L496.0,101.1L494.7,101.1L492.3,104.8L486.8,103.1L489.0,102.5L489.1,99.5L488.0,98.9L489.5,97.0L486.5,95.2L487.8,92.4L489.2,91.7L490.9,93.3L496.1,91.8L496.8,88.5L495.3,87.9L496.1,87.4ZM508.0,121.4L506.0,125.9L511.2,129.3L512.2,131.9L518.9,131.4L520.4,133.4L527.7,133.5L527.4,130.5L524.0,131.7L522.0,129.5L524.3,127.1L525.2,124.1L523.3,125.1L522.5,123.5L508.0,121.4Z", "label": [515.4, 119.0], "bbox": [480.3, 87.4, 545.2, 147.5], "npoly": 2}, "06": {"d": "M393.8,393.3L394.2,395.0L392.1,399.0L392.0,402.0L388.6,402.5L391.9,411.5L395.6,415.2L385.6,412.4L381.6,420.4L384.5,423.3L384.2,424.8L381.2,425.9L376.1,423.7L378.9,432.0L384.2,433.4L383.3,438.0L379.1,437.6L374.4,449.6L367.7,452.2L362.4,451.2L363.4,454.4L362.4,456.0L360.9,455.4L360.5,456.9L359.9,456.3L355.7,460.0L354.7,462.7L350.8,462.2L349.5,464.6L350.0,465.7L348.6,465.4L347.8,467.9L344.1,470.2L343.8,471.9L341.6,471.9L338.6,474.3L337.6,477.0L339.1,479.7L338.1,482.8L341.2,488.0L341.5,492.6L340.4,493.2L340.3,496.4L337.5,498.7L334.5,498.2L330.8,502.6L328.2,502.4L328.0,498.7L330.7,497.3L330.0,495.7L331.4,496.6L331.1,494.7L328.7,493.4L319.6,496.6L319.2,498.7L316.4,500.9L317.4,504.3L315.9,505.6L314.7,509.8L304.7,510.9L300.6,514.2L299.3,512.5L293.0,511.2L289.9,508.8L289.0,505.4L286.1,504.7L283.7,504.9L284.3,505.6L282.3,508.8L278.0,507.1L275.7,507.7L275.8,505.1L273.2,501.6L266.4,502.1L264.1,500.3L261.7,500.4L262.5,495.0L258.8,494.9L253.7,492.7L253.7,491.6L244.5,495.7L240.9,489.9L240.5,487.1L239.3,486.8L232.4,475.4L229.0,474.2L231.5,470.7L229.8,470.7L231.0,465.3L234.7,458.9L233.1,457.7L234.0,450.7L241.8,443.6L244.3,443.2L245.6,440.3L247.4,439.4L246.6,436.0L252.8,426.6L250.1,420.5L247.4,418.9L243.2,420.5L240.9,419.7L241.5,414.7L234.8,411.6L234.4,408.0L235.5,406.0L237.2,407.0L240.2,403.1L240.2,401.8L238.8,401.7L240.2,398.8L245.2,397.7L245.9,398.4L244.9,400.1L243.7,399.4L243.5,400.5L245.0,403.4L247.1,402.1L249.2,397.1L245.6,395.0L246.7,393.2L257.0,397.5L262.1,397.0L262.4,400.6L265.5,402.5L264.6,406.1L262.1,409.1L264.2,413.3L269.6,414.2L270.9,412.4L272.5,412.6L275.8,414.0L276.2,415.7L278.3,415.9L278.3,413.8L288.3,415.3L291.7,413.4L292.5,419.5L297.5,421.2L299.2,423.9L302.0,424.0L303.0,425.9L310.6,418.1L311.2,424.3L315.4,419.7L316.5,421.8L322.1,419.6L323.6,416.8L327.0,417.8L331.2,421.9L336.3,420.4L337.6,418.9L336.5,417.6L338.1,416.3L335.8,413.3L339.6,411.0L341.1,413.0L341.9,411.5L345.3,415.7L348.2,415.8L350.0,414.4L352.2,409.6L352.7,401.5L358.4,404.1L366.1,401.3L366.8,397.2L368.2,396.9L370.5,399.2L377.7,396.5L381.8,398.7L387.8,396.4L393.0,392.0L393.8,393.3Z", "label": [303.0, 452.0], "bbox": [229.0, 392.0, 395.6, 514.2], "npoly": 1}, "03": {"d": "M673.9,437.9L674.6,440.0L679.4,437.7L681.6,440.1L682.3,438.8L681.5,437.6L691.6,440.7L690.6,441.0L696.0,444.4L695.1,445.2L695.6,446.8L697.7,447.6L698.3,449.8L695.1,451.1L693.0,454.4L689.9,455.0L688.4,457.2L689.0,458.3L687.0,457.5L682.8,458.7L680.0,462.3L680.7,463.9L677.8,467.1L674.4,466.1L660.5,473.6L658.7,476.9L658.8,480.9L656.3,480.0L652.1,483.0L651.9,493.4L646.9,494.2L644.7,497.4L643.6,509.4L640.6,511.9L639.2,516.6L637.4,517.5L636.5,521.8L632.2,520.3L626.7,513.9L620.4,503.3L619.5,498.3L622.5,493.3L623.8,487.1L622.5,483.4L616.6,481.4L616.3,479.6L617.0,474.5L616.0,474.0L621.0,469.2L620.2,467.1L621.7,463.1L620.1,456.4L624.1,456.3L627.0,453.1L624.2,446.7L630.4,447.0L632.1,450.1L638.2,448.0L640.0,450.0L643.9,450.5L644.0,452.4L645.5,453.8L652.4,449.3L651.0,447.3L648.7,448.3L647.1,444.9L655.2,444.1L664.5,438.1L669.5,440.4L673.9,437.9Z", "label": [648.6, 470.8], "bbox": [616.0, 437.6, 698.3, 521.8], "npoly": 1}, "32": {"d": "M192.7,140.0L194.7,142.0L192.5,143.3L193.9,143.6L193.2,144.7L195.5,144.5L200.1,147.0L202.4,145.8L203.4,147.0L200.9,148.1L205.6,149.2L211.4,154.7L214.1,153.0L216.2,154.7L218.3,154.5L225.0,150.6L226.9,151.7L230.8,151.1L236.2,154.5L235.5,156.7L237.2,159.5L240.5,150.5L243.6,148.7L245.0,144.7L251.1,145.9L252.3,143.9L254.4,143.8L258.5,146.3L260.8,146.1L261.7,147.9L260.8,149.2L261.3,151.2L259.5,153.0L266.3,156.7L266.3,160.0L264.2,165.0L262.0,166.5L263.0,168.3L257.3,168.0L255.9,170.5L253.3,171.8L253.2,174.3L250.4,176.0L249.6,179.0L247.7,179.8L249.1,181.6L251.4,181.3L252.2,183.5L249.4,189.8L245.2,189.8L244.4,187.9L241.1,186.5L238.8,187.4L238.0,190.5L239.0,192.3L237.6,195.5L235.4,196.5L230.2,198.5L227.0,197.8L223.3,201.4L223.4,199.5L221.7,196.7L218.7,196.3L217.5,198.6L211.8,199.6L213.5,195.3L209.3,195.4L206.3,193.2L197.4,195.4L197.4,196.8L195.5,198.0L194.5,197.1L195.0,191.9L193.6,191.7L192.7,195.6L189.0,196.1L187.0,199.6L182.0,201.3L177.6,200.5L177.2,195.6L175.4,196.0L174.3,192.8L177.7,187.2L182.5,184.4L182.6,182.0L180.5,179.2L176.2,179.8L175.5,173.3L177.8,171.3L175.9,168.9L177.6,167.9L177.8,166.1L173.6,167.0L171.4,165.3L171.6,160.3L167.7,157.9L168.3,155.0L166.6,148.1L165.1,146.4L169.0,146.1L177.0,139.5L178.7,141.4L182.2,140.7L186.6,141.9L188.3,139.5L192.3,139.0L192.7,140.0Z", "label": [213.1, 169.9], "bbox": [165.1, 139.0, 266.3, 201.4], "npoly": 1}, "08": {"d": "M802.7,160.1L812.1,162.2L808.8,167.0L809.7,168.3L811.1,168.0L811.6,171.4L808.1,172.7L808.3,170.1L805.6,169.7L805.7,171.3L807.3,171.0L808.0,173.7L813.5,174.1L815.6,176.6L816.8,175.2L820.3,175.7L821.1,174.3L824.5,174.1L826.4,174.9L826.1,177.5L830.5,176.0L832.6,177.5L832.3,178.8L833.7,180.5L836.2,179.4L838.2,180.4L837.7,181.8L839.2,183.2L838.7,185.7L836.9,186.3L838.1,187.0L837.2,188.3L834.4,188.3L837.6,192.6L835.2,194.9L833.0,194.2L831.5,196.2L830.7,195.1L828.1,195.3L829.6,201.2L837.1,202.8L841.7,208.5L848.6,206.2L856.0,207.2L854.8,211.8L856.0,214.1L842.2,219.8L824.3,229.6L818.5,239.6L819.3,235.9L815.0,243.2L785.9,251.1L785.5,247.7L784.5,248.7L782.0,247.6L781.1,245.6L784.2,246.2L785.3,242.8L782.3,243.0L782.7,241.7L780.4,238.9L781.6,237.4L779.1,235.5L777.4,234.8L775.1,235.9L776.2,234.2L775.3,232.0L776.5,231.5L774.8,230.8L775.8,228.3L770.4,225.2L771.1,223.4L773.6,223.3L772.5,221.7L774.0,220.7L770.2,220.2L771.0,218.1L768.1,217.1L770.1,215.4L773.6,215.2L771.5,212.1L772.1,211.4L769.5,209.6L772.1,207.4L770.8,206.4L771.7,202.4L775.0,201.9L774.4,203.9L777.1,203.0L778.7,205.8L781.3,203.4L782.6,203.8L782.3,201.6L784.9,197.2L784.2,195.4L781.1,195.5L786.3,191.6L786.1,187.4L787.7,187.2L788.1,188.4L790.4,187.1L789.1,184.6L789.0,187.0L786.0,185.8L786.5,184.1L787.1,185.5L789.2,183.5L788.7,182.1L787.4,182.2L788.7,178.8L790.6,178.4L789.1,174.8L791.6,171.5L791.6,170.5L788.0,169.1L789.5,166.5L788.2,165.1L788.6,163.4L787.4,163.0L802.7,160.1Z", "label": [806.8, 207.6], "bbox": [768.1, 160.1, 856.0, 251.1], "npoly": 1}, "09": {"d": "M482.4,89.0L483.9,91.1L488.0,90.5L489.0,91.5L486.5,95.1L489.5,97.0L488.0,98.9L489.1,99.5L489.0,102.5L486.8,103.1L494.1,104.6L495.2,107.3L499.0,109.8L496.6,112.3L492.1,113.1L488.5,111.6L488.8,110.2L483.9,109.0L482.4,112.0L480.6,112.9L480.3,115.0L485.1,118.9L484.0,118.0L486.0,115.5L487.7,116.5L490.7,113.9L490.8,116.1L487.9,120.7L490.2,121.9L488.6,124.6L494.7,123.9L495.2,126.0L496.7,125.8L499.0,128.9L503.8,129.7L504.2,132.8L506.6,134.2L503.0,135.7L501.1,134.1L492.6,134.0L494.1,138.1L489.5,141.9L493.3,143.0L491.9,146.3L494.9,149.8L493.9,151.4L494.3,155.8L492.7,153.7L493.0,152.2L491.5,152.1L491.3,154.5L492.5,154.6L493.9,156.9L491.0,157.4L492.3,165.9L489.8,169.8L495.7,178.8L502.1,178.8L503.2,184.0L500.9,186.3L499.6,191.5L497.3,192.1L496.8,194.9L491.8,195.4L489.4,201.0L487.2,202.5L485.7,199.6L480.2,195.2L480.7,204.5L475.8,207.1L475.6,210.6L473.4,210.8L469.3,219.0L465.0,217.1L463.7,218.4L464.2,220.0L462.7,219.8L462.3,221.0L459.6,220.0L456.8,220.9L452.6,224.8L452.0,230.2L450.1,229.5L450.3,223.2L448.0,224.3L449.0,227.4L446.7,227.8L442.3,222.0L436.9,219.5L435.4,216.6L433.6,216.5L434.2,210.7L431.0,207.4L432.3,206.8L433.4,202.8L430.2,199.5L430.3,196.3L433.5,196.1L437.0,193.8L437.0,191.4L440.2,189.1L442.5,189.2L442.6,186.5L433.8,189.5L434.9,185.9L437.6,183.1L436.9,181.7L430.8,182.8L429.3,180.8L429.4,178.8L431.0,179.1L432.3,177.6L428.3,175.4L423.1,175.0L424.1,171.5L421.5,168.9L421.6,165.5L418.4,156.4L418.9,154.6L415.3,154.2L416.2,152.6L415.0,151.0L416.1,148.7L420.8,148.9L420.5,145.8L418.1,144.4L418.9,143.7L418.6,141.7L417.0,140.9L416.9,139.6L419.0,138.8L417.6,136.8L419.4,135.8L417.6,129.9L419.3,128.7L419.9,130.1L426.8,124.9L429.0,126.4L430.5,124.0L436.4,123.4L437.9,124.4L441.3,123.6L442.3,120.7L444.3,122.2L446.8,121.2L446.5,115.3L444.2,113.8L443.2,116.9L441.1,116.2L442.2,114.6L440.5,113.9L442.4,114.0L441.5,111.8L443.9,113.1L446.1,111.5L445.7,109.8L442.8,109.0L442.5,110.9L439.9,113.0L440.1,111.8L437.4,112.0L436.6,109.7L439.2,104.4L441.4,103.6L442.6,101.5L445.1,101.7L446.2,99.7L445.3,98.1L450.4,98.3L451.0,96.8L454.1,95.5L457.4,90.3L459.8,91.2L460.4,92.8L470.9,94.2L482.4,89.0ZM508.5,122.1L514.4,121.5L519.9,123.9L522.5,123.5L523.3,125.1L525.2,124.1L524.3,127.1L522.0,129.5L524.0,131.7L527.4,130.5L527.7,133.5L520.4,133.4L518.9,131.4L512.2,131.9L511.2,129.3L506.0,125.9L508.0,121.4L508.5,122.1Z", "label": [460.4, 156.5], "bbox": [415.0, 89.0, 527.7, 230.2], "npoly": 2}, "10": {"d": "M297.5,308.2L302.1,310.7L302.7,312.3L304.6,311.9L303.8,313.6L307.8,315.5L306.5,316.0L307.3,316.3L306.7,318.2L305.2,318.7L310.8,320.1L311.4,322.9L315.7,324.9L316.9,325.1L319.0,321.2L324.2,319.0L325.3,322.3L324.0,323.5L324.6,324.4L330.9,324.0L333.5,327.4L335.2,327.7L335.7,329.9L339.8,331.6L344.6,330.8L347.2,327.2L352.5,326.2L350.9,329.9L351.0,334.3L353.0,338.2L350.9,339.5L351.2,349.0L348.6,357.5L353.7,356.4L356.2,358.6L354.4,361.8L354.7,367.0L358.0,367.6L361.0,364.0L363.5,363.8L364.0,367.0L363.0,367.7L365.3,370.7L363.8,376.5L361.0,380.2L376.7,396.5L375.4,396.6L374.8,398.4L370.5,399.2L368.2,396.9L366.8,397.2L366.1,401.3L358.4,404.1L352.7,401.5L352.2,409.6L350.0,414.4L348.2,415.8L345.3,415.7L341.9,411.5L341.1,413.0L339.6,411.0L335.8,413.3L338.1,416.3L336.5,417.6L337.6,418.9L336.3,420.4L331.2,421.9L327.0,417.8L323.6,416.8L322.1,419.6L316.5,421.8L315.4,419.7L311.2,424.3L310.6,418.1L303.0,425.9L302.0,424.0L299.2,423.9L297.5,421.2L292.5,419.5L291.7,413.4L288.3,415.3L278.3,413.8L278.3,415.9L276.2,415.7L275.8,414.0L272.5,412.6L270.9,412.4L269.6,414.2L264.2,413.3L262.1,409.1L264.6,406.1L265.5,402.5L262.4,400.6L261.9,396.9L257.0,397.5L246.7,393.2L245.6,395.0L249.2,397.1L247.0,402.2L244.9,403.3L243.4,399.8L244.9,400.1L245.9,398.4L242.0,397.7L239.8,399.3L238.8,401.7L240.4,402.5L237.2,407.0L230.7,401.3L229.7,397.6L231.4,391.4L226.2,388.7L225.6,385.6L223.2,385.3L219.1,381.1L216.0,374.8L229.2,376.6L234.3,374.5L240.5,375.7L248.8,374.2L251.2,366.0L250.6,363.0L255.8,358.0L255.4,354.1L256.9,352.4L256.9,349.2L258.2,346.6L253.4,338.5L249.1,337.3L248.0,332.6L249.0,329.3L252.0,328.4L252.9,326.7L258.2,325.7L260.1,327.6L265.0,328.3L267.2,325.8L269.0,328.0L270.2,326.3L275.4,325.7L277.3,324.1L277.1,321.0L278.6,319.5L284.6,317.4L285.8,315.3L288.8,315.1L290.4,311.8L297.5,308.2Z", "label": [301.9, 370.9], "bbox": [216.0, 308.2, 376.7, 425.9], "npoly": 1}, "11": {"d": "M347.1,586.2L347.8,589.2L345.3,592.3L346.6,595.5L348.2,595.1L349.5,592.5L355.1,587.3L355.2,589.2L359.3,595.1L365.0,590.0L366.7,591.2L367.9,592.9L367.0,593.6L368.4,598.0L365.5,603.3L363.2,604.6L357.1,599.7L355.1,600.8L352.7,604.9L355.8,608.5L353.7,612.6L353.7,616.7L350.2,620.1L345.5,621.1L345.2,623.6L341.4,628.2L336.0,627.2L336.1,629.8L341.3,630.9L343.3,627.8L347.2,628.1L352.3,637.3L354.0,644.9L356.6,643.9L358.2,646.0L354.1,652.7L352.8,658.8L349.5,656.6L346.5,658.1L347.1,662.7L346.3,663.9L347.2,665.5L335.9,671.2L333.3,666.9L328.9,666.3L325.7,664.1L324.4,664.9L317.1,656.3L309.7,656.5L305.4,648.2L302.4,646.4L293.9,628.9L292.6,628.4L294.5,627.3L293.7,628.1L295.1,628.2L294.3,628.5L295.9,630.1L295.8,632.9L297.6,633.8L301.1,629.0L299.4,628.4L298.9,630.0L296.6,630.0L295.8,628.4L297.6,628.7L297.4,623.9L296.3,624.9L297.0,623.9L295.3,624.3L293.2,621.2L287.7,620.3L284.3,611.5L290.6,606.9L289.9,602.0L291.3,598.5L294.5,597.5L296.1,598.9L302.1,599.6L305.3,601.8L318.6,603.1L319.5,598.8L321.4,597.2L329.5,596.7L332.4,592.2L335.5,595.1L337.4,594.6L337.6,597.2L340.7,598.9L339.9,595.9L344.7,591.6L342.1,587.6L347.1,586.2Z", "label": [326.6, 626.5], "bbox": [284.3, 586.2, 368.4, 671.2], "npoly": 1}, "12": {"d": "M673.6,283.8L679.8,288.8L684.8,288.7L686.4,291.7L690.8,288.8L697.8,288.3L698.5,290.8L701.9,291.9L700.4,294.3L701.1,296.6L708.7,298.9L711.3,300.8L711.0,303.3L715.6,305.9L709.7,315.2L709.1,318.7L701.1,327.8L700.2,330.7L695.6,333.8L692.9,340.9L686.9,344.7L683.5,354.5L678.3,359.4L672.1,370.1L667.4,368.2L663.4,363.7L660.4,363.8L659.2,367.1L655.5,370.7L650.9,364.1L648.0,365.9L647.3,368.5L643.4,367.5L643.1,360.9L641.0,359.5L638.5,362.6L632.2,354.8L631.8,349.5L635.6,347.7L637.1,343.8L641.5,344.0L645.8,341.9L644.8,339.3L647.9,336.5L650.1,327.2L653.1,329.1L657.3,327.9L660.0,326.2L659.0,323.7L659.7,322.8L661.1,322.9L662.7,320.1L666.3,318.0L662.3,311.7L666.9,309.3L666.6,307.0L665.1,305.9L665.6,298.2L660.8,298.0L660.2,293.9L663.4,292.6L664.8,294.2L669.2,291.7L669.9,286.6L671.6,284.1L673.6,283.8Z", "label": [674.7, 328.2], "bbox": [631.8, 283.8, 715.6, 370.7], "npoly": 1}, "13": {"d": "M427.2,382.7L433.2,382.0L433.9,386.3L432.1,386.3L431.6,391.5L428.5,391.5L426.6,399.2L428.3,399.2L429.3,400.9L431.3,398.9L437.5,400.0L437.9,404.3L444.6,407.6L448.7,404.8L453.0,406.7L455.6,404.4L464.8,403.9L468.2,400.7L468.6,398.4L472.4,395.8L478.6,396.2L478.2,393.3L479.6,390.4L486.3,390.1L488.0,388.4L493.5,392.1L496.4,391.5L497.8,392.8L502.3,390.4L502.0,391.9L505.9,396.9L504.2,398.8L505.1,400.1L508.1,399.9L510.6,396.3L511.7,396.6L515.0,406.9L507.6,417.6L509.9,422.1L509.7,426.2L508.2,426.6L505.1,433.5L508.0,436.1L510.7,436.1L512.6,438.2L514.4,446.1L516.6,446.1L520.1,449.3L518.3,456.9L514.6,459.6L512.5,458.6L513.3,459.6L512.3,463.0L513.5,465.2L511.4,468.2L505.1,472.8L503.6,471.4L500.1,471.3L498.2,473.0L497.7,476.4L493.8,470.7L489.2,473.9L477.6,470.4L474.5,471.0L474.4,473.8L469.8,477.0L465.0,476.3L464.2,473.4L461.6,472.9L460.7,477.2L449.1,475.0L446.3,476.0L444.8,479.1L441.1,479.6L419.8,476.9L418.6,477.8L419.1,481.3L418.0,481.7L407.7,477.0L404.0,471.9L400.7,469.7L399.0,470.1L397.2,467.0L392.2,464.6L391.9,463.1L382.5,459.7L381.4,453.9L373.5,453.2L373.3,451.5L370.9,450.4L374.4,449.6L377.3,440.3L379.1,437.6L383.3,438.0L384.3,433.7L378.9,432.0L376.1,423.7L381.2,425.9L384.2,424.8L384.5,423.3L381.6,420.4L385.6,412.4L395.6,415.0L391.9,411.5L388.6,402.5L392.0,402.0L394.3,394.2L393.2,392.1L397.5,391.7L397.5,389.3L400.6,388.3L401.0,385.4L402.2,384.5L402.9,385.5L403.3,383.1L405.9,384.9L404.1,386.3L407.2,389.8L408.4,386.2L412.4,388.4L420.8,389.8L423.8,388.4L426.0,381.8L427.2,382.7ZM388.2,386.8L389.9,391.6L388.2,393.4L389.0,394.9L387.9,396.3L381.8,398.7L377.5,396.5L379.5,388.6L382.3,383.5L388.2,386.8Z", "label": [447.2, 435.1], "bbox": [370.9, 381.8, 520.1, 481.7], "npoly": 2}, "23": {"d": "M512.3,466.3L516.2,468.9L522.6,467.9L524.4,469.4L524.3,475.9L529.9,477.3L529.7,485.1L532.7,487.4L531.6,492.0L532.1,494.4L526.3,501.9L522.2,504.4L522.3,509.5L518.3,512.5L516.2,511.7L511.2,516.1L505.2,528.8L503.8,529.5L503.9,534.5L505.0,535.2L499.2,539.0L499.2,541.5L494.6,540.3L492.3,542.1L487.1,538.3L484.4,538.2L481.5,538.6L479.4,542.7L473.0,544.7L466.4,540.4L464.5,543.3L458.9,547.5L449.7,551.8L449.1,550.6L445.6,559.1L438.8,559.7L436.8,558.9L432.8,552.4L430.4,551.0L432.1,549.4L429.7,548.9L425.0,540.9L422.2,540.1L421.7,538.6L425.6,535.2L424.4,533.1L421.0,532.0L422.9,527.2L418.0,525.9L419.8,514.3L418.3,507.6L419.7,507.6L419.1,506.2L420.9,505.6L420.2,504.3L422.5,502.2L422.3,500.4L425.8,497.6L425.4,494.8L423.3,492.1L423.6,490.2L422.4,489.4L422.8,485.0L421.0,483.9L421.1,481.8L419.1,481.3L419.2,477.2L441.1,479.6L444.8,479.1L446.3,476.0L449.1,475.0L460.7,477.2L461.6,472.9L462.6,472.8L464.6,473.9L465.0,476.3L468.6,477.2L474.4,473.8L474.5,471.0L477.6,470.4L489.2,473.9L493.8,470.7L497.7,476.4L498.2,473.0L500.1,471.3L503.6,471.4L505.1,472.8L511.4,468.2L512.3,466.3Z", "label": [470.4, 508.0], "bbox": [418.0, 466.3, 532.7, 559.7], "npoly": 1}, "14": {"d": "M371.6,450.7L373.5,451.8L373.5,453.2L381.4,453.9L382.5,459.7L391.9,463.1L392.2,464.6L397.2,467.0L399.0,470.1L400.7,469.7L404.0,471.9L407.7,477.0L418.0,481.7L421.1,481.8L421.0,483.9L422.8,485.0L422.4,489.4L423.6,490.2L423.3,492.1L425.4,494.8L425.8,497.7L422.3,500.4L422.5,502.2L420.2,504.3L420.9,505.6L419.1,506.2L419.7,507.6L418.3,507.6L419.8,514.3L418.0,525.9L423.0,527.3L421.0,532.0L424.4,533.1L425.6,535.2L421.7,538.6L422.2,540.1L425.0,540.9L429.7,548.9L432.1,549.4L430.4,551.0L432.8,552.4L435.7,557.8L430.5,557.6L426.0,562.6L423.1,561.7L421.1,563.1L421.1,566.3L419.5,569.2L420.0,571.7L417.5,574.2L415.5,575.4L415.8,573.8L412.1,571.6L412.3,568.0L409.9,567.5L405.7,569.9L404.9,572.2L398.5,573.4L397.7,569.7L395.8,570.3L393.6,566.8L395.0,565.7L393.4,564.8L394.1,563.2L391.2,561.3L390.6,563.2L387.3,563.7L384.8,561.3L385.3,559.8L383.1,557.1L383.7,555.0L380.9,554.9L381.5,553.9L379.1,551.1L379.6,549.9L377.0,548.1L378.0,546.1L378.0,540.4L375.4,541.7L376.7,537.5L373.8,533.1L369.3,533.0L368.1,535.3L369.5,537.0L367.7,536.1L367.1,533.6L365.8,533.8L367.1,536.7L364.5,536.8L362.8,535.2L353.8,540.6L352.0,543.0L348.1,538.1L349.4,537.3L348.2,536.5L348.8,534.2L349.8,533.9L350.5,535.5L352.4,533.2L354.7,533.7L354.6,527.7L352.1,526.0L352.4,522.4L348.1,520.0L348.0,514.0L344.4,511.4L343.2,509.6L343.1,506.0L340.4,501.8L337.7,500.1L337.5,498.0L340.3,496.4L340.4,493.2L341.5,492.5L341.2,488.0L338.1,482.8L339.1,479.7L337.6,477.0L339.5,473.3L343.8,471.9L344.1,470.2L348.4,467.3L348.6,465.4L350.0,465.7L349.5,464.6L350.8,462.2L354.7,462.7L355.7,460.0L359.9,456.3L360.5,456.9L360.9,455.4L362.4,456.0L363.4,454.4L362.4,451.2L367.7,452.2L371.6,450.7Z", "label": [385.7, 510.0], "bbox": [337.5, 450.7, 435.7, 575.4], "npoly": 1}, "16": {"d": "M550.4,294.4L554.1,295.3L557.6,298.9L560.7,300.2L561.9,299.7L562.0,298.1L564.5,299.7L568.9,313.3L573.6,315.9L578.5,321.6L576.6,323.1L577.2,325.2L579.0,322.5L588.3,332.2L590.1,331.1L592.4,332.6L594.6,331.7L593.5,337.0L596.5,339.4L595.7,340.0L598.4,346.3L606.3,348.0L611.6,346.8L613.0,349.9L608.9,352.1L609.4,359.0L608.5,363.1L604.7,368.7L605.6,372.0L602.7,374.2L599.0,372.7L595.9,375.5L593.2,381.8L589.5,384.0L590.6,384.4L590.9,388.0L590.0,388.4L590.0,391.4L589.0,391.7L589.5,393.6L591.0,393.8L590.5,394.7L576.0,402.5L574.1,405.8L566.8,403.8L560.4,404.7L558.0,401.3L558.5,400.0L553.9,399.4L556.6,406.9L549.3,405.8L541.9,410.2L539.9,405.5L538.1,406.0L536.6,409.7L528.1,400.8L525.8,402.3L521.4,401.0L513.8,402.8L511.7,396.6L510.6,396.3L508.3,399.8L505.1,400.1L504.2,398.8L505.8,396.9L502.0,391.8L502.4,379.8L503.5,376.5L497.9,370.3L493.1,359.3L489.9,357.7L491.8,353.0L491.8,348.7L489.0,348.8L487.5,345.3L487.8,342.3L490.5,342.6L494.0,340.3L494.3,338.4L491.8,335.1L493.8,334.0L496.8,335.2L496.5,332.4L497.5,330.7L503.3,334.9L505.6,333.6L506.3,331.4L508.9,331.0L510.0,326.2L509.1,318.2L511.5,311.6L512.7,311.8L512.7,314.2L515.0,315.5L515.3,313.6L517.3,315.4L516.2,313.2L518.1,311.3L518.6,312.3L523.5,311.2L527.8,313.3L528.5,311.3L526.0,309.2L527.0,307.3L525.9,305.6L527.1,303.6L529.0,306.4L533.3,303.9L534.3,305.1L536.2,303.6L533.9,300.4L535.0,298.0L537.5,299.3L538.5,301.5L541.3,301.3L541.6,297.1L542.8,295.4L546.5,297.5L549.3,296.6L550.4,294.4Z", "label": [547.6, 356.0], "bbox": [487.5, 294.4, 613.0, 410.2], "npoly": 1}, "18": {"d": "M525.7,502.7L533.5,506.7L538.6,507.3L541.3,509.2L544.5,514.7L546.9,516.1L541.5,519.4L541.1,524.9L542.6,527.5L539.8,534.2L540.6,539.3L535.5,539.1L537.6,548.0L531.5,549.1L531.4,550.6L527.9,551.5L520.0,558.9L520.3,562.5L519.2,562.7L518.5,567.2L518.9,573.1L514.4,571.1L512.7,572.0L511.5,569.1L507.4,567.7L505.2,575.2L502.2,577.6L501.0,582.5L497.8,582.6L496.0,581.1L499.3,592.1L496.0,594.5L495.9,596.4L493.3,596.8L496.0,602.9L489.1,607.5L489.8,610.5L476.9,611.4L471.8,615.1L467.9,614.8L465.2,612.6L463.5,613.4L460.5,611.0L457.0,610.8L452.3,613.0L449.6,611.5L450.2,606.3L446.5,602.0L444.0,602.4L440.2,599.8L433.0,598.2L429.6,594.1L425.5,593.8L421.5,588.9L418.9,589.1L418.0,580.6L415.5,575.4L420.0,571.7L419.5,569.2L421.1,566.3L421.1,563.1L423.1,561.7L426.0,562.6L430.5,557.6L435.7,557.8L438.8,559.7L445.6,559.1L449.1,550.6L449.7,551.8L458.9,547.5L464.5,543.3L466.4,540.4L473.0,544.7L479.4,542.7L481.5,538.6L484.4,538.2L487.1,538.3L492.3,542.1L494.6,540.3L499.2,541.5L499.2,539.0L505.0,535.2L503.9,534.5L503.8,529.5L505.2,528.8L511.2,516.1L516.2,511.7L518.3,512.5L522.2,509.6L522.2,504.4L525.7,502.7Z", "label": [481.3, 564.9], "bbox": [415.5, 502.7, 546.9, 615.1], "npoly": 1}, "19": {"d": "M503.9,240.4L505.9,241.1L506.1,244.5L508.8,245.9L511.7,246.5L512.6,244.5L515.4,244.4L515.8,246.3L519.7,247.3L520.8,249.3L523.3,248.5L523.0,250.5L521.2,251.5L524.0,252.2L522.9,254.5L524.1,255.4L526.5,253.6L528.3,257.1L529.9,257.3L530.7,260.4L533.8,262.0L537.8,259.7L539.7,262.1L543.5,261.2L545.4,258.9L548.9,259.9L551.6,257.1L556.3,261.1L555.7,259.0L556.8,254.4L562.3,252.7L564.0,255.5L572.0,259.4L583.5,271.3L583.3,276.4L588.0,281.6L588.3,286.1L587.0,287.8L588.6,292.0L586.8,297.9L588.0,299.4L584.7,302.1L579.8,299.8L578.3,303.8L578.9,308.2L575.4,310.2L571.8,315.4L569.9,313.0L568.9,313.3L565.0,300.4L562.2,298.1L560.7,300.2L553.0,294.9L550.1,294.3L549.3,296.6L546.5,297.5L542.8,295.4L541.5,297.2L541.6,300.8L539.1,301.7L535.1,298.0L533.9,300.4L536.0,303.8L534.3,305.1L533.3,303.9L529.0,306.4L527.1,303.6L526.4,304.4L525.9,305.6L527.0,307.3L526.0,309.2L528.5,311.3L527.8,313.3L523.5,311.2L518.6,312.3L518.1,311.3L516.2,313.2L517.3,315.4L515.3,313.6L515.0,315.5L512.7,314.2L512.7,311.8L511.4,311.7L509.1,318.2L510.0,326.2L508.7,331.2L506.3,331.4L505.6,333.6L503.3,334.9L497.5,330.7L496.5,332.4L496.8,335.2L493.6,334.8L491.0,324.5L487.0,328.7L485.7,327.5L486.5,322.7L489.0,319.2L488.3,317.9L489.7,314.8L488.2,312.1L485.5,311.8L485.4,306.0L482.3,303.6L479.4,304.1L480.2,301.6L477.4,299.5L477.9,298.1L476.8,297.0L478.2,294.6L476.4,296.0L473.4,291.6L472.7,293.4L468.7,291.8L470.8,288.7L469.9,288.1L470.3,286.0L469.3,284.4L466.1,283.8L468.2,281.0L468.5,277.7L470.5,276.8L469.2,274.3L470.3,274.2L471.9,267.7L473.3,266.7L470.6,263.2L471.4,260.0L467.5,259.1L464.3,253.3L468.9,251.9L470.3,249.3L472.8,249.4L473.0,246.1L472.1,244.6L476.9,246.2L479.8,245.8L480.7,244.4L482.0,245.8L483.5,242.8L485.4,242.1L494.0,244.6L500.9,243.0L501.4,241.3L503.9,240.4Z", "label": [521.2, 281.8], "bbox": [464.3, 240.4, 588.6, 335.2], "npoly": 1}, "20": {"d": "M572.8,72.9L572.9,76.3L576.1,78.2L576.6,81.1L573.2,81.7L572.5,84.9L568.4,87.7L568.0,86.3L567.1,88.2L565.1,86.7L564.7,92.7L565.9,93.9L558.4,99.6L557.2,102.5L558.0,105.0L557.4,106.4L553.9,107.1L551.8,109.8L546.8,109.0L545.2,110.8L544.9,113.4L541.8,112.8L541.1,110.9L537.8,108.9L526.6,107.0L526.1,108.9L522.4,106.3L522.8,104.2L525.7,103.3L527.3,101.2L525.9,98.0L528.7,97.1L528.2,91.8L529.8,91.1L528.9,87.1L532.7,85.2L533.9,83.3L532.6,81.0L534.3,78.7L537.9,80.7L547.2,79.7L548.0,81.2L551.7,81.6L557.9,78.9L560.4,79.3L562.1,77.5L564.5,78.0L568.2,74.8L572.8,72.9Z", "label": [547.8, 93.2], "bbox": [522.4, 72.9, 576.6, 113.4], "npoly": 1}, "21": {"d": "M254.3,492.9L259.2,495.1L262.5,495.0L261.2,499.7L264.1,500.3L264.8,501.9L273.2,501.6L275.8,505.1L275.6,507.7L278.0,507.1L282.3,508.8L284.3,504.6L289.0,505.4L290.3,509.2L297.0,512.7L299.3,512.5L301.3,516.7L302.8,515.8L304.0,517.1L301.6,520.6L303.0,521.1L304.3,524.2L303.5,526.6L299.3,525.1L298.0,530.5L296.1,530.2L296.2,528.6L292.5,528.4L283.9,532.1L282.3,531.6L280.7,536.3L278.6,537.6L279.0,540.5L287.3,540.9L287.5,545.5L292.8,555.3L289.7,557.0L289.4,559.9L290.3,560.7L288.0,563.0L291.2,566.1L289.5,571.0L291.0,576.6L289.5,579.1L290.6,580.4L287.8,584.1L289.9,591.2L288.3,595.6L291.3,598.5L289.9,601.8L290.4,606.6L287.2,605.9L283.9,597.8L279.4,592.1L255.0,576.0L260.2,581.6L254.5,577.0L246.1,573.2L233.0,574.0L226.5,576.4L224.5,575.5L222.9,570.1L223.6,568.1L222.4,565.2L222.5,558.7L221.1,557.1L222.2,556.4L221.0,550.9L217.4,545.5L218.4,545.2L218.6,541.4L219.5,541.5L222.3,536.5L221.7,535.4L223.7,528.9L229.7,524.3L232.2,520.0L234.4,513.1L233.5,511.0L237.3,509.1L241.6,509.4L242.3,509.0L241.9,507.0L243.7,505.9L246.1,508.0L249.7,507.6L250.6,501.0L252.8,497.0L251.7,496.0L254.3,492.9Z", "label": [260.4, 543.7], "bbox": [217.4, 492.9, 304.3, 606.6], "npoly": 1}, "22": {"d": "M637.5,111.2L638.9,111.4L638.1,111.9L639.3,114.1L641.7,114.2L646.5,118.5L646.6,120.9L648.5,120.5L648.6,122.6L651.0,121.8L652.5,118.9L656.4,121.5L659.3,121.2L664.4,117.1L672.1,122.1L673.9,121.2L677.2,127.5L679.6,127.7L680.3,129.8L683.8,130.4L684.8,129.0L687.4,129.4L694.7,126.2L699.9,127.9L700.1,129.7L702.1,131.3L706.1,127.2L710.0,129.9L720.8,128.7L724.7,129.9L726.9,132.5L727.7,135.6L731.4,136.4L730.3,142.5L728.5,143.4L729.7,144.9L726.6,146.4L730.1,154.7L728.6,156.2L731.6,157.4L729.7,158.5L731.2,159.7L727.4,170.4L728.1,172.6L726.9,173.5L727.2,177.1L723.6,187.3L723.4,186.2L722.1,186.7L721.3,189.0L720.2,188.5L718.6,190.8L721.5,192.3L720.7,192.5L720.6,195.2L721.4,196.2L718.2,197.7L717.5,200.3L713.8,201.9L712.9,204.8L708.5,205.4L708.3,207.5L707.7,206.8L704.1,211.6L704.0,213.1L706.0,215.6L705.5,218.2L710.4,218.0L711.5,222.8L708.4,227.0L705.0,227.5L705.8,230.2L704.6,233.7L698.7,232.0L697.4,234.1L695.1,234.8L693.9,233.8L689.6,238.4L684.4,237.5L682.3,234.6L682.0,236.1L683.3,238.6L680.7,237.5L679.3,236.2L677.3,227.4L674.1,223.4L674.1,219.0L671.0,218.0L668.6,220.3L664.4,216.2L661.5,215.3L660.6,211.0L651.6,207.7L652.8,205.1L651.8,199.0L649.4,196.2L646.4,195.3L646.9,193.9L644.7,192.8L643.0,189.2L635.6,189.2L628.9,185.5L631.1,183.7L630.7,181.7L633.4,178.3L634.6,181.4L636.5,180.3L637.5,173.2L636.7,164.5L638.6,161.7L637.6,158.4L638.1,155.9L635.6,154.1L635.9,157.8L633.8,163.9L629.4,163.0L628.6,166.4L626.8,165.0L630.7,158.3L631.5,154.7L633.3,153.8L627.7,150.6L627.8,149.1L629.4,148.5L628.2,147.0L628.4,144.6L625.9,144.9L628.3,141.4L625.9,139.5L627.7,137.3L626.3,132.7L628.4,132.2L629.2,130.1L626.6,129.1L627.7,128.2L628.0,124.3L629.7,124.4L631.3,122.2L630.7,117.3L633.1,115.5L633.0,112.9L637.5,111.2Z", "label": [679.3, 169.4], "bbox": [625.9, 111.2, 731.6, 238.6], "npoly": 1}, "24": {"d": "M380.4,85.6L383.8,89.5L383.0,94.7L384.2,96.6L390.3,101.1L390.0,103.4L386.5,106.0L385.6,110.5L382.8,113.7L382.1,116.2L380.1,116.0L380.3,122.3L377.8,124.6L379.0,127.5L381.8,128.5L380.0,131.6L380.3,135.3L379.0,140.9L380.7,142.4L380.0,149.3L378.5,150.5L379.7,151.5L379.8,154.6L375.5,155.5L374.8,158.5L377.4,158.2L376.7,161.8L371.4,161.8L370.5,164.9L366.9,160.6L362.5,164.4L359.1,163.7L358.1,166.4L359.8,167.5L358.8,168.4L357.3,168.7L356.0,167.2L354.7,169.7L349.7,167.9L350.5,182.4L346.6,183.3L341.1,177.4L339.0,181.3L338.0,180.5L337.4,181.7L337.3,179.5L334.4,179.2L335.4,177.2L332.4,174.3L331.2,174.6L331.8,176.1L327.7,176.6L327.0,174.7L325.6,174.8L321.4,176.8L318.2,173.2L317.3,174.4L315.0,174.3L314.7,175.8L308.7,172.9L301.9,172.4L298.6,173.8L293.6,171.4L292.4,169.1L281.0,171.1L279.2,169.3L267.2,168.5L263.2,165.3L265.8,161.6L266.3,156.7L259.5,153.0L261.3,151.2L260.8,149.2L261.7,147.9L260.8,146.1L258.5,146.3L254.0,143.7L252.3,143.9L251.1,145.9L245.0,144.7L246.1,143.0L245.5,141.0L247.7,138.5L246.7,137.5L246.9,134.6L249.5,133.8L247.0,129.6L249.1,127.3L251.5,127.1L252.3,124.7L253.8,125.9L258.0,122.1L259.7,119.2L257.8,115.1L261.3,115.4L259.2,111.8L263.6,112.9L264.0,114.4L269.0,111.2L281.4,111.4L284.9,109.8L284.9,107.8L282.5,107.5L282.2,105.6L285.5,105.9L286.3,103.5L287.4,103.6L287.2,101.8L289.5,100.1L291.6,102.4L294.1,102.0L297.7,104.2L298.4,101.1L300.7,101.0L303.3,103.2L305.8,102.4L306.7,98.8L310.5,100.5L313.3,99.6L314.5,103.4L317.1,105.5L324.0,107.9L326.4,107.3L328.6,101.5L330.8,100.3L338.5,103.1L343.2,103.2L344.1,100.5L349.6,100.9L350.9,97.2L356.3,98.6L364.6,95.6L367.5,96.7L369.1,90.2L374.0,90.9L376.0,87.7L380.4,85.6Z", "label": [321.7, 135.7], "bbox": [245.0, 85.6, 390.3, 183.3], "npoly": 1}, "25": {"d": "M728.2,116.4L736.8,118.9L741.2,121.9L743.3,120.6L744.8,122.2L750.7,122.0L756.1,128.4L760.0,126.9L761.5,128.0L768.0,127.6L767.6,129.0L769.9,130.2L769.8,131.7L771.4,132.8L773.3,137.0L772.2,138.7L773.4,139.8L771.4,142.4L773.7,142.1L774.8,144.5L771.8,146.6L773.2,147.3L773.4,150.1L780.0,150.8L780.6,148.7L786.5,147.9L787.3,145.0L789.4,146.2L790.8,145.0L791.2,150.2L795.5,151.4L795.8,155.9L797.3,154.9L798.8,155.9L797.6,157.1L798.0,161.0L787.4,163.0L788.6,163.4L788.2,165.1L789.5,166.5L788.0,169.1L791.6,170.5L791.6,171.5L789.1,174.8L790.6,178.4L788.7,178.8L787.4,182.2L788.7,182.1L789.2,183.5L787.1,185.5L786.5,184.1L786.0,185.8L789.0,187.0L789.1,184.6L790.4,187.1L788.1,188.4L787.7,187.2L786.1,187.4L786.3,191.6L781.1,195.5L784.2,195.4L784.9,197.2L782.3,201.6L782.6,203.8L781.3,203.4L778.7,205.8L777.1,203.0L774.4,203.9L775.0,201.9L771.7,202.4L770.8,206.4L772.1,207.4L769.5,209.6L772.1,211.4L771.5,212.1L773.6,215.2L770.1,215.4L768.1,217.1L771.0,218.1L770.1,219.9L770.8,221.5L759.4,220.6L758.9,222.3L756.0,223.5L757.0,227.2L752.8,228.9L748.3,226.2L748.1,227.9L750.4,229.6L742.4,238.4L737.3,239.3L736.2,237.4L734.6,240.1L731.1,239.7L730.4,241.0L722.7,243.2L720.8,243.0L718.2,240.3L716.4,243.2L715.0,243.3L712.4,239.6L710.7,240.8L710.7,244.4L707.7,244.1L705.4,240.1L706.9,238.1L703.6,234.8L705.8,230.2L705.0,227.5L708.4,227.0L711.5,222.8L710.4,218.0L705.5,218.2L706.0,215.6L704.1,211.8L707.7,206.8L708.3,207.5L708.5,205.4L712.9,204.8L713.8,201.9L717.5,200.3L718.2,197.7L721.4,196.2L720.6,195.2L720.7,192.5L721.5,192.3L718.6,190.8L720.2,188.5L721.3,189.0L722.1,186.7L723.4,186.2L723.6,187.3L724.9,184.8L724.2,183.7L727.2,177.1L726.9,173.5L728.1,172.6L727.4,170.4L731.2,159.7L729.7,158.5L731.6,157.4L728.6,156.2L730.1,154.7L726.6,146.4L729.7,144.9L728.5,143.4L730.3,142.5L731.4,136.4L727.1,134.9L726.9,132.5L724.7,130.1L725.7,129.9L726.0,127.3L723.6,124.8L725.2,123.1L723.8,122.5L725.3,120.9L724.7,117.9L728.2,116.4Z", "label": [748.8, 182.3], "bbox": [703.6, 116.4, 798.8, 244.4], "npoly": 1}, "26": {"d": "M498.0,133.9L503.0,135.7L506.9,134.3L507.6,136.6L509.0,136.2L509.0,137.9L507.7,138.8L508.8,140.9L511.6,138.8L512.4,135.4L513.9,135.4L517.6,137.7L516.0,144.0L517.9,143.3L519.6,146.7L522.3,145.1L522.8,147.5L524.6,145.8L526.9,146.7L526.5,145.7L528.2,143.7L527.9,146.1L534.0,146.1L538.4,149.3L539.3,147.9L541.9,148.0L542.8,149.8L548.9,152.8L552.9,151.8L552.6,153.5L554.9,156.0L554.2,157.7L558.8,155.9L561.6,157.2L561.9,158.7L564.9,159.3L565.1,161.5L567.8,162.4L567.7,165.4L569.1,164.8L572.1,167.7L579.6,170.3L578.3,171.8L579.7,173.5L577.2,175.0L575.9,173.7L573.5,174.7L570.2,173.8L565.4,181.0L565.9,183.4L569.3,185.2L568.7,188.5L561.6,192.3L558.0,189.6L557.5,190.7L552.7,188.9L552.1,186.2L553.1,185.6L549.8,180.4L551.9,179.3L551.5,177.6L543.1,178.6L542.3,175.1L540.1,174.1L532.6,174.7L529.8,177.2L527.9,176.5L527.9,180.2L525.8,181.6L523.8,186.1L513.5,185.0L512.8,183.1L516.0,177.4L514.3,175.7L510.7,177.0L510.3,182.0L504.7,185.0L503.2,184.0L502.1,178.8L495.7,178.8L489.8,169.7L492.3,165.9L491.0,157.4L493.9,156.9L492.5,154.6L491.3,154.5L491.5,152.1L493.0,152.2L492.7,153.7L494.3,155.8L493.9,151.4L494.9,149.8L491.9,146.3L493.3,143.0L489.5,141.9L494.1,138.1L492.6,134.0L498.0,133.9Z", "label": [527.6, 163.6], "bbox": [489.5, 133.9, 579.7, 192.3], "npoly": 1}, "42": {"d": "M538.5,174.0L542.3,175.1L543.1,178.6L546.8,177.3L551.9,177.9L551.9,179.3L549.8,180.4L553.1,185.6L552.1,186.2L553.0,189.2L557.5,190.7L558.0,189.6L561.6,192.3L568.7,188.5L568.6,193.1L571.1,197.7L568.9,202.9L571.8,205.6L571.6,207.1L573.7,208.1L571.5,211.2L571.8,213.0L568.5,213.2L564.6,218.3L560.2,218.1L561.8,222.5L561.0,227.3L562.7,229.3L562.7,232.4L563.7,233.7L558.0,235.6L557.1,234.6L557.6,232.2L553.5,230.6L552.6,235.8L549.7,238.0L549.0,243.4L550.7,251.8L554.8,252.9L556.6,254.8L556.3,261.1L551.6,257.1L548.9,259.9L545.4,258.9L543.5,261.2L539.7,262.1L537.8,259.7L533.8,262.0L530.7,260.4L529.9,257.3L528.3,257.1L526.5,253.6L524.1,255.4L522.9,254.5L524.0,252.2L521.2,251.5L523.0,250.5L523.3,248.5L520.8,249.3L519.7,247.3L515.8,246.3L515.4,244.4L512.6,244.5L511.7,246.5L508.8,245.9L506.1,244.5L506.1,241.4L504.7,240.4L501.4,241.3L500.9,243.0L494.0,244.6L484.9,242.1L476.1,234.8L477.3,229.4L472.2,228.2L471.7,225.1L469.8,223.5L468.1,224.6L464.4,222.0L464.2,217.5L469.3,219.0L473.4,210.8L475.6,210.6L475.8,207.1L480.7,204.5L480.2,195.2L485.7,199.6L487.2,202.5L489.4,201.0L491.8,195.4L496.8,194.9L497.8,191.3L499.6,191.5L502.0,184.3L505.0,185.0L510.3,182.0L510.0,179.3L511.8,175.8L514.3,175.7L516.0,177.4L512.8,183.2L513.5,185.1L523.8,186.1L525.8,181.6L527.9,180.2L527.9,176.5L529.8,177.2L532.5,174.7L538.5,174.0Z", "label": [523.3, 216.5], "bbox": [464.2, 174.0, 573.7, 262.1], "npoly": 1}, "31": {"d": "M581.4,79.8L583.1,80.2L582.7,81.8L584.1,84.5L586.1,84.7L586.8,81.5L588.6,81.0L596.2,82.8L598.0,84.4L598.2,89.6L596.9,90.5L596.1,94.5L592.4,97.9L594.4,101.1L599.8,102.6L601.2,96.2L605.1,95.3L602.6,99.1L605.5,101.3L608.6,100.7L612.8,102.8L613.0,104.3L614.7,103.0L625.2,108.7L627.5,107.8L633.6,108.8L636.9,107.5L638.9,111.2L635.2,111.2L633.0,112.9L633.1,115.5L630.7,117.3L631.3,122.2L630.1,124.1L628.0,124.3L628.0,125.7L626.6,125.6L625.0,128.2L620.1,129.2L618.6,133.8L612.4,133.4L612.1,136.4L610.7,136.4L612.0,137.3L609.3,139.0L609.2,141.3L605.0,141.4L603.6,144.5L604.9,146.8L600.6,151.5L599.5,155.2L601.4,157.0L597.1,162.2L597.5,163.8L595.9,168.6L597.5,171.1L597.1,175.6L599.1,177.1L600.0,179.9L602.5,179.9L602.9,182.3L595.9,192.8L592.2,191.9L587.1,192.8L581.2,188.6L577.5,189.3L574.3,186.1L570.1,186.2L565.9,183.4L565.9,179.8L570.2,173.8L573.5,174.7L575.9,173.7L577.2,175.0L579.7,173.5L578.3,171.8L579.7,170.3L572.1,167.7L569.1,164.8L567.7,165.4L567.8,162.4L565.1,161.5L564.9,159.3L562.0,158.8L560.1,156.4L554.2,157.7L554.9,156.0L552.6,153.5L552.9,151.8L548.9,152.8L542.8,149.8L541.9,148.0L539.3,147.9L538.4,149.3L535.0,147.6L533.5,144.6L535.5,144.0L535.2,137.3L533.7,136.7L531.7,139.9L531.1,138.3L529.4,138.4L528.8,136.4L534.0,132.2L536.5,133.2L536.1,134.5L541.9,132.8L541.6,131.0L540.2,130.6L539.7,127.2L540.2,126.0L543.5,125.2L542.4,122.3L545.3,117.8L544.1,113.6L545.1,113.3L545.2,110.8L546.8,109.0L548.6,110.1L552.5,109.6L553.9,107.1L557.4,106.4L558.0,105.0L557.2,102.5L558.4,99.6L565.9,93.9L564.7,92.7L565.1,86.7L567.1,88.2L568.0,86.3L568.4,87.7L572.5,84.9L573.2,81.7L581.4,79.8Z", "label": [581.7, 131.8], "bbox": [528.8, 79.8, 638.9, 192.8], "npoly": 1}, "51": {"d": "M352.4,681.6L350.7,680.6L350.3,678.0L354.1,680.1L356.5,679.3L352.4,681.6Z", "label": [352.2, 680.0], "bbox": [350.3, 678.0, 356.5, 681.6], "npoly": 1}, "27": {"d": "M210.4,44.0L210.8,46.5L212.2,46.8L211.7,49.8L212.8,51.3L212.6,49.7L214.1,48.8L213.6,47.3L217.3,45.3L217.9,46.7L220.8,46.3L221.3,46.9L220.1,47.6L221.3,47.2L222.0,48.9L222.7,48.2L227.7,50.6L231.5,57.0L234.6,58.4L233.0,59.4L233.9,60.7L235.2,58.9L247.5,60.2L246.8,66.3L244.3,68.1L243.5,70.3L239.1,70.1L238.5,73.2L241.9,74.8L241.7,78.1L243.5,80.3L246.1,80.2L246.0,85.2L248.6,87.6L249.2,86.9L251.6,88.4L251.0,91.4L252.4,93.9L256.9,92.2L258.0,89.5L260.9,93.3L257.8,97.5L255.0,99.0L253.6,97.9L251.7,100.3L252.0,102.1L250.9,101.6L250.0,103.3L252.2,105.7L252.5,101.9L255.4,105.7L258.2,106.2L260.0,108.3L259.6,110.7L260.7,111.8L259.2,111.8L261.3,115.4L257.8,115.1L259.7,119.2L258.0,122.1L253.8,125.9L252.3,124.7L251.5,127.1L249.1,127.3L247.0,129.6L249.5,133.8L246.9,134.6L246.7,137.5L247.7,138.5L245.5,141.0L246.1,143.0L245.1,145.6L243.6,148.7L240.5,150.5L237.2,159.5L235.5,156.7L236.2,154.5L230.9,151.1L226.9,151.7L225.0,150.6L218.3,154.5L216.2,154.7L214.1,153.0L211.6,154.7L205.6,149.2L200.9,148.1L203.4,147.0L202.4,145.8L200.0,146.9L195.5,144.5L193.2,144.7L193.9,143.6L192.5,143.3L194.7,142.3L192.1,139.0L194.5,134.9L194.6,130.5L196.4,128.7L189.1,122.8L189.0,120.2L190.5,117.9L187.8,117.1L191.8,112.7L191.3,111.6L193.5,108.8L193.7,106.1L191.3,99.4L193.0,97.8L190.2,89.5L192.6,83.1L191.1,81.8L194.8,77.6L194.1,73.4L195.1,71.9L198.8,72.5L199.7,69.5L201.4,68.6L203.6,63.5L202.7,60.6L203.4,58.2L205.3,57.7L204.2,54.6L207.0,52.0L205.2,49.4L206.5,48.6L206.4,45.4L210.4,44.0Z", "label": [222.2, 103.9], "bbox": [187.8, 44.0, 261.3, 159.5], "npoly": 1}, "28": {"d": "M464.5,253.7L467.5,259.1L471.4,260.0L470.6,263.2L473.3,266.7L471.9,267.7L470.3,274.2L469.2,274.3L470.5,276.8L468.5,277.7L468.2,281.0L466.1,283.8L469.3,284.4L470.3,286.0L469.9,288.1L470.8,288.7L468.7,291.8L472.7,293.4L473.4,291.6L476.4,296.0L478.2,294.6L476.8,297.0L477.9,298.1L477.4,299.5L480.2,301.6L479.4,304.1L482.3,303.6L485.4,306.0L485.5,311.8L488.2,312.1L489.7,314.8L488.3,317.9L489.0,319.2L486.5,322.7L485.7,327.5L487.0,328.7L488.3,326.3L491.5,325.1L493.6,334.8L492.3,334.4L491.8,336.1L494.3,338.4L494.0,340.3L490.5,342.6L487.8,342.3L486.8,340.1L485.3,342.7L480.7,343.8L477.2,341.1L474.5,341.5L474.5,343.5L472.9,344.8L466.4,343.7L465.6,345.9L461.2,346.5L458.2,348.5L458.5,350.4L451.7,352.4L447.9,356.9L444.0,355.3L443.5,353.4L446.2,353.1L447.6,351.3L449.2,352.1L450.5,350.2L450.0,351.6L451.0,351.6L450.8,350.1L452.7,350.5L451.5,349.1L453.2,348.9L454.4,346.0L458.4,344.2L460.1,338.8L456.4,336.0L450.0,336.3L447.9,333.3L446.1,334.5L443.7,332.2L440.1,331.1L438.8,332.2L438.7,330.4L436.4,330.7L434.3,327.5L431.3,326.1L429.3,328.0L426.8,327.8L426.9,326.2L424.0,323.5L423.2,325.9L420.4,325.5L419.1,328.5L416.8,329.7L414.2,328.4L413.7,322.6L412.2,321.8L412.0,324.2L408.8,326.6L408.7,328.5L403.1,331.4L400.2,330.9L401.1,328.9L400.5,326.7L403.0,323.9L401.9,319.9L403.1,319.7L404.6,322.1L407.5,321.8L408.3,316.4L409.7,314.7L415.9,314.4L414.6,312.9L416.2,310.0L415.5,304.4L417.9,302.0L418.5,298.8L417.8,296.8L420.6,298.9L425.8,297.2L425.2,292.5L429.8,287.1L431.0,283.8L437.1,284.1L439.1,277.8L438.8,275.3L441.6,270.3L449.4,266.7L451.9,262.4L455.9,259.7L459.8,254.6L464.5,253.7Z", "label": [453.4, 307.6], "bbox": [400.2, 253.7, 494.3, 356.9], "npoly": 1}, "34": {"d": "M407.5,100.3L411.1,102.1L414.2,107.1L420.9,108.4L421.9,116.5L423.4,117.5L426.9,115.5L428.0,116.7L427.1,118.7L425.9,118.1L424.4,120.1L426.5,121.9L429.7,121.8L430.7,123.9L429.0,126.4L426.8,124.9L419.9,130.1L419.3,128.7L417.6,129.9L419.4,135.8L417.6,136.8L419.0,138.8L416.9,139.6L417.0,140.9L418.6,141.7L418.9,143.7L418.1,144.4L420.5,145.8L420.8,148.9L416.1,148.7L415.0,151.8L416.2,152.6L415.3,153.1L415.9,155.1L418.9,154.6L418.4,156.4L421.6,165.5L421.5,168.9L424.1,171.5L423.1,175.0L428.3,175.4L432.3,177.6L431.0,179.1L429.4,178.8L429.3,180.8L430.8,182.8L437.0,181.7L437.6,183.1L434.9,185.9L433.8,189.5L442.5,186.1L442.5,189.2L440.2,189.1L437.0,191.4L437.0,193.8L433.5,196.1L430.3,196.3L430.2,199.5L433.4,202.8L433.3,204.5L429.6,204.0L428.2,201.4L422.5,202.0L421.2,200.8L416.1,204.9L411.7,203.0L407.6,205.3L404.7,204.3L405.6,200.4L407.2,200.3L406.1,199.7L406.5,198.5L404.0,200.1L401.8,199.5L400.7,201.0L396.6,197.0L396.3,194.9L394.3,193.8L390.6,196.4L388.8,199.9L386.9,200.5L381.9,191.3L378.3,192.7L376.9,191.2L374.8,193.1L373.5,190.8L375.9,185.2L377.8,184.4L377.0,181.4L379.7,179.5L378.2,176.2L378.3,173.6L374.2,174.1L372.1,173.3L371.8,171.8L373.0,170.4L372.3,168.0L373.2,167.1L372.6,165.3L373.7,162.4L376.7,161.8L377.4,159.3L377.4,157.8L374.8,158.5L375.5,155.5L379.8,154.6L379.7,151.5L378.5,150.5L380.0,149.3L380.7,142.4L379.0,140.9L380.3,135.3L380.0,131.6L381.8,128.5L377.7,125.6L380.3,122.3L380.0,116.2L382.1,116.2L382.8,113.7L385.6,110.5L386.5,106.0L388.9,103.6L396.2,103.6L398.2,102.0L401.2,103.3L403.5,101.1L406.3,101.8L407.5,100.3Z", "label": [402.4, 155.8], "bbox": [371.8, 100.3, 442.5, 205.3], "npoly": 1}, "37": {"d": "M282.3,243.5L292.1,244.8L303.5,251.3L308.0,248.8L311.3,250.5L310.1,252.2L310.4,254.1L313.1,252.6L314.7,255.4L317.2,252.3L316.7,249.1L318.1,247.4L326.2,249.2L333.1,246.8L334.8,249.4L337.3,250.3L338.8,249.1L343.7,252.2L343.8,254.9L344.7,253.9L344.2,252.3L348.5,251.7L349.0,254.9L351.7,255.3L353.4,257.2L355.3,256.5L355.9,250.9L358.1,250.5L359.6,251.3L360.3,253.8L362.7,253.2L366.1,256.0L364.3,261.7L368.2,267.0L367.3,269.9L365.9,270.4L366.7,274.6L363.6,277.3L364.0,281.2L360.2,285.1L360.5,286.3L350.4,292.8L349.9,293.9L351.1,295.1L350.1,297.4L346.0,300.7L342.8,300.5L342.7,299.3L341.8,300.2L341.3,303.9L347.2,301.9L344.8,310.1L342.2,310.1L342.1,313.1L341.2,313.4L338.2,311.7L339.0,309.0L334.5,310.3L330.9,313.5L331.2,318.9L332.1,319.4L326.8,324.7L324.1,323.6L325.3,322.3L324.2,319.0L318.9,321.2L316.9,325.1L312.3,323.4L310.8,322.0L310.8,320.1L305.2,318.7L306.7,318.2L307.3,316.3L306.5,316.0L307.8,315.5L303.8,313.6L304.6,311.9L302.7,312.3L299.5,308.6L297.3,308.2L294.7,310.5L290.4,311.8L288.8,315.1L285.8,315.3L284.6,317.4L278.6,319.5L277.1,321.0L277.3,324.1L275.4,325.7L270.2,326.3L269.0,328.0L267.3,325.8L265.0,328.3L260.1,327.6L258.2,325.7L258.3,323.5L262.6,321.0L263.4,318.1L260.0,314.6L259.1,311.0L262.5,306.2L262.1,303.1L259.4,301.8L262.6,294.1L260.3,286.7L261.1,282.8L260.6,279.4L262.2,279.0L261.7,276.2L259.2,274.7L258.5,270.8L254.1,264.3L261.7,263.7L265.1,258.4L264.2,255.8L268.3,252.1L271.6,246.7L275.1,246.0L276.4,247.4L282.3,243.5Z", "label": [307.7, 282.4], "bbox": [254.1, 243.5, 368.2, 328.3], "npoly": 1}, "40": {"d": "M438.0,219.3L444.0,223.6L446.7,227.8L449.0,227.4L448.0,224.3L450.3,223.2L450.1,229.5L452.0,230.2L452.6,224.8L456.2,221.4L463.9,219.8L464.4,222.0L466.7,223.9L468.1,224.6L469.4,223.3L471.5,224.9L472.2,228.2L477.3,229.4L476.1,234.8L484.9,242.1L482.0,245.8L480.7,244.4L479.8,245.8L476.9,246.2L472.1,244.6L473.0,246.1L472.8,249.4L470.3,249.3L468.9,251.9L465.8,253.6L459.8,254.6L455.9,259.7L451.9,262.4L449.4,266.7L442.6,269.2L439.6,272.6L437.1,284.1L431.5,283.4L426.7,291.5L420.1,291.8L416.2,293.7L415.2,296.1L409.8,296.4L409.1,287.5L406.4,284.9L405.2,280.2L401.3,279.9L402.8,278.1L401.1,275.9L400.7,270.2L398.2,269.1L396.2,264.2L391.6,261.7L391.1,254.0L393.6,251.7L396.9,252.9L395.4,248.8L400.2,244.4L398.5,242.2L398.8,240.8L401.1,242.3L403.0,240.7L406.8,242.8L404.5,238.6L405.8,237.0L403.9,233.6L410.3,231.0L413.2,231.4L413.3,230.3L419.6,230.2L426.0,227.7L427.0,228.7L435.8,224.9L437.0,219.5L438.0,219.3Z", "label": [432.5, 252.8], "bbox": [391.1, 219.3, 484.9, 296.4], "npoly": 1}, "41": {"d": "M328.8,493.6L331.1,494.7L331.4,496.6L330.0,495.7L330.7,497.3L328.0,498.7L328.2,502.4L330.8,502.6L334.6,498.2L337.5,498.7L343.1,506.0L343.2,509.7L348.0,514.0L348.1,520.0L352.8,522.9L352.1,526.0L354.6,527.7L354.8,533.7L353.5,534.3L352.4,533.2L350.5,535.5L349.7,533.8L348.1,535.7L349.4,537.2L348.1,538.1L351.5,541.3L351.6,543.0L362.8,535.2L364.5,536.8L367.1,536.7L365.8,533.8L367.1,533.6L367.7,536.1L369.5,537.0L368.1,535.3L369.3,533.0L373.8,533.1L376.7,537.5L375.4,541.7L378.0,540.4L378.0,546.1L377.0,548.1L379.6,549.9L379.1,551.1L381.5,553.9L380.9,554.9L383.7,555.0L383.1,557.1L385.3,559.8L384.8,561.3L387.3,563.7L390.6,563.2L391.2,561.3L394.2,563.2L393.4,564.8L394.8,566.5L393.6,566.8L395.3,569.6L390.5,569.8L391.3,570.9L390.7,573.2L391.9,574.3L386.7,577.9L384.6,574.1L382.9,574.2L381.5,577.5L380.1,577.7L379.7,575.6L377.5,576.1L377.4,577.6L379.8,579.1L379.5,581.0L370.5,587.8L366.2,588.1L359.8,595.0L355.2,589.2L355.1,587.3L349.5,592.5L348.2,595.1L346.6,595.5L345.3,592.3L347.8,589.2L346.9,586.1L342.1,587.6L344.7,591.6L339.9,595.9L340.7,598.9L337.6,597.2L337.4,594.6L335.5,595.1L332.4,592.2L329.5,596.7L321.4,597.2L319.5,598.8L318.6,603.1L305.3,601.8L302.1,599.6L296.1,598.9L294.5,597.5L291.3,598.5L288.3,595.6L289.9,591.2L287.8,584.3L290.6,580.4L289.5,579.1L291.0,576.6L289.5,571.0L291.2,566.1L288.0,563.0L290.3,560.7L289.4,559.9L289.7,557.0L292.8,555.3L287.5,545.5L287.3,540.9L279.0,540.5L278.6,537.6L280.7,536.3L282.3,531.6L283.9,532.1L292.5,528.4L296.2,528.6L296.1,530.2L298.0,530.5L299.3,525.1L303.5,526.6L304.3,524.2L303.0,521.1L301.6,520.6L304.1,517.1L302.8,515.8L301.0,516.3L300.4,515.1L301.4,513.0L308.6,509.7L314.7,509.8L315.9,505.6L317.4,504.3L316.4,500.9L319.2,498.7L319.6,496.6L328.8,493.6Z", "label": [331.5, 555.1], "bbox": [278.6, 493.6, 395.3, 603.1], "npoly": 1}, "45": {"d": "M412.5,322.2L413.7,322.6L414.2,328.4L416.8,329.7L419.1,328.5L420.4,325.5L423.2,325.9L424.0,323.5L426.9,326.2L426.8,327.8L429.3,328.0L431.3,326.1L434.3,327.5L436.4,330.7L438.7,330.4L438.8,332.2L440.1,331.1L443.7,332.2L446.1,334.5L447.9,333.3L450.0,336.3L456.4,336.0L460.1,338.8L458.4,344.2L454.4,346.0L453.2,348.9L451.5,349.1L452.7,350.5L450.8,350.1L451.0,351.6L450.0,351.6L450.5,350.2L449.2,352.1L447.6,351.3L446.2,353.1L443.5,353.4L443.9,355.3L447.3,356.8L451.7,352.4L458.5,350.4L458.2,348.5L461.2,346.5L465.6,345.9L466.4,343.7L472.9,344.8L474.5,343.5L474.4,341.6L477.1,341.0L480.7,343.8L485.3,342.7L487.5,340.2L487.2,343.7L489.0,348.8L491.8,348.7L491.8,353.0L489.9,357.7L493.1,359.3L497.9,370.3L503.5,376.5L502.4,379.8L502.1,390.4L500.5,392.3L497.8,392.8L496.4,391.5L493.5,392.1L488.9,388.4L486.4,389.0L486.3,390.1L479.6,390.4L478.2,393.3L478.6,396.2L472.4,395.8L468.6,398.4L468.2,400.7L464.8,403.9L455.6,404.4L453.0,406.7L448.7,404.8L444.8,407.6L437.9,404.3L437.5,400.0L431.3,398.9L429.3,400.9L428.3,399.2L426.6,399.2L428.5,391.5L431.6,391.5L432.1,386.3L433.9,386.3L433.2,382.0L428.1,382.9L426.0,381.8L423.8,388.4L420.8,389.8L412.4,388.4L408.4,386.2L407.2,389.8L404.1,386.3L405.9,384.9L403.3,383.1L402.9,385.5L402.2,384.5L401.0,385.4L400.6,388.3L397.5,389.3L397.5,391.7L393.0,392.0L389.0,394.9L388.2,393.7L389.9,391.6L389.2,387.9L382.3,383.5L376.9,396.7L361.0,380.2L363.8,376.5L365.3,370.7L363.0,367.7L364.0,367.0L363.5,363.8L361.0,364.0L358.0,367.6L354.7,367.0L354.4,361.8L356.2,358.6L353.7,356.4L348.6,357.5L351.2,349.0L350.6,342.8L351.5,338.8L360.4,338.9L361.2,340.9L363.2,340.7L368.4,337.5L369.6,335.4L372.7,334.7L373.0,338.6L376.6,337.8L376.5,336.8L378.4,336.6L378.5,333.8L385.7,328.6L385.1,327.0L386.0,325.3L388.6,326.5L392.5,324.8L393.2,330.4L395.2,331.6L399.9,330.0L403.1,331.4L408.7,328.5L408.8,326.6L412.0,324.2L412.5,322.2Z", "label": [426.6, 364.3], "bbox": [348.6, 322.2, 503.5, 407.6], "npoly": 1}, "43": {"d": "M773.0,220.1L774.0,220.7L772.5,221.7L773.6,223.3L771.1,223.4L770.4,225.2L775.8,228.3L774.8,230.8L776.5,231.5L775.3,232.0L776.2,234.2L775.1,235.9L777.4,234.8L779.1,235.5L781.6,237.4L780.4,238.9L782.7,241.7L782.3,243.0L785.3,242.8L784.2,246.2L781.1,245.6L782.0,247.6L784.5,248.7L785.5,247.7L785.8,251.1L777.6,252.3L770.3,256.1L764.3,256.4L759.5,259.9L761.2,257.9L759.1,258.3L756.4,262.3L753.4,260.7L743.7,264.4L729.8,281.0L727.2,282.5L729.1,285.3L732.2,285.4L729.1,283.8L731.3,283.5L735.2,288.2L737.9,288.1L738.4,289.5L737.3,291.8L730.8,295.7L724.8,302.5L722.1,302.8L720.7,300.8L724.0,301.2L724.7,299.7L727.7,299.8L730.0,296.1L721.1,297.3L721.3,298.3L717.2,301.7L715.7,305.3L711.0,303.3L711.3,300.8L708.7,298.9L701.3,296.8L700.4,294.4L701.9,291.9L698.5,290.8L697.8,288.3L696.0,289.0L694.0,287.7L693.7,286.9L694.7,287.6L694.7,286.5L698.1,285.5L701.0,281.2L698.6,276.0L702.0,269.1L699.8,265.5L701.1,265.1L697.3,263.2L698.1,262.2L697.4,260.0L696.3,259.8L696.3,256.4L699.2,256.2L699.5,254.6L702.6,253.4L703.8,248.5L707.4,247.6L707.7,244.1L710.7,244.4L711.2,240.4L712.9,239.9L715.0,243.3L716.4,243.2L718.2,240.3L720.8,243.0L722.7,243.2L730.4,241.0L731.1,239.7L734.6,240.1L736.2,237.4L737.3,239.3L742.4,238.4L750.4,229.6L748.1,227.9L748.3,226.2L752.8,228.9L757.0,227.2L756.0,223.5L758.9,222.3L759.4,220.6L770.1,221.7L770.8,221.5L770.3,220.0L773.0,220.1Z", "label": [734.6, 259.7], "bbox": [693.7, 220.0, 785.8, 305.3], "npoly": 1}, "44": {"d": "M652.6,238.0L654.0,238.7L654.6,241.0L657.7,241.5L657.2,242.9L658.6,244.7L662.9,247.2L664.1,245.9L669.9,251.4L672.6,251.5L682.8,256.8L686.1,262.9L688.7,260.2L692.8,261.6L697.5,260.9L698.1,262.3L697.3,263.2L701.1,265.1L699.8,265.5L702.0,269.1L698.6,276.0L701.0,281.2L698.1,285.5L694.7,286.5L694.7,287.6L693.7,286.9L694.0,289.1L690.8,288.8L686.4,291.7L684.8,288.7L679.8,288.8L673.6,283.8L671.6,284.1L669.9,286.6L669.2,291.7L664.8,294.2L663.4,292.6L660.4,293.6L660.8,298.0L665.6,298.2L665.1,305.9L666.6,307.0L666.9,309.3L662.3,311.7L666.3,318.0L662.7,320.1L661.1,322.9L659.7,322.8L659.0,323.7L660.0,326.2L657.3,327.9L653.1,329.1L650.1,327.2L647.9,336.5L644.8,339.3L645.8,341.9L641.5,344.0L637.1,343.8L635.6,347.7L631.9,349.5L631.7,353.7L634.3,357.2L630.3,359.9L627.2,357.9L627.8,353.1L626.7,350.5L622.5,349.1L615.3,349.6L614.3,350.8L613.0,349.9L611.6,346.8L616.6,344.7L617.3,342.7L612.6,338.3L606.6,338.2L606.7,335.8L604.2,333.7L603.3,330.5L601.8,332.6L602.0,335.8L599.7,337.2L594.9,336.3L594.0,335.8L594.6,331.7L592.4,332.6L590.1,331.1L588.3,332.2L579.0,322.5L577.1,325.1L576.6,323.1L578.5,321.6L573.6,315.9L571.8,315.4L572.2,314.1L576.2,309.4L578.9,308.2L578.3,303.8L579.8,299.8L584.7,302.1L588.0,299.4L586.8,297.9L588.6,292.0L587.0,287.8L588.3,286.1L588.2,282.0L583.3,276.4L583.5,271.3L587.0,271.7L590.5,269.6L592.5,270.8L594.1,267.9L592.3,265.5L595.9,264.3L596.7,261.3L599.7,259.5L599.8,262.0L604.0,262.7L606.1,260.4L605.0,258.3L606.0,256.8L608.8,255.5L611.0,256.7L614.3,255.8L615.2,253.1L619.4,255.8L621.7,255.9L623.5,254.3L621.9,259.0L624.7,260.6L627.2,259.2L629.0,254.7L630.5,258.0L634.6,258.2L636.6,253.0L640.8,257.6L646.0,251.2L642.3,247.5L645.0,246.6L644.8,241.5L646.6,240.9L650.8,248.3L652.3,246.0L651.1,243.4L648.0,241.3L647.7,238.5L652.6,238.0Z", "label": [633.3, 294.1], "bbox": [571.8, 238.0, 702.0, 359.9], "npoly": 1}, "46": {"d": "M622.6,349.2L626.9,350.6L627.8,353.1L627.2,357.9L628.7,359.6L630.3,359.9L634.6,357.2L638.5,362.6L641.0,359.5L643.1,360.9L643.4,367.5L644.4,368.0L647.3,368.5L648.0,365.9L650.9,364.1L655.5,370.7L659.2,367.1L660.4,363.8L663.4,363.7L667.4,368.2L672.1,370.1L670.9,376.5L670.4,375.5L668.0,378.3L664.2,386.2L663.9,391.0L665.1,393.4L663.4,391.2L664.2,392.6L663.1,393.4L664.6,393.9L663.0,394.1L666.5,406.0L670.4,413.4L669.0,414.2L669.0,416.6L671.2,423.2L674.9,428.9L673.8,429.1L674.7,429.0L682.1,439.7L681.2,440.1L679.4,437.7L674.6,440.0L673.8,437.6L669.5,440.4L664.5,438.1L655.2,444.1L646.9,445.1L648.7,448.3L651.0,447.3L652.4,449.3L644.8,453.9L643.9,450.5L640.0,450.0L638.2,448.0L632.1,450.1L630.4,447.0L627.2,447.1L625.9,445.2L626.5,437.3L624.5,435.0L624.3,433.0L612.7,434.2L607.8,426.5L605.4,424.9L605.9,419.9L610.6,411.4L611.8,403.8L608.9,402.1L608.0,402.9L602.4,400.7L600.9,401.5L596.1,397.7L593.6,399.3L594.0,397.9L592.8,397.5L593.7,396.2L592.5,396.9L592.6,395.5L591.5,396.0L591.8,394.3L589.5,393.5L589.0,391.7L590.0,391.4L590.0,388.4L590.9,388.0L590.6,384.4L589.5,384.0L593.2,381.9L595.9,375.5L599.0,372.7L602.4,374.3L605.2,372.6L604.7,368.7L608.5,363.1L609.4,359.0L609.2,351.7L613.0,349.9L614.3,350.8L615.3,349.6L622.6,349.2ZM603.6,330.9L604.2,333.7L606.7,335.8L606.6,338.2L612.6,338.3L617.4,343.5L613.5,346.3L606.5,348.0L598.4,346.3L595.7,340.0L596.5,339.4L593.5,336.7L599.8,337.1L602.2,335.5L601.8,332.6L603.6,330.9Z", "label": [635.2, 400.6], "bbox": [589.0, 330.9, 682.1, 453.9], "npoly": 2}, "47": {"d": "M366.9,160.6L370.4,165.0L371.4,161.8L373.7,162.4L372.1,173.3L378.3,173.6L378.2,176.2L379.7,179.5L377.0,181.4L377.8,184.4L375.9,185.2L373.5,190.1L374.7,193.0L376.9,191.2L378.3,192.7L381.9,191.3L386.9,200.5L394.6,193.9L400.7,201.0L401.8,199.5L404.0,200.1L406.5,198.5L406.1,199.7L407.2,200.3L405.6,200.4L404.7,204.3L407.9,205.3L411.7,203.0L416.1,204.9L421.2,200.8L422.5,202.0L428.2,201.4L429.6,204.0L433.3,204.5L431.1,208.0L434.2,210.7L433.6,216.5L435.4,216.6L436.8,218.4L436.1,224.5L427.0,228.7L426.0,227.7L419.6,230.2L413.3,230.3L413.2,231.4L410.3,231.0L403.9,233.6L405.8,237.0L404.5,238.6L406.6,240.9L406.6,243.1L403.0,240.7L401.1,242.3L398.8,240.8L398.5,242.2L400.2,244.4L395.4,248.8L396.9,252.9L393.6,251.7L391.0,254.6L385.8,255.8L384.5,258.7L382.3,259.1L374.4,253.7L366.1,256.0L362.7,253.2L360.3,253.8L359.6,251.3L358.1,250.5L353.2,252.3L352.7,251.0L355.6,248.4L355.7,244.9L353.1,236.7L354.7,233.2L352.8,232.3L353.7,229.9L352.4,227.9L359.6,223.9L355.6,220.2L357.0,218.1L353.4,216.9L353.5,211.6L349.6,205.8L350.8,203.8L356.5,200.8L353.3,199.4L354.8,197.3L354.5,194.6L355.6,192.3L353.0,190.9L358.0,187.3L356.4,187.5L353.6,184.1L350.5,182.6L349.6,178.5L350.8,175.3L349.7,168.2L351.4,167.6L354.7,169.7L356.0,167.2L357.3,168.7L358.8,168.4L359.8,167.5L358.1,166.4L359.1,163.7L362.5,164.4L366.9,160.6Z", "label": [383.5, 215.6], "bbox": [349.6, 160.6, 436.8, 259.1], "npoly": 1}, "48": {"d": "M513.2,68.0L514.0,70.1L516.7,72.0L519.7,71.3L521.4,73.2L528.2,74.4L531.3,77.8L534.2,78.9L532.6,81.0L533.9,83.3L532.7,85.2L528.9,87.1L529.8,91.1L528.2,91.8L528.7,97.1L518.8,98.9L520.5,101.3L520.5,103.3L504.4,101.1L499.3,96.9L501.8,93.9L501.1,91.1L496.1,87.3L495.3,87.9L496.8,88.5L496.1,91.8L493.2,93.1L490.9,93.3L488.0,90.5L483.9,91.1L482.1,88.8L471.9,94.1L470.0,85.8L476.7,82.4L477.2,80.5L480.5,81.4L483.8,79.9L484.9,82.0L488.4,80.1L488.3,76.3L490.7,76.5L492.6,74.3L491.3,75.4L494.8,75.8L493.2,76.2L495.8,76.9L495.1,77.5L496.5,78.6L497.2,77.6L496.1,77.2L497.0,76.8L495.3,74.7L501.1,71.6L501.1,69.6L509.8,70.1L513.2,68.0Z", "label": [506.8, 85.4], "bbox": [470.0, 68.0, 534.2, 103.3], "npoly": 1}, "49": {"d": "M264.6,166.4L268.2,168.9L279.2,169.3L281.0,171.1L292.4,169.1L293.6,171.4L298.6,173.8L301.9,172.4L308.7,172.9L314.7,175.8L315.0,174.3L317.3,174.4L318.2,173.2L321.4,176.8L325.6,174.8L327.0,174.7L327.7,176.6L331.8,176.1L331.2,174.6L332.4,174.3L335.4,177.2L334.4,179.2L337.3,179.5L337.4,181.7L338.0,180.5L339.0,181.3L340.1,177.8L341.2,177.4L344.6,185.0L343.7,186.9L345.1,187.8L346.6,188.4L347.0,185.5L346.1,184.7L350.0,182.4L353.6,184.1L356.4,187.5L358.0,187.3L353.0,190.9L355.6,192.3L354.5,194.6L354.8,197.3L353.3,199.4L356.5,200.8L349.5,205.2L350.5,208.5L351.4,207.7L351.6,210.1L353.5,211.6L353.4,216.9L357.0,218.1L355.6,220.2L359.6,223.9L352.4,227.9L353.7,229.9L352.8,232.3L354.7,233.2L353.1,236.7L355.7,244.9L355.6,248.4L352.7,251.0L353.3,252.3L355.9,252.0L355.3,256.5L353.4,257.2L351.7,255.3L349.8,255.7L347.9,251.5L344.2,252.3L344.7,253.9L343.8,254.9L343.7,252.2L338.8,249.1L337.3,250.3L334.8,249.4L332.7,246.8L326.2,249.2L318.1,247.4L316.7,249.1L317.2,252.3L314.7,255.4L313.1,252.6L310.4,254.1L310.1,252.2L311.3,250.5L308.0,248.8L303.5,251.3L292.1,244.8L282.1,243.4L284.7,242.0L286.0,238.5L288.3,237.8L287.6,235.5L292.1,235.5L291.2,233.4L293.3,231.8L292.8,230.3L294.1,228.0L300.1,220.2L293.1,213.1L284.2,211.3L280.9,213.5L277.8,211.2L277.8,208.0L276.5,206.6L279.8,196.3L276.4,195.2L278.0,191.0L276.2,189.0L268.4,191.2L265.3,190.4L263.1,186.7L261.5,186.4L260.9,190.1L259.4,190.5L253.4,190.3L252.4,188.3L250.8,187.9L250.4,186.7L252.2,183.5L251.4,181.3L249.1,181.6L247.7,179.8L249.6,179.0L250.4,176.0L253.0,174.8L253.3,171.8L255.9,170.5L256.8,168.5L259.5,167.3L262.4,168.9L262.7,165.4L264.6,166.4Z", "label": [313.0, 207.9], "bbox": [247.7, 165.4, 359.6, 257.2], "npoly": 1}, "50": {"d": "M627.4,125.6L628.2,126.3L626.6,129.1L629.2,130.1L628.4,132.2L626.3,132.7L627.7,137.3L625.9,139.5L628.3,141.4L625.9,144.9L628.4,144.6L628.2,147.0L629.4,148.5L627.8,149.1L627.7,150.6L633.3,153.8L631.5,154.7L630.7,158.3L626.8,165.0L628.6,166.4L629.4,163.0L633.8,163.9L635.9,157.8L635.6,154.1L638.1,155.9L637.6,158.4L638.6,161.8L636.7,164.5L637.5,173.2L636.5,180.3L634.6,181.4L633.4,178.3L630.7,181.7L631.1,183.7L628.9,185.5L635.6,189.2L643.0,189.2L644.7,192.8L646.9,193.9L646.4,195.3L649.4,196.2L651.8,199.0L652.8,205.1L651.6,207.7L660.6,211.0L661.5,215.3L664.4,216.2L668.6,220.3L671.0,218.0L674.1,219.0L674.1,223.4L677.3,227.4L679.3,236.2L680.7,237.5L683.3,238.6L682.0,236.1L682.3,234.6L684.4,237.5L689.6,238.4L693.9,233.8L695.1,234.8L697.4,234.1L698.7,232.0L704.5,233.6L703.6,234.8L707.0,238.3L705.4,240.1L707.7,244.1L707.4,247.6L703.8,248.5L701.9,254.1L699.5,254.6L699.2,256.2L696.3,256.4L696.3,259.8L697.5,260.9L692.8,261.6L688.7,260.2L686.1,262.9L682.8,256.8L672.6,251.5L669.9,251.4L664.1,245.9L662.9,247.2L658.6,244.7L657.2,242.9L657.7,241.5L654.6,241.0L654.0,238.7L652.6,238.0L647.7,238.5L648.0,241.3L651.1,243.4L652.3,246.0L650.8,248.3L646.6,240.9L644.8,241.5L645.0,246.6L642.3,247.5L646.0,251.2L640.8,257.6L636.6,253.0L634.6,258.2L630.5,258.0L629.0,254.7L627.2,259.2L624.7,260.6L621.9,259.0L623.5,254.3L621.7,255.9L619.4,255.8L615.2,253.1L614.3,255.8L611.0,256.7L608.8,255.5L606.0,256.8L605.0,258.3L606.1,260.4L604.0,262.7L599.8,262.0L599.7,259.5L596.7,261.3L595.9,264.3L592.3,265.5L594.1,267.9L592.5,270.8L590.5,269.6L587.0,271.7L582.7,270.7L572.0,259.4L564.0,255.5L562.3,252.7L556.6,254.8L554.8,252.9L550.7,251.8L549.2,240.9L549.7,238.0L552.6,235.8L552.9,231.6L553.5,230.6L556.9,231.6L558.0,235.6L563.7,233.7L562.7,232.4L562.7,229.3L561.0,227.3L561.8,222.5L560.2,218.1L564.6,218.3L568.5,213.2L571.8,213.0L571.5,211.2L573.7,208.1L571.6,207.1L571.8,205.6L568.9,202.8L571.1,197.7L568.6,193.1L568.2,187.6L569.5,186.8L569.3,185.2L574.3,186.1L577.5,189.3L581.2,188.6L587.1,192.8L596.3,192.4L602.9,182.3L602.5,179.9L600.0,179.9L599.1,177.1L597.1,175.6L597.5,171.1L595.9,168.6L597.5,163.8L597.1,162.2L601.4,157.0L599.5,155.2L600.6,151.5L604.9,146.8L603.9,143.5L605.4,140.8L609.2,141.3L609.3,139.0L612.0,137.3L610.7,136.4L612.1,136.4L612.4,133.4L618.6,133.8L620.1,129.2L623.7,128.9L627.4,125.6Z", "label": [617.7, 216.4], "bbox": [549.2, 125.6, 707.7, 271.7], "npoly": 1}, "52": {"d": "M500.9,730.6L499.6,728.7L500.7,726.2L502.6,728.6L500.9,730.6Z", "label": [501.0, 728.5], "bbox": [499.6, 726.2, 502.6, 730.6], "npoly": 1}};
+const DATA=ROWS.map(r=>({code:r[0],ccaa:r[1],name:{ca:r[2],es:r[3]},capital:{ca:r[4],es:r[5]},
+  capLon:r[6],capLat:r[7],city:r[0]==="51"||r[0]==="52",
+  d:GEO[r[0]].d,label:GEO[r[0]].label,bbox:GEO[r[0]].bbox}));
+const byCode={};DATA.forEach(d=>byCode[d.code]=d);
+const name=d=>d.name[lang], cap=d=>d.capital[lang], ccaaName=id=>ccaaById[id][lang];
+/* ---------- Estat ---------- */
+let mode="explora", selected=byCode["08"], showLabels=true, colorByCcaa=true, showCapitals=false;
+let highlight={}, inactiveSet=null, timer=null;
+const darkMq=window.matchMedia("(prefers-color-scheme: dark)");
+const SOFT=["#DDEBF7","#DDF0E4","#FFF0D6","#FFE4DB","#EAE2F7","#FDE3EE"];
+const SOFT_D=["#274B63","#27503F","#5C4A22","#5C382C","#423763","#5C2F47"];
+const softColor={};DATA.forEach((d,i)=>softColor[d.code]=i%SOFT.length);
+const SMALL=new Set(["01","20","26","28","39","48","51","52","07","03"]);
+const pathEls={},labelEls={},dotEls={},hitEls={};
+const SVGNS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function proj(code,lon,lat){
+  if(code==="35"||code==="38")return[28+(lon+18.25)*80,736+(29.55-lat)*90.6];
+  return[70+(lon+9.9)*62,24+(44.0-lat)*80.9];
+}
+function labelLines(d){
+  const n=name(d);
+  if(d.code==="38")return["Santa Cruz","de Tenerife"];
+  if(d.code==="13")return["Ciudad","Real"];
+  if(d.code==="07")return lang==="ca"?["Illes","Balears"]:["Islas","Baleares"];
+  if(d.code==="35")return["Las","Palmas"];
+  return[n];
+}
+const LABEL_DY={"51":-26,"52":-26,"20":2,"48":-4,"01":6,"39":2,"26":2,"28":4,"33":2,"15":0,"36":2,"34":8,"09":-6};
+const LABEL_DX={"34":-14,"09":14,"48":-10,"20":12,"01":-4};
+function buildMap(){
+  const paths=$("paths"),hits=$("hits"),dots=$("capitalDots"),labels=$("labels"),markers=$("markers");
+  DATA.forEach(d=>{
+    const small=SMALL.has(d.code);
+    const p=el("path",small?{d:d.d,"class":"prov"}:{d:d.d,"class":"prov",tabindex:"0",role:"button"},paths);
+    p.addEventListener("click",()=>{if(!suppressClick)onProv(d);});
+    if(!small)p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onProv(d);}});
+    pathEls[d.code]=p;
+    if(d.city){
+      el("circle",{cx:d.label[0],cy:d.label[1],r:11,"class":"marker"},markers);
+      el("circle",{cx:d.label[0],cy:d.label[1],r:3.4,"class":"marker-dot"},markers);
+    }
+    if(SMALL.has(d.code)){
+      const c=el("circle",{cx:d.label[0],cy:d.label[1],r:d.city?34:30,"class":"hit",tabindex:"0",role:"button"},hits);
+      c.addEventListener("click",()=>{if(!suppressClick)onProv(d);});
+      c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onProv(d);}});
+      hitEls[d.code]=c;
+    }
+    const cp=proj(d.code,d.capLon,d.capLat);
+    const g=el("g",{},dots);
+    el("circle",{cx:cp[0],cy:cp[1],r:5,"class":"cap-dot"},g);
+    dotEls[d.code]=g;
+    const t=el("text",{x:d.label[0]+(LABEL_DX[d.code]||0),y:d.label[1]+(LABEL_DY[d.code]||0),"class":"lbl"+(SMALL.has(d.code)||d.code==="38"||d.code==="13"?" small":"")},labels);
+    labelEls[d.code]=t;
+  });
+  refreshLabels();
+}
+function refreshLabels(){
+  DATA.forEach(d=>{
+    const t=labelEls[d.code];t.textContent="";
+    const lines=labelLines(d);
+    lines.forEach((ln,i)=>{
+      const ts=el("tspan",{x:d.label[0]+(LABEL_DX[d.code]||0),dy:i===0?-(lines.length-1)*8+5:16},t);
+      ts.textContent=ln;
+    });
+    (hitEls[d.code]||pathEls[d.code]).setAttribute("aria-label",name(d));
+  });
+}
+function paintMap(){
+  const dark=darkMq.matches;
+  DATA.forEach(d=>{
+    const p=pathEls[d.code];
+    p.style.fill=colorByCcaa?(dark?ccaaById[d.ccaa].dark:ccaaById[d.ccaa].light):(dark?SOFT_D[softColor[d.code]]:SOFT[softColor[d.code]]);
+    p.classList.toggle("dim",!!inactiveSet&&!inactiveSet.has(d.code));
+    ["selected","correct","wrong"].forEach(c=>p.classList.toggle(c,highlight[d.code]===c));
+    labelEls[d.code].style.display=showLabels?"":"none";
+    dotEls[d.code].style.display=showCapitals?"":"none";
+    dotEls[d.code].querySelectorAll("circle").forEach(c=>c.classList.toggle("answer",highlight[d.code]==="selected"||highlight[d.code]==="correct"));
+  });
+  $("toggleLabels").setAttribute("aria-pressed",showLabels);
+  $("toggleColors").setAttribute("aria-pressed",colorByCcaa);
+  $("toggleCapitals").setAttribute("aria-pressed",showCapitals);
+  $("legend").style.display=colorByCcaa?"":"none";
+}
+darkMq.addEventListener&&darkMq.addEventListener("change",()=>{paintMap();renderLegend();renderStudy();});
+
+/* ---------- Zoom i desplaçament ---------- */
+const FULL={x:0,y:0,w:1000,h:940};
+let view={...FULL};
+function setView(v){
+  v.w=Math.max(200,Math.min(FULL.w,v.w));
+  v.h=v.w*FULL.h/FULL.w;
+  v.x=Math.max(-80,Math.min(FULL.w-v.w+80,v.x));
+  v.y=Math.max(-80,Math.min(FULL.h-v.h+80,v.y));
+  view=v;
+  $("map").setAttribute("viewBox",v.x+" "+v.y+" "+v.w+" "+v.h);
+}
+function zoomBy(f,cx,cy){
+  cx=cx===undefined?view.x+view.w/2:cx; cy=cy===undefined?view.y+view.h/2:cy;
+  const w=view.w*f,h=w*FULL.h/FULL.w;
+  setView({x:cx-(cx-view.x)*(w/view.w),y:cy-(cy-view.y)*(h/view.h),w:w,h:h});
+}
+function zoomToBox(b,pad){
+  pad=pad||80;
+  let x=b[0]-pad,y=b[1]-pad,w=(b[2]-b[0])+pad*2,h=(b[3]-b[1])+pad*2;
+  const ratio=FULL.w/FULL.h;
+  if(w/h<ratio){const nw=h*ratio;x-=(nw-w)/2;w=nw;}else{const nh=w/ratio;y-=(nh-h)/2;h=nh;}
+  if(w<360){const cx=x+w/2,cy=y+h/2;w=360;h=w/ratio;x=cx-w/2;y=cy-h/2;}
+  setView({x:x,y:y,w:w,h:h});
+}
+$("zoomIn").onclick=()=>zoomBy(.68);
+$("zoomOut").onclick=()=>zoomBy(1.45);
+$("zoomReset").onclick=()=>setView({...FULL});
+let suppressClick=false;
+(function(){
+  const svg=$("map");const pointers=new Map();let lastDist=0,moved=0;
+  function toSvg(ev){const r=svg.getBoundingClientRect();return{x:view.x+(ev.clientX-r.left)/r.width*view.w,y:view.y+(ev.clientY-r.top)/r.height*view.h};}
+  svg.addEventListener("pointerdown",ev=>{pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});moved=0;});
+  svg.addEventListener("pointermove",ev=>{
+    if(!pointers.has(ev.pointerId))return;
+    const prev=pointers.get(ev.pointerId);
+    pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+    const r=svg.getBoundingClientRect();
+    if(pointers.size===1){
+      const dx=(ev.clientX-prev.x)/r.width*view.w,dy=(ev.clientY-prev.y)/r.height*view.h;
+      moved+=Math.abs(ev.clientX-prev.x)+Math.abs(ev.clientY-prev.y);
+      if(moved>6&&view.w<FULL.w)setView({x:view.x-dx,y:view.y-dy,w:view.w,h:view.h});
+    }else if(pointers.size===2){
+      const pts=[...pointers.values()];
+      const dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      if(lastDist>0&&dist>0){
+        const mid=toSvg({clientX:(pts[0].x+pts[1].x)/2,clientY:(pts[0].y+pts[1].y)/2});
+        zoomBy(lastDist/dist,mid.x,mid.y);moved=99;
+      }
+      lastDist=dist;
+    }
+  });
+  function end(ev){
+    pointers.delete(ev.pointerId);
+    if(pointers.size<2)lastDist=0;
+    if(moved>8){suppressClick=true;setTimeout(()=>suppressClick=false,80);}
+  }
+  svg.addEventListener("pointerup",end);
+  svg.addEventListener("pointercancel",end);
+  svg.addEventListener("wheel",ev=>{ev.preventDefault();const p=toSvg(ev);zoomBy(ev.deltaY>0?1.18:.85,p.x,p.y);},{passive:false});
+})();
+
+/* ---------- Explora ---------- */
+function normalize(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function renderExplore(){
+  const d=selected,t=T();
+  $("exploreInfo").innerHTML=
+    '<div class="info"><span class="kind'+(d.city?" city":"")+'">'+(d.city?t.city:t.province)+'</span>'+
+    "<h3>"+name(d)+"</h3><dl>"+
+    "<dt>"+t.capital+"</dt><dd>"+cap(d)+"</dd>"+
+    (d.city?"<dt>"+t.community+"</dt><dd>"+t.isCity+"</dd>"
+           :"<dt>"+t.community+"</dt><dd>"+ccaaName(d.ccaa)+"</dd>")+
+    "</dl></div>";
+  renderList();
+}
+function renderList(){
+  const q=normalize($("search").value.trim()),f=$("ccaaFilter").value;
+  const items=DATA.filter(d=>(!f||d.ccaa===f)&&(!q||
+    normalize(d.name.ca).includes(q)||normalize(d.name.es).includes(q)||
+    normalize(d.capital.ca).includes(q)||normalize(d.capital.es).includes(q)||
+    normalize(ccaaName(d.ccaa)).includes(q)))
+    .sort((a,b)=>name(a).localeCompare(name(b),lang));
+  $("provList").innerHTML="";
+  items.forEach(d=>{
+    const b=document.createElement("button");
+    b.innerHTML=name(d)+"<small>"+T().capital+": "+cap(d)+"</small>";
+    b.setAttribute("aria-current",d===selected?"true":"false");
+    b.onclick=()=>selectProv(d,true);
+    $("provList").appendChild(b);
+  });
+}
+function selectProv(d,zoom){
+  selected=d;highlight={[d.code]:"selected"};paintMap();renderExplore();
+  document.querySelectorAll("#studyGroups button").forEach(b=>b.setAttribute("aria-current",b.dataset.code===d.code?"true":"false"));
+  if(zoom)zoomToBox(d.bbox,d.city?120:70);
+}
+$("search").addEventListener("input",renderList);
+$("ccaaFilter").addEventListener("change",renderList);
+
+/* ---------- Utilitats de joc ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function setSticky(title,sub){
+  $("stickyTitle").textContent=title;$("stickySub").textContent=sub||"";
+  $("stickyPrompt").classList.toggle("show",!!title);
+}
+function dots(id,total,idx){
+  const c=$(id);c.innerHTML="";
+  for(let i=0;i<total;i++){const e=document.createElement("i");if(i<idx)e.className="done";else if(i===idx)e.className="now";c.appendChild(e);}
+}
+
+/* ---------- Situa-la ---------- */
+let game={queue:[],idx:0,locked:false,hint:false,set:"all"};
+function gamePool(){
+  if(game.set==="all")return shuffle(DATA).slice(0,10);
+  return shuffle(DATA.filter(d=>d.ccaa===game.set));
+}
+function startGame(){
+  clearTimeout(timer);
+  game.queue=gamePool();game.idx=0;game.locked=false;
+  inactiveSet=game.set==="all"?null:new Set(DATA.filter(d=>d.ccaa===game.set).map(d=>d.code));
+  if(game.set!=="all"){
+    const ds=DATA.filter(d=>d.ccaa===game.set);
+    zoomToBox([Math.min(...ds.map(d=>d.bbox[0])),Math.min(...ds.map(d=>d.bbox[1])),
+               Math.max(...ds.map(d=>d.bbox[2])),Math.max(...ds.map(d=>d.bbox[3]))],60);
+  }else setView({...FULL});
+  updateGamePrompt();
+}
+function updateGamePrompt(){
+  const t=T(),d=game.queue[game.idx];
+  highlight={};paintMap();
+  dots("gameDots",game.queue.length,game.idx);
+  $("gameNext").classList.add("hidden");
+  if(!d){
+    $("gameProgress").textContent=t.ready;$("gamePrompt").textContent="🎉";
+    $("gameHint").textContent="";$("gameFeedback").textContent=t.finished;
+    $("gameFeedback").className="feedback good";setSticky("","");
+    return;
+  }
+  $("gameProgress").textContent=t.roundOf(game.idx+1,game.queue.length);
+  $("gamePrompt").textContent=t.whereIs(name(d));
+  $("gameHint").textContent=game.hint?t.hintIs(cap(d)):"";
+  $("gameFeedback").textContent=t.tapMap;$("gameFeedback").className="feedback";
+  setSticky(t.stickyWhere(name(d)),game.hint?t.stickyCap(cap(d)):"");
+  game.locked=false;
+}
+function nextGame(){game.idx++;updateGamePrompt();}
+function answerGame(d){
+  if(game.locked)return;
+  const target=game.queue[game.idx];if(!target)return;
+  const t=T();
+  if(d===target){
+    game.locked=true;highlight={[d.code]:"correct"};paintMap();
+    $("gameFeedback").textContent=t.good(name(d));$("gameFeedback").className="feedback good";
+    setSticky(t.good(name(d)),"");
+    timer=setTimeout(nextGame,1200);
+  }else{
+    game.locked=true;highlight={[d.code]:"wrong",[target.code]:"correct"};paintMap();
+    $("gameFeedback").textContent=t.bad(name(d),name(target));$("gameFeedback").className="feedback bad";
+    setSticky(t.bad(name(d),name(target)),"");
+    $("gameNext").classList.remove("hidden");
+  }
+}
+$("gameNext").onclick=nextGame;
+$("gameRestart").onclick=startGame;
+$("gameSet").addEventListener("change",e=>{game.set=e.target.value;startGame();});
+$("toggleHint").onclick=()=>{
+  game.hint=!game.hint;
+  $("toggleHint").setAttribute("aria-pressed",game.hint);
+  if(mode==="situa")updateGamePromptKeep();
+};
+function updateGamePromptKeep(){
+  const d=game.queue[game.idx];if(!d)return;
+  $("gameHint").textContent=game.hint?T().hintIs(cap(d)):"";
+  if(!game.locked)setSticky(T().stickyWhere(name(d)),game.hint?T().stickyCap(cap(d)):"");
+}
+
+/* ---------- Capitals ---------- */
+let capGame={queue:[],idx:0,locked:false,cmode:"mixed"};
+function startCapitals(){
+  clearTimeout(timer);
+  capGame.queue=shuffle(DATA).slice(0,10);capGame.idx=0;
+  inactiveSet=null;setView({...FULL});
+  nextCapital();
+}
+function nextCapital(){
+  const t=T(),d=capGame.queue[capGame.idx];
+  dots("capitalDots",capGame.queue.length,capGame.idx);
+  $("capitalNext").classList.add("hidden");
+  if(!d){
+    highlight={};paintMap();
+    $("capitalProgress").textContent=t.ready;$("capitalPrompt").textContent="🎉";
+    $("capitalHint").textContent="";$("capitalOptions").innerHTML="";
+    $("capitalFeedback").textContent=t.finished;$("capitalFeedback").className="feedback good";
+    setSticky("","");return;
+  }
+  const dir=capGame.cmode==="mixed"?(Math.random()<.5?"prov":"cap"):capGame.cmode;
+  capGame.dir=dir;capGame.locked=false;
+  highlight={[d.code]:"selected"};paintMap();
+  $("capitalProgress").textContent=t.roundOf(capGame.idx+1,capGame.queue.length);
+  $("capitalPrompt").textContent=dir==="prov"?(d.city?t.qCityCap(name(d)):t.qCapOf(name(d))):t.qProvOf(cap(d));
+  $("capitalHint").textContent=d.city?t.city:ccaaName(d.ccaa);
+  $("capitalFeedback").textContent=t.choose;$("capitalFeedback").className="feedback";
+  setSticky($("capitalPrompt").textContent,"");
+  const sameCcaa=DATA.filter(x=>x!==d&&x.ccaa===d.ccaa);
+  const others=DATA.filter(x=>x!==d&&x.ccaa!==d.ccaa);
+  const distractors=shuffle(sameCcaa.concat(shuffle(others))).slice(0,2);
+  const opts=shuffle([d].concat(distractors));
+  const box=$("capitalOptions");box.innerHTML="";
+  opts.forEach(o=>{
+    const b=document.createElement("button");
+    b.textContent=dir==="prov"?cap(o):name(o);
+    b.onclick=()=>answerCapital(b,o,d);
+    box.appendChild(b);
+  });
+}
+function answerCapital(btn,chosen,target){
+  if(capGame.locked)return;
+  capGame.locked=true;const t=T();
+  const correctText=capGame.dir==="prov"?cap(target):name(target);
+  [...$("capitalOptions").children].forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===correctText)b.classList.add("correct");
+  });
+  if(chosen===target){
+    highlight={[target.code]:"correct"};paintMap();
+    $("capitalFeedback").textContent=t.capGood;$("capitalFeedback").className="feedback good";
+    timer=setTimeout(()=>{capGame.idx++;nextCapital();},1200);
+  }else{
+    btn.classList.add("wrong");
+    highlight={[target.code]:"correct"};paintMap();
+    $("capitalFeedback").textContent=t.capBad(correctText);$("capitalFeedback").className="feedback bad";
+    $("capitalNext").classList.remove("hidden");
+  }
+}
+$("capitalNext").onclick=()=>{capGame.idx++;nextCapital();};
+$("capitalRestart").onclick=startCapitals;
+document.querySelectorAll("#capitalModes .choice-chip").forEach(b=>{
+  b.onclick=()=>{
+    capGame.cmode=b.dataset.cmode;
+    document.querySelectorAll("#capitalModes .choice-chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    startCapitals();
+  };
+});
+
+/* ---------- Aprèn per comunitats ---------- */
+function renderLegend(){
+  const dark=darkMq.matches;
+  $("legend").innerHTML=CCAA.map(c=>'<span><i class="sw" style="background:'+(dark?c[4]:c[3])+'"></i>'+ccaaName(c[0])+"</span>").join("");
+}
+function renderStudy(){
+  const dark=darkMq.matches,t=T(),wrap=$("studyGroups");wrap.innerHTML="";
+  CCAA.forEach(c=>{
+    const ds=DATA.filter(d=>d.ccaa===c[0]).sort((a,b)=>name(a).localeCompare(name(b),lang));
+    if(!ds.length)return;
+    const sec=document.createElement("div");sec.className="study-group";
+    const isCityGroup=c[0]==="ceuta"||c[0]==="melilla";
+    sec.innerHTML='<h3><i class="sw" style="background:'+(dark?c[4]:c[3])+'"></i>'+ccaaName(c[0])+
+      " <small>"+(isCityGroup?t.cityGroup:t.nProv(ds.length))+"</small></h3>";
+    const cards=document.createElement("div");cards.className="cards";
+    ds.forEach(d=>{
+      const b=document.createElement("button");
+      b.dataset.code=d.code;
+      b.innerHTML="<strong>"+name(d)+"</strong><span>"+t.capital+": "+cap(d)+"</span>";
+      b.setAttribute("aria-current",d===selected?"true":"false");
+      b.onclick=()=>{
+        selectProv(d,true);
+        $("mapCard").scrollIntoView({behavior:"smooth",block:"start"});
+      };
+      cards.appendChild(b);
+    });
+    sec.appendChild(cards);wrap.appendChild(sec);
+  });
+}
+
+/* ---------- Modes i idioma ---------- */
+function onProv(d){
+  if(mode==="explora"||mode==="apren")selectProv(d,false);
+  else if(mode==="situa")answerGame(d);
+  else if(mode==="capitals"){selected=d;}
+}
+function setMode(next){
+  clearTimeout(timer);mode=next;
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.mode===next));
+  ["explora","situa","capitals","apren"].forEach(m=>$("panel-"+m).classList.toggle("hidden",m!==next));
+  $("studySection").classList.toggle("hidden",next!=="apren");
+  if(next==="explora"){setSticky("","");inactiveSet=null;highlight={[selected.code]:"selected"};showLabels=true;paintMap();renderExplore();}
+  if(next==="situa"){showLabels=false;showCapitals=false;paintMap();startGame();}
+  if(next==="capitals"){showLabels=false;showCapitals=false;paintMap();startCapitals();}
+  if(next==="apren"){setSticky("","");inactiveSet=null;highlight={[selected.code]:"selected"};showLabels=true;setView({...FULL});paintMap();renderStudy();}
+}
+$("toggleLabels").onclick=()=>{showLabels=!showLabels;paintMap();};
+$("toggleColors").onclick=()=>{colorByCcaa=!colorByCcaa;paintMap();};
+$("toggleCapitals").onclick=()=>{showCapitals=!showCapitals;paintMap();};
+
+function applyLang(){
+  const t=T();
+  document.documentElement.lang=lang;
+  document.title=t.title+" · Aprenika";
+  $("uiTitle").textContent=t.title;
+  $("uiLead").textContent=t.lead;
+  $("uiCount").textContent=t.count;
+  $("langCa").setAttribute("aria-pressed",lang==="ca");
+  $("langEs").setAttribute("aria-pressed",lang==="es");
+  const tabs=$("tabs");tabs.innerHTML="";
+  ["explora","situa","capitals","apren"].forEach(m=>{
+    const b=document.createElement("button");
+    b.className="tab";b.dataset.mode=m;b.textContent=t.tabs[m];
+    b.setAttribute("aria-selected",mode===m);
+    b.onclick=()=>setMode(m);
+    tabs.appendChild(b);
+  });
+  $("toggleLabels").textContent=t.labels;
+  $("toggleColors").textContent=t.colors;
+  $("toggleCapitals").textContent=t.capitalsTgl;
+  $("zoomIn").setAttribute("aria-label",t.zoomIn);
+  $("zoomOut").setAttribute("aria-label",t.zoomOut);
+  $("zoomReset").setAttribute("aria-label",t.zoomReset);
+  $("map").setAttribute("aria-label",t.mapLabel);
+  $("insetLbl").textContent=t.inset;
+  $("seaAtl").textContent=t.atlantic;
+  $("seaMed").textContent=t.mediterranean;
+  $("mapNote").textContent=t.mapNote;
+  document.querySelectorAll("[data-i18n]").forEach(e=>{e.textContent=t[e.dataset.i18n];});
+  $("search").placeholder=t.searchPh;
+  $("search").setAttribute("aria-label",t.searchPh);
+  const prevFilter=$("ccaaFilter").value;
+  $("ccaaFilter").innerHTML='<option value="">'+t.allCcaa+"</option>"+
+    CCAA.map(c=>'<option value="'+c[0]+'">'+ccaaName(c[0])+"</option>").join("");
+  $("ccaaFilter").value=prevFilter;
+  $("ccaaFilter").setAttribute("aria-label",t.community);
+  const prevSet=$("gameSet").value||game.set;
+  $("gameSet").innerHTML='<option value="all">'+t.allSpain+"</option>"+
+    CCAA.map(c=>'<option value="'+c[0]+'">'+ccaaName(c[0])+" ("+DATA.filter(d=>d.ccaa===c[0]).length+")</option>").join("");
+  $("gameSet").value=prevSet;game.set=prevSet;
+  $("gameSet").setAttribute("aria-label",t.community);
+  $("toggleHint").textContent=t.hintBtn;
+  $("gameNext").textContent=t.next;$("gameRestart").textContent=t.newRound;
+  $("capitalNext").textContent=t.next;$("capitalRestart").textContent=t.newRound;
+  document.querySelector('#capitalModes [data-cmode="mixed"]').textContent=t.mixed;
+  document.querySelector('#capitalModes [data-cmode="prov"]').textContent=t.provToCap;
+  document.querySelector('#capitalModes [data-cmode="cap"]').textContent=t.capToProv;
+  $("studyNote").innerHTML=t.studyNote;
+  $("uiFooter").textContent=t.footer;
+  refreshLabels();renderLegend();paintMap();renderExplore();renderStudy();
+  if(mode==="situa")updateGamePrompt();
+  if(mode==="capitals")nextCapital();
+}
+$("langCa").onclick=()=>{if(lang!=="ca"){lang="ca";applyLang();}};
+$("langEs").onclick=()=>{if(lang!=="es"){lang="es";applyLang();}};
+
+buildMap();
+applyLang();
+setView({...FULL});
+paintMap();
+</script>
+</body>
+</html>

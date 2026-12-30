@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Aprenika English: Animals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1D6FB8; --teal:#14A085; --green:#3CB371; --coral:#FF7A59;
+    --ink:#123B3C; --bg:#F4FAF8; --card:#ffffff; --soft:#E7F3EF;
+    --muted:#4c6b6c; --line:#d7e9e2; --good:#e3f6ec; --good-ink:#14663f;
+    --try:#fff1ec; --try-ink:#9a3d22; --shadow:0 10px 28px rgba(18,59,60,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#eaf6f2; --bg:#0d2426; --card:#163336; --soft:#1b4043;
+      --muted:#b9d4cf; --line:#285256; --good:#173f2c; --good-ink:#a9e8c3;
+      --try:#472a22; --try-ink:#ffc9b5; --shadow:0 10px 28px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button{font:inherit;cursor:pointer;color:inherit}
+  button:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 2px 14px}
+  .brand{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:30px;letter-spacing:.2px;line-height:1}
+  .brand .k{color:var(--coral)}
+  .brand small{display:block;font-family:"Nunito",sans-serif;font-size:12px;font-weight:900;letter-spacing:2.5px;color:var(--teal);margin-top:3px}
+  .langs{display:flex;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+  .langs button{border:0;background:transparent;border-radius:999px;min-width:52px;min-height:44px;
+    font-weight:900;font-size:15px;color:var(--muted);padding:6px 12px}
+  .langs button[aria-pressed="true"]{background:var(--blue);color:#fff}
+  .screen{display:none}
+  .screen.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .hero{background:var(--card);border:3px solid var(--line);border-radius:32px;box-shadow:var(--shadow);
+    padding:26px 22px 24px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;
+    background:linear-gradient(90deg,var(--blue) 0 25%,var(--teal) 25% 50%,var(--green) 50% 75%,var(--coral) 75% 100%)}
+  .mascot{width:132px;height:132px;margin:6px auto 2px}
+  .mascot svg{width:100%;height:100%}
+  h1{font-family:"Baloo 2",system-ui,sans-serif;font-size:clamp(38px,9vw,56px);line-height:1.02;margin:6px 0 8px}
+  h1 .en{color:var(--blue)}
+  .sub{font-size:19px;font-weight:700;color:var(--muted);margin:0 auto;max-width:34ch;line-height:1.45}
+  .free{display:inline-block;margin-top:14px;background:var(--soft);color:var(--teal);
+    font-weight:900;font-size:14px;border-radius:999px;padding:7px 14px}
+  @media (prefers-color-scheme: dark){.free{color:#7fe0c8}}
+  .big-btn{display:block;width:100%;max-width:420px;margin:22px auto 4px;border:0;border-radius:999px;
+    background:var(--coral);color:#fff;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;
+    font-size:27px;padding:16px 28px;min-height:68px;box-shadow:0 8px 0 #d95a3d;transition:transform .12s,box-shadow .12s}
+  .big-btn:active{transform:translateY(5px);box-shadow:0 3px 0 #d95a3d}
+  #btn-start{font-size:clamp(21px,5.8vw,27px);white-space:nowrap;padding-left:16px;padding-right:16px}
+  .sound-test{display:block;margin:14px auto 2px;border:3px solid var(--blue);background:var(--card);
+    color:var(--blue);border-radius:999px;font-weight:900;font-size:18px;padding:12px 26px;min-height:54px}
+  .sound-test.playing,.word-card.playing,.listen-btn.playing{border-color:var(--coral)}
+  .word-card.playing{transform:translateY(-3px)}
+  .playing .spk{display:inline-block;animation:wiggle .5s ease infinite}
+  @keyframes wiggle{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+  .choose-level{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:22px;margin:24px 0 12px}
+  .levels{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:520px;margin:0 auto}
+  .level-btn{border:3px solid var(--line);background:var(--bg);border-radius:20px;min-height:60px;
+    font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:26px;color:var(--muted);
+    transition:transform .12s,border-color .12s,background .12s,color .12s}
+  .level-btn:hover{transform:translateY(-2px);border-color:var(--teal)}
+  .level-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;
+    box-shadow:0 5px 0 #14517f}
+  .level-desc{font-weight:800;color:var(--muted);font-size:17px;line-height:1.45;
+    max-width:40ch;margin:14px auto 0;min-height:2.9em}
+  .level-desc strong{color:var(--ink);font-family:"Baloo 2",system-ui,sans-serif;font-size:19px}
+  .secondary-btn{display:block;width:100%;max-width:420px;margin:14px auto 4px;border:3px solid var(--teal);
+    background:var(--card);color:var(--teal);border-radius:999px;font-family:"Baloo 2",system-ui,sans-serif;
+    font-weight:800;font-size:23px;padding:13px 24px;min-height:60px}
+  @media (prefers-color-scheme: dark){.secondary-btn{color:#7fe0c8}}
+  .ghost-btn{display:block;margin:12px auto 2px;border:0;background:transparent;color:var(--muted);
+    font-weight:900;font-size:17px;padding:10px 18px;min-height:48px;text-decoration:underline}
+  .level-pill{display:inline-block;background:var(--soft);color:var(--teal);font-weight:900;
+    font-size:15px;border-radius:999px;padding:6px 14px;margin:0 0 12px}
+  @media (prefers-color-scheme: dark){.level-pill{color:#7fe0c8}}
+  .feedback .f-auto{font-size:15px;font-weight:900;opacity:.75;margin-top:4px}
+  .hint{text-align:center;color:var(--muted);font-weight:800;font-size:16px;margin:26px 0 12px}
+  .words{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (min-width:620px){.words{grid-template-columns:repeat(5,1fr)}}
+  .word-card{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:12px 8px 12px;
+    text-align:center;min-height:132px;transition:transform .15s,border-color .15s}
+  .word-card:hover{transform:translateY(-3px)}
+  .word-card .art{width:76px;height:76px;margin:0 auto}
+  .word-card .art svg{width:100%;height:100%}
+  .word-card .w-en{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:23px;line-height:1.1;margin-top:2px}
+  .word-card .w-tr{font-weight:800;color:var(--muted);font-size:15px}
+  .word-card .spk{color:var(--blue);font-size:15px;font-weight:900}
+  .c0{border-color:#bcdcf5}.c1{border-color:#b7e6da}.c2{border-color:#bfe8cf}.c3{border-color:#ffd2c4}
+  @media (prefers-color-scheme: dark){.c0,.c1,.c2,.c3{border-color:var(--line)}}
+  /* Exercise */
+  .toprow{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+  .quit{border:2px solid var(--line);background:var(--card);border-radius:999px;min-width:48px;min-height:48px;
+    font-size:20px;font-weight:900;color:var(--muted);flex:none}
+  .bar{flex:1;height:16px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .45s ease}
+  .count{font-weight:900;color:var(--muted);font-size:15px;white-space:nowrap}
+  .prompt-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+  .mini-mascot{width:76px;height:76px;flex:none}
+  .mini-mascot svg{width:100%;height:100%}
+  .mini-mascot.happy{animation:hop .55s ease}
+  @keyframes hop{0%{transform:none}35%{transform:translateY(-12px) rotate(-4deg)}70%{transform:translateY(0) rotate(3deg)}100%{transform:none}}
+  .bubble{background:var(--card);border:3px solid var(--line);border-radius:24px;border-bottom-left-radius:6px;
+    padding:14px 18px;font-size:clamp(20px,5.4vw,26px);font-weight:900;line-height:1.3;flex:1}
+  .stage{background:var(--card);border:3px solid var(--line);border-radius:32px;box-shadow:var(--shadow);padding:24px 18px}
+  .listen-btn{display:flex;align-items:center;gap:14px;margin:0 auto 22px;border:0;border-radius:999px;
+    background:var(--blue);color:#fff;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:23px;
+    padding:14px 28px 14px 18px;min-height:68px;box-shadow:0 7px 0 #14517f}
+  .listen-btn:active{transform:translateY(4px);box-shadow:0 3px 0 #14517f}
+  .listen-btn .ic{background:rgba(255,255,255,.22);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;flex:none}
+  .listen-btn .ic svg{width:26px;height:26px}
+  .listen-btn.pulse{animation:pulse 1.6s ease infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .opts-2{grid-template-columns:repeat(2,1fr);max-width:440px;margin:0 auto}
+  .opts-2 .opt{min-height:150px}
+  .opts-2 .opt .art{width:104px;height:104px}
+  .opts-4{grid-template-columns:repeat(2,1fr)}
+  @media (min-width:620px){.opts-4{grid-template-columns:repeat(4,1fr)}}
+  .opt{background:var(--bg);border:3px solid var(--line);border-radius:26px;padding:14px 6px;min-height:118px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .15s,border-color .15s,background .15s}
+  .opt:hover:not(:disabled){transform:translateY(-3px);border-color:var(--teal)}
+  .opt .art{width:82px;height:82px}
+  .opt .art svg{width:100%;height:100%}
+  .opt .lbl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(21px,6vw,28px);line-height:1.1;word-break:break-word}
+  .opt:disabled{cursor:default;opacity:.92}
+  .opt.right{border-color:var(--green);background:var(--good)}
+  .opt.wrongpick{border-color:var(--coral);background:var(--try)}
+  .opt.dim{opacity:.45}
+  .big-art{width:min(210px,58vw);height:min(210px,58vw);margin:0 auto 20px}
+  .big-art svg{width:100%;height:100%}
+  .sentence{text-align:center;font-family:"Baloo 2",sans-serif;font-weight:800;
+    font-size:clamp(28px,8vw,40px);line-height:1.35;margin:2px 0 22px}
+  .blank{display:inline-block;min-width:2.6em;border-bottom:6px dotted var(--coral);color:var(--coral);padding:0 .1em}
+  .slots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px;min-height:64px}
+  .slot{width:56px;height:64px;border-radius:16px;border:3px dashed var(--line);display:grid;place-items:center;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:34px;background:var(--bg)}
+  .slot.filled{border-style:solid;border-color:var(--teal);background:var(--soft)}
+  .tiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .tile{width:62px;height:68px;border-radius:18px;border:0;background:var(--blue);color:#fff;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:34px;box-shadow:0 6px 0 #14517f;min-height:68px}
+  .tile:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #14517f}
+  .tile:disabled{opacity:.22;box-shadow:none}
+  .tile:nth-child(4n+2){background:var(--teal);box-shadow:0 6px 0 #0d7260}
+  .tile:nth-child(4n+3){background:var(--green);box-shadow:0 6px 0 #2b8a54}
+  .tile:nth-child(4n+4){background:var(--coral);box-shadow:0 6px 0 #d95a3d}
+  .letter-tools{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .tool-btn{border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:50px;
+    padding:10px 20px;font-weight:900;font-size:16px;color:var(--muted)}
+  .feedback{display:none;margin-top:18px;border-radius:24px;padding:16px 18px;font-size:19px;font-weight:800;line-height:1.45}
+  .feedback.show{display:block;animation:fade .3s ease}
+  .feedback.good{background:var(--good);color:var(--good-ink)}
+  .feedback.try{background:var(--try);color:var(--try-ink)}
+  .feedback .f-title{font-family:"Baloo 2",sans-serif;font-size:25px;font-weight:800}
+  .next-btn{display:none;width:100%;margin-top:16px;border:0;border-radius:999px;background:var(--green);color:#fff;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:25px;padding:15px 24px;min-height:64px;box-shadow:0 7px 0 #2b8a54}
+  .next-btn.show{display:block}
+  .next-btn:active{transform:translateY(4px);box-shadow:0 3px 0 #2b8a54}
+  .voice-note{display:none;text-align:center;color:var(--try-ink);background:var(--try);border-radius:18px;
+    padding:12px 16px;font-weight:800;margin-top:14px;font-size:16px}
+  .voice-note.show{display:block}
+  .end-note{text-align:center;color:var(--muted);font-weight:800;font-size:16px;line-height:1.55;max-width:44ch;margin:24px auto 0}
+  .stars{text-align:center;font-size:30px;letter-spacing:8px;color:var(--coral);margin-top:10px}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">apreni<span class="k">k</span>a<small>ENGLISH</small></div>
+    <nav class="langs" aria-label="Idioma / Language">
+      <button type="button" data-lang="ca" aria-pressed="true">CA</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </nav>
+  </header>
+
+  <!-- START -->
+  <main id="screen-start" class="screen active">
+    <section class="hero">
+      <div class="mascot" id="mascot-start" aria-hidden="true"></div>
+      <h1><span data-i18n="unit">Unitat</span>: <span class="en">Animals</span></h1>
+      <p class="sub" data-i18n="subtitle">Aprèn 10 animals en anglès, escoltant i jugant, sense presses.</p>
+      <span class="free" data-i18n="free">Unitat de mostra gratuïta</span>
+      <p class="choose-level" data-i18n="chooseLevel">Tria un nivell</p>
+      <div class="levels" id="level-grid" role="group" aria-label="Nivell / Level"></div>
+      <p class="level-desc" id="level-desc"></p>
+      <button type="button" class="big-btn" id="btn-start">Comença el nivell 1 ▶</button>
+      <button type="button" class="sound-test" id="btn-sound-test" data-i18n="soundTest">🔊 Prova el so</button>
+    </section>
+    <p class="hint" data-i18n="tapHear">Toca una targeta per escoltar-la en anglès 🔊</p>
+    <div class="words" id="word-grid"></div>
+    <div class="voice-note" id="voice-note-start" role="status"></div>
+  </main>
+
+  <!-- EXERCISE -->
+  <main id="screen-play" class="screen">
+    <div class="toprow">
+      <button type="button" class="quit" id="btn-quit" aria-label="Surt">✕</button>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="bar-fill"></i></div>
+      <div class="count" id="count"></div>
+    </div>
+    <div><span class="level-pill" id="level-pill"></span></div>
+    <div class="prompt-row">
+      <div class="mini-mascot" id="mascot-play" aria-hidden="true"></div>
+      <div class="bubble" id="prompt"></div>
+    </div>
+    <section class="stage" id="stage"></section>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    <div class="voice-note" id="voice-note-play" role="status"></div>
+    <button type="button" class="next-btn" id="btn-next"></button>
+  </main>
+
+  <!-- END -->
+  <main id="screen-end" class="screen">
+    <section class="hero">
+      <div class="mascot" id="mascot-end" aria-hidden="true"></div>
+      <h1 id="end-title">Ho has fet molt bé!</h1>
+      <p class="sub" data-i18n="endSub">Has practicat aquestes paraules en anglès. Toca-les per tornar-les a escoltar.</p>
+      <button type="button" class="big-btn" id="btn-next-level" data-i18n="nextLevel">Nivell següent →</button>
+      <button type="button" class="secondary-btn" id="btn-again" data-i18n="again">Repeteix el nivell ↻</button>
+      <button type="button" class="ghost-btn" id="btn-back-levels" data-i18n="backLevels">Torna als nivells</button>
+    </section>
+    <p class="hint" data-i18n="learned">Paraules practicades</p>
+    <div class="words" id="word-grid-end"></div>
+    <p class="end-note" data-i18n="endNote">Aquesta és una unitat de mostra gratuïta d'Aprenika. Properament hi haurà més unitats: colors, números, família, menjar…</p>
+  </main>
+</div>
+
+<!-- Recorded English voice, shipped with the unit so playback never depends
+     on the device having an English voice installed. -->
+<div hidden aria-hidden="true">
+  <audio id="clip-cat" src="assets/audio/cat.mp3" preload="auto" playsinline></audio>
+  <audio id="clip-dog" src="assets/audio/dog.mp3" preload="auto" playsinline></audio>
+  <audio id="clip-bird" src="assets/audio/bird.mp3" preload="auto" playsinline></audio>
+  <audio id="clip-fish" src="assets/audio/fish.mp3" preload="auto" playsinline></audio>
+  <audio id="clip-horse" src="assets/audio/horse.mp3" preload="auto" playsinline></audio>
+  <audio id="clip-cow" src="assets/audio/cow.mp3" preload="auto" playsinline></audio>
+  <audio id="clip-pig" src="assets/audio/pig.mp3" preload="auto" playsinline></audio>
+  <audio id="clip-duck" src="assets/audio/duck.mp3" preload="auto" playsinline></audio>
+  <audio id="clip-frog" src="assets/audio/frog.mp3" preload="auto" playsinline></audio>
+  <audio id="clip-bear" src="assets/audio/bear.mp3" preload="auto" playsinline></audio>
+  <audio id="clip-sentence-cat" src="assets/audio/sentence-cat.mp3" preload="auto" playsinline></audio>
+  <audio id="clip-sentence-bird" src="assets/audio/sentence-bird.mp3" preload="auto" playsinline></audio>
+</div>
+
+<script>
+"use strict";
+/* ---------- Data ---------- */
+var ANIMALS = [
+  {id:"cat",   en:"cat",   ca:"gat",     es:"gato"},
+  {id:"dog",   en:"dog",   ca:"gos",     es:"perro"},
+  {id:"bird",  en:"bird",  ca:"ocell",   es:"pájaro"},
+  {id:"fish",  en:"fish",  ca:"peix",    es:"pez"},
+  {id:"horse", en:"horse", ca:"cavall",  es:"caballo"},
+  {id:"cow",   en:"cow",   ca:"vaca",    es:"vaca"},
+  {id:"pig",   en:"pig",   ca:"porc",    es:"cerdo"},
+  {id:"duck",  en:"duck",  ca:"ànec",    es:"pato"},
+  {id:"frog",  en:"frog",  ca:"granota", es:"rana"},
+  {id:"bear",  en:"bear",  ca:"ós",      es:"oso"}
+];
+function byId(id){ for(var i=0;i<ANIMALS.length;i++) if(ANIMALS[i].id===id) return ANIMALS[i]; }
+
+/* ---------- Original flat SVG drawings ---------- */
+var ART = {
+cat:'<svg viewBox="0 0 120 120" role="img" aria-label="cat"><path d="M28 42 L24 14 L50 28 Z" fill="#F59A5C"/><path d="M92 42 L96 14 L70 28 Z" fill="#F59A5C"/><path d="M31 36 L29 21 L43 29 Z" fill="#FFC9B5"/><path d="M89 36 L91 21 L77 29 Z" fill="#FFC9B5"/><circle cx="60" cy="66" r="40" fill="#FFA96B"/><ellipse cx="60" cy="82" rx="17" ry="13" fill="#FFE3D1"/><circle cx="44" cy="62" r="5" fill="#123B3C"/><circle cx="76" cy="62" r="5" fill="#123B3C"/><path d="M55 76 h10 l-5 6 z" fill="#FF7A59"/><path d="M60 82 q0 6 -8 6 M60 82 q0 6 8 6" stroke="#123B3C" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 74 h22 M16 86 l20-4 M106 74 H84 M104 86 l-20-4" stroke="#E07B45" stroke-width="3.5" stroke-linecap="round"/></svg>',
+dog:'<svg viewBox="0 0 120 120" role="img" aria-label="dog"><ellipse cx="24" cy="58" rx="14" ry="30" fill="#8A5A33" transform="rotate(12 24 58)"/><ellipse cx="96" cy="58" rx="14" ry="30" fill="#8A5A33" transform="rotate(-12 96 58)"/><circle cx="60" cy="62" r="40" fill="#D9A066"/><ellipse cx="60" cy="82" rx="20" ry="15" fill="#F3DCBE"/><circle cx="44" cy="58" r="5.5" fill="#123B3C"/><circle cx="76" cy="58" r="5.5" fill="#123B3C"/><ellipse cx="60" cy="76" rx="9" ry="7" fill="#123B3C"/><path d="M60 83 v5 M60 88 q-7 7 -14 3 M60 88 q7 7 14 3" stroke="#123B3C" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 98 q8 8 16 0 l-2 12 q-6 4 -12 0 z" fill="#FF7A59"/></svg>',
+bird:'<svg viewBox="0 0 120 120" role="img" aria-label="bird"><path d="M22 78 L6 98 L30 94 L24 108 L44 92 Z" fill="#1D6FB8"/><ellipse cx="62" cy="68" rx="38" ry="34" fill="#3E9BDC"/><circle cx="84" cy="40" r="22" fill="#3E9BDC"/><ellipse cx="66" cy="80" rx="24" ry="18" fill="#D8F0FC"/><path d="M40 58 q26 -6 30 16 q-16 12 -32 2 q-4 -10 2 -18z" fill="#1D6FB8"/><path d="M84 22 q4 -12 14 -14 q-2 10 -8 14 q8 -2 12 2 q-8 6 -18 -2z" fill="#14A085"/><circle cx="88" cy="38" r="4.5" fill="#123B3C"/><path d="M104 42 l14 5 -14 7 z" fill="#FFB03A"/><path d="M56 102 v10 M74 102 v10 M48 112 h16 M66 112 h16" stroke="#FFB03A" stroke-width="4" stroke-linecap="round"/></svg>',
+fish:'<svg viewBox="0 0 120 120" role="img" aria-label="fish"><path d="M78 60 L108 34 q6 26 0 52 Z" fill="#FF7A59"/><ellipse cx="52" cy="60" rx="44" ry="32" fill="#14A085"/><path d="M44 32 q14 28 0 56 q-10 -28 0 -56z" fill="#0F7E68"/><path d="M62 34 q12 26 0 52 q-9 -26 0 -52z" fill="#3CB371" opacity=".65"/><circle cx="30" cy="54" r="6" fill="#fff"/><circle cx="30" cy="54" r="3.4" fill="#123B3C"/><path d="M12 68 q8 6 16 0" stroke="#0B5C4C" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="16" cy="24" r="5" fill="#BFE3F5"/><circle cx="30" cy="14" r="3.6" fill="#BFE3F5"/><circle cx="8" cy="38" r="3" fill="#BFE3F5"/></svg>',
+horse:'<svg viewBox="0 0 120 120" role="img" aria-label="horse"><path d="M38 16 q-16 34 -8 74 l20 4 q-8 -44 4 -72z" fill="#5C3A21"/><path d="M44 30 L40 8 L58 20 Z" fill="#A9713F"/><path d="M70 24 L74 4 L86 20 Z" fill="#A9713F"/><path d="M42 26 q34 -14 48 8 q8 14 4 34 l-6 26 q-2 12 -16 12 h-14 q-14 0 -17 -14 l-5 -34 q-3 -24 6 -32z" fill="#B97F4A"/><ellipse cx="72" cy="92" rx="19" ry="15" fill="#E8C39A"/><circle cx="64" cy="92" r="3.6" fill="#5C3A21"/><circle cx="81" cy="92" r="3.6" fill="#5C3A21"/><path d="M64 102 q8 5 16 0" stroke="#5C3A21" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="56" cy="52" r="5.5" fill="#123B3C"/><circle cx="84" cy="50" r="5" fill="#123B3C"/><path d="M40 30 q22 -18 44 -8 q-14 4 -18 14 q-12 -8 -26 -6z" fill="#5C3A21"/></svg>',
+cow:'<svg viewBox="0 0 120 120" role="img" aria-label="cow"><path d="M30 30 q-16 -14 -22 -4 q10 14 24 12z" fill="#F2D8A7"/><path d="M90 30 q16 -14 22 -4 q-10 14 -24 12z" fill="#F2D8A7"/><ellipse cx="18" cy="52" rx="13" ry="9" fill="#F6C6C6" transform="rotate(-24 18 52)"/><ellipse cx="102" cy="52" rx="13" ry="9" fill="#F6C6C6" transform="rotate(24 102 52)"/><rect x="26" y="22" width="68" height="82" rx="32" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="2"/><path d="M30 44 q14 -12 24 0 q-4 14 -16 12 q-12 -2 -8 -12z" fill="#3A3A3A"/><path d="M82 30 q12 8 6 20 q-12 2 -14 -8 q0 -10 8 -12z" fill="#3A3A3A"/><circle cx="46" cy="60" r="5" fill="#123B3C"/><circle cx="76" cy="60" r="5" fill="#123B3C"/><ellipse cx="61" cy="90" rx="24" ry="15" fill="#F8C9C9"/><circle cx="52" cy="90" r="4" fill="#C97B7B"/><circle cx="70" cy="90" r="4" fill="#C97B7B"/><path d="M52 100 q9 5 18 0" stroke="#C97B7B" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+pig:'<svg viewBox="0 0 120 120" role="img" aria-label="pig"><path d="M30 34 L24 12 L48 22 Z" fill="#F49AC1"/><path d="M90 34 L96 12 L72 22 Z" fill="#F49AC1"/><path d="M32 29 L29 18 L42 24 Z" fill="#FBD0E0"/><path d="M88 29 L91 18 L78 24 Z" fill="#FBD0E0"/><circle cx="60" cy="66" r="41" fill="#F8B4CE"/><circle cx="44" cy="60" r="5" fill="#123B3C"/><circle cx="76" cy="60" r="5" fill="#123B3C"/><ellipse cx="60" cy="80" rx="17" ry="13" fill="#FBD0E0" stroke="#EE8FB4" stroke-width="3"/><ellipse cx="53" cy="80" rx="3.6" ry="5.4" fill="#D96B96"/><ellipse cx="67" cy="80" rx="3.6" ry="5.4" fill="#D96B96"/><circle cx="32" cy="78" r="7" fill="#F49AC1" opacity=".7"/><circle cx="88" cy="78" r="7" fill="#F49AC1" opacity=".7"/></svg>',
+duck:'<svg viewBox="0 0 120 120" role="img" aria-label="duck"><path d="M18 72 q-10 -4 -12 -16 q14 0 20 10z" fill="#F5C542"/><ellipse cx="56" cy="80" rx="42" ry="28" fill="#FFD84D"/><circle cx="84" cy="42" r="24" fill="#FFD84D"/><path d="M40 70 q24 -8 32 10 q-14 14 -34 6 q-6 -8 2 -16z" fill="#F5C542"/><circle cx="88" cy="38" r="4.6" fill="#123B3C"/><path d="M104 44 q16 2 12 10 q-3 8 -18 6 q-6 -8 6 -16z" fill="#FF8C42"/><path d="M100 54 q8 3 14 0" stroke="#E06F28" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M78 20 q2 -10 12 -12 q0 10 -6 13 q7 -1 10 3 q-8 5 -16 -4z" fill="#F5C542"/></svg>',
+frog:'<svg viewBox="0 0 120 120" role="img" aria-label="frog"><circle cx="38" cy="34" r="15" fill="#3CB371"/><circle cx="82" cy="34" r="15" fill="#3CB371"/><circle cx="38" cy="34" r="9" fill="#fff"/><circle cx="82" cy="34" r="9" fill="#fff"/><circle cx="38" cy="36" r="4.6" fill="#123B3C"/><circle cx="82" cy="36" r="4.6" fill="#123B3C"/><ellipse cx="60" cy="74" rx="46" ry="36" fill="#4CC47E"/><ellipse cx="60" cy="88" rx="26" ry="17" fill="#D9F2DF"/><path d="M38 72 q22 16 44 0" stroke="#14663F" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="30" cy="80" r="7" fill="#FFB59E" opacity=".85"/><circle cx="90" cy="80" r="7" fill="#FFB59E" opacity=".85"/><circle cx="52" cy="64" r="2.6" fill="#14663F"/><circle cx="68" cy="64" r="2.6" fill="#14663F"/></svg>',
+bear:'<svg viewBox="0 0 120 120" role="img" aria-label="bear"><circle cx="30" cy="30" r="16" fill="#8A5A33"/><circle cx="90" cy="30" r="16" fill="#8A5A33"/><circle cx="30" cy="30" r="8" fill="#D9A066"/><circle cx="90" cy="30" r="8" fill="#D9A066"/><circle cx="60" cy="68" r="42" fill="#A9713F"/><ellipse cx="60" cy="86" rx="20" ry="15" fill="#E8C39A"/><circle cx="44" cy="62" r="5.4" fill="#123B3C"/><circle cx="76" cy="62" r="5.4" fill="#123B3C"/><ellipse cx="60" cy="80" rx="8.6" ry="6.4" fill="#123B3C"/><path d="M60 86 v5 M60 91 q-7 6 -13 2 M60 91 q7 6 13 2" stroke="#123B3C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'
+};
+var MASCOT = '<svg viewBox="0 0 120 120" role="img" aria-label="Aprenika owl"><path d="M28 30 q-6 -16 6 -22 q4 12 12 16z" fill="#0F7E68"/><path d="M92 30 q6 -16 -6 -22 q-4 12 -12 16z" fill="#0F7E68"/><ellipse cx="60" cy="64" rx="42" ry="48" fill="#14A085"/><ellipse cx="60" cy="82" rx="25" ry="27" fill="#E7F6F0"/><path d="M20 62 q-12 18 -2 34 q12 -8 12 -26z" fill="#0F7E68"/><path d="M100 62 q12 18 2 34 q-12 -8 -12 -26z" fill="#0F7E68"/><circle cx="44" cy="50" r="14" fill="#fff"/><circle cx="76" cy="50" r="14" fill="#fff"/><circle cx="44" cy="52" r="6.4" fill="#123B3C"/><circle cx="76" cy="52" r="6.4" fill="#123B3C"/><circle cx="46.4" cy="49.4" r="2.2" fill="#fff"/><circle cx="78.4" cy="49.4" r="2.2" fill="#fff"/><path d="M52 64 h16 l-8 10z" fill="#FF7A59"/><circle cx="48" cy="86" r="4" fill="#3CB371"/><circle cx="62" cy="94" r="4" fill="#1D6FB8"/><circle cx="72" cy="84" r="4" fill="#FF7A59"/><path d="M44 112 h14 M64 112 h14" stroke="#FFB03A" stroke-width="5" stroke-linecap="round"/></svg>';
+var SPEAKER = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M16 9q2.4 3 0 6M18.6 6.5q4 5.5 0 11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+
+/* ---------- i18n ---------- */
+var T = {
+ca:{unit:"Unitat",subtitle:"Aprèn 10 animals en anglès en 10 nivells, amb exercicis a l'atzar, sense presses.",
+ free:"Unitat de mostra gratuïta",soundTest:"🔊 Prova el so",tapHear:"Toca una targeta per escoltar-la en anglès 🔊",
+ chooseLevel:"Tria un nivell",level:"Nivell",startLevel:"Comença el nivell {n} ▶",
+ levelNames:["Escolta i toca","Escolta i toca","Mira i tria","Escolta la paraula","Paraules semblants","La paraula que falta","Lletres curtes","Lletres llargues","Frases i escolta","Repte final"],
+ levelDescs:["Escolta l'animal i toca el dibuix correcte. Només 2 opcions.","Escolta l'animal i toca el dibuix correcte, entre 3 opcions.","Mira el dibuix i tria com es diu en anglès.","Escolta l'animal i tria la paraula escrita.","Tria la paraula correcta entre paraules que s'assemblen.","Completa la frase en anglès amb la paraula que falta.","Ordena les lletres de paraules curtes: cat, dog, pig, cow.","Ordena les lletres de paraules més llargues.","Frases i escolta, amb 4 opcions.","Una barreja de tots els exercicis, amb 4 opcions."],
+ learned:"Paraules practicades",endTitle:"Ho has fet molt bé!",levelDone:"Nivell {n} completat! 🎉",
+ endSub:"Has practicat aquestes paraules en anglès. Toca-les per tornar-les a escoltar.",
+ again:"Repeteix el nivell ↻",nextLevel:"Nivell següent →",backLevels:"Torna als nivells",
+ autoNext:"Passem al següent exercici…",
+ endNote:"Aquesta és una unitat de mostra gratuïta d'Aprenika. Properament hi haurà més unitats: colors, números, família, menjar…",
+ of:"de",exercise:"Exercici",next:"Següent →",finish:"Acaba ✓",listen:"Escolta",againListen:"Torna a escoltar",
+ pListenPic:"Escolta… Quin animal és? Toca el dibuix.",pPicWord:"Mira el dibuix. Com es diu en anglès?",
+ pListenWord:"Escolta… Quina paraula has sentit?",pOrder:"Ordena les lletres per formar la paraula.",
+ pMissing:"Tria la paraula que falta a la frase.",hintIs:"En català:",undo:"⌫ Desfés",reset:"↻ Torna a començar",
+ good:["Molt bé! 🎉","Exacte! ⭐","Fantàstic! 🌈","Ho has encertat! 💚"],
+ tryTitle:"Gairebé! 🌱",tryBody:"La resposta és «{w}». Escolta-la i continua, sense presses.",
+ goodBody:"«{w}» — {tr}.",noVoice:"No s'ha sentit el so. Puja el volum, comprova que el mòbil no estigui en silenci i toca «Escolta» o una targeta una altra vegada.",
+ quit:"Surt de l'exercici",hear:"Escolta «{w}» en anglès"},
+es:{unit:"Unidad",subtitle:"Aprende 10 animales en inglés en 10 niveles, con ejercicios al azar, sin prisas.",
+ free:"Unidad de muestra gratuita",soundTest:"🔊 Probar el sonido",tapHear:"Toca una tarjeta para escucharla en inglés 🔊",
+ chooseLevel:"Elige un nivel",level:"Nivel",startLevel:"Empezar el nivel {n} ▶",
+ levelNames:["Escucha y toca","Escucha y toca","Mira y elige","Escucha la palabra","Palabras parecidas","La palabra que falta","Letras cortas","Letras largas","Frases y escucha","Reto final"],
+ levelDescs:["Escucha el animal y toca el dibujo correcto. Solo 2 opciones.","Escucha el animal y toca el dibujo correcto, entre 3 opciones.","Mira el dibujo y elige cómo se dice en inglés.","Escucha el animal y elige la palabra escrita.","Elige la palabra correcta entre palabras que se parecen.","Completa la frase en inglés con la palabra que falta.","Ordena las letras de palabras cortas: cat, dog, pig, cow.","Ordena las letras de palabras más largas.","Frases y escucha, con 4 opciones.","Una mezcla de todos los ejercicios, con 4 opciones."],
+ learned:"Palabras practicadas",endTitle:"¡Lo has hecho muy bien!",levelDone:"¡Nivel {n} completado! 🎉",
+ endSub:"Has practicado estas palabras en inglés. Tócalas para volver a escucharlas.",
+ again:"Repetir el nivel ↻",nextLevel:"Nivel siguiente →",backLevels:"Volver a los niveles",
+ autoNext:"Pasamos al siguiente ejercicio…",
+ endNote:"Esta es una unidad de muestra gratuita de Aprenika. Próximamente habrá más unidades: colores, números, familia, comida…",
+ of:"de",exercise:"Ejercicio",next:"Siguiente →",finish:"Terminar ✓",listen:"Escuchar",againListen:"Escuchar otra vez",
+ pListenPic:"Escucha… ¿Qué animal es? Toca el dibujo.",pPicWord:"Mira el dibujo. ¿Cómo se dice en inglés?",
+ pListenWord:"Escucha… ¿Qué palabra has oído?",pOrder:"Ordena las letras para formar la palabra.",
+ pMissing:"Elige la palabra que falta en la frase.",hintIs:"En español:",undo:"⌫ Deshacer",reset:"↻ Empezar de nuevo",
+ good:["¡Muy bien! 🎉","¡Exacto! ⭐","¡Fantástico! 🌈","¡Has acertado! 💚"],
+ tryTitle:"¡Casi! 🌱",tryBody:"La respuesta es «{w}». Escúchala y sigue, sin prisas.",
+ goodBody:"«{w}» — {tr}.",noVoice:"No se ha oído el sonido. Sube el volumen, comprueba que el móvil no esté en silencio y toca «Escuchar» o una tarjeta otra vez.",
+ quit:"Salir del ejercicio",hear:"Escuchar «{w}» en inglés"},
+en:{unit:"Unit",subtitle:"Learn 10 animals in English across 10 levels, with random exercises, with no rush.",
+ free:"Free sample unit",soundTest:"🔊 Test the sound",tapHear:"Tap a card to hear it in English 🔊",
+ chooseLevel:"Choose a level",level:"Level",startLevel:"Start level {n} ▶",
+ levelNames:["Listen and tap","Listen and tap","Look and choose","Listen to the word","Look-alike words","The missing word","Short letters","Longer letters","Sentences and listening","Final challenge"],
+ levelDescs:["Listen to the animal and tap the right picture. Only 2 options.","Listen to the animal and tap the right picture, from 3 options.","Look at the picture and choose what it is in English.","Listen to the animal and choose the written word.","Choose the right word from words that look alike.","Complete the English sentence with the missing word.","Put the letters of short words in order: cat, dog, pig, cow.","Put the letters of longer words in order.","Sentences and listening, with 4 options.","A mix of every exercise, with 4 options."],
+ learned:"Words you practised",endTitle:"You did really well!",levelDone:"Level {n} complete! 🎉",
+ endSub:"You practised these words in English. Tap them to hear them again.",
+ again:"Play this level again ↻",nextLevel:"Next level →",backLevels:"Back to the levels",
+ autoNext:"On to the next exercise…",
+ endNote:"This is a free sample unit from Aprenika. More units are coming soon: colours, numbers, family, food…",
+ of:"of",exercise:"Exercise",next:"Next →",finish:"Finish ✓",listen:"Listen",againListen:"Listen again",
+ pListenPic:"Listen… Which animal is it? Tap the picture.",pPicWord:"Look at the picture. What is it in English?",
+ pListenWord:"Listen… Which word did you hear?",pOrder:"Put the letters in order to make the word.",
+ pMissing:"Choose the missing word in the sentence.",hintIs:"Hint:",undo:"⌫ Undo",reset:"↻ Start again",
+ good:["Well done! 🎉","Exactly! ⭐","Fantastic! 🌈","You got it! 💚"],
+ tryTitle:"Almost! 🌱",tryBody:"The answer is “{w}”. Listen to it and carry on, no rush.",
+ goodBody:"“{w}” — {tr}.",noVoice:"The sound was not heard. Turn the volume up, check the phone is not on silent, and tap “Listen” or a card again.",
+ quit:"Leave the exercise",hear:"Hear “{w}” in English"}
+};
+var lang = "ca";
+function t(k){ return T[lang][k]; }
+function trOf(a){ return lang==="en" ? a.en : a[lang]; }
+
+/* ---------- 10 levels, exercises generated at random each play ----------
+   Calm difficulty steps inside this one unit: every level is open from the
+   start, nothing is locked, scored or stored. Each play draws the words,
+   exercise types, distractors and option order at random, so replaying a
+   level never gives the same set twice. */
+var SENTENCES = {
+  cat:'The ___ says "meow".', dog:'The ___ says "woof".',
+  bird:"The ___ can fly.",    fish:"The ___ can swim.",
+  horse:"The ___ can run fast.", cow:'The ___ says "moo".',
+  pig:'The ___ says "oink".', duck:'The ___ says "quack".',
+  frog:"The ___ can jump.",   bear:"The ___ is big and brown."
+};
+/* Only these two sentences have a recorded clip; the rest play the word. */
+var SENTENCE_CLIPS = {cat:true, bird:true};
+var SHORT_WORDS = ["cat","dog","pig","cow"];
+var LONG_WORDS  = ["horse","bear","frog","duck","bird","fish"];
+var LEVELS = [
+  {types:["listenPic"],            opts:2, count:8},
+  {types:["listenPic"],            opts:3, count:8},
+  {types:["picWord"],              opts:3, count:8},
+  {types:["listenWord"],           opts:3, count:8},
+  {types:["picWord"],              opts:3, count:8, close:true},
+  {types:["missing"],              opts:3, count:8},
+  {types:["order"],                opts:0, count:8, pool:SHORT_WORDS},
+  {types:["order"],                opts:0, count:8, pool:LONG_WORDS},
+  {types:["missing","listenWord","listenPic"], opts:4, count:10},
+  {types:["listenPic","picWord","listenWord","missing","order"], opts:4, count:10}
+];
+var selectedLevel = 1, currentLevel = 1, completedLevel = 0;
+var PLAN = [], idx = 0, answered = false, autoTimer = null;
+
+function bagSequence(items, count){
+  /* Shuffled bags: every item comes up before any repeats, and the same
+     item never lands twice in a row across a bag boundary. */
+  var out = [], prev = null;
+  while(out.length < count){
+    var bag = shuffle(items);
+    if(bag.length > 1 && bag[0] === prev){
+      var j = 1 + Math.floor(Math.random()*(bag.length-1));
+      var tmp = bag[0]; bag[0] = bag[j]; bag[j] = tmp;
+    }
+    for(var i=0;i<bag.length && out.length<count;i++){ out.push(bag[i]); prev = bag[i]; }
+  }
+  return out;
+}
+function closeDistractors(id, n){
+  /* Look-alike words: same first letter, same length, shared letters. */
+  var word = byId(id).en;
+  var scored = ANIMALS.filter(function(a){return a.id!==id;}).map(function(a){
+    var score = Math.random()*1.5;
+    if(a.en[0] === word[0]) score += 3;
+    if(a.en.length === word.length) score += 2;
+    for(var i=0;i<word.length;i++) if(a.en.indexOf(word[i]) >= 0) score += .4;
+    return {id:a.id, score:score};
+  }).sort(function(x,y){return y.score-x.score;});
+  return scored.slice(0,n).map(function(x){return x.id;});
+}
+function generatePlan(level){
+  var def = LEVELS[level-1];
+  var pool = def.pool || ANIMALS.map(function(a){return a.id;});
+  var words = bagSequence(pool, def.count);
+  var types = bagSequence(def.types, def.count);
+  return words.map(function(id, i){
+    var ex = {type:types[i], id:id};
+    if(ex.type !== "order"){
+      var wrong = def.close ? closeDistractors(id, def.opts-1)
+                            : distractors(id, def.opts-1);
+      ex.opts = shuffle([id].concat(wrong));
+    }
+    return ex;
+  });
+}
+
+/* ---------- Audio: recorded English voice shipped with the unit ----------
+   Playback does not depend on the device having an English voice installed,
+   which many phones (and in-app browsers) do not. The clips are <audio>
+   elements in the markup, and every play starts synchronously inside the
+   tap that asked for it: phones and in-app browsers block sound that starts
+   later (timers, muted "unlock" tricks), which left the unit silent. */
+var currentClip = null, currentEl = null, playAttempted = false;
+function clipEl(id){ return document.getElementById("clip-"+id); }
+function clearPlaying(){
+  if(currentEl) currentEl.classList.remove("playing");
+  currentEl = null;
+}
+function speak(id, el, opts){
+  var a = clipEl(id);
+  if(!a){ warnVoice(); return; }
+  if(currentClip && currentClip !== a) currentClip.pause();
+  clearPlaying();
+  a.muted = false;
+  a.volume = 1;
+  try{ a.currentTime = 0; }catch(e){}
+  currentClip = a;
+  playAttempted = true;
+  if(el){ currentEl = el; el.classList.add("playing"); }
+  var p = a.play();
+  if(p && p.then) p.then(function(){
+    if(el && el.classList) el.classList.remove("pulse");
+  }).catch(function(err){
+    clearPlaying();
+    /* AbortError just means a newer tap interrupted this clip. An
+       auto-played clip (the next exercise after a correct answer) can be
+       blocked because it did not start inside a tap: that is not an error
+       to warn about, the pulsing Listen button is the way in. Anything
+       else is a real failure the family should see, not silence. */
+    if(opts && opts.auto){ if(el && el.classList) el.classList.add("pulse"); }
+    else if(!err || err.name !== "AbortError") warnVoice();
+  });
+}
+function stopAudio(){ if(currentClip) currentClip.pause(); clearPlaying(); }
+function warnVoice(){
+  ["voice-note-start","voice-note-play"].forEach(function(id){
+    var el=document.getElementById(id); el.textContent=t("noVoice"); el.classList.add("show");
+  });
+}
+function hideVoiceWarning(){
+  ["voice-note-start","voice-note-play"].forEach(function(id){
+    document.getElementById(id).classList.remove("show");
+  });
+}
+document.querySelectorAll("audio[id^='clip-']").forEach(function(a){
+  a.addEventListener("playing", hideVoiceWarning);
+  a.addEventListener("ended", clearPlaying);
+  a.addEventListener("pause", function(){ if(a === currentClip) clearPlaying(); });
+  a.addEventListener("error", function(){ if(playAttempted) warnVoice(); });
+});
+
+/* ---------- Helpers ---------- */
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;} return a; }
+function distractors(id,n){
+  var pool = ANIMALS.filter(function(a){return a.id!==id;});
+  return shuffle(pool).slice(0,n).map(function(a){return a.id;});
+}
+function show(id){
+  ["screen-start","screen-play","screen-end"].forEach(function(s){
+    document.getElementById(s).classList.toggle("active", s===id);
+  });
+  window.scrollTo(0,0);
+}
+function wordCard(a,i){
+  var b=document.createElement("button"); b.type="button";
+  b.className="word-card c"+(i%4);
+  b.setAttribute("aria-label", t("hear").replace("{w}",a.en));
+  b.innerHTML='<div class="art">'+ART[a.id]+'</div><div class="w-en">'+a.en+' <span class="spk">🔊</span></div>'+
+    (lang==="en" ? "" : '<div class="w-tr">'+a[lang]+'</div>');
+  b.addEventListener("click",function(){ speak(a.id, b); });
+  return b;
+}
+function renderWords(){
+  var g=document.getElementById("word-grid"); g.innerHTML="";
+  ANIMALS.forEach(function(a,i){ g.appendChild(wordCard(a,i)); });
+  renderEndWords();
+}
+function renderEndWords(){
+  var g=document.getElementById("word-grid-end"); g.innerHTML="";
+  var seen={}, practised=[];
+  PLAN.forEach(function(ex){ if(!seen[ex.id]){ seen[ex.id]=true; practised.push(byId(ex.id)); } });
+  (practised.length ? practised : ANIMALS).forEach(function(a,i){ g.appendChild(wordCard(a,i)); });
+}
+function renderPicker(){
+  var g=document.getElementById("level-grid"); g.innerHTML="";
+  LEVELS.forEach(function(def,i){
+    var n=i+1, b=document.createElement("button");
+    b.type="button"; b.className="level-btn"; b.textContent=n;
+    b.setAttribute("aria-pressed", n===selectedLevel ? "true":"false");
+    b.setAttribute("aria-label", t("level")+" "+n+": "+t("levelNames")[i]);
+    b.addEventListener("click",function(){ selectedLevel=n; renderPicker(); });
+    g.appendChild(b);
+  });
+  document.getElementById("level-desc").innerHTML =
+    "<strong>"+t("level")+" "+selectedLevel+" · "+t("levelNames")[selectedLevel-1]+"</strong><br>"+
+    t("levelDescs")[selectedLevel-1];
+  document.getElementById("btn-start").textContent =
+    t("startLevel").replace("{n}", selectedLevel);
+  document.getElementById("end-title").textContent = completedLevel
+    ? t("levelDone").replace("{n}", completedLevel) : t("endTitle");
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll(".langs button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang ? "true":"false");
+  });
+  document.getElementById("btn-quit").setAttribute("aria-label", t("quit"));
+  ["voice-note-start","voice-note-play"].forEach(function(id){
+    var el=document.getElementById(id); if(el.classList.contains("show")) el.textContent=t("noVoice");
+  });
+  renderWords();
+  renderPicker();
+  if(document.getElementById("screen-play").classList.contains("active")) renderExercise(false);
+}
+
+/* ---------- Exercise rendering ---------- */
+function listenButton(clipId, first){
+  var b=document.createElement("button"); b.type="button";
+  b.className="listen-btn"+(first?" pulse":"");
+  b.innerHTML='<span class="ic">'+SPEAKER+'</span><span>'+(first?t("listen"):t("againListen"))+'</span>';
+  b.addEventListener("click",function(){
+    b.classList.remove("pulse");
+    b.querySelector("span:last-child").textContent=t("againListen");
+    speak(clipId, b);
+  });
+  return b;
+}
+function clearAutoAdvance(){
+  if(autoTimer){ clearTimeout(autoTimer); autoTimer=null; }
+}
+function finishAnswer(correct, animal, clipId){
+  if(answered) return; answered = true;
+  var fb=document.getElementById("feedback");
+  fb.className="feedback show "+(correct?"good":"try");
+  var title = correct ? t("good")[Math.floor(Math.random()*t("good").length)] : t("tryTitle");
+  var body = correct
+    ? t("goodBody").replace("{w}",animal.en).replace("{tr}",trOf(animal))
+    : t("tryBody").replace("{w}",animal.en);
+  fb.innerHTML='<div class="f-title">'+title+'</div><div>'+body+'</div>'+
+    (correct ? '<div class="f-auto">'+t("autoNext")+'</div>' : '');
+  var m=document.getElementById("mascot-play");
+  if(correct){ m.classList.remove("happy"); void m.offsetWidth; m.classList.add("happy"); }
+  /* The word is heard again, synchronously inside the answer tap. On a
+     correct answer the next exercise then comes by itself once the word
+     has been heard; on a wrong one the family taps when ready. */
+  var playId = correct ? animal.id : (clipId || animal.id);
+  speak(playId);
+  if(correct){
+    var a=clipEl(playId);
+    var dur=(a && isFinite(a.duration)) ? a.duration : 1.2;
+    var delay=Math.min(1700, Math.max(1050, dur*1000-100));
+    clearAutoAdvance();
+    autoTimer=setTimeout(function(){ autoTimer=null; goNext(true); }, delay);
+  }else{
+    var nx=document.getElementById("btn-next");
+    nx.textContent = (idx===PLAN.length-1) ? t("finish") : t("next");
+    nx.classList.add("show");
+    nx.focus({preventScroll:true});
+  }
+}
+function markOptions(container, chosenId, correctId){
+  container.querySelectorAll(".opt").forEach(function(o){
+    o.disabled=true;
+    var id=o.getAttribute("data-id");
+    if(id===correctId) o.classList.add("right");
+    else if(id===chosenId) o.classList.add("wrongpick");
+    else o.classList.add("dim");
+  });
+}
+function choiceExercise(stage, ex, animal, mode){
+  var ids = ex.opts.slice();
+  var opts=document.createElement("div");
+  opts.className="opts"+(ids.length===2 ? " opts-2" : ids.length===4 ? " opts-4" : "");
+  ids.forEach(function(id){
+    var a=byId(id), b=document.createElement("button");
+    b.type="button"; b.className="opt"; b.setAttribute("data-id",id);
+    if(mode==="pic"){
+      b.innerHTML='<div class="art">'+ART[id]+'</div>';
+      b.setAttribute("aria-label", a.en);
+    }else{
+      b.innerHTML='<span class="lbl">'+a.en+'</span>';
+      b.setAttribute("aria-label", a.en);
+    }
+    b.addEventListener("click",function(){
+      if(answered) return;
+      markOptions(opts,id,ex.id);
+      finishAnswer(id===ex.id, animal,
+        (ex.type==="missing" && SENTENCE_CLIPS[animal.id]) ? "sentence-"+animal.id : animal.id);
+    });
+    opts.appendChild(b);
+  });
+  stage.appendChild(opts);
+}
+function orderExercise(stage, ex, animal){
+  var word=animal.en, picked=[];
+  var art=document.createElement("div"); art.className="big-art"; art.innerHTML=ART[ex.id]; stage.appendChild(art);
+  stage.appendChild(listenButton(ex.id,true));
+  if(lang!=="en"){
+    var hint=document.createElement("p"); hint.className="hint"; hint.style.margin="0 0 14px";
+    hint.textContent=t("hintIs")+" "+animal[lang]; stage.appendChild(hint);
+  }
+  var slots=document.createElement("div"); slots.className="slots"; stage.appendChild(slots);
+  var tiles=document.createElement("div"); tiles.className="tiles"; stage.appendChild(tiles);
+  var tools=document.createElement("div"); tools.className="letter-tools"; stage.appendChild(tools);
+
+  var letters=shuffle(word.split(""));
+  if(letters.join("")===word && word.length>1) letters=letters.reverse();
+  var tileBtns=letters.map(function(ch){
+    var b=document.createElement("button"); b.type="button"; b.className="tile"; b.textContent=ch;
+    b.setAttribute("aria-label", ch);
+    b.addEventListener("click",function(){
+      if(answered || b.disabled) return;
+      b.disabled=true; picked.push({ch:ch,btn:b}); draw();
+      if(picked.length===word.length){
+        var ok = picked.map(function(p){return p.ch;}).join("")===word;
+        slots.querySelectorAll(".slot").forEach(function(s){
+          s.style.borderColor = ok ? "var(--green)" : "var(--coral)";
+          s.style.background = ok ? "var(--good)" : "var(--try)";
+        });
+        finishAnswer(ok, animal, animal.id);
+      }
+    });
+    tiles.appendChild(b); return b;
+  });
+  function draw(){
+    slots.innerHTML="";
+    for(var i=0;i<word.length;i++){
+      var s=document.createElement("div");
+      s.className="slot"+(picked[i]?" filled":"");
+      s.textContent=picked[i]?picked[i].ch:"";
+      slots.appendChild(s);
+    }
+  }
+  draw();
+  var undo=document.createElement("button"); undo.type="button"; undo.className="tool-btn"; undo.textContent=t("undo");
+  undo.addEventListener("click",function(){
+    if(answered||!picked.length) return;
+    picked.pop().btn.disabled=false; draw();
+  });
+  var reset=document.createElement("button"); reset.type="button"; reset.className="tool-btn"; reset.textContent=t("reset");
+  reset.addEventListener("click",function(){
+    if(answered) return;
+    picked.forEach(function(p){p.btn.disabled=false;}); picked=[]; draw();
+  });
+  tools.appendChild(undo); tools.appendChild(reset);
+}
+function renderExercise(autoSpeak){
+  clearAutoAdvance();
+  var ex=PLAN[idx], animal=byId(ex.id);
+  answered=false;
+  document.getElementById("level-pill").textContent=
+    t("level")+" "+currentLevel+" · "+t("levelNames")[currentLevel-1];
+  document.getElementById("count").textContent=(idx+1)+" "+t("of")+" "+PLAN.length;
+  var pct=Math.round((idx)/PLAN.length*100);
+  document.getElementById("bar-fill").style.width=pct+"%";
+  document.getElementById("bar").setAttribute("aria-valuenow",pct);
+  var prompts={listenPic:"pListenPic",picWord:"pPicWord",listenWord:"pListenWord",order:"pOrder",missing:"pMissing"};
+  document.getElementById("prompt").textContent=t(prompts[ex.type]);
+  var fb=document.getElementById("feedback"); fb.className="feedback"; fb.innerHTML="";
+  document.getElementById("btn-next").classList.remove("show");
+  var stage=document.getElementById("stage"); stage.innerHTML="";
+
+  if(ex.type==="listenPic"){
+    stage.appendChild(listenButton(animal.id,true));
+    choiceExercise(stage,ex,animal,"pic");
+    /* Inside the Start/Next tap this plays synchronously, or phones block
+       the sound. After an automatic advance it is a best effort: if the
+       phone blocks it, the Listen button pulses instead of warning. */
+    if(autoSpeak) speak(animal.id, stage.querySelector(".listen-btn"), {auto:true});
+  }else if(ex.type==="listenWord"){
+    stage.appendChild(listenButton(animal.id,true));
+    choiceExercise(stage,ex,animal,"word");
+    if(autoSpeak) speak(animal.id, stage.querySelector(".listen-btn"), {auto:true});
+  }else if(ex.type==="picWord"){
+    var art=document.createElement("div"); art.className="big-art"; art.innerHTML=ART[ex.id]; stage.appendChild(art);
+    choiceExercise(stage,ex,animal,"word");
+  }else if(ex.type==="missing"){
+    var art2=document.createElement("div"); art2.className="big-art"; art2.style.width="150px"; art2.style.height="150px";
+    art2.innerHTML=ART[ex.id]; stage.appendChild(art2);
+    var s=document.createElement("p"); s.className="sentence";
+    s.innerHTML=SENTENCES[ex.id].replace("___",'<span class="blank">?</span>');
+    stage.appendChild(s);
+    choiceExercise(stage,ex,animal,"word");
+  }else if(ex.type==="order"){
+    orderExercise(stage,ex,animal);
+  }
+}
+function startGame(level){
+  currentLevel=level; selectedLevel=level;
+  PLAN=generatePlan(level); idx=0;
+  renderPicker();
+  show("screen-play");
+  renderExercise(true);
+}
+function goNext(){
+  if(idx<PLAN.length-1){ idx++; renderExercise(true); }
+  else{
+    completedLevel=currentLevel;
+    document.getElementById("bar-fill").style.width="100%";
+    document.getElementById("bar").setAttribute("aria-valuenow",100);
+    document.getElementById("btn-next-level").style.display =
+      currentLevel<LEVELS.length ? "" : "none";
+    renderEndWords();
+    renderPicker();
+    show("screen-end");
+  }
+}
+
+/* ---------- Wire up ---------- */
+["mascot-start","mascot-play","mascot-end"].forEach(function(id){
+  document.getElementById(id).innerHTML=MASCOT;
+});
+document.querySelectorAll(".langs button").forEach(function(b){
+  b.addEventListener("click",function(){ lang=b.getAttribute("data-lang"); applyLang(); });
+});
+document.getElementById("btn-start").addEventListener("click",function(){ startGame(selectedLevel); });
+document.getElementById("btn-sound-test").addEventListener("click",function(){
+  speak("sentence-cat", this);
+});
+document.getElementById("btn-again").addEventListener("click",function(){ startGame(currentLevel); });
+document.getElementById("btn-next-level").addEventListener("click",function(){
+  if(currentLevel<LEVELS.length) startGame(currentLevel+1);
+});
+document.getElementById("btn-back-levels").addEventListener("click",function(){
+  stopAudio();
+  show("screen-start");
+});
+document.getElementById("btn-quit").addEventListener("click",function(){
+  clearAutoAdvance();
+  stopAudio();
+  show("screen-start");
+});
+document.getElementById("btn-next").addEventListener("click",function(){ goNext(); });
+applyLang();
+</script>
+</body>
+</html>
