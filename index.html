@@ -57,8 +57,8 @@
   .wordmark .k{color:var(--coral)}
   header nav{display:flex;gap:4px;flex-wrap:nowrap;justify-self:center;justify-content:center}
   header nav a{
-    text-decoration:none;font-weight:800;font-size:16.5px;color:var(--ink-soft);white-space:nowrap;
-    padding:11px 15px;border-radius:999px;min-height:50px;display:inline-flex;align-items:center;
+    text-decoration:none;font-weight:800;font-size:16px;color:var(--ink-soft);white-space:nowrap;
+    padding:10px 12px;border-radius:999px;min-height:50px;display:inline-flex;align-items:center;
   }
   header nav a:hover{background:#E7F3EF;color:var(--ink)}
   .lang{display:flex;background:#E7F3EF;border-radius:999px;padding:4px;gap:2px;justify-self:end}
@@ -445,11 +445,28 @@
   .feature-list{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
   .feature-list li{display:flex;gap:10px;align-items:flex-start;font-weight:700;color:var(--ink-soft);font-size:16.5px}
   .feature-list svg{flex:none;margin-top:2px}
-  .plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:24px}
-  .plan-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px}
+  .plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:20px}
+  .plans-grid-families{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+  .plan-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;display:flex;flex-direction:column}
   .plan-card.now{border:2px solid var(--teal)}
-  .plan-card h3{font-size:23px;font-weight:700;margin:12px 0 8px}
+  .plan-card.featured{border:2px solid var(--teal);box-shadow:0 14px 30px rgba(20,160,133,.16)}
+  .plan-card.paid{border-top:6px solid var(--coral)}
+  .plan-card h3{font-size:23px;font-weight:700;margin:12px 0 4px}
   .plan-card p{margin:0;color:var(--ink-soft);font-size:16.5px}
+  .plan-price{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:20px;color:var(--teal);margin:0 0 14px}
+  .plan-card.paid .plan-price{color:var(--coral-dark)}
+  .plan-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1}
+  .plan-list li{display:flex;gap:10px;align-items:flex-start;font-weight:700;color:var(--ink-soft);font-size:16px;line-height:1.45}
+  .plan-list li svg{flex:none;margin-top:2px}
+  .plan-cta{margin-top:20px;text-decoration:none;font-weight:900;font-size:16.5px;color:#fff;background:var(--grad);border-radius:16px;min-height:54px;padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+  .plan-cta.secondary{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+  .plan-note{margin:16px 0 0;font-size:14.5px;font-weight:800;color:var(--ink-soft)}
+  .plans-principle{display:flex;gap:12px;align-items:flex-start;background:#EAF5F1;border:1px solid var(--line);border-radius:18px;padding:18px 22px;font-weight:700;color:var(--ink-soft);margin:0 0 8px}
+  .plans-principle svg{flex:none;margin-top:2px}
+  .plans-principle strong{color:var(--ink)}
+  .plans-group{display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin:38px 0 4px}
+  .plans-group h3{font-size:clamp(26px,3.4vw,32px);font-weight:800}
+  .plans-group p{margin:0;color:var(--ink-soft);font-weight:700;font-size:16.5px}
   .audience-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
   .audience-link{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);color:var(--ink);text-decoration:none;font-weight:900;padding:12px 20px;border-radius:16px;min-height:50px}
   .contact-mail{display:flex;flex-direction:column;gap:12px;background:#EAF5F1;border:1px solid var(--line);border-radius:18px;padding:20px;font-weight:700;color:var(--ink-soft)}
@@ -458,7 +475,7 @@
   @media (max-width:700px){
     .header-in{gap:8px 10px;padding:12px 18px 10px}
     .brand{min-height:48px}.brand svg{width:44px;height:27px}.wordmark{font-size:26px}
-    header nav{gap:4px}header nav a{font-size:15.5px;padding:9px 11px;min-height:46px}
+    header nav{gap:2px}header nav a{font-size:14.5px;padding:9px 8px;min-height:46px}
     .lang button{padding:7px 13px;min-width:48px;min-height:42px;font-size:14.5px}
     .hero{padding:24px 0 22px}
   }
@@ -1272,8 +1289,8 @@
     .wordmark{font-size:25px}
     .header-in{gap:6px 8px;padding:10px 16px 8px}
     .lang button{min-width:46px;min-height:40px;padding:6px 11px;font-size:14px}
-    header nav{justify-content:center}
-    header nav a{padding:8px 9px;font-size:15px;min-height:44px}
+    header nav{justify-content:center;gap:1px;flex-wrap:nowrap}
+    header nav a{padding:8px 6px;font-size:13px;min-height:44px}
     .hero{padding:24px 0 22px}
     .doors{flex-direction:column}
     .door{justify-content:center;width:100%}
@@ -1283,7 +1300,7 @@
     .shop-link{width:100%;justify-content:center}
     section{padding:40px 0}
     .tool-panel{padding:26px 20px 32px;border-radius:26px;scroll-margin-top:132px}
-    #eines,#aprendre,#imprimibles,#mestres,#families,#espai-familiar,#qui-soc,#privadesa,#preguntes,#contacte{scroll-margin-top:132px}
+    #eines,#aprendre,#imprimibles,#mestres,#compte-mestre,#families,#espai-familiar,#plans,#qui-soc,#privadesa,#preguntes,#contacte{scroll-margin-top:132px}
     .light{width:84px;height:84px}
     .btn-row .btn{flex:1}
     .groups-actions .btn{flex:1}
@@ -1297,7 +1314,7 @@
   }
   @media (min-width:601px) and (max-width:900px){
     .tool-panel{scroll-margin-top:148px}
-    #eines,#aprendre,#imprimibles,#mestres,#families,#espai-familiar,#qui-soc,#privadesa,#preguntes,#contacte{scroll-margin-top:148px}
+    #eines,#aprendre,#imprimibles,#mestres,#compte-mestre,#families,#espai-familiar,#plans,#qui-soc,#privadesa,#preguntes,#contacte{scroll-margin-top:148px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -1359,6 +1376,7 @@
       <a href="#aprendre" data-ca="Repassar" data-es="Repasar" data-en="Practise">Repassar</a>
       <a href="#mestres" data-ca="Mestres" data-es="Docentes" data-en="Teachers">Mestres</a>
       <a href="#families" data-ca="Famílies" data-es="Familias" data-en="Families">Famílies</a>
+      <a href="#plans" data-ca="Plans" data-es="Planes" data-en="Plans">Plans</a>
     </nav>
     <div class="lang" role="group" aria-label="Idioma / Idioma / Language">
       <button type="button" id="btn-ca" aria-pressed="true">CA</button>
@@ -2271,8 +2289,8 @@
           <ul class="feature-list">
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Biblioteca completa d'imprimibles: abecedaris, números, taules, orquestra, acrosport, mesos, dies, estacions i calendari amb pictogrames, en català, castellà i anglès, amb descàrrega directa dins la sessió." data-es="Biblioteca completa de imprimibles: abecedarios, números, tablas, orquesta, acrosport, meses, días, estaciones y calendario con pictogramas, en catalán, castellano e inglés, con descarga directa dentro de la sesión." data-en="The full printables library: alphabets, numbers, tables, orchestra, acrosport, months, days, seasons and the pictogram calendar, in Catalan, Spanish and English, with direct downloads inside the session.">Biblioteca completa d'imprimibles: abecedaris, números, taules, orquestra, acrosport, mesos, dies, estacions i calendari amb pictogrames, en català, castellà i anglès, amb descàrrega directa dins la sessió.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Activitats per fer a l'aula, llestes per projectar: dictats, vocabulari propi, cos humà, comarques, províncies, Europa, música i programador de situacions d'aprenentatge." data-es="Actividades para hacer en el aula, listas para proyectar: dictados, vocabulario propio, cuerpo humano, comarcas, provincias, Europa, música y programador de situaciones de aprendizaje." data-en="Classroom activities, ready to project: dictations, your own vocabulary, the human body, comarques, provinces, Europe, music and the learning-situation planner.">Activitats per fer a l'aula, llestes per projectar: dictats, vocabulari propi, cos humà, comarques, províncies, Europa, música i programador de situacions d'aprenentatge.</span></li>
-            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Guardar les teves llistes de classe, els grups i els plànols d'aula, i recuperar-los quan tornis, sense començar de zero." data-es="Guardar tus listas de clase, los grupos y los planos de aula, y recuperarlos cuando vuelvas, sin empezar de cero." data-en="Save your class lists, groups and seating plans, and pick them up again when you return, without starting from scratch.">Guardar les teves llistes de classe, els grups i els plànols d'aula, i recuperar-los quan tornis, sense començar de zero.</span></li>
-            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Més endavant, seguiment de classe amb codi i sobrenoms: sense cognoms ni correu de l'alumnat, i un informe que ajuda el mestre sense qualificar." data-es="Más adelante, seguimiento de clase con código y apodos: sin apellidos ni correo del alumnado, y un informe que ayuda al docente sin calificar." data-en="Later, class follow-up with a class code and nicknames: no pupil surnames or email, and a report that helps the teacher without grading.">Més endavant, seguiment de classe amb codi i sobrenoms: sense cognoms ni correu de l'alumnat, i un informe que ajuda el mestre sense qualificar.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Fer servir les eines i les activitats dins la sessió, sense guardar res: ni llistes, ni grups, ni plànols, ni historial. Guardar i sincronitzar serà de la subscripció de pagament." data-es="Usar las herramientas y las actividades dentro de la sesión, sin guardar nada: ni listas, ni grupos, ni planos, ni historial. Guardar y sincronizar será de la suscripción de pago." data-en="Use the tools and activities inside the session, saving nothing: no lists, groups, seating plans or history. Saving and syncing will belong to the paid subscription.">Fer servir les eines i les activitats dins la sessió, sense guardar res: ni llistes, ni grups, ni plànols, ni historial. Guardar i sincronitzar serà de la subscripció de pagament.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="El seguiment de classe amb codi i sobrenoms i l'informe per criteris seran dels plans de pagament Bàsic i Pro, en preparació, no del compte gratuït." data-es="El seguimiento de clase con código y apodos y el informe por criterios serán de los planes de pago Básico y Pro, en preparación, no de la cuenta gratuita." data-en="Class tracking with a code and nicknames and the criteria report will belong to the paid Basic and Pro plans, in preparation, not to the free account.">El seguiment de classe amb codi i sobrenoms i l'informe per criteris seran dels plans de pagament Bàsic i Pro, en preparació, no del compte gratuït.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Sense anuncis i sense targeta. Gratuït és fer servir; els plans de pagament, quan arribin, seran per guardar, sincronitzar i personalitzar més." data-es="Sin anuncios y sin tarjeta. Gratuito es usar; los planes de pago, cuando lleguen, serán para guardar, sincronizar y personalizar más." data-en="No ads and no card. Free means using; paid plans, when they arrive, will be for saving, syncing and personalising more.">Sense anuncis i sense targeta. Gratuït és fer servir; els plans de pagament, quan arribin, seran per guardar, sincronitzar i personalitzar més.</span></li>
           </ul>
           <div class="unlock-preview">
@@ -2910,34 +2928,107 @@
     </div>
   </section>
 
-  <!-- Plans in preparation -->
+  <!-- Plans: free and paid, clearly explained -->
   <section id="plans" style="padding-top:8px">
     <div class="wrap">
       <div class="section-head">
-        <h2 data-ca="Ara gratuït; plans en preparació" data-es="Ahora gratuito; planes en preparación" data-en="Free now; plans in preparation">Ara gratuït; plans en preparació</h2>
-        <p data-ca="Properament, preparem el registre gratuït de mestres i els plans. Encara no hi ha preus anunciats ni cap pagament activat, i les eines gratuïtes continuaran sent gratuïtes." data-es="Próximamente preparamos el registro gratuito de docentes y los planes. Todavía no hay precios anunciados ni ningún pago activado, y las herramientas gratuitas seguirán siendo gratuitas." data-en="Coming soon: we are preparing free teacher registration and plans. No prices have been announced and no payment is active, and the free tools will stay free.">Properament, preparem el registre gratuït de mestres i els plans. Encara no hi ha preus anunciats ni cap pagament activat, i les eines gratuïtes continuaran sent gratuïtes.</p>
+        <h2 data-ca="Plans: què hi ha a cada pla" data-es="Planes: qué hay en cada plan" data-en="Plans: what's in each plan">Plans: què hi ha a cada pla</h2>
+        <p data-ca="Ara tot és gratuït i sense anuncis. Els plans de pagament s'estan preparant: encara no hi ha cap preu anunciat com a tancat ni cap pagament activat, i les eines gratuïtes continuaran sent gratuïtes." data-es="Ahora todo es gratuito y sin anuncios. Los planes de pago se están preparando: todavía no hay ningún precio anunciado como cerrado ni ningún pago activado, y las herramientas gratuitas seguirán siendo gratuitas." data-en="Everything is free and ad-free right now. Paid plans are in preparation: no price has been announced as final and no payment is active, and the free tools will stay free.">Ara tot és gratuït i sense anuncis. Els plans de pagament s'estan preparant: encara no hi ha cap preu anunciat com a tancat ni cap pagament activat, i les eines gratuïtes continuaran sent gratuïtes.</p>
+      </div>
+      <p class="plans-principle">
+        <svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg>
+        <span><strong data-ca="La idea, en una frase: " data-es="La idea, en una frase: " data-en="The idea, in one sentence: ">La idea, en una frase: </strong><span data-ca="gratuït és fer servir; amb el registre gratuït de mestre s'hi afegeixen els imprimibles complets i les activitats d'aula dins la sessió, sense guardar res; el pagament serà guardar, sincronitzar, personalitzar i generar més, no desbloquejar el bàsic." data-es="gratuito es usar; con el registro gratuito de docente se añaden los imprimibles completos y las actividades de aula dentro de la sesión, sin guardar nada; el pago será guardar, sincronizar, personalizar y generar más, no desbloquear lo básico." data-en="free means using; free teacher registration adds the full printables and classroom activities inside the session, saving nothing; paying will mean saving, syncing, personalising and generating more, not unlocking the basics.">gratuït és fer servir; amb el registre gratuït de mestre s'hi afegeixen els imprimibles complets i les activitats d'aula dins la sessió, sense guardar res; el pagament serà guardar, sincronitzar, personalitzar i generar més, no desbloquejar el bàsic.</span></span>
+      </p>
+
+      <div class="plans-group">
+        <h3 data-ca="Per a mestres" data-es="Para docentes" data-en="For teachers">Per a mestres</h3>
+        <p data-ca="Quatre nivells: sense compte, gratuït amb registre, Bàsic i Pro." data-es="Cuatro niveles: sin cuenta, gratuito con registro, Básico y Pro." data-en="Four levels: no account, free with registration, Basic and Pro.">Quatre nivells: sense compte, gratuït amb registre, Bàsic i Pro.</p>
       </div>
       <div class="plans-grid">
         <article class="plan-card now">
-          <span class="status ready" data-ca="Ara" data-es="Ahora" data-en="Now">Ara</span>
-          <h3 data-ca="Gratuït, sense registre" data-es="Gratuito, sin registro" data-en="Free, no sign-up">Gratuït, sense registre</h3>
-          <p data-ca="Les 10 eines gratuïtes, obertes a mestres i famílies sense compte, les activitats de repàs, les mostres i el petit tast amb la Kira per a famílies. Els imprimibles no es descarreguen a fora: són dins la sessió gratuïta de mestres. Res es guarda en recarregar i no hi ha anuncis." data-es="Las 10 herramientas gratuitas, abiertas a docentes y familias sin cuenta, las actividades de repaso, las muestras y la pequeña muestra con Kira para familias. Los imprimibles no se descargan fuera: están dentro de la sesión gratuita de docentes. Nada se guarda al recargar y no hay anuncios." data-en="The 10 free tools, open to teachers and families with no account, practice activities, samples and the small Kira taste for families. Printables are not downloaded outside: they are inside the free teacher session. Nothing is stored on reload and there are no ads.">Les 10 eines gratuïtes, obertes a mestres i famílies sense compte, les activitats de repàs, les mostres i el petit tast amb la Kira per a famílies. Els imprimibles no es descarreguen a fora: són dins la sessió gratuïta de mestres. Res es guarda en recarregar i no hi ha anuncis.</p>
+          <span class="status ready" data-ca="Ara · Gratuït" data-es="Ahora · Gratuito" data-en="Now · Free">Ara · Gratuït</span>
+          <h3 data-ca="Sense compte" data-es="Sin cuenta" data-en="No account">Sense compte</h3>
+          <p class="plan-price" data-ca="0 € · sense registre" data-es="0 € · sin registro" data-en="€0 · no sign-up">0 € · sense registre</p>
+          <ul class="plan-list">
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Les 10 eines gratuïtes d'aula, obertes sense compte." data-es="Las 10 herramientas gratuitas de aula, abiertas sin cuenta." data-en="The 10 free classroom tools, open with no account.">Les 10 eines gratuïtes d'aula, obertes sense compte.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Activitats d'Aprendre i repassar i les mostres." data-es="Actividades de Aprender y repasar y las muestras." data-en="Learn and practise activities and the samples.">Activitats d'Aprendre i repassar i les mostres.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Catàleg d'imprimibles: la descàrrega és dins la sessió gratuïta de mestres." data-es="Catálogo de imprimibles: la descarga está dentro de la sesión gratuita de docentes." data-en="Printables catalogue: downloads live inside the free teacher session.">Catàleg d'imprimibles: la descàrrega és dins la sessió gratuïta de mestres.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Res es guarda en recarregar i no hi ha anuncis." data-es="Nada se guarda al recargar y no hay anuncios." data-en="Nothing is stored on reload and there are no ads.">Res es guarda en recarregar i no hi ha anuncis.</span></li>
+          </ul>
+          <a class="plan-cta secondary" href="#eines"><span data-ca="Veure les eines gratuïtes" data-es="Ver las herramientas gratuitas" data-en="See the free tools">Veure les eines gratuïtes</span><span aria-hidden="true">→</span></a>
         </article>
-        <article class="plan-card">
-          <span class="status soon" data-ca="En preparació" data-es="En preparación" data-en="In preparation">En preparació</span>
-          <h3 data-ca="Mestre gratuït amb registre" data-es="Docente gratuito con registro" data-en="Free teacher registration">Mestre gratuït amb registre</h3>
-          <p data-ca="Registre curt de l'adult —correu, escola, etapa, cicle i matèries— per guardar llistes i descarregar la biblioteca completa d'imprimibles gratuïts dins la seva sessió de Mestres. Sense cognoms ni correu de l'alumnat. Encara en preparació: la mostra del registre ja es pot veure, però no crea cap compte real." data-es="Registro corto del adulto —correo, escuela, etapa, ciclo y materias— para guardar listas y descargar la biblioteca completa de imprimibles gratuitos dentro de su sesión de Docentes. Sin apellidos ni correo del alumnado. Todavía en preparación: la muestra del registro ya se puede ver, pero no crea ninguna cuenta real." data-en="A short adult sign-up — email, school, stage, cycle and subjects — to save lists and download the full free printables library inside their Teachers session. No pupil surnames or email. Still in preparation: the registration preview is ready to see, but it creates no real account.">Registre curt de l'adult —correu, escola, etapa, cicle i matèries— per guardar llistes i descarregar la biblioteca completa d'imprimibles gratuïts dins la seva sessió de Mestres. Sense cognoms ni correu de l'alumnat. Encara en preparació: la mostra del registre ja es pot veure, però no crea cap compte real.</p>
-          <a class="tool-link" href="#compte-mestre"><span data-ca="Veure la pàgina del compte gratuït" data-es="Ver la página de la cuenta gratuita" data-en="See the free account page">Veure la pàgina del compte gratuït</span><span aria-hidden="true">→</span></a>
+
+        <article class="plan-card featured">
+          <span class="status ready" data-ca="En preparació · Gratuït" data-es="En preparación · Gratuito" data-en="In preparation · Free">En preparació · Gratuït</span>
+          <h3 data-ca="Mestre gratuït amb registre" data-es="Docente gratuito con registro" data-en="Free teacher with registration">Mestre gratuït amb registre</h3>
+          <p class="plan-price" data-ca="0 € · sense targeta" data-es="0 € · sin tarjeta" data-en="€0 · no card">0 € · sense targeta</p>
+          <ul class="plan-list">
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Tot el pla sense compte." data-es="Todo el plan sin cuenta." data-en="Everything in the no-account plan.">Tot el pla sense compte.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Biblioteca completa d'imprimibles per descarregar dins la teva sessió." data-es="Biblioteca completa de imprimibles para descargar dentro de tu sesión." data-en="The full printables library to download inside your session.">Biblioteca completa d'imprimibles per descarregar dins la teva sessió.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Activitats per fer a l'aula." data-es="Actividades para hacer en el aula." data-en="Activities to run in the classroom.">Activitats per fer a l'aula.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Sense guardar res: ni llistes, ni grups, ni plànols, ni historial. Guardar serà del pagament." data-es="Sin guardar nada: ni listas, ni grupos, ni planos, ni historial. Guardar será del pago." data-en="Saving nothing: no lists, groups, seating plans or history. Saving will be paid.">Sense guardar res: ni llistes, ni grups, ni plànols, ni historial. Guardar serà del pagament.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Registre curt de l'adult: correu, escola, etapa, cicle i matèries. Sense cognoms ni correu de l'alumnat." data-es="Registro corto del adulto: correo, escuela, etapa, ciclo y materias. Sin apellidos ni correo del alumnado." data-en="Short adult sign-up: email, school, stage, cycle and subjects. No pupil surnames or email.">Registre curt de l'adult: correu, escola, etapa, cicle i matèries. Sense cognoms ni correu de l'alumnat.</span></li>
+          </ul>
+          <a class="plan-cta" href="#compte-mestre"><span data-ca="Subscripció gratuïta de mestres" data-es="Suscripción gratuita de docentes" data-en="Free teacher subscription">Subscripció gratuïta de mestres</span><span aria-hidden="true">→</span></a>
+          <p class="plan-note" data-ca="La pàgina ja està a punt; l'activació del registre encara està pendent i de moment no crea cap compte real." data-es="La página ya está lista; la activación del registro todavía está pendiente y de momento no crea ninguna cuenta real." data-en="The page is ready; registration activation is still pending and it creates no real account yet.">La pàgina ja està a punt; l'activació del registre encara està pendent i de moment no crea cap compte real.</p>
         </article>
-        <article class="plan-card">
-          <span class="status soon" data-ca="A partir del gener" data-es="A partir de enero" data-en="From January">A partir del gener</span>
-          <h3 data-ca="Plans per guardar i personalitzar" data-es="Planes para guardar y personalizar" data-en="Plans to save and personalise">Plans per guardar i personalitzar</h3>
-          <p data-ca="El principi és clar: gratuït és fer servir; la subscripció de pagament serà guardar, sincronitzar, personalitzar i generar més. Preus i límits, quan estiguin tancats i provats." data-es="El principio es claro: gratuito es usar; la suscripción de pago será guardar, sincronizar, personalizar y generar más. Precios y límites, cuando estén cerrados y probados." data-en="The principle is clear: free means using; a paid subscription will mean saving, syncing, personalising and generating more. Prices and limits when they are settled and tested.">El principi és clar: gratuït és fer servir; la subscripció de pagament serà guardar, sincronitzar, personalitzar i generar més. Preus i límits, quan estiguin tancats i provats.</p>
+
+        <article class="plan-card paid">
+          <span class="status soon" data-ca="Pagament · En preparació" data-es="Pago · En preparación" data-en="Paid · In preparation">Pagament · En preparació</span>
+          <h3 data-ca="Mestres Bàsic" data-es="Docentes Básico" data-en="Teachers Basic">Mestres Bàsic</h3>
+          <p class="plan-price" data-ca="Preu per anunciar" data-es="Precio por anunciar" data-en="Price to be announced">Preu per anunciar</p>
+          <ul class="plan-list">
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Tot el mestre gratuït amb registre." data-es="Todo el docente gratuito con registro." data-en="Everything in free teacher registration.">Tot el mestre gratuït amb registre.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Guardar i sincronitzar llistes, grups, plànols i historial entre dispositius: la sessió et segueix." data-es="Guardar y sincronizar listas, grupos, planos e historial entre dispositivos: la sesión te sigue." data-en="Save and sync lists, groups, seating plans and history across devices: your session follows you.">Guardar i sincronitzar llistes, grups, plànols i historial entre dispositius: la sessió et segueix.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Personalitzar eines i activitats per a cada classe." data-es="Personalizar herramientas y actividades para cada clase." data-en="Personalise tools and activities for each class.">Personalitzar eines i activitats per a cada classe.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Zona Mestre: classes amb codi i sobrenoms, sense cognoms ni correu, i seguiment bàsic." data-es="Zona Docente: clases con código y apodos, sin apellidos ni correo, y seguimiento básico." data-en="Teacher zone: classes with a code and nicknames, no surnames or email, and basic tracking.">Zona Mestre: classes amb codi i sobrenoms, sense cognoms ni correu, i seguiment bàsic.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Apps de repàs amb la sessió guardada." data-es="Apps de repaso con la sesión guardada." data-en="Practice apps with the session saved.">Apps de repàs amb la sessió guardada.</span></li>
+          </ul>
+          <p class="plan-note" data-ca="Sense pagament activat. Contingut, límits i preu, quan estiguin tancats i provats." data-es="Sin pago activado. Contenido, límites y precio, cuando estén cerrados y probados." data-en="No payment active. Content, limits and price when they are settled and tested.">Sense pagament activat. Contingut, límits i preu, quan estiguin tancats i provats.</p>
         </article>
-        <article class="plan-card">
-          <span class="status soon" data-ca="En preparació" data-es="En preparación" data-en="In preparation">En preparació</span>
-          <h3 data-ca="Famílies: l'app de la Kira" data-es="Familias: la app de Kira" data-en="Families: the Kira app">Famílies: l'app de la Kira</h3>
-          <p data-ca="La subscripció familiar de pagament, en preparació, serà l'app de la Guineu Kira: avatar que guanya complements i creix amb el repàs, activitats autocorregibles, recomanació de què repassar i espai de pares per veure el progrés. Sense preus anunciats ni pagament activat, i sense anuncis." data-es="La suscripción familiar de pago, en preparación, será la app de la zorra Kira: avatar que gana complementos y crece con el repaso, actividades autocorregibles, recomendación de qué repasar y espacio de padres para ver el progreso. Sin precios anunciados ni pago activado, y sin anuncios." data-en="The paid family subscription, in preparation, will be the Kira the fox app: an avatar who earns accessories and grows with practice, self-marking activities, a recommendation of what to practise and a parent space to see progress. No prices announced, no payment active, and no ads.">La subscripció familiar de pagament, en preparació, serà l'app de la Guineu Kira: avatar que guanya complements i creix amb el repàs, activitats autocorregibles, recomanació de què repassar i espai de pares per veure el progrés. Sense preus anunciats ni pagament activat, i sense anuncis.</p>
+
+        <article class="plan-card paid">
+          <span class="status soon" data-ca="Pagament · En preparació" data-es="Pago · En preparación" data-en="Paid · In preparation">Pagament · En preparació</span>
+          <h3 data-ca="Mestres Pro" data-es="Docentes Pro" data-en="Teachers Pro">Mestres Pro</h3>
+          <p class="plan-price" data-ca="Preu per anunciar" data-es="Precio por anunciar" data-en="Price to be announced">Preu per anunciar</p>
+          <ul class="plan-list">
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Tot el pla Bàsic." data-es="Todo el plan Básico." data-en="Everything in the Basic plan.">Tot el pla Bàsic.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Generar més: programacions SA/UD completes i material propi, com el vocabulari amb pictogrames." data-es="Generar más: programaciones SA/UD completas y material propio, como el vocabulario con pictogramas." data-en="Generate more: full SA/UD programmes and your own materials, such as pictogram vocabulary.">Generar més: programacions SA/UD completes i material propi, com el vocabulari amb pictogrames.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Seguiment avançat a la Zona Mestre i informe per criteris que ajuda sense qualificar." data-es="Seguimiento avanzado en la Zona Docente e informe por criterios que ayuda sin calificar." data-en="Advanced tracking in the Teacher zone and a criteria report that helps without grading.">Seguiment avançat a la Zona Mestre i informe per criteris que ajuda sense qualificar.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Més personalització i límits més amplis, per tancar abans d'obrir-lo." data-es="Más personalización y límites más amplios, por cerrar antes de abrirlo." data-en="More personalisation and wider limits, to be settled before it opens.">Més personalització i límits més amplis, per tancar abans d'obrir-lo.</span></li>
+          </ul>
+          <p class="plan-note" data-ca="Sense pagament activat. Contingut, límits i preu, quan estiguin tancats i provats." data-es="Sin pago activado. Contenido, límites y precio, cuando estén cerrados y probados." data-en="No payment active. Content, limits and price when they are settled and tested.">Sense pagament activat. Contingut, límits i preu, quan estiguin tancats i provats.</p>
+        </article>
+      </div>
+
+      <div class="plans-group">
+        <h3 data-ca="Per a famílies" data-es="Para familias" data-en="For families">Per a famílies</h3>
+        <p data-ca="Un tast gratuït ara i l'app completa de la Kira en preparació." data-es="Una muestra gratuita ahora y la app completa de Kira en preparación." data-en="A free taste now and the full Kira app in preparation.">Un tast gratuït ara i l'app completa de la Kira en preparació.</p>
+      </div>
+      <div class="plans-grid plans-grid-families">
+        <article class="plan-card now">
+          <span class="status ready" data-ca="Ara · Gratuït" data-es="Ahora · Gratuito" data-en="Now · Free">Ara · Gratuït</span>
+          <h3 data-ca="Tast gratuït amb la Kira" data-es="Muestra gratuita con Kira" data-en="Free taste with Kira">Tast gratuït amb la Kira</h3>
+          <p class="plan-price" data-ca="0 € · sense compte" data-es="0 € · sin cuenta" data-en="€0 · no account">0 € · sense compte</p>
+          <ul class="plan-list">
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Diverses activitats de repàs i un petit tast de l'espai familiar amb la Guineu Kira, per conèixer-lo abans de decidir." data-es="Varias actividades de repaso y una pequeña muestra del espacio familiar con la zorra Kira, para conocerlo antes de decidir." data-en="Several practice activities and a small taste of the family space with Kira the fox, to try it before deciding.">Diverses activitats de repàs i un petit tast de l'espai familiar amb la Guineu Kira, per conèixer-lo abans de decidir.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Activitats de repàs per nivells, amb ajuts de lectura fàcil, nombres visuals i mode calma." data-es="Actividades de repaso por niveles, con ayudas de lectura fácil, números visuales y modo calma." data-en="Level-based practice activities, with easy-reading, visual-number and calm-mode support.">Activitats de repàs per nivells, amb ajuts de lectura fàcil, nombres visuals i mode calma.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Sense compte i sense anuncis; res es guarda en recarregar." data-es="Sin cuenta y sin anuncios; nada se guarda al recargar." data-en="No account and no ads; nothing is stored on reload.">Sense compte i sense anuncis; res es guarda en recarregar.</span></li>
+          </ul>
+          <a class="plan-cta secondary" href="#espai-familiar"><span data-ca="Provar el tast amb la Kira" data-es="Probar la muestra con Kira" data-en="Try the taste with Kira">Provar el tast amb la Kira</span><span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="plan-card paid">
+          <span class="status soon" data-ca="Pagament · En preparació" data-es="Pago · En preparación" data-en="Paid · In preparation">Pagament · En preparació</span>
+          <h3 data-ca="Famílies: l'app completa de la Kira" data-es="Familias: la app completa de Kira" data-en="Families: the full Kira app">Famílies: l'app completa de la Kira</h3>
+          <p class="plan-price" data-ca="Preu per anunciar" data-es="Precio por anunciar" data-en="Price to be announced">Preu per anunciar</p>
+          <ul class="plan-list">
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Continuïtat del tast: la Guineu Kira completa, amb l'avatar que guanya complements i creix amb el repàs, amb calma i sense rànquings públics." data-es="Continuidad de la muestra: la zorra Kira completa, con el avatar que gana complementos y crece con el repaso, con calma y sin rankings públicos." data-en="Continuity from the taste: Kira the fox in full, with an avatar who earns accessories and grows with practice, calmly and with no public rankings.">Continuïtat del tast: la Guineu Kira completa, amb l'avatar que guanya complements i creix amb el repàs, amb calma i sense rànquings públics.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Fins a 6 fills per família, cadascun amb el seu nivell i la recomanació de què repassar." data-es="Hasta 6 hijos por familia, cada uno con su nivel y la recomendación de qué repasar." data-en="Up to 6 children per family, each with their own level and a recommendation of what to practise.">Fins a 6 fills per família, cadascun amb el seu nivell i la recomanació de què repassar.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Activitats autocorregibles d'infantil i primària per nivells, amb adaptació per a dislèxia i discalcúlia i mode calma." data-es="Actividades autocorregibles de infantil y primaria por niveles, con adaptación para dislexia y discalculia y modo calma." data-en="Self-marking early years and primary activities by level, with dyslexia and dyscalculia support and calm mode.">Activitats autocorregibles d'infantil i primària per nivells, amb adaptació per a dislèxia i discalcúlia i mode calma.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Historial i progrés guardats de cada fill, i espai de pares per veure'ls. Sense anuncis." data-es="Historial y progreso guardados de cada hijo, y espacio de padres para verlos. Sin anuncios." data-en="Saved history and progress for each child, and a parent space to see them. No ads.">Historial i progrés guardats de cada fill, i espai de pares per veure'ls. Sense anuncis.</span></li>
+          </ul>
+          <p class="plan-note" data-ca="Sense pagament activat. Preu i data d'obertura, quan estiguin tancats." data-es="Sin pago activado. Precio y fecha de apertura, cuando estén cerrados." data-en="No payment active. Price and opening date when they are settled.">Sense pagament activat. Preu i data d'obertura, quan estiguin tancats.</p>
         </article>
       </div>
     </div>
@@ -3047,7 +3138,7 @@
         </details>
         <details class="faq-item">
           <summary><span data-ca="Cal registrar-se?" data-es="¿Hay que registrarse?" data-en="Do I need to register?">Cal registrar-se?</span></summary>
-          <p class="faq-answer" data-ca="Per fer servir les eines gratuïtes, no. El registre gratuït de mestres s'està preparant a partir del gener i ja se'n pot veure la mostra a la secció de subscripció gratuïta: dins la sessió hi haurà la biblioteca completa d'imprimibles per descarregar i les llistes guardades, i sabrem etapa, cicle i matèries de qui entra. L'alumnat no necessitarà correu ni cognoms: sobrenom i codi de classe." data-es="Para usar las herramientas gratuitas, no. El registro gratuito de docentes se está preparando a partir de enero y ya se puede ver su muestra en la sección de suscripción gratuita: dentro de la sesión estarán la biblioteca completa de imprimibles para descargar y las listas guardadas, y sabremos etapa, ciclo y materias de quien entra. El alumnado no necesitará correo ni apellidos: apodo y código de clase." data-en="Not to use the free tools. Free teacher registration is being prepared from January and its preview is already on the free subscription section: inside the session will be the full printables library to download and saved lists, and we will learn the stage, cycle and subjects of those who join. Pupils will need no email or surnames: nickname and class code.">Per fer servir les eines gratuïtes, no. El registre gratuït de mestres s'està preparant a partir del gener i ja se'n pot veure la mostra a la secció de subscripció gratuïta: dins la sessió hi haurà la biblioteca completa d'imprimibles per descarregar i les llistes guardades, i sabrem etapa, cicle i matèries de qui entra. L'alumnat no necessitarà correu ni cognoms: sobrenom i codi de classe.</p>
+          <p class="faq-answer" data-ca="Per fer servir les eines gratuïtes, no. El registre gratuït de mestres s'està preparant a partir del gener i ja se'n pot veure la mostra a la secció de subscripció gratuïta: dins la sessió hi haurà la biblioteca completa d'imprimibles per descarregar i les activitats d'aula, sense guardar llistes ni plànols —això serà del pagament—, i sabrem etapa, cicle i matèries de qui entra. L'alumnat no necessitarà correu ni cognoms: sobrenom i codi de classe." data-es="Para usar las herramientas gratuitas, no. El registro gratuito de docentes se está preparando a partir de enero y ya se puede ver su muestra en la sección de suscripción gratuita: dentro de la sesión estarán la biblioteca completa de imprimibles para descargar y las actividades de aula, sin guardar listas ni planos —eso será del pago—, y sabremos etapa, ciclo y materias de quien entra. El alumnado no necesitará correo ni apellidos: apodo y código de clase." data-en="Not to use the free tools. Free teacher registration is being prepared from January and its preview is already on the free subscription section: inside the session will be the full printables library to download and the classroom activities, saving no lists or seating plans — that will be paid — and we will learn the stage, cycle and subjects of those who join. Pupils will need no email or surnames: nickname and class code.">Per fer servir les eines gratuïtes, no. El registre gratuït de mestres s'està preparant a partir del gener i ja se'n pot veure la mostra a la secció de subscripció gratuïta: dins la sessió hi haurà la biblioteca completa d'imprimibles per descarregar i les activitats d'aula, sense guardar llistes ni plànols —això serà del pagament—, i sabrem etapa, cicle i matèries de qui entra. L'alumnat no necessitarà correu ni cognoms: sobrenom i codi de classe.</p>
         </details>
         <details class="faq-item">
           <summary><span data-ca="Funciona a la pissarra digital i al mòbil?" data-es="¿Funciona en la pizarra digital y en el móvil?" data-en="Does it work on the interactive whiteboard and on mobile?">Funciona a la pissarra digital i al mòbil?</span></summary>
@@ -3175,6 +3266,7 @@
       </div>
       <span class="footer-tag">RECURSOS · APPS · ROBOTICA</span>
       <nav class="footer-links" data-ca-aria="Més informació" data-es-aria="Más información" data-en-aria="More information" aria-label="Més informació">
+        <a href="#plans" data-ca="Plans" data-es="Planes" data-en="Plans">Plans</a>
         <a href="#qui-soc" data-ca="Qui sóc" data-es="Quién soy" data-en="About me">Qui sóc</a>
         <a href="#privadesa" data-ca="Privadesa" data-es="Privacidad" data-en="Privacy">Privadesa</a>
         <a href="#preguntes" data-ca="Preguntes freqüents" data-es="Preguntas frecuentes" data-en="FAQ">Preguntes freqüents</a>
