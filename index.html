@@ -977,7 +977,6 @@
   .ops-write[hidden]{display:none}
   .ops-write-head h4{font-family:"Baloo 2","Nunito",sans-serif;font-size:26px;margin:0 0 4px}
   .ops-write-head p{margin:0;color:var(--ink-soft);font-weight:700;max-width:42em}
-  .write-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:stretch}
   .write-card{background:#EAF5F1;border:1px solid var(--line);border-radius:22px;padding:20px 22px;display:grid;gap:12px;align-content:start}
   .write-card label,.write-card h5{font-family:"Baloo 2","Nunito",sans-serif;font-size:21px;font-weight:800;margin:0}
   .write-input{
@@ -990,7 +989,18 @@
   .write-input:focus{outline:3px solid var(--coral);outline-offset:2px;border-color:transparent}
   .write-input.is-ok{border-color:var(--teal);background:#EFF9F5}
   .write-input.is-try{border-color:#F2A93B;background:#FFF9EC}
-  #ops-answer-input{text-align:center;font-size:clamp(36px,6vw,54px)}
+  #ops-answer-input,#ops-manual-answer-input{text-align:center;font-size:clamp(36px,6vw,54px)}
+  /* Result of the dice operation, immediately below the dice */
+  .ops-result{width:min(560px,100%)}
+  .ops-result[hidden]{display:none}
+  .ops-result label{text-align:center}
+  .ops-result .write-message,.ops-result .write-hint{text-align:center}
+  .manual-answer-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .manual-answer-actions .btn{flex:1 1 200px;width:auto}
+  .manual-expression.is-empty{
+    font-family:"Nunito",sans-serif;font-size:19px;font-weight:800;color:var(--ink-soft);
+    border-style:dashed;box-shadow:none;padding:18px 22px;
+  }
   .symbol-row{display:flex;flex-wrap:wrap;gap:8px}
   .symbol-btn{
     font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:27px;line-height:1;
@@ -1008,9 +1018,9 @@
   .write-hint{margin:0;color:var(--ink-soft);font-weight:700;font-size:16px}
   .manual-expression{
     font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;text-align:center;line-height:1.15;
-    font-size:clamp(42px,8vw,84px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+    font-size:clamp(34px,6vw,58px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
     background:#fff;border:4px solid var(--teal);border-radius:26px;
-    box-shadow:0 12px 24px rgba(18,59,60,.14);padding:26px 30px;max-width:100%;
+    box-shadow:0 12px 24px rgba(18,59,60,.14);padding:22px 28px;max-width:100%;
   }
   .scratch-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
   .scratch-tabs{display:flex;gap:8px;flex-wrap:wrap}
@@ -1038,7 +1048,6 @@
   .pen-color span{width:26px;height:26px;border-radius:50%;display:block}
   .pen-color[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
   @media (max-width:760px){
-    .write-grid{grid-template-columns:1fr}
     .write-card{padding:18px}
     .scratch-canvas{height:280px}
     .scratch-toolbar .btn{flex:1}
@@ -2098,7 +2107,7 @@
                 <button type="button" class="pill dice-type" data-dice-type="tens" aria-pressed="false" data-ca="Desenes 10–100" data-es="Decenas 10–100" data-en="Tens 10–100">Desenes 10–100</button>
                 <button type="button" class="pill dice-type" data-dice-type="ops" aria-pressed="false" data-ca="Operacions + − × ÷" data-es="Operaciones + − × ÷" data-en="Operations + − × ÷">Operacions + − × ÷</button>
               </div>
-              <p class="dice-hint" style="text-align:left;margin-top:10px" data-ca="Amb «Operacions» pots triar quines operacions poden sortir i el rang de números dels daus. Entre cada parell de daus hi surt un dau coral amb una operació a l'atzar de les que hagis triat. Es calcula amb la jerarquia matemàtica: primer × i ÷, després + i −. El resultat mai no és negatiu ni amb decimals. Més avall també pots escriure la teva operació, la resposta i els càlculs directament a la web." data-es="Con «Operaciones» puedes elegir qué operaciones pueden salir y el rango de números de los dados. Entre cada pareja de dados sale un dado coral con una operación al azar de las que hayas elegido. Se calcula con la jerarquía matemática: primero × y ÷, después + y −. El resultado nunca es negativo ni con decimales. Más abajo también puedes escribir tu operación, la respuesta y los cálculos directamente en la web." data-en="With ‘Operations’ you can choose which operations can come up and the number range on the dice. Between each pair of dice there is a coral die with a random operation from the ones you chose. It is worked out using the order of operations: × and ÷ first, then + and −. The result is never negative and never has decimals. Further down you can also write your own operation, the answer and your working directly on the page.">Amb «Operacions» pots triar quines operacions poden sortir i el rang de números dels daus. Entre cada parell de daus hi surt un dau coral amb una operació a l'atzar de les que hagis triat. Es calcula amb la jerarquia matemàtica: primer × i ÷, després + i −. El resultat mai no és negatiu ni amb decimals. Més avall també pots escriure la teva operació, la resposta i els càlculs directament a la web.</p>
+              <p class="dice-hint" style="text-align:left;margin-top:10px" data-ca="Amb «Operacions» pots triar quines operacions poden sortir i el rang de números dels daus. Entre cada parell de daus hi surt un dau coral amb una operació a l'atzar de les que hagis triat. Es calcula amb la jerarquia matemàtica: primer × i ÷, després + i −. El resultat mai no és negatiu ni amb decimals. Escriu el resultat just a sota dels daus, fes els càlculs a l'esborrany i, més avall, posa la teva operació amb la seva resposta." data-es="Con «Operaciones» puedes elegir qué operaciones pueden salir y el rango de números de los dados. Entre cada pareja de dados sale un dado coral con una operación al azar de las que hayas elegido. Se calcula con la jerarquía matemática: primero × y ÷, después + y −. El resultado nunca es negativo ni con decimales. Escribe el resultado justo debajo de los dados, haz los cálculos en el borrador y, más abajo, pon tu operación con su respuesta." data-en="With ‘Operations’ you can choose which operations can come up and the number range on the dice. Between each pair of dice there is a coral die with a random operation from the ones you chose. It is worked out using the order of operations: × and ÷ first, then + and −. The result is never negative and never has decimals. Write the answer just below the dice, do your working in the scratch area and, further down, put in your own operation with its answer.">Amb «Operacions» pots triar quines operacions poden sortir i el rang de números dels daus. Entre cada parell de daus hi surt un dau coral amb una operació a l'atzar de les que hagis triat. Es calcula amb la jerarquia matemàtica: primer × i ÷, després + i −. El resultat mai no és negatiu ni amb decimals. Escriu el resultat just a sota dels daus, fes els càlculs a l'esborrany i, més avall, posa la teva operació amb la seva resposta.</p>
             </div>
             <div class="ops-config" id="ops-config" hidden>
               <div>
@@ -2139,6 +2148,14 @@
 
           <div class="dice-stage">
             <div class="dice-row" id="dice-row"></div>
+            <div class="write-card ops-result" id="ops-result" hidden>
+              <label for="ops-answer-input" data-ca="Escriu el resultat" data-es="Escribe el resultado" data-en="Write the answer">Escriu el resultat</label>
+              <input type="text" class="write-input" id="ops-answer-input" data-ca-aria="El resultat de l'operació dels daus" data-es-aria="El resultado de la operación de los dados" data-en-aria="The answer to the dice operation" aria-label="El resultat de l'operació dels daus" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="24"
+                data-ca-placeholder="Escriu el resultat" data-es-placeholder="Escribe el resultado" data-en-placeholder="Write the answer" placeholder="Escriu el resultat" />
+              <button type="button" class="btn btn-primary" id="ops-answer-check" data-ca="Comprova" data-es="Comprobar" data-en="Check">Comprova</button>
+              <p class="write-message" id="ops-answer-feedback" role="status"></p>
+              <p class="write-hint" data-ca="Prova-ho amb calma. Si encara no surt, fes els càlculs a l'esborrany de sota i torna-ho a provar." data-es="Pruébalo con calma. Si todavía no sale, haz los cálculos en el borrador de abajo y vuelve a intentarlo." data-en="Take your time. If it is not right yet, do your working in the scratch area below and try again.">Prova-ho amb calma. Si encara no surt, fes els càlculs a l'esborrany de sota i torna-ho a provar.</p>
+            </div>
             <div class="answer-box" id="dice-answer" role="status"></div>
           </div>
 
@@ -2149,38 +2166,11 @@
             <button type="button" class="btn" id="dice-fullscreen" data-ca="Pantalla completa" data-es="Pantalla completa" data-en="Full screen">Pantalla completa</button>
           </div>
 
-          <!-- Escriure directament a la web: operació pròpia, resposta i esborrany -->
+          <!-- Escriure directament a la web: esborrany i, a sota, la teva operació -->
           <div class="ops-write" id="ops-write" hidden>
             <div class="ops-write-head">
               <h4 data-ca="Escriu directament a la web" data-es="Escribe directamente en la web" data-en="Write directly on the page">Escriu directament a la web</h4>
-              <p data-ca="Posa una operació teva o respon la dels daus, i fes els càlculs a l'esborrany, amb el teclat o dibuixant amb el dit." data-es="Pon una operación tuya o responde la de los dados, y haz los cálculos en el borrador, con el teclado o dibujando con el dedo." data-en="Put in your own operation or answer the one on the dice, and do your working in the scratch area, typing or drawing with your finger.">Posa una operació teva o respon la dels daus, i fes els càlculs a l'esborrany, amb el teclat o dibuixant amb el dit.</p>
-            </div>
-            <div class="write-grid">
-              <div class="write-card">
-                <label for="ops-manual-input" data-ca="La teva operació" data-es="Tu operación" data-en="Your operation">La teva operació</label>
-                <input type="text" class="write-input" id="ops-manual-input" data-ca-aria="La teva operació" data-es-aria="Tu operación" data-en-aria="Your operation" aria-label="La teva operació" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="90"
-                  data-ca-placeholder="Per exemple: (4 + 3) × 2" data-es-placeholder="Por ejemplo: (4 + 3) × 2" data-en-placeholder="For example: (4 + 3) × 2" placeholder="Per exemple: (4 + 3) × 2" />
-                <div class="symbol-row" role="group" data-ca-aria="Símbols per escriure l'operació" data-es-aria="Símbolos para escribir la operación" data-en-aria="Symbols for writing the operation" aria-label="Símbols per escriure l'operació">
-                  <button type="button" class="symbol-btn" data-insert=" + " data-ca-aria="Signe de sumar" data-es-aria="Signo de sumar" data-en-aria="Plus sign" aria-label="Signe de sumar">+</button>
-                  <button type="button" class="symbol-btn" data-insert=" − " data-ca-aria="Signe de restar" data-es-aria="Signo de restar" data-en-aria="Minus sign" aria-label="Signe de restar">−</button>
-                  <button type="button" class="symbol-btn" data-insert=" × " data-ca-aria="Signe de multiplicar" data-es-aria="Signo de multiplicar" data-en-aria="Multiplication sign" aria-label="Signe de multiplicar">×</button>
-                  <button type="button" class="symbol-btn" data-insert=" ÷ " data-ca-aria="Signe de dividir" data-es-aria="Signo de dividir" data-en-aria="Division sign" aria-label="Signe de dividir">÷</button>
-                  <button type="button" class="symbol-btn" data-insert="(" data-ca-aria="Parèntesi que s'obre" data-es-aria="Paréntesis que se abre" data-en-aria="Opening bracket" aria-label="Parèntesi que s'obre">(</button>
-                  <button type="button" class="symbol-btn" data-insert=")" data-ca-aria="Parèntesi que es tanca" data-es-aria="Paréntesis que se cierra" data-en-aria="Closing bracket" aria-label="Parèntesi que es tanca">)</button>
-                  <button type="button" class="symbol-btn" id="ops-manual-backspace" data-ca-aria="Esborra l'últim símbol" data-es-aria="Borrar el último símbolo" data-en-aria="Delete the last symbol" aria-label="Esborra l'últim símbol">⌫</button>
-                </div>
-                <button type="button" class="btn btn-primary" id="ops-manual-use" data-ca="Posa aquesta operació" data-es="Poner esta operación" data-en="Use this operation">Posa aquesta operació</button>
-                <p class="write-message" id="ops-manual-message" role="status"></p>
-                <p class="write-hint" data-ca="Es calcula amb la jerarquia: primer els parèntesis, després × i ÷, i al final + i −. Amb el teclat també pots fer servir * per multiplicar i / per dividir." data-es="Se calcula con la jerarquía: primero los paréntesis, después × y ÷, y al final + y −. Con el teclado también puedes usar * para multiplicar y / para dividir." data-en="It is worked out in order: brackets first, then × and ÷, and finally + and −. On the keyboard you can also use * to multiply and / to divide.">Es calcula amb la jerarquia: primer els parèntesis, després × i ÷, i al final + i −. Amb el teclat també pots fer servir * per multiplicar i / per dividir.</p>
-              </div>
-              <div class="write-card">
-                <label for="ops-answer-input" data-ca="La teva resposta" data-es="Tu respuesta" data-en="Your answer">La teva resposta</label>
-                <input type="text" class="write-input" id="ops-answer-input" data-ca-aria="La teva resposta" data-es-aria="Tu respuesta" data-en-aria="Your answer" aria-label="La teva resposta" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="24"
-                  data-ca-placeholder="Escriu el resultat" data-es-placeholder="Escribe el resultado" data-en-placeholder="Write the answer" placeholder="Escriu el resultat" />
-                <button type="button" class="btn btn-primary" id="ops-answer-check" data-ca="Comprova" data-es="Comprobar" data-en="Check">Comprova</button>
-                <p class="write-message" id="ops-answer-feedback" role="status"></p>
-                <p class="write-hint" data-ca="Prova-ho amb calma. Si encara no surt, revisa els passos a l'esborrany i torna-ho a provar." data-es="Pruébalo con calma. Si todavía no sale, revisa los pasos en el borrador y vuelve a intentarlo." data-en="Take your time. If it is not right yet, check your steps in the scratch area and try again.">Prova-ho amb calma. Si encara no surt, revisa els passos a l'esborrany i torna-ho a provar.</p>
-              </div>
+              <p data-ca="Fes els càlculs a l'esborrany, amb el teclat o dibuixant amb el dit. Més avall hi ha l'apartat de la teva operació, amb la seva resposta." data-es="Haz los cálculos en el borrador, con el teclado o dibujando con el dedo. Más abajo está el apartado de tu operación, con su respuesta." data-en="Do your working in the scratch area, typing or drawing with your finger. Further down is the section for your own operation, with its answer.">Fes els càlculs a l'esborrany, amb el teclat o dibuixant amb el dit. Més avall hi ha l'apartat de la teva operació, amb la seva resposta.</p>
             </div>
             <div class="write-card">
               <div class="scratch-head">
@@ -2215,6 +2205,32 @@
                 </div>
                 <p class="write-hint" style="margin-top:12px" data-ca="Dibuixa o escriu amb el dit, el ratolí o un llapis tàctil, com a la pissarra." data-es="Dibuja o escribe con el dedo, el ratón o un lápiz táctil, como en la pizarra." data-en="Draw or write with your finger, mouse or a stylus, just like on the board.">Dibuixa o escriu amb el dit, el ratolí o un llapis tàctil, com a la pissarra.</p>
               </div>
+            </div>
+            <div class="write-card">
+              <label for="ops-manual-input" data-ca="La teva operació" data-es="Tu operación" data-en="Your operation">La teva operació</label>
+              <input type="text" class="write-input" id="ops-manual-input" data-ca-aria="La teva operació" data-es-aria="Tu operación" data-en-aria="Your operation" aria-label="La teva operació" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="90"
+                data-ca-placeholder="Per exemple: (4 + 3) × 2" data-es-placeholder="Por ejemplo: (4 + 3) × 2" data-en-placeholder="For example: (4 + 3) × 2" placeholder="Per exemple: (4 + 3) × 2" />
+              <div class="symbol-row" role="group" data-ca-aria="Símbols per escriure l'operació" data-es-aria="Símbolos para escribir la operación" data-en-aria="Symbols for writing the operation" aria-label="Símbols per escriure l'operació">
+                <button type="button" class="symbol-btn" data-insert=" + " data-ca-aria="Signe de sumar" data-es-aria="Signo de sumar" data-en-aria="Plus sign" aria-label="Signe de sumar">+</button>
+                <button type="button" class="symbol-btn" data-insert=" − " data-ca-aria="Signe de restar" data-es-aria="Signo de restar" data-en-aria="Minus sign" aria-label="Signe de restar">−</button>
+                <button type="button" class="symbol-btn" data-insert=" × " data-ca-aria="Signe de multiplicar" data-es-aria="Signo de multiplicar" data-en-aria="Multiplication sign" aria-label="Signe de multiplicar">×</button>
+                <button type="button" class="symbol-btn" data-insert=" ÷ " data-ca-aria="Signe de dividir" data-es-aria="Signo de dividir" data-en-aria="Division sign" aria-label="Signe de dividir">÷</button>
+                <button type="button" class="symbol-btn" data-insert="(" data-ca-aria="Parèntesi que s'obre" data-es-aria="Paréntesis que se abre" data-en-aria="Opening bracket" aria-label="Parèntesi que s'obre">(</button>
+                <button type="button" class="symbol-btn" data-insert=")" data-ca-aria="Parèntesi que es tanca" data-es-aria="Paréntesis que se cierra" data-en-aria="Closing bracket" aria-label="Parèntesi que es tanca">)</button>
+                <button type="button" class="symbol-btn" id="ops-manual-backspace" data-ca-aria="Esborra l'últim símbol" data-es-aria="Borrar el último símbolo" data-en-aria="Delete the last symbol" aria-label="Esborra l'últim símbol">⌫</button>
+              </div>
+              <button type="button" class="btn btn-primary" id="ops-manual-use" data-ca="Mostra l'operació" data-es="Mostrar la operación" data-en="Show this operation">Mostra l'operació</button>
+              <p class="write-message" id="ops-manual-message" role="status"></p>
+              <div class="manual-expression is-empty" id="ops-manual-display" role="status"></div>
+              <label for="ops-manual-answer-input" data-ca="La resposta de la teva operació" data-es="La respuesta de tu operación" data-en="The answer to your operation">La resposta de la teva operació</label>
+              <input type="text" class="write-input" id="ops-manual-answer-input" data-ca-aria="La resposta de la teva operació" data-es-aria="La respuesta de tu operación" data-en-aria="The answer to your operation" aria-label="La resposta de la teva operació" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="24"
+                data-ca-placeholder="Escriu el resultat" data-es-placeholder="Escribe el resultado" data-en-placeholder="Write the answer" placeholder="Escriu el resultat" />
+              <div class="manual-answer-actions">
+                <button type="button" class="btn btn-primary" id="ops-manual-answer-check" data-ca="Comprova" data-es="Comprobar" data-en="Check">Comprova</button>
+                <button type="button" class="btn" id="ops-manual-answer-toggle"></button>
+              </div>
+              <p class="write-message" id="ops-manual-answer-feedback" role="status"></p>
+              <p class="write-hint" data-ca="Es calcula amb la jerarquia: primer els parèntesis, després × i ÷, i al final + i −. Amb el teclat també pots fer servir * per multiplicar i / per dividir." data-es="Se calcula con la jerarquía: primero los paréntesis, después × y ÷, y al final + y −. Con el teclado también puedes usar * para multiplicar y / para dividir." data-en="It is worked out in order: brackets first, then × and ÷, and finally + and −. On the keyboard you can also use * to multiply and / to divide.">Es calcula amb la jerarquia: primer els parèntesis, després × i ÷, i al final + i −. Amb el teclat també pots fer servir * per multiplicar i / per dividir.</p>
             </div>
           </div>
         </div>
@@ -3779,7 +3795,9 @@
         opsNeedOne: 'Ha de quedar com a mínim una operació triada.',
         opsAdjusted: "No s'ha trobat cap combinació vàlida dins del rang sense negatius ni decimals, així que s'ha ajustat algun número fora del rang. Prova un rang més ampli, afegeix una altra operació o fes servir menys daus.",
         noRepeatOn: 'Sense repetir cartes: sí', noRepeatOff: 'Sense repetir cartes: no',
-        manualReady: 'Operació posada a dalt amb la resposta amagada. Ara podeu escriure la resposta; tira els daus per tornar a una operació a l\'atzar.',
+        manualReady: 'Operació posada aquí sota amb el resultat amagat. Escriu la resposta i comprova-la.',
+        manualPlaceholder: 'La teva operació apareixerà aquí en gran.',
+        manualNoOperation: 'Posa primer la teva operació i prem «Mostra l\'operació».',
         manualEmpty: 'Escriu primer una operació, per exemple (4 + 3) × 2.',
         manualError: 'Revisa l\'operació: hi falta un número, un signe o un parèntesi.',
         manualDivZero: 'No es pot dividir per zero. Revisa el número que hi ha després de ÷.',
@@ -3892,7 +3910,9 @@
         opsNeedOne: 'Tiene que quedar como mínimo una operación elegida.',
         opsAdjusted: 'No se ha encontrado ninguna combinación válida dentro del rango sin negativos ni decimales, así que se ha ajustado algún número fuera del rango. Prueba un rango más amplio, añade otra operación o usa menos dados.',
         noRepeatOn: 'Sin repetir cartas: sí', noRepeatOff: 'Sin repetir cartas: no',
-        manualReady: 'Operación puesta arriba con la respuesta oculta. Ahora podéis escribir la respuesta; tira los dados para volver a una operación al azar.',
+        manualReady: 'Operación puesta aquí abajo con el resultado oculto. Escribe la respuesta y compruébala.',
+        manualPlaceholder: 'Tu operación aparecerá aquí en grande.',
+        manualNoOperation: 'Pon primero tu operación y pulsa «Mostrar la operación».',
         manualEmpty: 'Escribe primero una operación, por ejemplo (4 + 3) × 2.',
         manualError: 'Revisa la operación: falta un número, un signo o un paréntesis.',
         manualDivZero: 'No se puede dividir por cero. Revisa el número que hay después de ÷.',
@@ -4005,7 +4025,9 @@
         opsNeedOne: 'At least one operation must stay selected.',
         opsAdjusted: 'No valid combination was found within the range without negatives or decimals, so a number was adjusted outside the range. Try a wider range, add another operation or use fewer dice.',
         noRepeatOn: 'No repeated cards: on', noRepeatOff: 'No repeated cards: off',
-        manualReady: 'Your operation is at the top with the answer hidden. Now you can write the answer; roll the dice to go back to a random operation.',
+        manualReady: 'Your operation is below with the answer hidden. Write the answer and check it.',
+        manualPlaceholder: 'Your operation will appear here, nice and big.',
+        manualNoOperation: 'Put in your operation first and press ‘Show this operation’.',
         manualEmpty: 'Write an operation first, for example (4 + 3) × 2.',
         manualError: 'Check the operation: a number, a sign or a bracket is missing.',
         manualDivZero: 'You cannot divide by zero. Check the number after ÷.',
@@ -5596,12 +5618,16 @@
   var cardsRow = document.getElementById('cards-row');
   var diceAnswerBox = document.getElementById('dice-answer');
   var cardAnswerBox = document.getElementById('card-answer');
-  /* Writing directly on the page (operations mode): the teacher's own
-     operation, the pupil's typed answer and a scratch area. Nothing is
-     kept beyond this visit. */
-  var manualOps = null; /* { display, result } while a typed operation is up */
+  /* Writing directly on the page (operations mode): the result of the
+     dice operation just below the dice, a scratch area, and below that
+     the teacher's own operation with its own display and answer check.
+     The two operations are independent: the typed one never replaces
+     the dice. Nothing is kept beyond this visit. */
+  var manualOps = null; /* { display, result } for the typed operation */
   var manualMessageState = ''; /* '', 'ready', 'empty', 'error', 'divzero' */
-  var answerFeedbackState = ''; /* '', 'ok', 'try', 'empty', 'invalid' */
+  var answerFeedbackState = ''; /* dice answer: '', 'ok', 'try', 'empty', 'invalid' */
+  var manualFeedbackState = ''; /* own-operation answer, plus 'noOperation' */
+  var manualAnswerShown = false;
 
   function randInt(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); }
 
@@ -6060,7 +6086,6 @@
   }
 
   function currentOpsResult() {
-    if (manualOps) return manualOps.result;
     if (diceType === 'ops' && diceValues.length >= 2) {
       return Number(opsBreakdown(diceValues, opValues).result);
     }
@@ -6089,13 +6114,49 @@
     var answerInput = document.getElementById('ops-answer-input');
     answerInput.classList.toggle('is-ok', answerFeedbackState === 'ok');
     answerInput.classList.toggle('is-try', answerFeedbackState === 'try');
+    var manualFeedback = document.getElementById('ops-manual-answer-feedback');
+    var manualFeedbackTexts = {
+      ok: t().dice.answerOk, try: t().dice.answerTry,
+      empty: t().dice.answerEmpty, invalid: t().dice.answerInvalid,
+      noOperation: t().dice.manualNoOperation
+    };
+    manualFeedback.textContent = manualFeedbackTexts[manualFeedbackState] || '';
+    manualFeedback.className = 'write-message' +
+      (manualFeedbackState === 'ok' ? ' ok' :
+       manualFeedbackState === 'try' ? ' try' :
+       manualFeedbackState ? ' error' : '');
+    var manualAnswerInput = document.getElementById('ops-manual-answer-input');
+    manualAnswerInput.classList.toggle('is-ok', manualFeedbackState === 'ok');
+    manualAnswerInput.classList.toggle('is-try', manualFeedbackState === 'try');
+    var manualDisplay = document.getElementById('ops-manual-display');
+    if (manualOps) {
+      manualDisplay.classList.remove('is-empty');
+      manualDisplay.setAttribute('aria-label', t().dice.operation + ': ' + manualOps.display);
+      manualDisplay.textContent = manualOps.display + ' = ' +
+        (manualAnswerShown ? formatOpsNumber(manualOps.result) : '?');
+    } else {
+      manualDisplay.classList.add('is-empty');
+      manualDisplay.removeAttribute('aria-label');
+      manualDisplay.textContent = t().dice.manualPlaceholder;
+    }
+    var manualToggle = document.getElementById('ops-manual-answer-toggle');
+    manualToggle.disabled = !manualOps;
+    manualToggle.textContent = manualAnswerShown ? t().dice.hideAnswer : t().dice.showAnswer;
   }
 
-  /* A new operation (rolled, reconfigured or typed) starts with a clean
-     answer box; the scratch area is left alone until it is cleared. */
+  /* A new dice operation (rolled or reconfigured) starts with a clean
+     result box and the answer hidden again; the scratch area and the
+     teacher's own operation below are left alone. */
   function clearOpsAnswer() {
     document.getElementById('ops-answer-input').value = '';
     answerFeedbackState = '';
+    if (diceType === 'ops') diceAnswerShown = false;
+    renderOpsWriteMessages();
+  }
+
+  function clearManualAnswer() {
+    document.getElementById('ops-manual-answer-input').value = '';
+    manualFeedbackState = '';
     renderOpsWriteMessages();
   }
 
@@ -6115,29 +6176,11 @@
 
   function renderDice() {
     document.getElementById('ops-write').hidden = diceType !== 'ops';
+    document.getElementById('ops-result').hidden = diceType !== 'ops';
     renderOpsWriteMessages();
     diceRow.innerHTML = '';
     diceRow.classList.remove('ops-mode', 'ops-count-1', 'ops-count-2', 'ops-count-3',
       'ops-count-4', 'ops-count-5', 'ops-count-6');
-    if (manualOps && diceType === 'ops') {
-      /* The teacher's typed operation takes the dice's place until the
-         dice are rolled again. */
-      var manualBox = document.createElement('div');
-      manualBox.className = 'manual-expression';
-      manualBox.setAttribute('role', 'img');
-      manualBox.setAttribute('aria-label', t().dice.operation + ': ' + manualOps.display);
-      manualBox.textContent = manualOps.display;
-      diceRow.appendChild(manualBox);
-      renderAnswer(diceAnswerBox, diceAnswerShown,
-        manualOps.display + ' = <span class="answer-label">' +
-        formatOpsNumber(manualOps.result) + '</span>');
-      var manualNote = document.getElementById('ops-adjusted');
-      manualNote.hidden = true;
-      manualNote.textContent = '';
-      document.getElementById('dice-answer-toggle').textContent =
-        diceAnswerShown ? t().dice.hideAnswer : t().dice.showAnswer;
-      return;
-    }
     if (diceType === 'ops') {
       diceRow.classList.add('ops-mode', 'ops-count-' + diceValues.length);
     }
@@ -6340,8 +6383,6 @@
 
   function rollDice() {
     if (diceRolling) return;
-    manualOps = null;
-    manualMessageState = '';
     clearOpsAnswer();
     playDiceSound('dice');
     if (reducedMotion) {
@@ -6401,8 +6442,6 @@
 
   buildCountRow('dice-count-row', function (count) {
     diceCount = count;
-    manualOps = null;
-    manualMessageState = '';
     clearOpsAnswer();
     diceValues = newDiceValues();
     renderDiceControls();
@@ -6420,8 +6459,6 @@
     (function (btn) {
       btn.addEventListener('click', function () {
         diceType = btn.getAttribute('data-dice-type');
-        manualOps = null;
-        manualMessageState = '';
         clearOpsAnswer();
         if (diceType === 'ops' && diceCount < 2) diceCount = 2;
         diceValues = newDiceValues();
@@ -6431,8 +6468,6 @@
     })(typeBtns[tb]);
   }
   function refreshOpsExpression() {
-    manualOps = null;
-    manualMessageState = '';
     clearOpsAnswer();
     if (diceType === 'ops') diceValues = newDiceValues();
     renderDiceControls();
@@ -6557,12 +6592,11 @@
       return;
     }
     manualMessageState = 'ready';
-    /* Hide the result so the answer box is a real check; the teacher
-       can show it again with the usual button. */
-    diceAnswerShown = false;
-    clearOpsAnswer();
-    renderDice();
-    diceRow.parentNode.scrollIntoView({
+    /* Hide its result so its answer box is a real check; the dice
+       operation at the top is untouched. */
+    manualAnswerShown = false;
+    clearManualAnswer();
+    document.getElementById('ops-manual-display').scrollIntoView({
       behavior: reducedMotion ? 'auto' : 'smooth', block: 'center'
     });
   }
@@ -6604,28 +6638,28 @@
     if (manualMessageState) { manualMessageState = ''; renderOpsWriteMessages(); }
   });
 
+  /* Returns '', 'ok', 'try', 'empty' or 'invalid' for a typed answer.
+     A sensibly rounded decimal (0,33 for 1 ÷ 3) also counts. */
+  function evaluateTypedAnswer(rawValue, expected) {
+    var raw = rawValue.replace(/\s+/g, '');
+    if (!raw) return 'empty';
+    if (!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/.test(raw)) return 'invalid';
+    var value = Number(raw.replace(',', '.'));
+    var sep = raw.indexOf(',') !== -1 ? raw.indexOf(',') : raw.indexOf('.');
+    var decimals = sep === -1 ? 0 : raw.length - sep - 1;
+    var exact = Math.abs(value - expected) <= 1e-9 * Math.max(1, Math.abs(expected));
+    var rounded = decimals >= 2 &&
+      Math.abs(Math.round(expected * Math.pow(10, decimals)) / Math.pow(10, decimals) - value) < 1e-9;
+    return exact || rounded ? 'ok' : 'try';
+  }
+
   function checkOpsAnswer() {
-    var raw = answerInput.value.replace(/\s+/g, '');
-    if (!raw) {
-      answerFeedbackState = 'empty';
-    } else if (!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/.test(raw)) {
-      answerFeedbackState = 'invalid';
-    } else {
-      var value = Number(raw.replace(',', '.'));
-      var expected = currentOpsResult();
-      var sep = raw.indexOf(',') !== -1 ? raw.indexOf(',') : raw.indexOf('.');
-      var decimals = sep === -1 ? 0 : raw.length - sep - 1;
-      var exact = Math.abs(value - expected) <= 1e-9 * Math.max(1, Math.abs(expected));
-      /* A sensibly rounded decimal (0,33 for 1 ÷ 3) also counts */
-      var rounded = decimals >= 2 &&
-        Math.abs(Math.round(expected * Math.pow(10, decimals)) / Math.pow(10, decimals) - value) < 1e-9;
-      answerFeedbackState = exact || rounded ? 'ok' : 'try';
-      if (answerFeedbackState === 'ok') {
-        playDiceSound('cards');
-        diceAnswerShown = true;
-        renderDice();
-        return;
-      }
+    answerFeedbackState = evaluateTypedAnswer(answerInput.value, currentOpsResult());
+    if (answerFeedbackState === 'ok') {
+      playDiceSound('cards');
+      diceAnswerShown = true;
+      renderDice();
+      return;
     }
     renderOpsWriteMessages();
   }
@@ -6635,6 +6669,32 @@
   });
   answerInput.addEventListener('input', function () {
     if (answerFeedbackState) { answerFeedbackState = ''; renderOpsWriteMessages(); }
+  });
+
+  var manualAnswerInput = document.getElementById('ops-manual-answer-input');
+  function checkManualAnswer() {
+    if (!manualOps) {
+      manualFeedbackState = 'noOperation';
+      renderOpsWriteMessages();
+      return;
+    }
+    manualFeedbackState = evaluateTypedAnswer(manualAnswerInput.value, manualOps.result);
+    if (manualFeedbackState === 'ok') {
+      playDiceSound('cards');
+      manualAnswerShown = true;
+    }
+    renderOpsWriteMessages();
+  }
+  document.getElementById('ops-manual-answer-check').addEventListener('click', checkManualAnswer);
+  manualAnswerInput.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); checkManualAnswer(); }
+  });
+  manualAnswerInput.addEventListener('input', function () {
+    if (manualFeedbackState) { manualFeedbackState = ''; renderOpsWriteMessages(); }
+  });
+  document.getElementById('ops-manual-answer-toggle').addEventListener('click', function () {
+    manualAnswerShown = !manualAnswerShown;
+    renderOpsWriteMessages();
   });
 
   /* Scratch area: type the steps, or draw/write with finger, mouse or
