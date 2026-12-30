@@ -1618,6 +1618,96 @@
     .summary-item{min-height:0}
     #inici,#eines,#aprendre,#imprimibles,#mestres,#compte-mestre,#compte-families,#families,#espai-familiar,#plans,#qui-soc,#privadesa,#preguntes,#contacte,#xarxes{scroll-margin-top:202px}
   }
+  /* ---------- SA planner pillar ---------- */
+  .sa-pillar-section{padding:6px 0 34px}
+  .sa-pillar-section--teachers{padding:2px 0 38px}
+  .sa-pillar{
+    position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:36px;
+    padding:38px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);
+    gap:36px;align-items:center;box-shadow:0 24px 50px rgba(18,59,60,.22);
+  }
+  .sa-pillar::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(circle at 4% 0%,rgba(29,111,184,.55) 0 150px,transparent 151px),
+      radial-gradient(circle at 98% 105%,rgba(255,122,89,.42) 0 170px,transparent 171px),
+      linear-gradient(120deg,rgba(20,160,133,.34),transparent 55%);
+  }
+  .sa-pillar>*{position:relative}
+  .sa-kicker{
+    display:inline-flex;align-items:center;gap:9px;font-weight:900;font-size:13.5px;
+    letter-spacing:.07em;text-transform:uppercase;color:#BFE9DC;
+    border:1.5px solid rgba(191,233,220,.55);border-radius:999px;padding:7px 14px;margin-bottom:16px;
+  }
+  .sa-kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--coral);flex:none}
+  .sa-pillar h2{color:#fff;font-size:clamp(30px,3.8vw,42px);max-width:15em;text-wrap:balance}
+  .sa-lede{color:rgba(255,255,255,.92);font-size:18.5px;font-weight:700;margin:16px 0 20px;max-width:36em}
+  .sa-lede strong{color:#fff}
+  .sa-points{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px}
+  .sa-points li{display:flex;gap:12px;align-items:flex-start;font-weight:700;font-size:16.5px;color:rgba(255,255,255,.94)}
+  .sa-points svg{flex:none;margin-top:2px}
+  .sa-points strong{color:#fff}
+  .sa-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .sa-cta{
+    text-decoration:none;font-weight:900;font-size:17.5px;color:var(--ink);background:#fff;
+    padding:15px 24px;border-radius:16px;min-height:56px;display:inline-flex;align-items:center;gap:10px;
+    box-shadow:0 14px 28px rgba(0,0,0,.24);transition:transform .15s ease;
+  }
+  .sa-cta:hover{transform:translateY(-2px)}
+  .sa-cta-secondary{
+    text-decoration:none;font-weight:900;font-size:16.5px;color:#fff;
+    border:2px solid rgba(255,255,255,.75);padding:13px 20px;border-radius:16px;min-height:54px;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .sa-cta-secondary:hover{background:rgba(255,255,255,.12)}
+  .sa-honest{margin:18px 0 0;font-size:14.5px;font-weight:700;color:rgba(255,255,255,.78);max-width:38em}
+  .sa-flow{
+    background:rgba(255,255,255,.97);color:var(--ink);border-radius:28px;padding:24px;
+    box-shadow:0 20px 44px rgba(0,0,0,.26);
+  }
+  .sa-flow-label{font-weight:900;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);margin:0 0 10px;text-align:center}
+  .sa-core,.sa-output{border-radius:18px;padding:16px 18px;text-align:center}
+  .sa-core{background:#EAF5F1;border:2px solid var(--teal)}
+  .sa-output{background:var(--ink);color:#fff}
+  .sa-core strong,.sa-output strong{font-family:"Baloo 2","Nunito",sans-serif;font-size:21px;line-height:1.15;display:block}
+  .sa-core span,.sa-output span{display:block;font-size:14.5px;font-weight:700;margin-top:5px}
+  .sa-core span{color:var(--ink-soft)}
+  .sa-output span{color:rgba(255,255,255,.86)}
+  .sa-arrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;color:var(--ink-soft);font-weight:900;font-size:14.5px;text-align:center}
+  .sa-arrow::before,.sa-arrow::after{content:"";height:2px;flex:1;background:var(--line);border-radius:2px}
+  .sa-arrow .sa-arrow-mark{color:var(--coral-dark);font-size:19px;line-height:1}
+  .sa-paths{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sa-path{border:2px solid var(--line);border-radius:16px;padding:14px 15px;background:#fff}
+  .sa-path:nth-child(1){border-color:#B9D6F0;background:#F2F8FD}
+  .sa-path:nth-child(2){border-color:#BFE3D8;background:#F0F9F5}
+  .sa-path:nth-child(3){border-color:#F6C3B2;background:#FFF6F2}
+  .sa-path:nth-child(4){border-color:#F2D492;background:#FFFBF0}
+  .sa-path strong{font-family:"Baloo 2","Nunito",sans-serif;font-size:18.5px;line-height:1.15;display:block}
+  .sa-path span{display:block;font-size:14px;font-weight:700;color:var(--ink-soft);margin-top:5px;line-height:1.4}
+  .sa-strand{
+    margin-top:12px;border:2px dashed var(--teal);border-radius:16px;padding:13px 16px;
+    font-size:14.5px;font-weight:800;color:var(--ink-soft);text-align:center;background:#F7FCFA;
+  }
+  .sa-strand strong{color:var(--ink)}
+  @media (max-width:900px){
+    .sa-pillar{grid-template-columns:1fr;gap:28px;padding:32px 28px;border-radius:30px}
+    .sa-pillar h2{max-width:none}
+  }
+  @media (max-width:560px){
+    .sa-pillar-section{padding-bottom:28px}
+    .sa-pillar{padding:26px 20px;border-radius:26px;gap:24px}
+    .sa-lede{font-size:17px}
+    .sa-points li{font-size:15.5px}
+    .sa-actions{flex-direction:column;align-items:stretch}
+    .sa-cta,.sa-cta-secondary{justify-content:center;text-align:center}
+    .sa-flow{padding:18px 14px;border-radius:22px}
+    .sa-paths{grid-template-columns:1fr 1fr;gap:8px}
+    .sa-path{padding:12px}
+    .sa-path strong{font-size:16.5px}
+    .sa-path span{font-size:13px}
+    .sa-core strong,.sa-output strong{font-size:19px}
+  }
+  @media (prefers-reduced-motion:reduce){.sa-cta{transition:none}.sa-cta:hover{transform:none}}
   @media print{.tab-panel[hidden]{display:none !important}}
 </style>
 <noscript><style>.tab-panel[hidden]{display:block !important}</style></noscript>
@@ -1709,6 +1799,49 @@
     </div>
   </div>
 
+  <!-- SA planner: a pillar of Aprenika -->
+  <section class="sa-pillar-section" aria-labelledby="sa-pillar-home-title">
+    <div class="wrap">
+      <div class="sa-pillar">
+        <div>
+          <span class="sa-kicker" data-ca="Pal de paller · Mostra en preparació" data-es="Pilar de Aprenika · Muestra en preparación" data-en="A pillar of Aprenika · Sample in preparation">Pal de paller · Mostra en preparació</span>
+          <h2 id="sa-pillar-home-title" data-ca="Programador de SA per a totes les maneres de treballar" data-es="Programador de SA para todas las formas de trabajar" data-en="Learning situation planner for every way of working">Programador de SA per a totes les maneres de treballar</h2>
+          <p class="sa-lede"><strong data-ca="Un sol nucli curricular, quatre camins." data-es="Un solo núcleo curricular, cuatro caminos." data-en="One curricular core, four paths.">Un sol nucli curricular, quatre camins.</strong> <span data-ca="Tant si la teva escola fa situacions d'aprenentatge, projectes, centres d'interès o unitats didàctiques, no has de canviar la teva manera de treballar: el programador l'endreça amb rigor i en treu la mateixa sortida oficial." data-es="Tanto si tu escuela hace situaciones de aprendizaje, proyectos, centros de interés o unidades didácticas, no tienes que cambiar tu forma de trabajar: el programador la ordena con rigor y obtiene la misma salida oficial." data-en="Whether your school works through learning situations, projects, centres of interest or teaching units, you do not have to change how you work: the planner gives it curricular rigour and produces the same official output.">Tant si la teva escola fa situacions d'aprenentatge, projectes, centres d'interès o unitats didàctiques, no has de canviar la teva manera de treballar: el programador l'endreça amb rigor i en treu la mateixa sortida oficial.</span></p>
+          <ul class="sa-points">
+            <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span><strong data-ca="Sortida única: " data-es="Salida única: " data-en="One output: ">Sortida única: </strong><span data-ca="la SA amb els 11 apartats de la plantilla del Departament, sigui quin sigui el camí triat." data-es="la SA con los 11 apartados de la plantilla del Departament, sea cual sea el camino elegido." data-en="the learning situation in the 11 sections of the Departament template, whichever path you choose.">la SA amb els 11 apartats de la plantilla del Departament, sigui quin sigui el camí triat.</span></span></li>
+            <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span><strong data-ca="Fil sistemàtic en paral·lel: " data-es="Hilo sistemático en paralelo: " data-en="A parallel systematic strand: ">Fil sistemàtic en paral·lel: </strong><span data-ca="lectura, escriptura, càlcul i problemes, planificats al servei de la SA sense forçar-los a dins." data-es="lectura, escritura, cálculo y problemas, planificados al servicio de la SA sin forzarlos dentro." data-en="reading, writing, calculation and problem solving, planned in the service of the learning situation without forcing them inside it.">lectura, escriptura, càlcul i problemes, planificats al servei de la SA sense forçar-los a dins.</span></span></li>
+            <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span><strong data-ca="Sense buits: " data-es="Sin huecos: " data-en="No gaps: ">Sense buits: </strong><span data-ca="matriu d'alineació objectiu → criteri → saber → activitat → evidència, convertidor del que ja tens i mapa anual de cobertura." data-es="matriz de alineación objetivo → criterio → saber → actividad → evidencia, convertidor de lo que ya tienes y mapa anual de cobertura." data-en="an objective → criterion → knowledge → activity → evidence alignment matrix, a converter for what you already have, and an annual coverage map.">matriu d'alineació objectiu → criteri → saber → activitat → evidència, convertidor del que ja tens i mapa anual de cobertura.</span></span></li>
+          </ul>
+          <div class="sa-actions">
+            <a class="sa-cta" href="assets/activitats/programador-sa/index.html"><span data-ca="Prova la mostra del programador" data-es="Prueba la muestra del programador" data-en="Try the planner sample">Prova la mostra del programador</span><span aria-hidden="true">→</span></a>
+            <a class="sa-cta-secondary" href="#mestres"><span data-ca="Per a mestres" data-es="Para docentes" data-en="For teachers">Per a mestres</span><span aria-hidden="true">→</span></a>
+          </div>
+          <p class="sa-honest" data-ca="És una mostra en preparació, feta des de l'aula: sense aval del Departament i sense codis curriculars inventats." data-es="Es una muestra en preparación, hecha desde el aula: sin aval del Departament y sin códigos curriculares inventados." data-en="It is a sample in preparation, made from the classroom: with no endorsement from the Departament and no invented curriculum codes.">És una mostra en preparació, feta des de l'aula: sense aval del Departament i sense codis curriculars inventats.</p>
+        </div>
+        <div class="sa-flow" role="group" aria-label="Un nucli curricular, quatre camins, una sortida" data-ca-aria="Un nucli curricular, quatre camins, una sortida" data-es-aria="Un núcleo curricular, cuatro caminos, una salida" data-en-aria="One curricular core, four paths, one output">
+          <p class="sa-flow-label" data-ca="Així funciona" data-es="Así funciona" data-en="How it works">Així funciona</p>
+          <div class="sa-core">
+            <strong data-ca="Nucli curricular comú" data-es="Núcleo curricular común" data-en="Shared curricular core">Nucli curricular comú</strong>
+            <span data-ca="Context, sabers, competències, criteris i evidències" data-es="Contexto, saberes, competencias, criterios y evidencias" data-en="Context, knowledge, competences, criteria and evidence">Context, sabers, competències, criteris i evidències</span>
+          </div>
+          <p class="sa-arrow"><span class="sa-arrow-mark" aria-hidden="true">↓</span><span data-ca="Com treballa la teva escola?" data-es="¿Cómo trabaja tu escuela?" data-en="How does your school work?">Com treballa la teva escola?</span></p>
+          <div class="sa-paths">
+            <div class="sa-path"><strong data-ca="SA / repte" data-es="SA / reto" data-en="Learning situation / challenge">SA / repte</strong><span data-ca="Context proper, repte i producte final" data-es="Contexto cercano, reto y producto final" data-en="A familiar context, a challenge and a final product">Context proper, repte i producte final</span></div>
+            <div class="sa-path"><strong data-ca="Projecte · 5 passos" data-es="Proyecto · 5 pasos" data-en="Project · 5 steps">Projecte · 5 passos</strong><span data-ca="Pregunta, planificació, investigació, creació i comunicació" data-es="Pregunta, planificación, investigación, creación y comunicación" data-en="Question, planning, research, creation and communication">Pregunta, planificació, investigació, creació i comunicació</span></div>
+            <div class="sa-path"><strong data-ca="Centre d'interès" data-es="Centro de interés" data-en="Centre of interest">Centre d'interès</strong><span data-ca="Què sabem, què volem saber, racons i síntesi" data-es="Qué sabemos, qué queremos saber, rincones y síntesis" data-en="What we know, what we want to know, corners and synthesis">Què sabem, què volem saber, racons i síntesi</span></div>
+            <div class="sa-path"><strong data-ca="UD sistemàtica" data-es="UD sistemática" data-en="Systematic teaching unit">UD sistemàtica</strong><span data-ca="Seqüència, pràctica guiada i transferència, sense bolets" data-es="Secuencia, práctica guiada y transferencia, sin piezas sueltas" data-en="Sequence, guided practice and transfer, never isolated">Seqüència, pràctica guiada i transferència, sense bolets</span></div>
+          </div>
+          <p class="sa-arrow"><span class="sa-arrow-mark" aria-hidden="true">↓</span><span data-ca="Mateix rigor, mateixa sortida" data-es="El mismo rigor, la misma salida" data-en="Same rigour, same output">Mateix rigor, mateixa sortida</span></p>
+          <div class="sa-output">
+            <strong data-ca="SA amb els 11 apartats" data-es="SA con los 11 apartados" data-en="Learning situation in 11 sections">SA amb els 11 apartats</strong>
+            <span data-ca="Plantilla del Departament, llesta per revisar i fer teva" data-es="Plantilla del Departament, lista para revisar y hacer tuya" data-en="The Departament template, ready to review and make your own">Plantilla del Departament, llesta per revisar i fer teva</span>
+          </div>
+          <p class="sa-strand"><strong data-ca="+ Fil sistemàtic paral·lel" data-es="+ Hilo sistemático paralelo" data-en="+ Parallel systematic strand">+ Fil sistemàtic paral·lel</strong><br><span data-ca="Lectura, escriptura, càlcul i problemes, sempre planificats" data-es="Lectura, escritura, cálculo y problemas, siempre planificados" data-en="Reading, writing, calculation and problems, always planned">Lectura, escriptura, càlcul i problemes, sempre planificats</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="home-summary" aria-label="Resum d'Aprenika" data-ca-aria="Resum d'Aprenika" data-es-aria="Resumen de Aprenika" data-en-aria="Aprenika at a glance">
     <div class="wrap">
       <h2 data-ca="Tot Aprenika, en cinc pestanyes" data-es="Todo Aprenika, en cinco pestañas" data-en="All of Aprenika, in five tabs">Tot Aprenika, en cinc pestanyes</h2>
@@ -1725,7 +1858,7 @@
         </a>
         <a class="summary-item" href="#mestres">
           <span class="summary-name" data-ca="Mestres" data-es="Docentes" data-en="Teachers">Mestres</span>
-          <span class="summary-text" data-ca="Catàleg d'imprimibles amb cadenat i compte gratuït amb registre, en preparació." data-es="Catálogo de imprimibles con candado y cuenta gratuita con registro, en preparación." data-en="Locked printables catalogue and free account with registration, in preparation.">Catàleg d'imprimibles amb cadenat i compte gratuït amb registre, en preparació.</span>
+          <span class="summary-text" data-ca="El programador de SA com a pal de paller, catàleg d'imprimibles amb cadenat i compte gratuït amb registre, en preparació." data-es="El programador de SA como pilar, catálogo de imprimibles con candado y cuenta gratuita con registro, en preparación." data-en="The learning situation planner as a pillar, locked printables catalogue and free account with registration, in preparation.">El programador de SA com a pal de paller, catàleg d'imprimibles amb cadenat i compte gratuït amb registre, en preparació.</span>
           <span class="summary-go" aria-hidden="true">→</span>
         </a>
         <a class="summary-item" href="#families">
@@ -2931,9 +3064,9 @@
           <a class="tool-link" href="assets/activitats/musica/index.html"><span data-ca="Obre la música" data-es="Abre la música" data-en="Open music">Obre la música</span><span aria-hidden="true">→</span></a>
         </article>
         <article class="learn-card">
-          <div class="badges"><span class="lang-badge ">CA · ES · EN</span><span class="sample-badge" data-ca="Mostra" data-es="Muestra" data-en="Sample">Mostra</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
-          <h4 data-ca="Programador de situacions d'aprenentatge" data-es="Programador de situaciones de aprendizaje" data-en="Learning situation planner">Programador de situacions d'aprenentatge</h4>
-          <p data-ca="Mostra per programar una SA/UD amb les finestres de l'àrea, el tema, els objectius, el producte final i les adaptacions NESE, amb l'esquelet editable." data-es="Muestra para programar una SA/UD con las ventanas del área, el tema, los objetivos, el producto final y las adaptaciones NESE, con el esqueleto editable." data-en="A sample for planning a learning situation: area, topic, objectives, final product and NESE adaptations, with an editable skeleton.">Mostra per programar una SA/UD amb les finestres de l'àrea, el tema, els objectius, el producte final i les adaptacions NESE, amb l'esquelet editable.</p>
+          <div class="badges"><span class="lang-badge ">CA · ES · EN</span><span class="sample-badge" data-ca="Pal de paller · Mostra" data-es="Pilar · Muestra" data-en="Pillar · Sample">Pal de paller · Mostra</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
+          <h4 data-ca="Programador de SA per a totes les maneres de treballar" data-es="Programador de SA para todas las formas de trabajar" data-en="Learning situation planner for every way of working">Programador de SA per a totes les maneres de treballar</h4>
+          <p data-ca="Un sol nucli curricular, quatre camins: SA/repte, projecte en 5 passos, centre d'interès i UD sistemàtica. Sortida als 11 apartats de la plantilla del Departament, amb fil sistemàtic paral·lel, matriu d'alineació, convertidor i mapa anual. Mostra en preparació, amb l'esquelet editable." data-es="Un solo núcleo curricular, cuatro caminos: SA/reto, proyecto en 5 pasos, centro de interés y UD sistemática. Salida a los 11 apartados de la plantilla del Departament, con hilo sistemático paralelo, matriz de alineación, convertidor y mapa anual. Muestra en preparación, con el esqueleto editable." data-en="One curricular core, four paths: learning situation/challenge, 5-step project, centre of interest and systematic teaching unit. Output in the 11 sections of the Departament template, with a parallel systematic strand, alignment matrix, converter and annual map. Sample in preparation, with an editable skeleton.">Un sol nucli curricular, quatre camins: SA/repte, projecte en 5 passos, centre d'interès i UD sistemàtica. Sortida als 11 apartats de la plantilla del Departament, amb fil sistemàtic paral·lel, matriu d'alineació, convertidor i mapa anual. Mostra en preparació, amb l'esquelet editable.</p>
           <a class="tool-link" href="assets/activitats/programador-sa/index.html"><span data-ca="Prova la mostra de SA" data-es="Prueba la muestra de SA" data-en="Try the SA sample">Prova la mostra de SA</span><span aria-hidden="true">→</span></a>
         </article>
       </div>
@@ -2947,8 +3080,9 @@
     <div class="wrap audiences single">
       <article class="audience teachers" id="mestres">
         <h2 data-ca="Per a mestres" data-es="Para docentes" data-en="For teachers">Per a mestres</h2>
-        <p data-ca="Eines d'aula, imprimibles, generador de vocabulari i una mostra de programador de situacions d'aprenentatge, pensats des de l'aula." data-es="Herramientas de aula, imprimibles, generador de vocabulario y una muestra de programador de situaciones de aprendizaje, pensados desde el aula." data-en="Classroom tools, printables, a vocabulary generator and a sample learning-situation planner, designed in the classroom.">Eines d'aula, imprimibles, generador de vocabulari i una mostra de programador de situacions d'aprenentatge, pensats des de l'aula.</p>
+        <p data-ca="Eines d'aula, imprimibles i generador de vocabulari, i el pal de paller en preparació: el programador de SA per a totes les maneres de treballar. Tot pensat des de l'aula." data-es="Herramientas de aula, imprimibles y generador de vocabulario, y el pilar en preparación: el programador de SA para todas las formas de trabajar. Todo pensado desde el aula." data-en="Classroom tools, printables and a vocabulary generator, plus the pillar in preparation: the learning situation planner for every way of working. All designed in the classroom.">Eines d'aula, imprimibles i generador de vocabulari, i el pal de paller en preparació: el programador de SA per a totes les maneres de treballar. Tot pensat des de l'aula.</p>
         <ul>
+          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Programador de SA: un nucli curricular i quatre camins —SA/repte, projecte en 5 passos, centre d'interès i UD sistemàtica— amb sortida als 11 apartats de la plantilla del Departament (mostra en preparació)" data-es="Programador de SA: un núcleo curricular y cuatro caminos —SA/reto, proyecto en 5 pasos, centro de interés y UD sistemática— con salida a los 11 apartados de la plantilla del Departament (muestra en preparación)" data-en="Learning situation planner: one curricular core and four paths — learning situation/challenge, 5-step project, centre of interest and systematic teaching unit — with output in the 11 sections of the Departament template (sample in preparation)">Programador de SA: un nucli curricular i quatre camins —SA/repte, projecte en 5 passos, centre d'interès i UD sistemàtica— amb sortida als 11 apartats de la plantilla del Departament (mostra en preparació)</span></li>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="12 eines gratuïtes que funcionen al navegador" data-es="12 herramientas gratuitas que funcionan en el navegador" data-en="12 free tools that run in your browser">12 eines gratuïtes que funcionen al navegador</span></li>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Activitats d'aula per nivells: mostra de 3 sense compte, fins a 10 amb el compte gratuït amb registre i totes amb el pla Pro" data-es="Actividades de aula por niveles: muestra de 3 sin cuenta, hasta 10 con la cuenta gratuita con registro y todas con el plan Pro" data-en="Classroom activities by level: a sample of 3 with no account, up to 10 with the free account with registration, and all of them with the Pro plan">Activitats d'aula per nivells: mostra de 3 sense compte, fins a 10 amb el compte gratuït amb registre i totes amb el pla Pro</span></li>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Adaptacions per a diferents ritmes i necessitats" data-es="Adaptaciones para diferentes ritmos y necesidades" data-en="Adaptations for different paces and needs">Adaptacions per a diferents ritmes i necessitats</span></li>
@@ -2956,11 +3090,55 @@
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="El compte gratuït de mestre s'està preparant: ja pots veure la mostra del registre" data-es="La cuenta gratuita de docente se está preparando: ya puedes ver la muestra del registro" data-en="The free teacher account is in preparation: you can already see the registration preview">El compte gratuït de mestre s'està preparant: ja pots veure la mostra del registre</span></li>
         </ul>
         <div class="audience-actions">
+          <a class="audience-link" href="assets/activitats/programador-sa/index.html"><span data-ca="Prova la mostra del programador de SA" data-es="Prueba la muestra del programador de SA" data-en="Try the learning situation planner sample">Prova la mostra del programador de SA</span><span aria-hidden="true">→</span></a>
           <a class="audience-link" href="#compte-mestre"><span data-ca="Compte gratuït de mestre" data-es="Cuenta gratuita de docente" data-en="Free teacher account">Compte gratuït de mestre</span><span aria-hidden="true">→</span></a>
           <a class="audience-link" href="#imprimibles"><span data-ca="Catàleg d'imprimibles de Mestres" data-es="Catálogo de imprimibles de Docentes" data-en="Teacher printables catalogue">Catàleg d'imprimibles de Mestres</span><span aria-hidden="true">→</span></a>
           <a class="audience-link" href="#eines"><span data-ca="Eines gratuïtes" data-es="Herramientas gratuitas" data-en="Free tools">Eines gratuïtes</span><span aria-hidden="true">→</span></a>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- SA planner pillar for teachers -->
+  <section class="sa-pillar-section sa-pillar-section--teachers" aria-labelledby="sa-pillar-teachers-title">
+    <div class="wrap">
+      <div class="sa-pillar">
+        <div>
+          <span class="sa-kicker" data-ca="Pal de paller · Mostra en preparació" data-es="Pilar de Aprenika · Muestra en preparación" data-en="A pillar of Aprenika · Sample in preparation">Pal de paller · Mostra en preparació</span>
+          <h2 id="sa-pillar-teachers-title" data-ca="Programador de SA per a totes les maneres de treballar" data-es="Programador de SA para todas las formas de trabajar" data-en="Learning situation planner for every way of working">Programador de SA per a totes les maneres de treballar</h2>
+          <p class="sa-lede"><strong data-ca="No és una guerra d'etiquetes." data-es="No es una guerra de etiquetas." data-en="It is not a war of labels.">No és una guerra d'etiquetes.</strong> <span data-ca="Si el teu centre fa projectes o centres d'interès ben ancorats en competències, criteris i sabers, ja són SA. I si fa UD, la clau és que no siguin bolets: seqüència amb transferència. El programador parteix d'un sol nucli curricular i et deixa triar el camí del teu centre." data-es="Si tu centro hace proyectos o centros de interés bien anclados en competencias, criterios y saberes, ya son SA. Y si hace UD, la clave es que no sean piezas sueltas: secuencia con transferencia. El programador parte de un solo núcleo curricular y te deja elegir el camino de tu centro." data-en="If your school runs projects or centres of interest firmly anchored in competences, criteria and knowledge, they already are learning situations. And if it runs teaching units, the key is that they are never isolated: a sequence with transfer. The planner starts from one curricular core and lets you choose your school's path.">Si el teu centre fa projectes o centres d'interès ben ancorats en competències, criteris i sabers, ja són SA. I si fa UD, la clau és que no siguin bolets: seqüència amb transferència. El programador parteix d'un sol nucli curricular i et deixa triar el camí del teu centre.</span></p>
+          <ul class="sa-points">
+            <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span><strong data-ca="Quatre camins, una sortida: " data-es="Cuatro caminos, una salida: " data-en="Four paths, one output: ">Quatre camins, una sortida: </strong><span data-ca="SA/repte, projecte en 5 passos, centre d'interès o UD sistemàtica; sempre la SA amb els 11 apartats de la plantilla del Departament." data-es="SA/reto, proyecto en 5 pasos, centro de interés o UD sistemática; siempre la SA con los 11 apartados de la plantilla del Departament." data-en="learning situation/challenge, 5-step project, centre of interest or systematic teaching unit; always the learning situation in the 11 sections of the Departament template.">SA/repte, projecte en 5 passos, centre d'interès o UD sistemàtica; sempre la SA amb els 11 apartats de la plantilla del Departament.</span></span></li>
+            <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span><strong data-ca="Convertidor i mapa anual: " data-es="Convertidor y mapa anual: " data-en="Converter and annual map: ">Convertidor i mapa anual: </strong><span data-ca="enganxa un projecte o una UD que ja tens, detecta'n els buits i mira la cobertura de sabers i criteris de tot el curs." data-es="pega un proyecto o una UD que ya tienes, detecta sus huecos y mira la cobertura de saberes y criterios de todo el curso." data-en="paste in a project or teaching unit you already have, spot its gaps, and see knowledge and criteria coverage across the whole year.">enganxa un projecte o una UD que ja tens, detecta'n els buits i mira la cobertura de sabers i criteris de tot el curs.</span></span></li>
+            <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span><strong data-ca="Control de qualitat: " data-es="Control de calidad: " data-en="Quality check: ">Control de qualitat: </strong><span data-ca="matriu objectiu → criteri → saber → activitat → evidència i fil sistemàtic paral·lel de lectura, escriptura, càlcul i problemes. Ni manualitats maques sense aprenentatge ni fitxes sense sentit." data-es="matriz objetivo → criterio → saber → actividad → evidencia e hilo sistemático paralelo de lectura, escritura, cálculo y problemas. Ni manualidades bonitas sin aprendizaje ni fichas sin sentido." data-en="an objective → criterion → knowledge → activity → evidence matrix and a parallel systematic strand of reading, writing, calculation and problems. No pretty crafts without learning, and no pointless worksheets.">matriu objectiu → criteri → saber → activitat → evidència i fil sistemàtic paral·lel de lectura, escriptura, càlcul i problemes. Ni manualitats maques sense aprenentatge ni fitxes sense sentit.</span></span></li>
+          </ul>
+          <div class="sa-actions">
+            <a class="sa-cta" href="assets/activitats/programador-sa/index.html"><span data-ca="Prova la mostra del programador" data-es="Prueba la muestra del programador" data-en="Try the planner sample">Prova la mostra del programador</span><span aria-hidden="true">→</span></a>
+            <a class="sa-cta-secondary" href="#plans"><span data-ca="Com encaixa als plans" data-es="Cómo encaja en los planes" data-en="How it fits the plans">Com encaixa als plans</span><span aria-hidden="true">→</span></a>
+          </div>
+          <p class="sa-honest" data-ca="Mostra en preparació: l'esquelet i l'exemple es poden provar ara; generar, guardar i sincronitzar programacions completes serà del pla Pro, també en preparació. Sense aval del Departament, sense codis curriculars inventats i sense cap preu ni pagament activat." data-es="Muestra en preparación: el esqueleto y el ejemplo se pueden probar ahora; generar, guardar y sincronizar programaciones completas será del plan Pro, también en preparación. Sin aval del Departament, sin códigos curriculares inventados y sin ningún precio ni pago activado." data-en="Sample in preparation: the skeleton and the example can be tried now; generating, saving and syncing full programmes will belong to the Pro plan, also in preparation. With no endorsement from the Departament, no invented curriculum codes, and no price or payment active.">Mostra en preparació: l'esquelet i l'exemple es poden provar ara; generar, guardar i sincronitzar programacions completes serà del pla Pro, també en preparació. Sense aval del Departament, sense codis curriculars inventats i sense cap preu ni pagament activat.</p>
+        </div>
+        <div class="sa-flow" role="group" aria-label="Un nucli curricular, quatre camins, una sortida" data-ca-aria="Un nucli curricular, quatre camins, una sortida" data-es-aria="Un núcleo curricular, cuatro caminos, una salida" data-en-aria="One curricular core, four paths, one output">
+          <p class="sa-flow-label" data-ca="El mateix tema, quatre versions" data-es="El mismo tema, cuatro versiones" data-en="The same topic, four versions">El mateix tema, quatre versions</p>
+          <div class="sa-core">
+            <strong data-ca="Nucli curricular comú" data-es="Núcleo curricular común" data-en="Shared curricular core">Nucli curricular comú</strong>
+            <span data-ca="Curs, àrea, context, sabers, competències, criteris, evidències i NESE" data-es="Curso, área, contexto, saberes, competencias, criterios, evidencias y NESE" data-en="Year group, subject, context, knowledge, competences, criteria, evidence and SEN">Curs, àrea, context, sabers, competències, criteris, evidències i NESE</span>
+          </div>
+          <p class="sa-arrow"><span class="sa-arrow-mark" aria-hidden="true">↓</span><span data-ca="Com treballa la teva escola?" data-es="¿Cómo trabaja tu escuela?" data-en="How does your school work?">Com treballa la teva escola?</span></p>
+          <div class="sa-paths">
+            <div class="sa-path"><strong data-ca="SA / repte" data-es="SA / reto" data-en="Learning situation / challenge">SA / repte</strong><span data-ca="Context, repte i producte final" data-es="Contexto, reto y producto final" data-en="Context, challenge and final product">Context, repte i producte final</span></div>
+            <div class="sa-path"><strong data-ca="Projecte · 5 passos" data-es="Proyecto · 5 pasos" data-en="Project · 5 steps">Projecte · 5 passos</strong><span data-ca="Pregunta, planificació, investigació, creació, comunicació" data-es="Pregunta, planificación, investigación, creación, comunicación" data-en="Question, planning, research, creation, communication">Pregunta, planificació, investigació, creació, comunicació</span></div>
+            <div class="sa-path"><strong data-ca="Centre d'interès" data-es="Centro de interés" data-en="Centre of interest">Centre d'interès</strong><span data-ca="Mapa de preguntes, racons i síntesi" data-es="Mapa de preguntas, rincones y síntesis" data-en="Question map, corners and synthesis">Mapa de preguntes, racons i síntesi</span></div>
+            <div class="sa-path"><strong data-ca="UD sistemàtica" data-es="UD sistemática" data-en="Systematic teaching unit">UD sistemàtica</strong><span data-ca="Modelatge, pràctica i mini-repte de transferència" data-es="Modelado, práctica y mini-reto de transferencia" data-en="Modelling, practice and a transfer mini-challenge">Modelatge, pràctica i mini-repte de transferència</span></div>
+          </div>
+          <p class="sa-arrow"><span class="sa-arrow-mark" aria-hidden="true">↓</span><span data-ca="Mateix rigor, mateixa sortida" data-es="El mismo rigor, la misma salida" data-en="Same rigour, same output">Mateix rigor, mateixa sortida</span></p>
+          <div class="sa-output">
+            <strong data-ca="SA amb els 11 apartats" data-es="SA con los 11 apartados" data-en="Learning situation in 11 sections">SA amb els 11 apartats</strong>
+            <span data-ca="Plantilla del Departament, editable i teva" data-es="Plantilla del Departament, editable y tuya" data-en="The Departament template, editable and yours">Plantilla del Departament, editable i teva</span>
+          </div>
+          <p class="sa-strand"><strong data-ca="+ Fil sistemàtic paral·lel" data-es="+ Hilo sistemático paralelo" data-en="+ Parallel systematic strand">+ Fil sistemàtic paral·lel</strong><br><span data-ca="Rutines i tallers de lectura, escriptura, càlcul i problemes" data-es="Rutinas y talleres de lectura, escritura, cálculo y problemas" data-en="Reading, writing, calculation and problem-solving routines and workshops">Rutines i tallers de lectura, escriptura, càlcul i problemes</span></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -3785,6 +3963,7 @@
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Les 12 eines gratuïtes d'aula (obertes també sense compte, amb una mostra de 3 activitats) i el catàleg d'imprimibles." data-es="Las 12 herramientas gratuitas de aula (abiertas también sin cuenta, con una muestra de 3 actividades) y el catálogo de imprimibles." data-en="The 12 free classroom tools (open with no account too, with a sample of 3 activities) and the printables catalogue.">Les 12 eines gratuïtes d'aula (obertes també sense compte, amb una mostra de 3 activitats) i el catàleg d'imprimibles.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Biblioteca completa d'imprimibles per descarregar dins la teva sessió amb registre." data-es="Biblioteca completa de imprimibles para descargar dentro de tu sesión con registro." data-en="The full printables library to download inside your session with registration.">Biblioteca completa d'imprimibles per descarregar dins la teva sessió amb registre.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Fins a 10 activitats d'aula: les 3 de mostra i 7 més dins el compte gratuït amb registre. Ara n'hi ha 9, així que hi entrarien totes les actuals; el 10 és l'exemple a mesura que el catàleg creixi." data-es="Hasta 10 actividades de aula: las 3 de muestra y 7 más dentro de la cuenta gratuita con registro. Ahora hay 9, así que entrarían todas las actuales; el 10 es el ejemplo a medida que el catálogo crezca." data-en="Up to 10 classroom activities: the 3 sample ones plus 7 more inside the free account with registration. There are 9 now, so all current ones would be included; 10 is the example as the catalogue grows.">Fins a 10 activitats d'aula: les 3 de mostra i 7 més dins el compte gratuït amb registre. Ara n'hi ha 9, així que hi entrarien totes les actuals; el 10 és l'exemple a mesura que el catàleg creixi.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Programador de SA, el pal de paller d'Aprenika: finestres i esquelet editable gratuïts, amb la mostra dels quatre camins —SA/repte, projecte en 5 passos, centre d'interès i UD sistemàtica— i la sortida als 11 apartats de la plantilla del Departament." data-es="Programador de SA, el pilar de Aprenika: ventanas y esqueleto editable gratuitos, con la muestra de los cuatro caminos —SA/reto, proyecto en 5 pasos, centro de interés y UD sistemática— y la salida a los 11 apartados de la plantilla del Departament." data-en="The learning situation planner, a pillar of Aprenika: free planning windows and an editable skeleton, with the four-path sample — learning situation/challenge, 5-step project, centre of interest and systematic teaching unit — and output in the 11 sections of the Departament template.">Programador de SA, el pal de paller d'Aprenika: finestres i esquelet editable gratuïts, amb la mostra dels quatre camins —SA/repte, projecte en 5 passos, centre d'interès i UD sistemàtica— i la sortida als 11 apartats de la plantilla del Departament.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Sense guardar res: ni llistes, ni grups, ni plànols, ni historial. Guardar serà del pla Pro." data-es="Sin guardar nada: ni listas, ni grupos, ni planos, ni historial. Guardar será del plan Pro." data-en="Saving nothing: no lists, groups, seating plans or history. Saving will belong to the Pro plan.">Sense guardar res: ni llistes, ni grups, ni plànols, ni historial. Guardar serà del pla Pro.</span><span class="pro-badge" data-ca="Es pot fer amb el pla Pro" data-es="Se puede hacer con el plan Pro" data-en="Available with the Pro plan">Es pot fer amb el pla Pro</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Registre curt de l'adult: correu, escola, etapa, cicle i matèries. Sense cognoms ni correu de l'alumnat." data-es="Registro corto del adulto: correo, escuela, etapa, ciclo y materias. Sin apellidos ni correo del alumnado." data-en="Short adult sign-up: email, school, stage, cycle and subjects. No pupil surnames or email.">Registre curt de l'adult: correu, escola, etapa, cicle i matèries. Sense cognoms ni correu de l'alumnat.</span></li>
           </ul>
@@ -3798,7 +3977,7 @@
           <p class="plan-price" data-ca="Preu per anunciar" data-es="Precio por anunciar" data-en="Price to be announced">Preu per anunciar</p>
           <ul class="plan-list">
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Tot el pla Gratuït, i totes les activitats d'aula, també les noves que s'hi vagin afegint." data-es="Todo el plan Gratuito, y todas las actividades de aula, también las nuevas que se vayan añadiendo." data-en="Everything in the Free plan, and every classroom activity, including new ones as they are added.">Tot el pla Gratuït, i totes les activitats d'aula, també les noves que s'hi vagin afegint.</span></li>
-            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Generar més: programacions SA/UD completes i material propi, com el vocabulari amb pictogrames." data-es="Generar más: programaciones SA/UD completas y material propio, como el vocabulario con pictogramas." data-en="Generate more: full SA/UD programmes and your own materials, such as pictogram vocabulary.">Generar més: programacions SA/UD completes i material propi, com el vocabulari amb pictogrames.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="El valor clau del Pro de mestres: el programador de SA complet. Generar programacions completes en els quatre camins, amb fil sistemàtic paral·lel, matriu d'alineació, convertidor del que ja tens, mapa anual i la sortida als 11 apartats de la plantilla del Departament, guardades i sincronitzades. I material propi, com el vocabulari amb pictogrames." data-es="El valor clave del Pro de docentes: el programador de SA completo. Generar programaciones completas en los cuatro caminos, con hilo sistemático paralelo, matriz de alineación, convertidor de lo que ya tienes, mapa anual y la salida a los 11 apartados de la plantilla del Departament, guardadas y sincronizadas. Y material propio, como el vocabulario con pictogramas." data-en="The key value of Teachers Pro: the full learning situation planner. Generate complete programmes across the four paths, with the parallel systematic strand, alignment matrix, converter for what you already have, annual map and output in the 11 sections of the Departament template, saved and synced. Plus your own materials, such as pictogram vocabulary.">El valor clau del Pro de mestres: el programador de SA complet. Generar programacions completes en els quatre camins, amb fil sistemàtic paral·lel, matriu d'alineació, convertidor del que ja tens, mapa anual i la sortida als 11 apartats de la plantilla del Departament, guardades i sincronitzades. I material propi, com el vocabulari amb pictogrames.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Guardar i sincronitzar llistes, grups, plànols i historial entre dispositius, i personalitzar eines i activitats per a cada classe." data-es="Guardar y sincronizar listas, grupos, planos e historial entre dispositivos, y personalizar herramientas y actividades para cada clase." data-en="Save and sync lists, groups, seating plans and history across devices, and personalise tools and activities for each class.">Guardar i sincronitzar llistes, grups, plànols i historial entre dispositius, i personalitzar eines i activitats per a cada classe.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Zona Mestre: classes amb codi i sobrenoms, sense cognoms ni correu, seguiment i informe per criteris que ajuda sense qualificar, i apps de repàs amb la sessió guardada." data-es="Zona Docente: clases con código y apodos, sin apellidos ni correo, seguimiento e informe por criterios que ayuda sin calificar, y apps de repaso con la sesión guardada." data-en="Teacher zone: classes with a code and nicknames, no surnames or email, tracking and a criteria report that helps without grading, and practice apps with the session saved.">Zona Mestre: classes amb codi i sobrenoms, sense cognoms ni correu, seguiment i informe per criteris que ajuda sense qualificar, i apps de repàs amb la sessió guardada.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Més personalització i límits més amplis, per tancar abans d'obrir-lo." data-es="Más personalización y límites más amplios, por cerrar antes de abrirlo." data-en="More personalisation and wider limits, to be settled before it opens.">Més personalització i límits més amplis, per tancar abans d'obrir-lo.</span></li>
