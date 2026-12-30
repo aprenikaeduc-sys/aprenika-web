@@ -971,6 +971,78 @@
     padding:13px 17px;font-weight:800;margin:0;
   }
   .ops-adjusted[hidden]{display:none}
+  /* Write directly on the page in operations mode: the teacher's own
+     operation, a big answer box and a scratch area to type or draw in */
+  .ops-write{margin-top:28px;display:grid;gap:18px}
+  .ops-write[hidden]{display:none}
+  .ops-write-head h4{font-family:"Baloo 2","Nunito",sans-serif;font-size:26px;margin:0 0 4px}
+  .ops-write-head p{margin:0;color:var(--ink-soft);font-weight:700;max-width:42em}
+  .write-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:stretch}
+  .write-card{background:#EAF5F1;border:1px solid var(--line);border-radius:22px;padding:20px 22px;display:grid;gap:12px;align-content:start}
+  .write-card label,.write-card h5{font-family:"Baloo 2","Nunito",sans-serif;font-size:21px;font-weight:800;margin:0}
+  .write-input{
+    font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;color:var(--ink);
+    font-size:clamp(28px,4.5vw,40px);line-height:1.15;width:100%;min-height:76px;
+    background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 18px;
+    font-variant-numeric:tabular-nums;
+  }
+  .write-input::placeholder{color:#8AA8A5;font-size:.72em}
+  .write-input:focus{outline:3px solid var(--coral);outline-offset:2px;border-color:transparent}
+  .write-input.is-ok{border-color:var(--teal);background:#EFF9F5}
+  .write-input.is-try{border-color:#F2A93B;background:#FFF9EC}
+  #ops-answer-input{text-align:center;font-size:clamp(36px,6vw,54px)}
+  .symbol-row{display:flex;flex-wrap:wrap;gap:8px}
+  .symbol-btn{
+    font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:27px;line-height:1;
+    min-width:58px;min-height:58px;padding:8px 12px;border-radius:16px;flex:1 0 58px;
+    border:2px solid var(--line);background:#fff;color:var(--coral-dark);
+  }
+  .symbol-btn:hover{border-color:var(--coral)}
+  .symbol-btn:active{background:#FFF0EA}
+  .write-card .btn{width:100%;font-size:19px;min-height:60px}
+  .write-message{margin:0;font-weight:900;min-height:1.5em}
+  .write-message:empty{min-height:0}
+  .write-message.ok{color:#0E7A63}
+  .write-message.error{color:var(--coral-dark)}
+  .write-message.try{color:#8A5A00}
+  .write-hint{margin:0;color:var(--ink-soft);font-weight:700;font-size:16px}
+  .manual-expression{
+    font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;text-align:center;line-height:1.15;
+    font-size:clamp(42px,8vw,84px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+    background:#fff;border:4px solid var(--teal);border-radius:26px;
+    box-shadow:0 12px 24px rgba(18,59,60,.14);padding:26px 30px;max-width:100%;
+  }
+  .scratch-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .scratch-tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .scratch-text{
+    font:inherit;font-weight:800;color:var(--ink);font-size:24px;line-height:38px;width:100%;
+    min-height:228px;resize:vertical;border:3px solid var(--line);border-radius:18px;padding:8px 18px;
+    background:#fff repeating-linear-gradient(to bottom,transparent 0,transparent 37px,#DCEBE6 37px,#DCEBE6 38px);
+    background-position:0 8px;font-variant-numeric:tabular-nums;
+  }
+  .scratch-text::placeholder{color:#8AA8A5}
+  .scratch-text:focus{outline:3px solid var(--coral);outline-offset:2px;border-color:transparent}
+  .scratch-canvas{
+    display:block;width:100%;height:340px;border:3px solid var(--line);border-radius:18px;
+    background:#fff linear-gradient(#EEF5F2 1px,transparent 1px),#fff linear-gradient(90deg,#EEF5F2 1px,transparent 1px);
+    background-size:34px 34px;touch-action:none;cursor:crosshair;
+  }
+  .scratch-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .scratch-toolbar .btn{width:auto;min-height:54px;font-size:17px}
+  .scratch-toolbar .spacer{flex:1}
+  .pen-colors{display:flex;gap:8px;align-items:center}
+  .pen-color{
+    width:52px;height:52px;border-radius:50%;border:3px solid var(--line);background:#fff;
+    display:grid;place-items:center;padding:0;
+  }
+  .pen-color span{width:26px;height:26px;border-radius:50%;display:block}
+  .pen-color[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+  @media (max-width:760px){
+    .write-grid{grid-template-columns:1fr}
+    .write-card{padding:18px}
+    .scratch-canvas{height:280px}
+    .scratch-toolbar .btn{flex:1}
+  }
   /* Operations mode: an operation die between every pair of number dice,
      sized by count so the whole expression fits on one line when it can */
   .dice-row.ops-mode{gap:10px}
@@ -2026,7 +2098,7 @@
                 <button type="button" class="pill dice-type" data-dice-type="tens" aria-pressed="false" data-ca="Desenes 10–100" data-es="Decenas 10–100" data-en="Tens 10–100">Desenes 10–100</button>
                 <button type="button" class="pill dice-type" data-dice-type="ops" aria-pressed="false" data-ca="Operacions + − × ÷" data-es="Operaciones + − × ÷" data-en="Operations + − × ÷">Operacions + − × ÷</button>
               </div>
-              <p class="dice-hint" style="text-align:left;margin-top:10px" data-ca="Amb «Operacions» pots triar quines operacions poden sortir i el rang de números dels daus. Entre cada parell de daus hi surt un dau coral amb una operació a l'atzar de les que hagis triat. Es calcula amb la jerarquia matemàtica: primer × i ÷, després + i −. El resultat mai no és negatiu ni amb decimals." data-es="Con «Operaciones» puedes elegir qué operaciones pueden salir y el rango de números de los dados. Entre cada pareja de dados sale un dado coral con una operación al azar de las que hayas elegido. Se calcula con la jerarquía matemática: primero × y ÷, después + y −. El resultado nunca es negativo ni con decimales." data-en="With ‘Operations’ you can choose which operations can come up and the number range on the dice. Between each pair of dice there is a coral die with a random operation from the ones you chose. It is worked out using the order of operations: × and ÷ first, then + and −. The result is never negative and never has decimals.">Amb «Operacions» pots triar quines operacions poden sortir i el rang de números dels daus. Entre cada parell de daus hi surt un dau coral amb una operació a l'atzar de les que hagis triat. Es calcula amb la jerarquia matemàtica: primer × i ÷, després + i −. El resultat mai no és negatiu ni amb decimals.</p>
+              <p class="dice-hint" style="text-align:left;margin-top:10px" data-ca="Amb «Operacions» pots triar quines operacions poden sortir i el rang de números dels daus. Entre cada parell de daus hi surt un dau coral amb una operació a l'atzar de les que hagis triat. Es calcula amb la jerarquia matemàtica: primer × i ÷, després + i −. El resultat mai no és negatiu ni amb decimals. Més avall també pots escriure la teva operació, la resposta i els càlculs directament a la web." data-es="Con «Operaciones» puedes elegir qué operaciones pueden salir y el rango de números de los dados. Entre cada pareja de dados sale un dado coral con una operación al azar de las que hayas elegido. Se calcula con la jerarquía matemática: primero × y ÷, después + y −. El resultado nunca es negativo ni con decimales. Más abajo también puedes escribir tu operación, la respuesta y los cálculos directamente en la web." data-en="With ‘Operations’ you can choose which operations can come up and the number range on the dice. Between each pair of dice there is a coral die with a random operation from the ones you chose. It is worked out using the order of operations: × and ÷ first, then + and −. The result is never negative and never has decimals. Further down you can also write your own operation, the answer and your working directly on the page.">Amb «Operacions» pots triar quines operacions poden sortir i el rang de números dels daus. Entre cada parell de daus hi surt un dau coral amb una operació a l'atzar de les que hagis triat. Es calcula amb la jerarquia matemàtica: primer × i ÷, després + i −. El resultat mai no és negatiu ni amb decimals. Més avall també pots escriure la teva operació, la resposta i els càlculs directament a la web.</p>
             </div>
             <div class="ops-config" id="ops-config" hidden>
               <div>
@@ -2075,6 +2147,75 @@
             <button type="button" class="btn" id="dice-answer-toggle"></button>
             <button type="button" class="btn dice-sound-toggle" aria-pressed="false"></button>
             <button type="button" class="btn" id="dice-fullscreen" data-ca="Pantalla completa" data-es="Pantalla completa" data-en="Full screen">Pantalla completa</button>
+          </div>
+
+          <!-- Escriure directament a la web: operació pròpia, resposta i esborrany -->
+          <div class="ops-write" id="ops-write" hidden>
+            <div class="ops-write-head">
+              <h4 data-ca="Escriu directament a la web" data-es="Escribe directamente en la web" data-en="Write directly on the page">Escriu directament a la web</h4>
+              <p data-ca="Posa una operació teva o respon la dels daus, i fes els càlculs a l'esborrany, amb el teclat o dibuixant amb el dit." data-es="Pon una operación tuya o responde la de los dados, y haz los cálculos en el borrador, con el teclado o dibujando con el dedo." data-en="Put in your own operation or answer the one on the dice, and do your working in the scratch area, typing or drawing with your finger.">Posa una operació teva o respon la dels daus, i fes els càlculs a l'esborrany, amb el teclat o dibuixant amb el dit.</p>
+            </div>
+            <div class="write-grid">
+              <div class="write-card">
+                <label for="ops-manual-input" data-ca="La teva operació" data-es="Tu operación" data-en="Your operation">La teva operació</label>
+                <input type="text" class="write-input" id="ops-manual-input" data-ca-aria="La teva operació" data-es-aria="Tu operación" data-en-aria="Your operation" aria-label="La teva operació" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="90"
+                  data-ca-placeholder="Per exemple: (4 + 3) × 2" data-es-placeholder="Por ejemplo: (4 + 3) × 2" data-en-placeholder="For example: (4 + 3) × 2" placeholder="Per exemple: (4 + 3) × 2" />
+                <div class="symbol-row" role="group" data-ca-aria="Símbols per escriure l'operació" data-es-aria="Símbolos para escribir la operación" data-en-aria="Symbols for writing the operation" aria-label="Símbols per escriure l'operació">
+                  <button type="button" class="symbol-btn" data-insert=" + " data-ca-aria="Signe de sumar" data-es-aria="Signo de sumar" data-en-aria="Plus sign" aria-label="Signe de sumar">+</button>
+                  <button type="button" class="symbol-btn" data-insert=" − " data-ca-aria="Signe de restar" data-es-aria="Signo de restar" data-en-aria="Minus sign" aria-label="Signe de restar">−</button>
+                  <button type="button" class="symbol-btn" data-insert=" × " data-ca-aria="Signe de multiplicar" data-es-aria="Signo de multiplicar" data-en-aria="Multiplication sign" aria-label="Signe de multiplicar">×</button>
+                  <button type="button" class="symbol-btn" data-insert=" ÷ " data-ca-aria="Signe de dividir" data-es-aria="Signo de dividir" data-en-aria="Division sign" aria-label="Signe de dividir">÷</button>
+                  <button type="button" class="symbol-btn" data-insert="(" data-ca-aria="Parèntesi que s'obre" data-es-aria="Paréntesis que se abre" data-en-aria="Opening bracket" aria-label="Parèntesi que s'obre">(</button>
+                  <button type="button" class="symbol-btn" data-insert=")" data-ca-aria="Parèntesi que es tanca" data-es-aria="Paréntesis que se cierra" data-en-aria="Closing bracket" aria-label="Parèntesi que es tanca">)</button>
+                  <button type="button" class="symbol-btn" id="ops-manual-backspace" data-ca-aria="Esborra l'últim símbol" data-es-aria="Borrar el último símbolo" data-en-aria="Delete the last symbol" aria-label="Esborra l'últim símbol">⌫</button>
+                </div>
+                <button type="button" class="btn btn-primary" id="ops-manual-use" data-ca="Posa aquesta operació" data-es="Poner esta operación" data-en="Use this operation">Posa aquesta operació</button>
+                <p class="write-message" id="ops-manual-message" role="status"></p>
+                <p class="write-hint" data-ca="Es calcula amb la jerarquia: primer els parèntesis, després × i ÷, i al final + i −. Amb el teclat també pots fer servir * per multiplicar i / per dividir." data-es="Se calcula con la jerarquía: primero los paréntesis, después × y ÷, y al final + y −. Con el teclado también puedes usar * para multiplicar y / para dividir." data-en="It is worked out in order: brackets first, then × and ÷, and finally + and −. On the keyboard you can also use * to multiply and / to divide.">Es calcula amb la jerarquia: primer els parèntesis, després × i ÷, i al final + i −. Amb el teclat també pots fer servir * per multiplicar i / per dividir.</p>
+              </div>
+              <div class="write-card">
+                <label for="ops-answer-input" data-ca="La teva resposta" data-es="Tu respuesta" data-en="Your answer">La teva resposta</label>
+                <input type="text" class="write-input" id="ops-answer-input" data-ca-aria="La teva resposta" data-es-aria="Tu respuesta" data-en-aria="Your answer" aria-label="La teva resposta" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="24"
+                  data-ca-placeholder="Escriu el resultat" data-es-placeholder="Escribe el resultado" data-en-placeholder="Write the answer" placeholder="Escriu el resultat" />
+                <button type="button" class="btn btn-primary" id="ops-answer-check" data-ca="Comprova" data-es="Comprobar" data-en="Check">Comprova</button>
+                <p class="write-message" id="ops-answer-feedback" role="status"></p>
+                <p class="write-hint" data-ca="Prova-ho amb calma. Si encara no surt, revisa els passos a l'esborrany i torna-ho a provar." data-es="Pruébalo con calma. Si todavía no sale, revisa los pasos en el borrador y vuelve a intentarlo." data-en="Take your time. If it is not right yet, check your steps in the scratch area and try again.">Prova-ho amb calma. Si encara no surt, revisa els passos a l'esborrany i torna-ho a provar.</p>
+              </div>
+            </div>
+            <div class="write-card">
+              <div class="scratch-head">
+                <h5 data-ca="Esborrany: fes els càlculs" data-es="Borrador: haz los cálculos" data-en="Scratch area: do your working">Esborrany: fes els càlculs</h5>
+                <div class="scratch-tabs" role="group" data-ca-aria="Com vols escriure a l'esborrany" data-es-aria="Cómo quieres escribir en el borrador" data-en-aria="How you want to write in the scratch area" aria-label="Com vols escriure a l'esborrany">
+                  <button type="button" class="pill" id="scratch-tab-type" aria-pressed="true" data-ca="Amb el teclat" data-es="Con el teclado" data-en="Type">Amb el teclat</button>
+                  <button type="button" class="pill" id="scratch-tab-draw" aria-pressed="false" data-ca="Dibuixant" data-es="Dibujando" data-en="Draw">Dibuixant</button>
+                </div>
+              </div>
+              <div id="scratch-type">
+                <textarea class="scratch-text" id="ops-scratch-text" rows="6" autocomplete="off" autocapitalize="off" spellcheck="false"
+                  data-ca-aria="Esborrany per escriure els passos amb el teclat" data-es-aria="Borrador para escribir los pasos con el teclado" data-en-aria="Scratch area for typing your steps" aria-label="Esborrany per escriure els passos amb el teclat"
+                  data-ca-placeholder="Escriu els passos, un per línia…&#10;4 × 3 = 12" data-es-placeholder="Escribe los pasos, uno por línea…&#10;4 × 3 = 12" data-en-placeholder="Write your steps, one per line…&#10;4 × 3 = 12" placeholder="Escriu els passos, un per línia…&#10;4 × 3 = 12"></textarea>
+                <div class="scratch-toolbar" style="margin-top:12px">
+                  <span class="spacer"></span>
+                  <button type="button" class="btn" id="scratch-text-clear" data-ca="Esborra el text" data-es="Borrar el texto" data-en="Clear the text">Esborra el text</button>
+                </div>
+              </div>
+              <div id="scratch-draw" hidden>
+                <canvas class="scratch-canvas" id="ops-scratch-canvas" role="img"
+                  data-ca-aria="Esborrany per dibuixar o escriure amb el dit, el ratolí o un llapis tàctil" data-es-aria="Borrador para dibujar o escribir con el dedo, el ratón o un lápiz táctil" data-en-aria="Scratch area for drawing or writing with your finger, mouse or a stylus" aria-label="Esborrany per dibuixar o escriure amb el dit, el ratolí o un llapis tàctil"></canvas>
+                <div class="scratch-toolbar" style="margin-top:12px">
+                  <div class="pen-colors" role="group" data-ca-aria="Color del llapis" data-es-aria="Color del lápiz" data-en-aria="Pen colour" aria-label="Color del llapis">
+                    <button type="button" class="pen-color" data-pen="#123B3C" aria-pressed="true" data-ca-aria="Llapis fosc" data-es-aria="Lápiz oscuro" data-en-aria="Dark pen" aria-label="Llapis fosc"><span style="background:#123B3C"></span></button>
+                    <button type="button" class="pen-color" data-pen="#E85D3D" aria-pressed="false" data-ca-aria="Llapis coral" data-es-aria="Lápiz coral" data-en-aria="Coral pen" aria-label="Llapis coral"><span style="background:#E85D3D"></span></button>
+                    <button type="button" class="pen-color" data-pen="#1D6FB8" aria-pressed="false" data-ca-aria="Llapis blau" data-es-aria="Lápiz azul" data-en-aria="Blue pen" aria-label="Llapis blau"><span style="background:#1D6FB8"></span></button>
+                    <button type="button" class="pen-color" data-pen="#0E7A63" aria-pressed="false" data-ca-aria="Llapis verd" data-es-aria="Lápiz verde" data-en-aria="Green pen" aria-label="Llapis verd"><span style="background:#0E7A63"></span></button>
+                  </div>
+                  <span class="spacer"></span>
+                  <button type="button" class="btn" id="scratch-undo" data-ca="Desfés" data-es="Deshacer" data-en="Undo">Desfés</button>
+                  <button type="button" class="btn" id="scratch-draw-clear" data-ca="Esborra el dibuix" data-es="Borrar el dibujo" data-en="Clear the drawing">Esborra el dibuix</button>
+                </div>
+                <p class="write-hint" style="margin-top:12px" data-ca="Dibuixa o escriu amb el dit, el ratolí o un llapis tàctil, com a la pissarra." data-es="Dibuja o escribe con el dedo, el ratón o un lápiz táctil, como en la pizarra." data-en="Draw or write with your finger, mouse or a stylus, just like on the board.">Dibuixa o escriu amb el dit, el ratolí o un llapis tàctil, com a la pissarra.</p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -3637,7 +3778,15 @@
         answerHidden: 'Resposta amagada: que responguin primer!',
         opsNeedOne: 'Ha de quedar com a mínim una operació triada.',
         opsAdjusted: "No s'ha trobat cap combinació vàlida dins del rang sense negatius ni decimals, així que s'ha ajustat algun número fora del rang. Prova un rang més ampli, afegeix una altra operació o fes servir menys daus.",
-        noRepeatOn: 'Sense repetir cartes: sí', noRepeatOff: 'Sense repetir cartes: no'
+        noRepeatOn: 'Sense repetir cartes: sí', noRepeatOff: 'Sense repetir cartes: no',
+        manualReady: 'Operació posada a dalt amb la resposta amagada. Ara podeu escriure la resposta; tira els daus per tornar a una operació a l\'atzar.',
+        manualEmpty: 'Escriu primer una operació, per exemple (4 + 3) × 2.',
+        manualError: 'Revisa l\'operació: hi falta un número, un signe o un parèntesi.',
+        manualDivZero: 'No es pot dividir per zero. Revisa el número que hi ha després de ÷.',
+        answerOk: 'Molt bé! És correcte.',
+        answerTry: 'Encara no. Revisa els passos amb calma i torna-ho a provar.',
+        answerEmpty: 'Escriu primer la teva resposta.',
+        answerInvalid: 'Escriu la resposta només amb números, per exemple 12 o 3,5.'
       },
       score: {
         team: 'Equip', leader: 'Va primer',
@@ -3742,7 +3891,15 @@
         answerHidden: 'Respuesta oculta: ¡que respondan primero!',
         opsNeedOne: 'Tiene que quedar como mínimo una operación elegida.',
         opsAdjusted: 'No se ha encontrado ninguna combinación válida dentro del rango sin negativos ni decimales, así que se ha ajustado algún número fuera del rango. Prueba un rango más amplio, añade otra operación o usa menos dados.',
-        noRepeatOn: 'Sin repetir cartas: sí', noRepeatOff: 'Sin repetir cartas: no'
+        noRepeatOn: 'Sin repetir cartas: sí', noRepeatOff: 'Sin repetir cartas: no',
+        manualReady: 'Operación puesta arriba con la respuesta oculta. Ahora podéis escribir la respuesta; tira los dados para volver a una operación al azar.',
+        manualEmpty: 'Escribe primero una operación, por ejemplo (4 + 3) × 2.',
+        manualError: 'Revisa la operación: falta un número, un signo o un paréntesis.',
+        manualDivZero: 'No se puede dividir por cero. Revisa el número que hay después de ÷.',
+        answerOk: '¡Muy bien! Es correcto.',
+        answerTry: 'Todavía no. Revisa los pasos con calma y vuelve a intentarlo.',
+        answerEmpty: 'Escribe primero tu respuesta.',
+        answerInvalid: 'Escribe la respuesta solo con números, por ejemplo 12 o 3,5.'
       },
       score: {
         team: 'Equipo', leader: 'Va primero',
@@ -3847,7 +4004,15 @@
         answerHidden: 'Answer hidden: let them answer first!',
         opsNeedOne: 'At least one operation must stay selected.',
         opsAdjusted: 'No valid combination was found within the range without negatives or decimals, so a number was adjusted outside the range. Try a wider range, add another operation or use fewer dice.',
-        noRepeatOn: 'No repeated cards: on', noRepeatOff: 'No repeated cards: off'
+        noRepeatOn: 'No repeated cards: on', noRepeatOff: 'No repeated cards: off',
+        manualReady: 'Your operation is at the top with the answer hidden. Now you can write the answer; roll the dice to go back to a random operation.',
+        manualEmpty: 'Write an operation first, for example (4 + 3) × 2.',
+        manualError: 'Check the operation: a number, a sign or a bracket is missing.',
+        manualDivZero: 'You cannot divide by zero. Check the number after ÷.',
+        answerOk: 'Well done! That is correct.',
+        answerTry: 'Not yet. Check your steps calmly and try again.',
+        answerEmpty: 'Write your answer first.',
+        answerInvalid: 'Write the answer with numbers only, for example 12 or 3.5.'
       },
       score: {
         team: 'Team', leader: 'In the lead',
@@ -5431,6 +5596,12 @@
   var cardsRow = document.getElementById('cards-row');
   var diceAnswerBox = document.getElementById('dice-answer');
   var cardAnswerBox = document.getElementById('card-answer');
+  /* Writing directly on the page (operations mode): the teacher's own
+     operation, the pupil's typed answer and a scratch area. Nothing is
+     kept beyond this visit. */
+  var manualOps = null; /* { display, result } while a typed operation is up */
+  var manualMessageState = ''; /* '', 'ready', 'empty', 'error', 'divzero' */
+  var answerFeedbackState = ''; /* '', 'ok', 'try', 'empty', 'invalid' */
 
   function randInt(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); }
 
@@ -5754,6 +5925,180 @@
     return { result: running, mulSteps: mulSteps, addSteps: addSteps };
   }
 
+  /* The teacher's own operation, typed or built with the symbol buttons.
+     A small hand-written parser (never eval): numbers with a decimal
+     comma or point, + − × ÷ (also * / x and a trailing =), brackets and
+     a leading minus, evaluated with the mathematical hierarchy —
+     brackets first, then × and ÷ left to right, then + and − left to
+     right. Anything else is rejected with a calm message. */
+  function manualTokenize(raw) {
+    var text = String(raw || '').trim();
+    if (text.charAt(text.length - 1) === '=') text = text.slice(0, -1).trim();
+    if (!text) throw { code: 'empty' };
+    if (text.length > 90) throw { code: 'error' };
+    var tokens = [];
+    var i = 0;
+    while (i < text.length) {
+      var ch = text.charAt(i);
+      if (ch === ' ' || ch === '\t' || ch === '\n') { i++; continue; }
+      if ((ch >= '0' && ch <= '9') || ((ch === '.' || ch === ',') &&
+          text.charAt(i + 1) >= '0' && text.charAt(i + 1) <= '9')) {
+        var start = i;
+        var seenSep = false;
+        while (i < text.length) {
+          var c = text.charAt(i);
+          if (c >= '0' && c <= '9') i++;
+          else if ((c === '.' || c === ',') && !seenSep &&
+              text.charAt(i + 1) >= '0' && text.charAt(i + 1) <= '9') { seenSep = true; i++; }
+          else break;
+        }
+        var numText = text.slice(start, i);
+        tokens.push({ type: 'num', text: numText, value: Number(numText.replace(',', '.')) });
+        continue;
+      }
+      var op = null;
+      if (ch === '+') op = '+';
+      else if (ch === '-' || ch === '−' || ch === '–' || ch === '—') op = '−';
+      else if (ch === '×' || ch === '*' || ch === '·' || ch === 'x' || ch === 'X') op = '×';
+      else if (ch === '÷' || ch === '/' || ch === ':') op = '÷';
+      else if (ch === '(' || ch === '[') op = '(';
+      else if (ch === ')' || ch === ']') op = ')';
+      if (!op) throw { code: 'error' };
+      tokens.push({ type: 'op', text: op });
+      i++;
+    }
+    if (!tokens.length || tokens.length > 60) throw { code: 'error' };
+    return tokens;
+  }
+
+  function parseManualExpression(raw) {
+    var tokens = manualTokenize(raw);
+    var pos = 0;
+    var opCount = 0;
+    function peek() { return pos < tokens.length ? tokens[pos] : null; }
+    function parsePrimary() {
+      var tok = peek();
+      if (!tok) throw { code: 'error' };
+      if (tok.type === 'num') { pos++; return tok.value; }
+      if (tok.text === '(') {
+        pos++;
+        var value = parseExpression();
+        var close = peek();
+        if (!close || close.text !== ')') throw { code: 'error' };
+        pos++;
+        return value;
+      }
+      throw { code: 'error' };
+    }
+    function parseFactor() {
+      var tok = peek();
+      if (tok && tok.type === 'op' && (tok.text === '+' || tok.text === '−')) {
+        pos++;
+        var value = parseFactor();
+        return tok.text === '−' ? -value : value;
+      }
+      return parsePrimary();
+    }
+    function parseTerm() {
+      var value = parseFactor();
+      for (;;) {
+        var tok = peek();
+        if (tok && tok.type === 'op' && (tok.text === '×' || tok.text === '÷')) {
+          pos++;
+          opCount++;
+          var next = parseFactor();
+          if (tok.text === '÷') {
+            if (next === 0) throw { code: 'divzero' };
+            value = value / next;
+          } else value = value * next;
+        } else if (tok && tok.type === 'op' && tok.text === '(') {
+          /* 2(3 + 1) means 2 × (3 + 1); show the × that was left out */
+          opCount++;
+          tokens.splice(pos, 0, { type: 'op', text: '×' });
+          pos++;
+          value = value * parseFactor();
+        } else return value;
+      }
+    }
+    function parseExpression() {
+      var value = parseTerm();
+      for (;;) {
+        var tok = peek();
+        if (tok && tok.type === 'op' && (tok.text === '+' || tok.text === '−')) {
+          pos++;
+          opCount++;
+          var next = parseTerm();
+          value = tok.text === '+' ? value + next : value - next;
+        } else return value;
+      }
+    }
+    var result = parseExpression();
+    if (pos !== tokens.length || opCount === 0 ||
+        !isFinite(result) || Math.abs(result) >= 1e15) throw { code: 'error' };
+    /* Tidy display: spaces around signs, none inside the brackets, and
+       a leading or bracketed minus stuck to its number. */
+    var display = '';
+    tokens.forEach(function (tok, idx) {
+      var prev = idx > 0 ? tokens[idx - 1] : null;
+      var unaryMinus = tok.text === '−' &&
+        (!prev || prev.text === '(' || prev.text === '+' || prev.text === '−' ||
+         prev.text === '×' || prev.text === '÷');
+      if (idx === 0) display = tok.text;
+      else if (tok.text === ')' || prev.text === '(' || prev.unaryMinus) display += tok.text;
+      else display += ' ' + tok.text;
+      tok.unaryMinus = unaryMinus;
+    });
+    return { display: display, result: result };
+  }
+
+  function formatOpsNumber(value) {
+    var rounded = Math.round(value);
+    var text;
+    if (Math.abs(value - rounded) < 1e-10) text = String(rounded);
+    else text = String(parseFloat(value.toFixed(10)));
+    return lang === 'en' ? text : text.replace('.', ',');
+  }
+
+  function currentOpsResult() {
+    if (manualOps) return manualOps.result;
+    if (diceType === 'ops' && diceValues.length >= 2) {
+      return Number(opsBreakdown(diceValues, opValues).result);
+    }
+    return sumOf(diceValues);
+  }
+
+  function renderOpsWriteMessages() {
+    var manualMsg = document.getElementById('ops-manual-message');
+    var manualTexts = {
+      ready: t().dice.manualReady, empty: t().dice.manualEmpty,
+      error: t().dice.manualError, divzero: t().dice.manualDivZero
+    };
+    manualMsg.textContent = manualTexts[manualMessageState] || '';
+    manualMsg.className = 'write-message' +
+      (manualMessageState === 'ready' ? ' ok' : manualMessageState ? ' error' : '');
+    var feedback = document.getElementById('ops-answer-feedback');
+    var feedbackTexts = {
+      ok: t().dice.answerOk, try: t().dice.answerTry,
+      empty: t().dice.answerEmpty, invalid: t().dice.answerInvalid
+    };
+    feedback.textContent = feedbackTexts[answerFeedbackState] || '';
+    feedback.className = 'write-message' +
+      (answerFeedbackState === 'ok' ? ' ok' :
+       answerFeedbackState === 'try' ? ' try' :
+       answerFeedbackState ? ' error' : '');
+    var answerInput = document.getElementById('ops-answer-input');
+    answerInput.classList.toggle('is-ok', answerFeedbackState === 'ok');
+    answerInput.classList.toggle('is-try', answerFeedbackState === 'try');
+  }
+
+  /* A new operation (rolled, reconfigured or typed) starts with a clean
+     answer box; the scratch area is left alone until it is cleared. */
+  function clearOpsAnswer() {
+    document.getElementById('ops-answer-input').value = '';
+    answerFeedbackState = '';
+    renderOpsWriteMessages();
+  }
+
   function sumOf(values) {
     return values.reduce(function (acc, v) { return acc + v; }, 0);
   }
@@ -5769,9 +6114,30 @@
   }
 
   function renderDice() {
+    document.getElementById('ops-write').hidden = diceType !== 'ops';
+    renderOpsWriteMessages();
     diceRow.innerHTML = '';
     diceRow.classList.remove('ops-mode', 'ops-count-1', 'ops-count-2', 'ops-count-3',
       'ops-count-4', 'ops-count-5', 'ops-count-6');
+    if (manualOps && diceType === 'ops') {
+      /* The teacher's typed operation takes the dice's place until the
+         dice are rolled again. */
+      var manualBox = document.createElement('div');
+      manualBox.className = 'manual-expression';
+      manualBox.setAttribute('role', 'img');
+      manualBox.setAttribute('aria-label', t().dice.operation + ': ' + manualOps.display);
+      manualBox.textContent = manualOps.display;
+      diceRow.appendChild(manualBox);
+      renderAnswer(diceAnswerBox, diceAnswerShown,
+        manualOps.display + ' = <span class="answer-label">' +
+        formatOpsNumber(manualOps.result) + '</span>');
+      var manualNote = document.getElementById('ops-adjusted');
+      manualNote.hidden = true;
+      manualNote.textContent = '';
+      document.getElementById('dice-answer-toggle').textContent =
+        diceAnswerShown ? t().dice.hideAnswer : t().dice.showAnswer;
+      return;
+    }
     if (diceType === 'ops') {
       diceRow.classList.add('ops-mode', 'ops-count-' + diceValues.length);
     }
@@ -5974,6 +6340,9 @@
 
   function rollDice() {
     if (diceRolling) return;
+    manualOps = null;
+    manualMessageState = '';
+    clearOpsAnswer();
     playDiceSound('dice');
     if (reducedMotion) {
       diceValues = newDiceValues();
@@ -6032,6 +6401,9 @@
 
   buildCountRow('dice-count-row', function (count) {
     diceCount = count;
+    manualOps = null;
+    manualMessageState = '';
+    clearOpsAnswer();
     diceValues = newDiceValues();
     renderDiceControls();
     renderDice();
@@ -6048,6 +6420,9 @@
     (function (btn) {
       btn.addEventListener('click', function () {
         diceType = btn.getAttribute('data-dice-type');
+        manualOps = null;
+        manualMessageState = '';
+        clearOpsAnswer();
         if (diceType === 'ops' && diceCount < 2) diceCount = 2;
         diceValues = newDiceValues();
         renderDiceControls();
@@ -6056,6 +6431,9 @@
     })(typeBtns[tb]);
   }
   function refreshOpsExpression() {
+    manualOps = null;
+    manualMessageState = '';
+    clearOpsAnswer();
     if (diceType === 'ops') diceValues = newDiceValues();
     renderDiceControls();
     renderDice();
@@ -6165,10 +6543,254 @@
   document.getElementById('dice-fullscreen').addEventListener('click', function () { toggleFullscreen(dicePanel); });
   document.getElementById('card-fullscreen').addEventListener('click', function () { toggleFullscreen(dicePanel); });
 
+  /* --- Writing directly on the page: own operation, answer, scratch --- */
+  var manualInput = document.getElementById('ops-manual-input');
+  var answerInput = document.getElementById('ops-answer-input');
+
+  function useManualOperation() {
+    try {
+      manualOps = parseManualExpression(manualInput.value);
+    } catch (err) {
+      manualMessageState = err && err.code ? err.code : 'error';
+      renderOpsWriteMessages();
+      manualInput.focus();
+      return;
+    }
+    manualMessageState = 'ready';
+    /* Hide the result so the answer box is a real check; the teacher
+       can show it again with the usual button. */
+    diceAnswerShown = false;
+    clearOpsAnswer();
+    renderDice();
+    diceRow.parentNode.scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth', block: 'center'
+    });
+  }
+  document.getElementById('ops-manual-use').addEventListener('click', useManualOperation);
+  manualInput.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); useManualOperation(); }
+  });
+  manualInput.addEventListener('input', function () {
+    if (manualMessageState) { manualMessageState = ''; renderOpsWriteMessages(); }
+  });
+  var symbolBtns = document.querySelectorAll('.symbol-btn[data-insert]');
+  for (var sb = 0; sb < symbolBtns.length; sb++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        var insert = btn.getAttribute('data-insert');
+        var start = manualInput.selectionStart == null ? manualInput.value.length : manualInput.selectionStart;
+        var end = manualInput.selectionEnd == null ? start : manualInput.selectionEnd;
+        manualInput.value = manualInput.value.slice(0, start) + insert + manualInput.value.slice(end);
+        manualInput.focus();
+        manualInput.setSelectionRange(start + insert.length, start + insert.length);
+        if (manualMessageState) { manualMessageState = ''; renderOpsWriteMessages(); }
+      });
+    })(symbolBtns[sb]);
+  }
+  document.getElementById('ops-manual-backspace').addEventListener('click', function () {
+    var start = manualInput.selectionStart == null ? manualInput.value.length : manualInput.selectionStart;
+    var end = manualInput.selectionEnd == null ? start : manualInput.selectionEnd;
+    if (start === end && start > 0) {
+      /* One press removes a whole " + " as well as a single character */
+      var cut = start;
+      while (cut > 0 && manualInput.value.charAt(cut - 1) === ' ') cut--;
+      if (cut > 0) cut--;
+      while (cut > 0 && manualInput.value.charAt(cut - 1) === ' ') cut--;
+      start = cut;
+    }
+    manualInput.value = manualInput.value.slice(0, start) + manualInput.value.slice(end);
+    manualInput.focus();
+    manualInput.setSelectionRange(start, start);
+    if (manualMessageState) { manualMessageState = ''; renderOpsWriteMessages(); }
+  });
+
+  function checkOpsAnswer() {
+    var raw = answerInput.value.replace(/\s+/g, '');
+    if (!raw) {
+      answerFeedbackState = 'empty';
+    } else if (!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/.test(raw)) {
+      answerFeedbackState = 'invalid';
+    } else {
+      var value = Number(raw.replace(',', '.'));
+      var expected = currentOpsResult();
+      var sep = raw.indexOf(',') !== -1 ? raw.indexOf(',') : raw.indexOf('.');
+      var decimals = sep === -1 ? 0 : raw.length - sep - 1;
+      var exact = Math.abs(value - expected) <= 1e-9 * Math.max(1, Math.abs(expected));
+      /* A sensibly rounded decimal (0,33 for 1 ÷ 3) also counts */
+      var rounded = decimals >= 2 &&
+        Math.abs(Math.round(expected * Math.pow(10, decimals)) / Math.pow(10, decimals) - value) < 1e-9;
+      answerFeedbackState = exact || rounded ? 'ok' : 'try';
+      if (answerFeedbackState === 'ok') {
+        playDiceSound('cards');
+        diceAnswerShown = true;
+        renderDice();
+        return;
+      }
+    }
+    renderOpsWriteMessages();
+  }
+  document.getElementById('ops-answer-check').addEventListener('click', checkOpsAnswer);
+  answerInput.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); checkOpsAnswer(); }
+  });
+  answerInput.addEventListener('input', function () {
+    if (answerFeedbackState) { answerFeedbackState = ''; renderOpsWriteMessages(); }
+  });
+
+  /* Scratch area: type the steps, or draw/write with finger, mouse or
+     stylus. Strokes are kept as normalised points so undo, clearing and
+     resizing (rotation, full screen) all redraw cleanly. */
+  var scratchMode = 'type';
+  var scratchStrokes = [];
+  var penColor = '#123B3C';
+  var activeStroke = null;
+  var activePointerId = null;
+  var scratchCanvas = document.getElementById('ops-scratch-canvas');
+  var scratchCtx = scratchCanvas.getContext('2d');
+  var scratchUndoBtn = document.getElementById('scratch-undo');
+  var scratchClearBtn = document.getElementById('scratch-draw-clear');
+
+  function updateScratchButtons() {
+    scratchUndoBtn.disabled = scratchStrokes.length === 0;
+    scratchClearBtn.disabled = scratchStrokes.length === 0;
+  }
+  function scratchTransform() {
+    scratchCtx.setTransform(scratchCanvas.width, 0, 0, scratchCanvas.height, 0, 0);
+    scratchCtx.lineCap = 'round';
+    scratchCtx.lineJoin = 'round';
+  }
+  function drawScratchStroke(stroke) {
+    if (!stroke.points.length) return;
+    scratchCtx.strokeStyle = stroke.color;
+    scratchCtx.fillStyle = stroke.color;
+    scratchCtx.lineWidth = stroke.width;
+    if (stroke.points.length === 1) {
+      scratchCtx.beginPath();
+      scratchCtx.arc(stroke.points[0].x, stroke.points[0].y, stroke.width / 2, 0, Math.PI * 2);
+      scratchCtx.fill();
+      return;
+    }
+    scratchCtx.beginPath();
+    scratchCtx.moveTo(stroke.points[0].x, stroke.points[0].y);
+    for (var i = 1; i < stroke.points.length; i++) {
+      scratchCtx.lineTo(stroke.points[i].x, stroke.points[i].y);
+    }
+    scratchCtx.stroke();
+  }
+  function redrawScratch() {
+    if (!scratchCanvas.width) return;
+    scratchCtx.setTransform(1, 0, 0, 1, 0, 0);
+    scratchCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+    scratchTransform();
+    scratchStrokes.forEach(drawScratchStroke);
+  }
+  function sizeScratchCanvas() {
+    var rect = scratchCanvas.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    scratchCanvas.width = Math.round(rect.width * dpr);
+    scratchCanvas.height = Math.round(rect.height * dpr);
+    redrawScratch();
+  }
+  function scratchPoint(ev) {
+    var rect = scratchCanvas.getBoundingClientRect();
+    return {
+      x: Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width)),
+      y: Math.max(0, Math.min(1, (ev.clientY - rect.top) / rect.height)),
+      width: rect.width
+    };
+  }
+  scratchCanvas.addEventListener('pointerdown', function (ev) {
+    if (activePointerId !== null || (ev.button && ev.button !== 0)) return;
+    ev.preventDefault();
+    var point = scratchPoint(ev);
+    activePointerId = ev.pointerId;
+    activeStroke = {
+      color: penColor,
+      width: 4.5 / Math.max(point.width, 1),
+      points: [{ x: point.x, y: point.y }]
+    };
+    scratchStrokes.push(activeStroke);
+    try { scratchCanvas.setPointerCapture(ev.pointerId); } catch (e) { /* optional */ }
+    scratchTransform();
+    drawScratchStroke(activeStroke);
+    updateScratchButtons();
+  });
+  scratchCanvas.addEventListener('pointermove', function (ev) {
+    if (!activeStroke || ev.pointerId !== activePointerId) return;
+    ev.preventDefault();
+    var events = ev.getCoalescedEvents ? ev.getCoalescedEvents() : [ev];
+    if (!events.length) events = [ev];
+    scratchTransform();
+    scratchCtx.strokeStyle = activeStroke.color;
+    scratchCtx.lineWidth = activeStroke.width;
+    for (var i = 0; i < events.length; i++) {
+      var point = scratchPoint(events[i]);
+      var last = activeStroke.points[activeStroke.points.length - 1];
+      if (Math.abs(point.x - last.x) + Math.abs(point.y - last.y) < 0.0005) continue;
+      scratchCtx.beginPath();
+      scratchCtx.moveTo(last.x, last.y);
+      scratchCtx.lineTo(point.x, point.y);
+      scratchCtx.stroke();
+      activeStroke.points.push({ x: point.x, y: point.y });
+    }
+  });
+  function endScratchStroke(ev) {
+    if (ev.pointerId !== activePointerId) return;
+    activeStroke = null;
+    activePointerId = null;
+    updateScratchButtons();
+  }
+  scratchCanvas.addEventListener('pointerup', endScratchStroke);
+  scratchCanvas.addEventListener('pointercancel', endScratchStroke);
+  scratchUndoBtn.addEventListener('click', function () {
+    scratchStrokes.pop();
+    redrawScratch();
+    updateScratchButtons();
+  });
+  scratchClearBtn.addEventListener('click', function () {
+    scratchStrokes = [];
+    redrawScratch();
+    updateScratchButtons();
+  });
+  document.getElementById('scratch-text-clear').addEventListener('click', function () {
+    var text = document.getElementById('ops-scratch-text');
+    text.value = '';
+    text.focus();
+  });
+  var penBtns = document.querySelectorAll('.pen-color');
+  for (var pb = 0; pb < penBtns.length; pb++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        penColor = btn.getAttribute('data-pen');
+        for (var i = 0; i < penBtns.length; i++) {
+          penBtns[i].setAttribute('aria-pressed', penBtns[i] === btn ? 'true' : 'false');
+        }
+      });
+    })(penBtns[pb]);
+  }
+  function setScratchMode(mode) {
+    scratchMode = mode;
+    document.getElementById('scratch-tab-type').setAttribute('aria-pressed', mode === 'type' ? 'true' : 'false');
+    document.getElementById('scratch-tab-draw').setAttribute('aria-pressed', mode === 'draw' ? 'true' : 'false');
+    document.getElementById('scratch-type').hidden = mode !== 'type';
+    document.getElementById('scratch-draw').hidden = mode !== 'draw';
+    if (mode === 'draw') requestAnimationFrame(sizeScratchCanvas);
+  }
+  document.getElementById('scratch-tab-type').addEventListener('click', function () { setScratchMode('type'); });
+  document.getElementById('scratch-tab-draw').addEventListener('click', function () { setScratchMode('draw'); });
+  window.addEventListener('resize', function () {
+    if (scratchMode === 'draw' && !document.getElementById('ops-write').hidden) sizeScratchCanvas();
+  });
+  document.addEventListener('fullscreenchange', function () {
+    if (scratchMode === 'draw') setTimeout(sizeScratchCanvas, 60);
+  });
+  updateScratchButtons();
+
   dicePanel.addEventListener('keydown', function (ev) {
     if (ev.code !== 'Space' && ev.key !== ' ') return;
     var tag = ev.target && ev.target.tagName;
-    if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'A') return;
+    if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'CANVAS' || tag === 'A') return;
     ev.preventDefault();
     if (diceMode === 'cards') drawCards(); else rollDice();
   });
