@@ -1257,6 +1257,145 @@
   .tool-panel:fullscreen .clock-digits{font-size:min(17vw,30vh)}
   .tool-panel:fullscreen .analogue{width:min(50vw,42vh)}
 
+
+  /* ---------- Hangman (El penjat) ---------- */
+  #tool-hangman [hidden]{display:none !important}
+  .hang-setup{display:grid;gap:22px}
+  .hang-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;align-items:start}
+  .hang-box{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+  .hang-box h4{font-family:"Baloo 2","Nunito",sans-serif;font-size:22px;margin:0 0 14px}
+  .hang-box .field{margin-bottom:14px}
+  .hang-box .field:last-child{margin-bottom:0}
+  .hang-box select,.hang-box input[type="text"],.hang-box input[type="password"]{
+    font:inherit;font-weight:700;color:var(--ink);background:#fff;width:100%;
+    border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:54px;
+  }
+  .hang-box select:focus,.hang-box input:focus{outline:3px solid var(--coral);outline-offset:2px;border-color:transparent}
+  .hang-check{display:flex;gap:11px;align-items:flex-start;font-weight:800;cursor:pointer;padding:7px 0;min-height:44px}
+  .hang-check input{width:24px;height:24px;accent-color:var(--teal);flex:none;margin-top:1px}
+  .hang-secret-row{display:flex;gap:10px}
+  .hang-secret-row input{flex:1;min-width:0;letter-spacing:.08em}
+  .hang-eye{flex:none;min-height:54px;padding:10px 16px}
+  .hang-players-setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin-top:14px}
+  .hang-player-edit{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px 10px}
+  .hang-player-edit input[type="text"]{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-weight:800;color:var(--ink);padding:8px 4px;min-height:44px}
+  .hang-player-edit input[type="text"]:focus{outline:3px solid var(--coral);outline-offset:1px;border-radius:8px}
+  .hang-player-edit input[type="color"]{flex:none;width:46px;height:46px;border:2px solid var(--line);border-radius:12px;background:#fff;padding:3px;cursor:pointer}
+  .hang-error{font-weight:900;color:var(--coral-dark);margin:0}
+  .hang-error:empty{display:none}
+  .hang-note{color:var(--ink-soft);font-weight:700;margin:10px 0 0;font-size:16px}
+  .hang-start-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .hang-start-row .btn-big{font-size:21px;min-height:64px;padding:14px 36px}
+  .hang-topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .hang-chip{font-weight:900;font-size:16.5px;padding:8px 16px;border-radius:999px;background:#E7F3EF;border:1px solid var(--line);color:var(--ink)}
+  .hang-chip.hint-chip{background:#FFF7ED;border-color:#F2C894}
+  .hang-attempts{margin-left:auto;font-weight:900;font-size:17px;color:var(--ink-soft)}
+  .hang-attempts .dots{letter-spacing:3px;color:var(--coral);font-size:19px}
+  .hang-attempts .dots .off{color:var(--line)}
+  .hang-players{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .hang-player{
+    display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px;
+    background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:8px 16px 8px 12px;
+    transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+  }
+  .hang-player .dot{width:18px;height:18px;border-radius:50%;flex:none;border:2px solid rgba(18,59,60,.25)}
+  .hang-player .pts{font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+  .hang-player.active{border-color:var(--pc,var(--teal));box-shadow:0 8px 20px rgba(18,59,60,.16);transform:translateY(-2px)}
+  .hang-player .badge{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px}
+  .hang-player .badge.turn{background:var(--pc,var(--teal))}
+  .hang-stage{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:28px;align-items:center}
+  .hang-drawing{background:linear-gradient(180deg,#EAF5F1,#FFF7ED);border:1px solid var(--line);border-radius:28px;padding:14px}
+  .hang-drawing svg{width:100%;height:auto;display:block}
+  .hang-part{opacity:0;transition:opacity .45s ease}
+  .hang-part.on{opacity:1}
+  @media (prefers-reduced-motion:reduce){.hang-part,.hang-player{transition:none}}
+  .hang-word{display:flex;flex-wrap:wrap;gap:8px 6px;justify-content:center;margin:6px 0 4px}
+  .hang-slot{
+    font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;line-height:1;text-align:center;
+    font-size:clamp(30px,5.4vw,54px);min-width:.92em;padding:4px 2px 8px;
+    border-bottom:6px solid #9FD8C9;color:var(--ink);
+  }
+  .hang-slot.revealed{border-bottom-color:var(--teal)}
+  .hang-slot.missed{color:var(--coral-dark);border-bottom-color:var(--coral)}
+  .hang-slot.sep{border-bottom:0;min-width:.45em;color:var(--ink-soft)}
+  .hang-slot.space{min-width:.8em}
+  .hang-feedback{text-align:center;font-weight:900;font-size:clamp(19px,2.6vw,24px);min-height:1.5em;margin:14px 0 4px}
+  .hang-feedback.good{color:var(--teal)}
+  .hang-feedback.bad{color:var(--coral-dark)}
+  .hang-turn{text-align:center;font-weight:900;color:var(--ink-soft);margin:0 0 6px;font-size:18px}
+  .hang-turn strong{color:var(--ink)}
+  .hang-alpha{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px auto 4px;max-width:760px}
+  .hang-key{
+    font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:22px;
+    width:54px;height:58px;border-radius:15px;border:2px solid var(--line);
+    background:#fff;color:var(--ink);padding:0;
+  }
+  .hang-key:hover:not(:disabled){border-color:var(--teal);background:#EAF5F1}
+  .hang-key.correct{background:var(--teal);border-color:var(--teal);color:#fff}
+  .hang-key.wrong{background:#F1E9E7;border-color:#E7D5D0;color:#B9A49E;text-decoration:line-through}
+  .hang-key:disabled{cursor:default}
+  .hang-summary{background:#EAF5F1;border:1px solid #BFE3D8;border-radius:22px;padding:20px 24px;margin-top:22px;text-align:center}
+  .hang-summary h4{font-family:"Baloo 2","Nunito",sans-serif;font-size:26px;margin:0 0 6px}
+  .hang-summary p{margin:0 0 12px;font-weight:800;color:var(--ink-soft)}
+  .hang-standings{list-style:none;margin:0 auto;padding:0;max-width:420px;display:grid;gap:8px;text-align:left}
+  .hang-standings li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:900}
+  .hang-standings .dot{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid rgba(18,59,60,.25)}
+  .hang-standings .pts{margin-left:auto;font-variant-numeric:tabular-nums}
+  .tool-panel:fullscreen .hang-word .hang-slot{font-size:min(6vw,11vh)}
+  .tool-panel:fullscreen .hang-key{width:min(6.4vw,74px);height:min(7vw,80px);font-size:28px}
+  @media (max-width:820px){
+    .hang-grid{grid-template-columns:1fr}
+    .hang-stage{grid-template-columns:1fr;gap:16px}
+    .hang-drawing{max-width:300px;margin:0 auto;width:100%}
+    .hang-attempts{margin-left:0}
+  }
+  @media (max-width:600px){
+    .hang-key{width:calc((100vw - 130px)/7);min-width:40px;height:52px;font-size:20px}
+    .hang-box{padding:16px}
+  }
+
+  /* ---------- Whiteboard (Pantalla de pissarra) ---------- */
+  #tool-board [hidden]{display:none !important}
+  .board-toolbar{display:grid;gap:14px;margin-bottom:16px}
+  .board-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .board-row .control-label{margin:0 4px 0 0}
+  .board-tool{font-weight:900;font-size:16px;min-height:50px;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+  .board-tool:hover{border-color:var(--teal)}
+  .board-tool[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .board-swatch{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);padding:0;flex:none}
+  .board-swatch[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+  .board-custom-color{width:48px;height:48px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:3px;cursor:pointer;flex:none}
+  .board-text-input{
+    font:inherit;font-weight:700;color:var(--ink);background:var(--bg);flex:1;min-width:min(240px,100%);
+    border:2px solid var(--line);border-radius:14px;padding:11px 14px;min-height:52px;
+  }
+  .board-text-input:focus{outline:3px solid var(--coral);outline-offset:2px;border-color:transparent}
+  .board-frame{
+    border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff;
+    box-shadow:var(--shadow);
+  }
+  .board-canvas{display:block;width:100%;aspect-ratio:16/10;touch-action:none;cursor:crosshair}
+  .board-canvas.text-mode{cursor:text}
+  .board-pages{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .board-thumbs{display:flex;gap:10px;flex-wrap:wrap}
+  .board-thumb{
+    border:3px solid var(--line);border-radius:12px;padding:0;background:#fff;overflow:hidden;
+    width:112px;aspect-ratio:16/10;position:relative;flex:none;
+  }
+  .board-thumb canvas{display:block;width:100%;height:100%}
+  .board-thumb[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 8px 18px rgba(20,160,133,.25)}
+  .board-thumb .num{
+    position:absolute;right:5px;bottom:5px;background:rgba(18,59,60,.85);color:#fff;
+    font-size:12.5px;font-weight:900;border-radius:999px;padding:2px 9px;
+  }
+  .board-page-label{font-weight:900;color:var(--ink-soft)}
+  .board-feedback{font-weight:900;color:var(--teal);min-height:1.5em;margin:12px 0 0}
+  .board-feedback.warn{color:var(--coral-dark)}
+  .tool-panel:fullscreen .board-canvas{aspect-ratio:auto;height:min(72vh,calc(100vw * .625))}
+  @media (max-width:600px){
+    .board-thumb{width:88px}
+    .board-tool{font-size:15px;padding:8px 13px;min-height:48px}
+  }
   /* ---------- Seating plan ---------- */
   .plan-toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px}
   .plan-toolbar .field{width:150px}
@@ -1576,7 +1715,7 @@
       <div class="summary-grid">
         <a class="summary-item" href="#eines">
           <span class="summary-name" data-ca="Eines" data-es="Herramientas" data-en="Tools">Eines</span>
-          <span class="summary-text" data-ca="10 eines gratuïtes d'aula, obertes sense compte." data-es="10 herramientas gratuitas de aula, abiertas sin cuenta." data-en="10 free classroom tools, open with no account.">10 eines gratuïtes d'aula, obertes sense compte.</span>
+          <span class="summary-text" data-ca="12 eines gratuïtes d'aula, obertes sense compte." data-es="12 herramientas gratuitas de aula, abiertas sin cuenta." data-en="12 free classroom tools, open with no account.">12 eines gratuïtes d'aula, obertes sense compte.</span>
           <span class="summary-go" aria-hidden="true">→</span>
         </a>
         <a class="summary-item" href="#aprendre">
@@ -1683,6 +1822,28 @@
           <button type="button" class="tool-open" data-open-tool="tool-score"><span data-ca="Obre el marcador" data-es="Abre el marcador" data-en="Open the scoreboard">Obre el marcador</span><span aria-hidden="true">→</span></button>
         </article>
 
+
+        <article class="tool ready">
+          <div class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M24 42 V26" stroke="#3CB371" stroke-width="4" stroke-linecap="round"/>
+              <path d="M24 34 C17 34 13 30 12 24 C18 24 23 27 24 34 Z" fill="#3CB371"/>
+              <path d="M24 31 C31 31 35 27 36 21 C30 21 25 24 24 31 Z" fill="#14A085"/>
+              <circle cx="24" cy="13" r="6" fill="#FFC24B"/>
+              <circle cx="15" cy="17" r="5.5" fill="#FF7A59"/>
+              <circle cx="33" cy="17" r="5.5" fill="#FF7A59"/>
+              <circle cx="18" cy="7" r="5.5" fill="#1D6FB8"/>
+              <circle cx="30" cy="7" r="5.5" fill="#1D6FB8"/>
+              <circle cx="24" cy="14" r="4.6" fill="#fff"/>
+              <text x="24" y="18.5" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="11" fill="#123B3C">A</text>
+            </svg>
+          </div>
+          <h3 data-ca="El penjat" data-es="El ahorcado" data-en="Hangman">El penjat</h3>
+          <p data-ca="Endevina la paraula lletra a lletra: a l'atzar per categories i cursos, o secreta escrita per algú i amagada. D'1 a 6 jugadors o equips, amb torns i punts." data-es="Adivina la palabra letra a letra: al azar por categorías y cursos, o secreta escrita por alguien y oculta. De 1 a 6 jugadores o equipos, con turnos y puntos." data-en="Guess the word letter by letter: random by category and school year, or a secret word typed by someone and hidden. From 1 to 6 players or teams, with turns and points.">Endevina la paraula lletra a lletra: a l'atzar per categories i cursos, o secreta escrita per algú i amagada. D'1 a 6 jugadors o equips, amb torns i punts.</p>
+          <span class="status ready" data-ca="Disponible" data-es="Disponible" data-en="Available">Disponible</span>
+          <button type="button" class="tool-open" data-open-tool="tool-hangman"><span data-ca="Obre el penjat" data-es="Abre el ahorcado" data-en="Open hangman">Obre el penjat</span><span aria-hidden="true">→</span></button>
+        </article>
+
         <div class="tools-theme"><h3 data-ca="Temps" data-es="Tiempo" data-en="Time">Temps</h3><p data-ca="Per veure el temps que queda i què toca ara" data-es="Para ver el tiempo que queda y qué toca ahora" data-en="To see the time left and what comes next">Per veure el temps que queda i què toca ara</p></div>
 
         <article class="tool ready">
@@ -1784,6 +1945,21 @@
           <p data-ca="Enganxa un enllaç i projecta el codi QR perquè l'alumnat hi entri amb la tauleta. L'enllaç no surt del navegador." data-es="Pega un enlace y proyecta el código QR para que el alumnado entre con la tableta. El enlace no sale del navegador." data-en="Paste a link and project the QR code so pupils can open it on a tablet. The link never leaves your browser.">Enganxa un enllaç i projecta el codi QR perquè l'alumnat hi entri amb la tauleta. L'enllaç no surt del navegador.</p>
           <span class="status ready" data-ca="Disponible" data-es="Disponible" data-en="Available">Disponible</span>
           <button type="button" class="tool-open" data-open-tool="tool-qr"><span data-ca="Obre el generador QR" data-es="Abre el generador QR" data-en="Open the QR generator">Obre el generador QR</span><span aria-hidden="true">→</span></button>
+        </article>
+
+        <article class="tool ready">
+          <div class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect x="4" y="7" width="40" height="28" rx="4" fill="#17594F"/>
+              <path d="M11 27 C16 16 21 27 26 17" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              <path d="M29 27 l7 -9 M33 16 l4 1 -1 4" stroke="#FFC24B" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 35 l-4 8 M34 35 l4 8 M24 35 v6" stroke="#123B3C" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 data-ca="Pantalla de pissarra" data-es="Pizarra en pantalla" data-en="Whiteboard screen">Pantalla de pissarra</h3>
+          <p data-ca="Una pissarra gran per escriure i dibuixar amb el ratolí, el dit o el llapis digital: colors, formes, textos, fons de quadres o línies, diverses pàgines i descàrrega en PNG." data-es="Una pizarra grande para escribir y dibujar con el ratón, el dedo o el lápiz digital: colores, formas, textos, fondos de cuadrícula o líneas, varias páginas y descarga en PNG." data-en="A big board to write and draw on with mouse, finger or stylus: colours, shapes, text, grid or lined backgrounds, several pages and PNG download.">Una pissarra gran per escriure i dibuixar amb el ratolí, el dit o el llapis digital: colors, formes, textos, fons de quadres o línies, diverses pàgines i descàrrega en PNG.</p>
+          <span class="status ready" data-ca="Disponible" data-es="Disponible" data-en="Available">Disponible</span>
+          <button type="button" class="tool-open" data-open-tool="tool-board"><span data-ca="Obre la pissarra" data-es="Abre la pizarra" data-en="Open the whiteboard">Obre la pissarra</span><span aria-hidden="true">→</span></button>
         </article>
       </div>
 
@@ -2427,6 +2603,233 @@
           </div>
         </div>
       </div>
+
+      <!-- El penjat -->
+      <div class="tool-panel" id="tool-hangman" hidden>
+        <button type="button" class="back-link" data-close-tool><span aria-hidden="true">←</span><span data-ca="Torna a les eines" data-es="Volver a las herramientas" data-en="Back to the tools">Torna a les eines</span></button>
+        <h3 tabindex="-1" data-ca="El penjat" data-es="El ahorcado" data-en="Hangman">El penjat</h3>
+        <p class="panel-sub" data-ca="Endevina la paraula lletra a lletra. L'ordinador en tria una a l'atzar, adequada per a nens i nenes, o algú n'escriu una de secreta i queda amagada perquè qui juga no la vegi. Amb cada error, la flor de la Kira creix una mica. Sense compte i sense guardar res." data-es="Adivina la palabra letra a letra. El ordenador elige una al azar, adecuada para niños y niñas, o alguien escribe una secreta y queda oculta para que quien juega no la vea. Con cada error, la flor de Kira crece un poco. Sin cuenta y sin guardar nada." data-en="Guess the word letter by letter. The computer picks a child-friendly word at random, or someone types a secret word and it stays hidden so the players cannot see it. With every mistake, Kira's flower grows a little. No account and nothing is saved.">Endevina la paraula lletra a lletra. L'ordinador en tria una a l'atzar, adequada per a nens i nenes, o algú n'escriu una de secreta i queda amagada perquè qui juga no la vegi. Amb cada error, la flor de la Kira creix una mica. Sense compte i sense guardar res.</p>
+
+        <!-- Preparació -->
+        <div class="hang-setup" id="hang-setup">
+          <div>
+            <p class="control-label" data-ca="Com es tria la paraula?" data-es="¿Cómo se elige la palabra?" data-en="How is the word chosen?">Com es tria la paraula?</p>
+            <div class="pill-row" role="group" data-ca-aria="Mode de paraula" data-es-aria="Modo de palabra" data-en-aria="Word mode" aria-label="Mode de paraula">
+              <button type="button" class="pill hang-mode" data-hang-mode="random" aria-pressed="true" data-ca="Paraula a l'atzar" data-es="Palabra al azar" data-en="Random word">Paraula a l'atzar</button>
+              <button type="button" class="pill hang-mode" data-hang-mode="custom" aria-pressed="false" data-ca="Paraula secreta" data-es="Palabra secreta" data-en="Secret word">Paraula secreta</button>
+            </div>
+          </div>
+
+          <div class="hang-grid">
+            <div class="hang-box" id="hang-random-box">
+              <h4 data-ca="Paraula de l'ordinador" data-es="Palabra del ordenador" data-en="Computer word">Paraula de l'ordinador</h4>
+              <div class="field">
+                <label for="hang-category" data-ca="Categoria" data-es="Categoría" data-en="Category">Categoria</label>
+                <select id="hang-category">
+                  <option value="all" data-ca="Totes les categories" data-es="Todas las categorías" data-en="All categories">Totes les categories</option>
+                  <option value="animals" data-ca="Animals" data-es="Animales" data-en="Animals">Animals</option>
+                  <option value="escola" data-ca="Escola" data-es="Escuela" data-en="School">Escola</option>
+                  <option value="natura" data-ca="Natura" data-es="Naturaleza" data-en="Nature">Natura</option>
+                  <option value="cos" data-ca="El cos" data-es="El cuerpo" data-en="The body">El cos</option>
+                  <option value="menjar" data-ca="Menjar" data-es="Comida" data-en="Food">Menjar</option>
+                  <option value="oficis" data-ca="Oficis" data-es="Oficios" data-en="Jobs">Oficis</option>
+                  <option value="esports" data-ca="Esports i música" data-es="Deportes y música" data-en="Sports and music">Esports i música</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hang-level" data-ca="Curs" data-es="Curso" data-en="School year">Curs</label>
+                <select id="hang-level">
+                  <option value="0" data-ca="I5, 1r i 2n · paraules curtes" data-es="I5, 1.º y 2.º · palabras cortas" data-en="I5, Years 1–2 · short words">I5, 1r i 2n · paraules curtes</option>
+                  <option value="1" selected data-ca="3r i 4t · paraules mitjanes" data-es="3.º y 4.º · palabras medianas" data-en="Years 3–4 · medium words">3r i 4t · paraules mitjanes</option>
+                  <option value="2" data-ca="5è i 6è · paraules llargues" data-es="5.º y 6.º · palabras largas" data-en="Years 5–6 · longer words">5è i 6è · paraules llargues</option>
+                </select>
+              </div>
+              <label class="hang-check"><input type="checkbox" id="hang-show-hint" checked data-ca-aria="Mostra la categoria com a pista" data-es-aria="Mostrar la categoría como pista" data-en-aria="Show the category as a hint" aria-label="Mostra la categoria com a pista" /><span data-ca="Mostra la categoria com a pista" data-es="Mostrar la categoría como pista" data-en="Show the category as a hint">Mostra la categoria com a pista</span></label>
+            </div>
+
+            <div class="hang-box" id="hang-custom-box" hidden>
+              <h4 data-ca="Paraula secreta" data-es="Palabra secreta" data-en="Secret word">Paraula secreta</h4>
+              <div class="field">
+                <label for="hang-secret" data-ca="Escriu la paraula o frase (quedarà amagada)" data-es="Escribe la palabra o frase (quedará oculta)" data-en="Type the word or phrase (it will stay hidden)">Escriu la paraula o frase (quedarà amagada)</label>
+                <div class="hang-secret-row">
+                  <input type="password" id="hang-secret" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40"
+                    data-ca-placeholder="Paraula secreta…" data-es-placeholder="Palabra secreta…" data-en-placeholder="Secret word…" placeholder="Paraula secreta…" />
+                  <button type="button" class="btn hang-eye" id="hang-eye" aria-pressed="false"></button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="hang-hint-input" data-ca="Pista (opcional)" data-es="Pista (opcional)" data-en="Hint (optional)">Pista (opcional)</label>
+                <input type="text" id="hang-hint-input" autocomplete="off" maxlength="80"
+                  data-ca-placeholder="Per exemple: viu a la granja" data-es-placeholder="Por ejemplo: vive en la granja" data-en-placeholder="For example: it lives on a farm" placeholder="Per exemple: viu a la granja" />
+              </div>
+              <div class="field" id="hang-setter-field">
+                <label for="hang-setter" data-ca="Qui posa la paraula?" data-es="¿Quién pone la palabra?" data-en="Who sets the word?">Qui posa la paraula?</label>
+                <select id="hang-setter"></select>
+              </div>
+              <label class="hang-check" id="hang-setter-plays-row"><input type="checkbox" id="hang-setter-plays" data-ca-aria="Qui posa la paraula també endevina" data-es-aria="Quien pone la palabra también adivina" data-en-aria="The word setter also guesses" aria-label="Qui posa la paraula també endevina" /><span data-ca="Qui posa la paraula també endevina" data-es="Quien pone la palabra también adivina" data-en="The word setter also guesses">Qui posa la paraula també endevina</span></label>
+              <label class="hang-check" id="hang-rotate-row"><input type="checkbox" id="hang-rotate" checked data-ca-aria="A cada ronda, posa la paraula el següent jugador" data-es-aria="En cada ronda, pone la palabra el siguiente jugador" data-en-aria="Each round, the next player sets the word" aria-label="A cada ronda, posa la paraula el següent jugador" /><span data-ca="A cada ronda, posa la paraula el següent jugador" data-es="En cada ronda, pone la palabra el siguiente jugador" data-en="Each round, the next player sets the word">A cada ronda, posa la paraula el següent jugador</span></label>
+              <p class="hang-note" data-ca="En començar, la paraula desapareix de la pantalla i del camp d'escriptura. Els espais, guionets i apòstrofs es veuen des del principi." data-es="Al empezar, la palabra desaparece de la pantalla y del campo de escritura. Los espacios, guiones y apóstrofos se ven desde el principio." data-en="When the game starts, the word disappears from the screen and from the typing field. Spaces, hyphens and apostrophes are shown from the start.">En començar, la paraula desapareix de la pantalla i del camp d'escriptura. Els espais, guionets i apòstrofs es veuen des del principi.</p>
+            </div>
+
+            <div class="hang-box">
+              <h4 data-ca="Jugadors i regles" data-es="Jugadores y reglas" data-en="Players and rules">Jugadors i regles</h4>
+              <p class="control-label" data-ca="Quants jugadors o equips?" data-es="¿Cuántos jugadores o equipos?" data-en="How many players or teams?">Quants jugadors o equips?</p>
+              <div class="pill-row" role="group" data-ca-aria="Nombre de jugadors" data-es-aria="Número de jugadores" data-en-aria="Number of players" aria-label="Nombre de jugadors">
+                <button type="button" class="pill hang-count" data-hang-count="1" aria-pressed="true">1</button>
+                <button type="button" class="pill hang-count" data-hang-count="2" aria-pressed="false">2</button>
+                <button type="button" class="pill hang-count" data-hang-count="3" aria-pressed="false">3</button>
+                <button type="button" class="pill hang-count" data-hang-count="4" aria-pressed="false">4</button>
+                <button type="button" class="pill hang-count" data-hang-count="5" aria-pressed="false">5</button>
+                <button type="button" class="pill hang-count" data-hang-count="6" aria-pressed="false">6</button>
+              </div>
+              <div class="hang-players-setup" id="hang-players-setup"></div>
+              <p class="control-label" style="margin-top:18px" data-ca="Errors permesos" data-es="Errores permitidos" data-en="Mistakes allowed">Errors permesos</p>
+              <div class="pill-row" role="group" data-ca-aria="Errors permesos" data-es-aria="Errores permitidos" data-en-aria="Mistakes allowed" aria-label="Errors permesos">
+                <button type="button" class="pill hang-attempts-btn" data-hang-attempts="6" aria-pressed="false">6</button>
+                <button type="button" class="pill hang-attempts-btn" data-hang-attempts="8" aria-pressed="true">8</button>
+                <button type="button" class="pill hang-attempts-btn" data-hang-attempts="10" aria-pressed="false">10</button>
+              </div>
+              <label class="hang-check" style="margin-top:10px"><input type="checkbox" id="hang-keep-turn" checked data-ca-aria="Si encertes una lletra, continues el torn" data-es-aria="Si aciertas una letra, sigues tu turno" data-en-aria="A correct letter keeps your turn" aria-label="Si encertes una lletra, continues el torn" /><span data-ca="Si encertes una lletra, continues el torn (si falles, passa)" data-es="Si aciertas una letra, sigues tu turno (si fallas, pasa)" data-en="A correct letter keeps your turn (a mistake passes it on)">Si encertes una lletra, continues el torn (si falles, passa)</span></label>
+              <p class="hang-note" data-ca="Punts: 10 per cada lletra descoberta i 50 de premi per completar la paraula. Si ningú l'endevina, qui l'ha posada en guanya 30." data-es="Puntos: 10 por cada letra descubierta y 50 de premio por completar la palabra. Si nadie la adivina, quien la puso gana 30." data-en="Points: 10 for each letter revealed and a 50-point bonus for completing the word. If nobody guesses it, the setter earns 30.">Punts: 10 per cada lletra descoberta i 50 de premi per completar la paraula. Si ningú l'endevina, qui l'ha posada en guanya 30.</p>
+            </div>
+          </div>
+
+          <p class="hang-error" id="hang-error" role="status"></p>
+          <div class="hang-start-row">
+            <button type="button" class="btn btn-primary btn-big" id="hang-start" data-ca="Comença a jugar" data-es="Empezar a jugar" data-en="Start playing">Comença a jugar</button>
+            <button type="button" class="btn" id="hang-reset-scores" data-ca="Reinicia els punts" data-es="Reiniciar los puntos" data-en="Reset the points">Reinicia els punts</button>
+            <button type="button" class="btn" id="hang-fullscreen-setup" data-ca="Pantalla completa" data-es="Pantalla completa" data-en="Full screen">Pantalla completa</button>
+          </div>
+        </div>
+
+        <!-- Joc -->
+        <div id="hang-game" hidden>
+          <div class="hang-topbar">
+            <span class="hang-chip" id="hang-round"></span>
+            <span class="hang-chip hint-chip" id="hang-hint-chip" hidden></span>
+            <span class="hang-attempts" id="hang-attempts-left"></span>
+          </div>
+          <div class="hang-players" id="hang-players"></div>
+          <div class="hang-stage">
+            <div class="hang-drawing">
+              <svg id="hang-svg" viewBox="0 0 300 300" role="img" data-ca-aria="La flor de la Kira creix amb cada error" data-es-aria="La flor de Kira crece con cada error" data-en-aria="Kira's flower grows with every mistake" aria-label="La flor de la Kira creix amb cada error">
+                <circle cx="252" cy="46" r="24" fill="#FFC24B" opacity=".55"/>
+                <ellipse cx="58" cy="52" rx="34" ry="15" fill="#fff" opacity=".85"/>
+                <ellipse cx="86" cy="44" rx="24" ry="13" fill="#fff" opacity=".85"/>
+                <g class="hang-part" data-part="0">
+                  <path d="M28 272 Q150 252 272 272 L272 300 L28 300 Z" fill="#BFE3D8"/>
+                  <path d="M52 276 q4 -12 9 0 M236 276 q4 -12 9 0 M96 282 q4 -10 8 0" stroke="#3CB371" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </g>
+                <g class="hang-part" data-part="1">
+                  <path d="M150 274 C146 226 154 196 150 156" stroke="#2E9E5B" stroke-width="9" fill="none" stroke-linecap="round"/>
+                </g>
+                <g class="hang-part" data-part="2">
+                  <path d="M150 236 C118 238 98 220 94 192 C124 192 146 208 150 236 Z" fill="#3CB371"/>
+                </g>
+                <g class="hang-part" data-part="3">
+                  <path d="M151 216 C182 218 202 200 206 174 C177 174 155 189 151 216 Z" fill="#14A085"/>
+                </g>
+                <g class="hang-part" data-part="4"><circle cx="150" cy="84" r="27" fill="#FF7A59"/></g>
+                <g class="hang-part" data-part="5"><circle cx="106" cy="108" r="27" fill="#1D6FB8"/></g>
+                <g class="hang-part" data-part="6"><circle cx="194" cy="108" r="27" fill="#1D6FB8"/></g>
+                <g class="hang-part" data-part="7"><circle cx="116" cy="146" r="27" fill="#FFC24B"/></g>
+                <g class="hang-part" data-part="8"><circle cx="184" cy="146" r="27" fill="#FFC24B"/></g>
+                <g class="hang-part" data-part="9">
+                  <circle cx="150" cy="120" r="30" fill="#FFF3D6" stroke="#E8A13A" stroke-width="4"/>
+                  <circle cx="140" cy="114" r="4" fill="#123B3C"/>
+                  <circle cx="160" cy="114" r="4" fill="#123B3C"/>
+                  <path d="M139 128 Q150 138 161 128" stroke="#123B3C" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <circle cx="129" cy="124" r="5" fill="#FFB59E"/>
+                  <circle cx="171" cy="124" r="5" fill="#FFB59E"/>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <p class="hang-turn" id="hang-turn" role="status"></p>
+              <div class="hang-word" id="hang-word" aria-live="polite"></div>
+              <p class="hang-feedback" id="hang-feedback" role="status"></p>
+            </div>
+          </div>
+          <div class="hang-alpha" id="hang-alpha" role="group" data-ca-aria="Lletres per triar" data-es-aria="Letras para elegir" data-en-aria="Letters to choose" aria-label="Lletres per triar"></div>
+          <div class="hang-summary" id="hang-summary" hidden>
+            <h4 id="hang-summary-title"></h4>
+            <p id="hang-summary-text"></p>
+            <ol class="hang-standings" id="hang-standings"></ol>
+          </div>
+          <div class="dice-actions">
+            <button type="button" class="btn btn-primary btn-big" id="hang-next" hidden></button>
+            <button type="button" class="btn" id="hang-reveal" data-ca="Mostra la paraula" data-es="Mostrar la palabra" data-en="Show the word">Mostra la paraula</button>
+            <button type="button" class="btn" id="hang-back-setup" data-ca="Canvia les opcions" data-es="Cambiar las opciones" data-en="Change the options">Canvia les opcions</button>
+            <button type="button" class="btn" id="hang-fullscreen" data-ca="Pantalla completa" data-es="Pantalla completa" data-en="Full screen">Pantalla completa</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantalla de pissarra -->
+      <div class="tool-panel" id="tool-board" hidden>
+        <button type="button" class="back-link" data-close-tool><span aria-hidden="true">←</span><span data-ca="Torna a les eines" data-es="Volver a las herramientas" data-en="Back to the tools">Torna a les eines</span></button>
+        <h3 tabindex="-1" data-ca="Pantalla de pissarra" data-es="Pizarra en pantalla" data-en="Whiteboard screen">Pantalla de pissarra</h3>
+        <p class="panel-sub" data-ca="Escriu i dibuixa directament a la pantalla, amb el ratolí, el dit o un llapis digital, i projecta-ho a tota la classe. Pots tenir diverses pàgines, desfer i refer, i descarregar cada pàgina com a imatge PNG. Sense compte: en recarregar, la pissarra torna a quedar neta." data-es="Escribe y dibuja directamente en la pantalla, con el ratón, el dedo o un lápiz digital, y proyéctalo a toda la clase. Puedes tener varias páginas, deshacer y rehacer, y descargar cada página como imagen PNG. Sin cuenta: al recargar, la pizarra vuelve a quedar limpia." data-en="Write and draw straight on the screen with mouse, finger or stylus, and project it to the whole class. Keep several pages, undo and redo, and download each page as a PNG image. No account: reloading gives you a clean board again.">Escriu i dibuixa directament a la pantalla, amb el ratolí, el dit o un llapis digital, i projecta-ho a tota la classe. Pots tenir diverses pàgines, desfer i refer, i descarregar cada pàgina com a imatge PNG. Sense compte: en recarregar, la pissarra torna a quedar neta.</p>
+
+        <div class="board-toolbar">
+          <div class="board-row" role="group" data-ca-aria="Eina de dibuix" data-es-aria="Herramienta de dibujo" data-en-aria="Drawing tool" aria-label="Eina de dibuix">
+            <button type="button" class="board-tool" data-board-tool="pen" aria-pressed="true" data-ca="Llapis" data-es="Lápiz" data-en="Pen">Llapis</button>
+            <button type="button" class="board-tool" data-board-tool="highlighter" aria-pressed="false" data-ca="Retolador" data-es="Rotulador" data-en="Highlighter">Retolador</button>
+            <button type="button" class="board-tool" data-board-tool="eraser" aria-pressed="false" data-ca="Goma" data-es="Goma" data-en="Eraser">Goma</button>
+            <button type="button" class="board-tool" data-board-tool="line" aria-pressed="false" data-ca="Línia" data-es="Línea" data-en="Line">Línia</button>
+            <button type="button" class="board-tool" data-board-tool="rect" aria-pressed="false" data-ca="Rectangle" data-es="Rectángulo" data-en="Rectangle">Rectangle</button>
+            <button type="button" class="board-tool" data-board-tool="circle" aria-pressed="false" data-ca="Cercle" data-es="Círculo" data-en="Circle">Cercle</button>
+            <button type="button" class="board-tool" data-board-tool="arrow" aria-pressed="false" data-ca="Fletxa" data-es="Flecha" data-en="Arrow">Fletxa</button>
+            <button type="button" class="board-tool" data-board-tool="text" aria-pressed="false" data-ca="Text" data-es="Texto" data-en="Text">Text</button>
+          </div>
+          <div class="board-row">
+            <span class="control-label" data-ca="Color" data-es="Color" data-en="Colour">Color</span>
+            <span id="board-swatches" style="display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center"></span>
+            <input type="color" class="board-custom-color" id="board-custom-color" value="#123B3C"
+              data-ca-aria="Color personalitzat" data-es-aria="Color personalizado" data-en-aria="Custom colour" aria-label="Color personalitzat" />
+            <span class="control-label" style="margin-left:10px" data-ca="Gruix" data-es="Grosor" data-en="Thickness">Gruix</span>
+            <button type="button" class="board-tool" data-board-width="4" aria-pressed="false" data-ca="Fi" data-es="Fino" data-en="Thin">Fi</button>
+            <button type="button" class="board-tool" data-board-width="8" aria-pressed="true" data-ca="Mitjà" data-es="Mediano" data-en="Medium">Mitjà</button>
+            <button type="button" class="board-tool" data-board-width="16" aria-pressed="false" data-ca="Gruixut" data-es="Grueso" data-en="Thick">Gruixut</button>
+          </div>
+          <div class="board-row">
+            <span class="control-label" data-ca="Fons" data-es="Fondo" data-en="Background">Fons</span>
+            <button type="button" class="board-tool" data-board-bg="white" aria-pressed="true" data-ca="Blanc" data-es="Blanco" data-en="White">Blanc</button>
+            <button type="button" class="board-tool" data-board-bg="black" aria-pressed="false" data-ca="Negre" data-es="Negro" data-en="Black">Negre</button>
+            <button type="button" class="board-tool" data-board-bg="green" aria-pressed="false" data-ca="Verd pissarra" data-es="Verde pizarra" data-en="Board green">Verd pissarra</button>
+            <button type="button" class="board-tool" data-board-bg="grid" aria-pressed="false" data-ca="Quadres" data-es="Cuadrícula" data-en="Grid">Quadres</button>
+            <button type="button" class="board-tool" data-board-bg="lines" aria-pressed="false" data-ca="Línies" data-es="Líneas" data-en="Lines">Línies</button>
+          </div>
+          <div class="board-row" id="board-text-row" hidden>
+            <label class="control-label" for="board-text-input" data-ca="Text per posar a la pissarra" data-es="Texto para poner en la pizarra" data-en="Text to place on the board">Text per posar a la pissarra</label>
+            <input type="text" class="board-text-input" id="board-text-input" maxlength="120" autocomplete="off"
+              data-ca-placeholder="Escriu el text i toca la pissarra on el vols posar" data-es-placeholder="Escribe el texto y toca la pizarra donde lo quieres poner" data-en-placeholder="Type the text, then tap the board where you want it" placeholder="Escriu el text i toca la pissarra on el vols posar" />
+          </div>
+          <div class="board-row">
+            <button type="button" class="btn" id="board-undo" data-ca="Desfés" data-es="Deshacer" data-en="Undo">Desfés</button>
+            <button type="button" class="btn" id="board-redo" data-ca="Refés" data-es="Rehacer" data-en="Redo">Refés</button>
+            <button type="button" class="btn" id="board-clear"></button>
+            <button type="button" class="btn" id="board-download" data-ca="Descarrega el PNG" data-es="Descargar el PNG" data-en="Download PNG">Descarrega el PNG</button>
+            <button type="button" class="btn" id="board-fullscreen" data-ca="Pantalla completa" data-es="Pantalla completa" data-en="Full screen">Pantalla completa</button>
+          </div>
+        </div>
+
+        <div class="board-frame">
+          <canvas class="board-canvas" id="board-canvas" width="1600" height="1000" role="img"
+            data-ca-aria="Pissarra per dibuixar" data-es-aria="Pizarra para dibujar" data-en-aria="Drawing board" aria-label="Pissarra per dibuixar"></canvas>
+        </div>
+        <p class="board-feedback" id="board-feedback" role="status"></p>
+
+        <div class="board-pages">
+          <span class="board-page-label" id="board-page-label"></span>
+          <div class="board-thumbs" id="board-thumbs"></div>
+        </div>
+        <div class="board-row" style="margin-top:14px">
+          <button type="button" class="btn" id="board-add-page" data-ca="Afegeix una pàgina" data-es="Añadir una página" data-en="Add a page">Afegeix una pàgina</button>
+          <button type="button" class="btn" id="board-duplicate-page" data-ca="Duplica la pàgina" data-es="Duplicar la página" data-en="Duplicate page">Duplica la pàgina</button>
+          <button type="button" class="btn" id="board-delete-page"></button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2546,7 +2949,7 @@
         <h2 data-ca="Per a mestres" data-es="Para docentes" data-en="For teachers">Per a mestres</h2>
         <p data-ca="Eines d'aula, imprimibles, generador de vocabulari i una mostra de programador de situacions d'aprenentatge, pensats des de l'aula." data-es="Herramientas de aula, imprimibles, generador de vocabulario y una muestra de programador de situaciones de aprendizaje, pensados desde el aula." data-en="Classroom tools, printables, a vocabulary generator and a sample learning-situation planner, designed in the classroom.">Eines d'aula, imprimibles, generador de vocabulari i una mostra de programador de situacions d'aprenentatge, pensats des de l'aula.</p>
         <ul>
-          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="10 eines gratuïtes que funcionen al navegador" data-es="10 herramientas gratuitas que funcionan en el navegador" data-en="10 free tools that run in your browser">10 eines gratuïtes que funcionen al navegador</span></li>
+          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="12 eines gratuïtes que funcionen al navegador" data-es="12 herramientas gratuitas que funcionan en el navegador" data-en="12 free tools that run in your browser">12 eines gratuïtes que funcionen al navegador</span></li>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Activitats d'aula per nivells: mostra de 3 sense compte, fins a 10 amb el compte gratuït amb registre i totes amb els plans de pagament" data-es="Actividades de aula por niveles: muestra de 3 sin cuenta, hasta 10 con la cuenta gratuita con registro y todas con los planes de pago" data-en="Classroom activities by level: a sample of 3 with no account, up to 10 with the free account with registration, and all of them with paid plans">Activitats d'aula per nivells: mostra de 3 sense compte, fins a 10 amb el compte gratuït amb registre i totes amb els plans de pagament</span></li>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Adaptacions per a diferents ritmes i necessitats" data-es="Adaptaciones para diferentes ritmos y necesidades" data-en="Adaptations for different paces and needs">Adaptacions per a diferents ritmes i necessitats</span></li>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Els imprimibles són dins el compte gratuït de mestres amb registre: catàleg públic amb cadenat i biblioteca completa per descarregar dins la sessió" data-es="Los imprimibles están dentro de la cuenta gratuita de docentes con registro: catálogo público con candado y biblioteca completa para descargar dentro de la sesión" data-en="Printables are inside the free teacher account with registration: a locked public catalogue and the full library to download inside the session">Els imprimibles són dins el compte gratuït de mestres amb registre: catàleg públic amb cadenat i biblioteca completa per descarregar dins la sessió</span></li>
@@ -3378,7 +3781,7 @@
           <h3 data-ca="Sense compte" data-es="Sin cuenta" data-en="No account">Sense compte</h3>
           <p class="plan-price" data-ca="0 € · sense registre" data-es="0 € · sin registro" data-en="€0 · no sign-up">0 € · sense registre</p>
           <ul class="plan-list">
-            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Les 10 eines gratuïtes d'aula, obertes sense compte." data-es="Las 10 herramientas gratuitas de aula, abiertas sin cuenta." data-en="The 10 free classroom tools, open with no account.">Les 10 eines gratuïtes d'aula, obertes sense compte.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Les 12 eines gratuïtes d'aula, obertes sense compte." data-es="Las 12 herramientas gratuitas de aula, abiertas sin cuenta." data-en="The 12 free classroom tools, open with no account.">Les 12 eines gratuïtes d'aula, obertes sense compte.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Mostra de 3 activitats d'aula obertes sense compte: Animals, Països d'Europa i Música." data-es="Muestra de 3 actividades de aula abiertas sin cuenta: Animals, Países de Europa y Música." data-en="A sample of 3 classroom activities open with no account: Animals, Countries of Europe and Music.">Mostra de 3 activitats d'aula obertes sense compte: Animals, Països d'Europa i Música.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Catàleg d'imprimibles amb cadenat: la descàrrega completa és dins el compte gratuït de mestres amb registre." data-es="Catálogo de imprimibles con candado: la descarga completa está dentro de la cuenta gratuita de docentes con registro." data-en="Locked printables catalogue: full downloads live inside the free teacher account with registration.">Catàleg d'imprimibles amb cadenat: la descàrrega completa és dins el compte gratuït de mestres amb registre.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Res es guarda en recarregar i no hi ha anuncis." data-es="Nada se guarda al recargar y no hay anuncios." data-en="Nothing is stored on reload and there are no ads.">Res es guarda en recarregar i no hi ha anuncis.</span></li>
@@ -4113,6 +4516,7 @@
     var i, panel = document.getElementById(id);
     if (!panel) return;
     if (id !== 'tool-noise') stopMic(true);
+    if (id === 'tool-board') setTimeout(boardResize, 60);
     for (i = 0; i < panels.length; i++) panels[i].hidden = panels[i] !== panel;
     lastOpener = opener || null;
     var heading = panel.querySelector('h3');
@@ -7883,6 +8287,840 @@
     }
   });
 
+
+  /* ---------- Hangman (El penjat) ---------- */
+  var HSTR = {
+    ca: {
+      player: 'Jugador', team: 'Equip', round: 'Ronda {a}', hint: 'Pista: {a}',
+      attemptsLeft: 'Errors que queden: {a}', turnOf: 'Torn de <strong>{a}</strong>',
+      yourTurn: 'És el teu torn', setter: 'Posa la paraula', turnBadge: 'Torn',
+      show: 'Mostra', hide: 'Amaga', points: '{a} punts',
+      correct: 'Molt bé! La {a} hi és: +{b} punts per a {c}.',
+      wrong: 'La {a} no hi és. La flor creix una mica…',
+      win: 'Paraula completada! {a} guanya el premi de 50 punts.',
+      lose: 'La flor ha florit del tot. La paraula era «{a}».',
+      revealed: 'La paraula era «{a}». La propera sortirà millor!',
+      setterBonus: ' {a} guanya 30 punts per la paraula secreta.',
+      summaryWin: 'Ronda completada', summaryLose: 'Fi de la ronda',
+      leader: 'De moment va primer {a}, amb {b} punts. Amb calma, que encara hi ha rondes!',
+      tied: 'Hi ha empat a {a} punts. Quina emoció!',
+      soloScore: 'Portes {a} punts. Bona feina!',
+      nextRandom: 'Paraula següent', nextCustom: 'Posa una altra paraula',
+      needWord: 'Escriu primer la paraula secreta (com a mínim 2 lletres).',
+      badWord: 'La paraula només pot tenir lletres, espais, guionets i apòstrofs.',
+      startMsg: 'Tria una lletra per començar!',
+      cats: { animals: 'Animals', escola: 'Escola', natura: 'Natura', cos: 'El cos', menjar: 'Menjar', oficis: 'Oficis', esports: 'Esports i música' }
+    },
+    es: {
+      player: 'Jugador', team: 'Equipo', round: 'Ronda {a}', hint: 'Pista: {a}',
+      attemptsLeft: 'Errores que quedan: {a}', turnOf: 'Turno de <strong>{a}</strong>',
+      yourTurn: 'Es tu turno', setter: 'Pone la palabra', turnBadge: 'Turno',
+      show: 'Mostrar', hide: 'Ocultar', points: '{a} puntos',
+      correct: '¡Muy bien! La {a} está: +{b} puntos para {c}.',
+      wrong: 'La {a} no está. La flor crece un poco…',
+      win: '¡Palabra completada! {a} gana el premio de 50 puntos.',
+      lose: 'La flor ha florecido del todo. La palabra era «{a}».',
+      revealed: 'La palabra era «{a}». ¡La próxima saldrá mejor!',
+      setterBonus: ' {a} gana 30 puntos por la palabra secreta.',
+      summaryWin: 'Ronda completada', summaryLose: 'Fin de la ronda',
+      leader: 'De momento va primero {a}, con {b} puntos. Con calma, ¡que aún hay rondas!',
+      tied: 'Hay empate a {a} puntos. ¡Qué emoción!',
+      soloScore: 'Llevas {a} puntos. ¡Buen trabajo!',
+      nextRandom: 'Palabra siguiente', nextCustom: 'Poner otra palabra',
+      needWord: 'Escribe primero la palabra secreta (como mínimo 2 letras).',
+      badWord: 'La palabra solo puede tener letras, espacios, guiones y apóstrofos.',
+      startMsg: '¡Elige una letra para empezar!',
+      cats: { animals: 'Animales', escola: 'Escuela', natura: 'Naturaleza', cos: 'El cuerpo', menjar: 'Comida', oficis: 'Oficios', esports: 'Deportes y música' }
+    },
+    en: {
+      player: 'Player', team: 'Team', round: 'Round {a}', hint: 'Hint: {a}',
+      attemptsLeft: 'Mistakes left: {a}', turnOf: '<strong>{a}</strong> to play',
+      yourTurn: 'Your turn', setter: 'Sets the word', turnBadge: 'Turn',
+      show: 'Show', hide: 'Hide', points: '{a} points',
+      correct: 'Well done! {a} is in the word: +{b} points for {c}.',
+      wrong: '{a} is not in the word. The flower grows a little…',
+      win: 'Word completed! {a} earns the 50-point bonus.',
+      lose: 'The flower has fully bloomed. The word was “{a}”.',
+      revealed: 'The word was “{a}”. The next one will go better!',
+      setterBonus: ' {a} earns 30 points for the secret word.',
+      summaryWin: 'Round completed', summaryLose: 'End of the round',
+      leader: '{a} is in the lead for now, with {b} points. Stay calm, there are more rounds!',
+      tied: 'It is a tie on {a} points. How exciting!',
+      soloScore: 'You have {a} points. Good work!',
+      nextRandom: 'Next word', nextCustom: 'Set another word',
+      needWord: 'Type the secret word first (at least 2 letters).',
+      badWord: 'The word can only have letters, spaces, hyphens and apostrophes.',
+      startMsg: 'Choose a letter to start!',
+      cats: { animals: 'Animals', escola: 'School', natura: 'Nature', cos: 'The body', menjar: 'Food', oficis: 'Jobs', esports: 'Sports and music' }
+    }
+  };
+  var HBANK = {
+    ca: {
+      animals: [['gat','gos','peix','vaca','ocell','porc'],['conill','gallina','tortuga','granota','ratolí','guineu','girafa'],['elefant','pingüí','esquirol','papallona','cérvol','eriçó']],
+      escola: [['goma','cola','llibre','taula','paper','regle'],['llapis','cadira','estoig','quadern','tisores','motxilla'],['pissarra','biblioteca','ordinador','calculadora','retolador','diccionari']],
+      natura: [['sol','mar','riu','flor','lluna','arbre'],['núvol','pluja','bosc','platja','pedra','fulla','tardor'],['muntanya','primavera','volcà','arc de sant martí','cascada','desert']],
+      cos: [['mà','peu','ull','nas','boca','dit'],['orella','cabell','cama','braç','panxa','dent'],['genoll','espatlla','cervell','esquelet','múscul','llengua']],
+      menjar: [['pa','ou','pera','poma','llet','mel'],['plàtan','taronja','formatge','galeta','patata','sopa'],['xocolata','maduixa','síndria','pastanaga','tomàquet','amanida']],
+      oficis: [['metge','mestre','cuiner','pintor','músic','forner'],['bomber','policia','pagès','fuster','jardiner','conductor'],['veterinari','bibliotecari','electricista','astronauta','científic','pescador']],
+      esports: [['futbol','tennis','piano','tambor','flauta','dansa'],['guitarra','violí','natació','escacs','bicicleta','trompeta'],['bàsquet','atletisme','gimnàstica','clarinet','saxòfon','esquí']]
+    },
+    es: {
+      animals: [['gato','perro','pez','vaca','pájaro','cerdo'],['conejo','gallina','tortuga','rana','ratón','zorro','araña'],['elefante','pingüino','ardilla','mariposa','ciervo','erizo']],
+      escola: [['goma','cola','libro','mesa','papel','regla'],['lápiz','silla','estuche','cuaderno','tijeras','mochila'],['pizarra','biblioteca','ordenador','calculadora','rotulador','diccionario']],
+      natura: [['sol','mar','río','flor','luna','árbol'],['nube','lluvia','bosque','playa','piedra','hoja','otoño'],['montaña','primavera','volcán','arcoíris','cascada','desierto']],
+      cos: [['mano','pie','ojo','nariz','boca','uña'],['oreja','pelo','pierna','brazo','barriga','diente'],['rodilla','hombro','cerebro','esqueleto','músculo','lengua']],
+      menjar: [['pan','huevo','pera','manzana','leche','miel'],['plátano','naranja','queso','galleta','patata','sopa'],['chocolate','fresa','sandía','zanahoria','tomate','ensalada']],
+      oficis: [['médico','maestro','cocinero','pintor','músico','panadero'],['bombero','policía','granjero','carpintero','jardinero','conductor'],['veterinario','bibliotecario','electricista','astronauta','científico','pescador']],
+      esports: [['fútbol','tenis','piano','tambor','flauta','danza'],['guitarra','violín','natación','ajedrez','bicicleta','trompeta'],['baloncesto','atletismo','gimnasia','clarinete','saxofón','esquí']]
+    },
+    en: {
+      animals: [['cat','dog','fish','cow','bird','pig'],['rabbit','chicken','turtle','frog','mouse','fox'],['elephant','penguin','squirrel','butterfly','deer','hedgehog']],
+      escola: [['glue','book','desk','paper','ruler','pen'],['pencil','chair','notebook','scissors','backpack','eraser'],['whiteboard','library','computer','calculator','marker','dictionary']],
+      natura: [['sun','sea','river','flower','moon','tree'],['cloud','rain','forest','beach','stone','leaf'],['mountain','spring','volcano','rainbow','waterfall','desert']],
+      cos: [['hand','foot','eye','nose','mouth','finger'],['ear','hair','leg','arm','tummy','tooth'],['knee','shoulder','brain','skeleton','muscle','tongue']],
+      menjar: [['bread','egg','pear','apple','milk','honey'],['banana','orange','cheese','biscuit','potato','soup'],['chocolate','strawberry','watermelon','carrot','tomato','salad']],
+      oficis: [['doctor','teacher','cook','painter','musician','baker'],['firefighter','police officer','farmer','carpenter','gardener','driver'],['veterinarian','librarian','electrician','astronaut','scientist','fisherman']],
+      esports: [['football','tennis','piano','drum','flute','dance'],['guitar','violin','swimming','chess','bicycle','trumpet'],['basketball','athletics','gymnastics','clarinet','saxophone','skiing']]
+    }
+  };
+  var HCATS = ['animals','escola','natura','cos','menjar','oficis','esports'];
+  var HCOLS = ['#14A085','#FF7A59','#1D6FB8','#3CB371','#E8A13A','#7C5CBF'];
+  var H = {
+    mode: 'random', count: 1, maxWrong: 8, phase: 'setup', round: 0, countRound: true,
+    players: [], word: '', hintText: '', category: '', guessed: {}, wrong: 0,
+    turn: 0, setter: -1, eligible: [0], starter: 0, won: false, finished: false,
+    msg: null, errorKey: '', usedWords: {}
+  };
+  for (var hp = 0; hp < 6; hp++) H.players.push({ name: '', custom: false, color: HCOLS[hp], score: 0 });
+
+  var hangSetupEl = document.getElementById('hang-setup');
+  var hangGameEl = document.getElementById('hang-game');
+  var hangSecretEl = document.getElementById('hang-secret');
+  var hangHintInputEl = document.getElementById('hang-hint-input');
+  var hangEyeEl = document.getElementById('hang-eye');
+  var hangErrorEl = document.getElementById('hang-error');
+
+  function hs() { return HSTR[lang]; }
+  function hfmt(str, a, b, c) {
+    return str.replace('{a}', a).replace('{b}', b).replace('{c}', c);
+  }
+  function hangDefaultName(i) { return hs().player + ' ' + (i + 1); }
+  function hangName(i) { return H.players[i].custom && H.players[i].name.trim() ? H.players[i].name.trim() : hangDefaultName(i); }
+  function hangNorm(ch) {
+    var up = ch.toUpperCase();
+    if (up === 'Ç' || up === 'Ñ') return up;
+    return up.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  }
+  function hangIsLetter(ch) { return /[A-Za-zÀ-ÖØ-öø-ÿ]/.test(ch); }
+  function hangWordLetters() {
+    var set = {}, i, ch;
+    for (i = 0; i < H.word.length; i++) {
+      ch = H.word[i];
+      if (hangIsLetter(ch)) set[hangNorm(ch)] = true;
+    }
+    return set;
+  }
+  function hangAlphabet() {
+    var base = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    if (lang === 'ca') base.splice(3, 0, 'Ç');
+    if (lang === 'es') base.splice(14, 0, 'Ñ');
+    var letters = hangWordLetters();
+    Object.keys(letters).forEach(function (l) { if (base.indexOf(l) < 0) base.push(l); });
+    return base;
+  }
+
+  function renderHangSetup() {
+    var i, btns;
+    btns = document.querySelectorAll('.hang-mode');
+    for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-hang-mode') === H.mode ? 'true' : 'false');
+    document.getElementById('hang-random-box').hidden = H.mode !== 'random';
+    document.getElementById('hang-custom-box').hidden = H.mode !== 'custom';
+    btns = document.querySelectorAll('.hang-count');
+    for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', +btns[i].getAttribute('data-hang-count') === H.count ? 'true' : 'false');
+    btns = document.querySelectorAll('.hang-attempts-btn');
+    for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', +btns[i].getAttribute('data-hang-attempts') === H.maxWrong ? 'true' : 'false');
+    hangEyeEl.textContent = hangSecretEl.type === 'password' ? hs().show : hs().hide;
+    hangEyeEl.setAttribute('aria-pressed', hangSecretEl.type === 'password' ? 'false' : 'true');
+    hangErrorEl.textContent = H.errorKey ? hs()[H.errorKey] : '';
+
+    var wrap = document.getElementById('hang-players-setup');
+    wrap.innerHTML = '';
+    for (i = 0; i < H.count; i++) {
+      (function (idx) {
+        var row = document.createElement('div');
+        row.className = 'hang-player-edit';
+        var color = document.createElement('input');
+        color.type = 'color'; color.value = H.players[idx].color;
+        color.setAttribute('aria-label', hangName(idx));
+        color.addEventListener('input', function () { H.players[idx].color = color.value; });
+        var name = document.createElement('input');
+        name.type = 'text'; name.maxLength = 24;
+        name.value = H.players[idx].custom ? H.players[idx].name : hangDefaultName(idx);
+        name.setAttribute('aria-label', hangDefaultName(idx));
+        name.addEventListener('input', function () {
+          H.players[idx].name = name.value;
+          H.players[idx].custom = name.value.trim() !== '' && name.value.trim() !== hangDefaultName(idx);
+          renderHangSetterOptions();
+        });
+        row.appendChild(color); row.appendChild(name);
+        wrap.appendChild(row);
+      })(i);
+    }
+    var multi = H.count > 1;
+    document.getElementById('hang-setter-field').hidden = !multi;
+    document.getElementById('hang-setter-plays-row').hidden = !multi;
+    document.getElementById('hang-rotate-row').hidden = !multi;
+    renderHangSetterOptions();
+  }
+  function renderHangSetterOptions() {
+    var sel = document.getElementById('hang-setter');
+    var prev = sel.value;
+    sel.innerHTML = '';
+    for (var i = 0; i < H.count; i++) {
+      var opt = document.createElement('option');
+      opt.value = i; opt.textContent = hangName(i);
+      sel.appendChild(opt);
+    }
+    if (prev !== '' && +prev < H.count) sel.value = prev;
+  }
+
+  function renderHangGame() {
+    if (!H.word) return;
+    var s = hs(), i;
+    document.getElementById('hang-round').textContent = hfmt(s.round, H.round);
+    var chip = document.getElementById('hang-hint-chip');
+    chip.hidden = !H.hintText;
+    chip.textContent = H.hintText ? hfmt(s.hint, H.hintText) : '';
+    var left = Math.max(0, H.maxWrong - H.wrong);
+    var dots = '';
+    for (i = 0; i < H.maxWrong; i++) dots += '<span' + (i < left ? '' : ' class="off"') + '>●</span>';
+    document.getElementById('hang-attempts-left').innerHTML =
+      hfmt(s.attemptsLeft, left) + ' <span class="dots" aria-hidden="true">' + dots + '</span>';
+
+    var playersEl = document.getElementById('hang-players');
+    playersEl.innerHTML = '';
+    for (i = 0; i < H.count; i++) {
+      var chipEl = document.createElement('span');
+      chipEl.className = 'hang-player' + (!H.finished && H.turn === i && H.eligible.indexOf(i) >= 0 ? ' active' : '');
+      chipEl.style.setProperty('--pc', H.players[i].color);
+      var badge = '';
+      if (i === H.setter) badge = '<span class="badge">' + s.setter + '</span>';
+      else if (!H.finished && H.turn === i) badge = '<span class="badge turn">' + s.turnBadge + '</span>';
+      chipEl.innerHTML = '<span class="dot" style="background:' + H.players[i].color + '"></span>' +
+        '<span></span><span class="pts"></span>' + badge;
+      chipEl.children[1].textContent = hangName(i);
+      chipEl.children[2].textContent = hfmt(s.points, H.players[i].score);
+      playersEl.appendChild(chipEl);
+    }
+
+    var parts = H.finished && !H.won ? 10 : Math.round(H.wrong / H.maxWrong * 10);
+    if (H.wrong > 0 && parts < 1) parts = 1;
+    var partEls = document.querySelectorAll('#hang-svg .hang-part');
+    for (i = 0; i < partEls.length; i++) partEls[i].classList.toggle('on', +partEls[i].getAttribute('data-part') < parts);
+
+    var wordEl = document.getElementById('hang-word');
+    wordEl.innerHTML = '';
+    for (i = 0; i < H.word.length; i++) {
+      var ch = H.word[i], slot = document.createElement('span');
+      if (ch === ' ') { slot.className = 'hang-slot sep space'; slot.textContent = ' '; }
+      else if (!hangIsLetter(ch)) { slot.className = 'hang-slot sep'; slot.textContent = ch; }
+      else {
+        var revealed = !!H.guessed[hangNorm(ch)];
+        slot.className = 'hang-slot' + (revealed ? ' revealed' : (H.finished ? ' missed' : ''));
+        slot.textContent = (revealed || H.finished) ? ch.toUpperCase() : ' ';
+      }
+      wordEl.appendChild(slot);
+    }
+
+    document.getElementById('hang-turn').innerHTML = H.finished ? '' :
+      (H.count === 1 ? s.yourTurn : hfmt(s.turnOf, hangName(H.turn).replace(/</g, '&lt;')));
+    var fb = document.getElementById('hang-feedback');
+    if (H.msg) {
+      fb.textContent = hfmt(s[H.msg.k], H.msg.a, H.msg.b, H.msg.c) + (H.msg.extra || '');
+      fb.className = 'hang-feedback ' + (H.msg.good ? 'good' : (H.msg.bad ? 'bad' : ''));
+    } else { fb.textContent = ''; fb.className = 'hang-feedback'; }
+
+    var alphaEl = document.getElementById('hang-alpha');
+    alphaEl.innerHTML = '';
+    var letters = hangWordLetters();
+    hangAlphabet().forEach(function (letter) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hang-key'; b.textContent = letter;
+      if (H.guessed[letter]) {
+        b.classList.add(letters[letter] ? 'correct' : 'wrong');
+        b.disabled = true;
+      } else if (H.finished) b.disabled = true;
+      b.addEventListener('click', function () { hangGuess(letter); });
+      alphaEl.appendChild(b);
+    });
+
+    var summary = document.getElementById('hang-summary');
+    summary.hidden = !H.finished;
+    if (H.finished) {
+      document.getElementById('hang-summary-title').textContent = H.won ? s.summaryWin : s.summaryLose;
+      var order = [];
+      for (i = 0; i < H.count; i++) order.push(i);
+      order.sort(function (a, b) { return H.players[b].score - H.players[a].score; });
+      var text;
+      if (H.count === 1) text = hfmt(s.soloScore, H.players[0].score);
+      else if (H.players[order[0]].score === H.players[order[1]].score) text = hfmt(s.tied, H.players[order[0]].score);
+      else text = hfmt(s.leader, hangName(order[0]), H.players[order[0]].score);
+      document.getElementById('hang-summary-text').textContent = text;
+      var list = document.getElementById('hang-standings');
+      list.innerHTML = '';
+      order.forEach(function (idx) {
+        var li = document.createElement('li');
+        li.innerHTML = '<span class="dot" style="background:' + H.players[idx].color + '"></span><span></span><span class="pts"></span>';
+        li.children[1].textContent = hangName(idx);
+        li.children[2].textContent = hfmt(s.points, H.players[idx].score);
+        list.appendChild(li);
+      });
+    }
+    var nextBtn = document.getElementById('hang-next');
+    nextBtn.hidden = !H.finished;
+    nextBtn.textContent = H.mode === 'random' ? s.nextRandom : s.nextCustom;
+    document.getElementById('hang-reveal').hidden = H.finished;
+  }
+  function renderHangman() { renderHangSetup(); renderHangGame(); }
+
+  function hangPickRandom() {
+    var catSel = document.getElementById('hang-category').value;
+    var level = +document.getElementById('hang-level').value;
+    var cat = catSel === 'all' ? HCATS[Math.floor(Math.random() * HCATS.length)] : catSel;
+    var pool = HBANK[lang][cat][level];
+    var fresh = pool.filter(function (w) { return !H.usedWords[lang + '|' + cat + '|' + level + '|' + w]; });
+    if (!fresh.length) {
+      pool.forEach(function (w) { delete H.usedWords[lang + '|' + cat + '|' + level + '|' + w]; });
+      fresh = pool;
+    }
+    var word = fresh[Math.floor(Math.random() * fresh.length)];
+    H.usedWords[lang + '|' + cat + '|' + level + '|' + word] = true;
+    H.category = cat;
+    H.hintText = document.getElementById('hang-show-hint').checked ? hs().cats[cat] : '';
+    return word;
+  }
+
+  function hangStart() {
+    H.errorKey = '';
+    var word, hint = '';
+    H.setter = -1;
+    if (H.mode === 'custom') {
+      word = hangSecretEl.value.trim().replace(/\s+/g, ' ');
+      var letterCount = 0, i;
+      for (i = 0; i < word.length; i++) if (hangIsLetter(word[i])) letterCount++;
+      if (letterCount < 2) { H.errorKey = 'needWord'; renderHangSetup(); hangSecretEl.focus(); return; }
+      if (/[^A-Za-zÀ-ÖØ-öø-ÿ\s'’·-]/.test(word)) { H.errorKey = 'badWord'; renderHangSetup(); hangSecretEl.focus(); return; }
+      hint = hangHintInputEl.value.trim();
+      if (H.count > 1) H.setter = +document.getElementById('hang-setter').value;
+    } else {
+      word = hangPickRandom();
+      hint = H.hintText;
+    }
+    H.word = word;
+    H.hintText = hint;
+    H.guessed = {}; H.wrong = 0; H.won = false; H.finished = false;
+    if (H.countRound) H.round++;
+    H.countRound = false;
+    H.eligible = [];
+    var setterPlays = document.getElementById('hang-setter-plays').checked;
+    for (var p = 0; p < H.count; p++) {
+      if (p === H.setter && !setterPlays) continue;
+      H.eligible.push(p);
+    }
+    if (!H.eligible.length) H.eligible = [0];
+    H.turn = H.eligible[0];
+    for (var step = 0; step < H.count; step++) {
+      var cand = (H.starter + step) % H.count;
+      if (H.eligible.indexOf(cand) >= 0) { H.turn = cand; break; }
+    }
+    H.starter = (H.turn + 1) % H.count;
+    H.msg = { k: 'startMsg' };
+    /* The secret leaves the screen and the form fields completely. */
+    hangSecretEl.value = '';
+    hangHintInputEl.value = '';
+    hangSecretEl.type = 'password';
+    H.phase = 'playing';
+    hangSetupEl.hidden = true;
+    hangGameEl.hidden = false;
+    renderHangSetup();
+    renderHangGame();
+    hangGameEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  function hangAdvanceTurn() {
+    if (H.eligible.length < 2) return;
+    var idx = H.eligible.indexOf(H.turn);
+    H.turn = H.eligible[(idx + 1) % H.eligible.length];
+  }
+  function hangFinish(won, revealed) {
+    H.finished = true; H.won = won; H.countRound = true;
+    if (won) {
+      H.players[H.turn].score += 50;
+      H.msg = { k: 'win', a: hangName(H.turn), good: true };
+    } else {
+      var extra = '';
+      if (!revealed && H.setter >= 0 && H.eligible.indexOf(H.setter) < 0) {
+        H.players[H.setter].score += 30;
+        extra = hfmt(hs().setterBonus, hangName(H.setter));
+      }
+      H.msg = { k: revealed ? 'revealed' : 'lose', a: H.word, bad: !revealed, extra: extra };
+    }
+  }
+  function hangGuess(letter) {
+    if (H.phase !== 'playing' || H.finished || H.guessed[letter]) return;
+    H.guessed[letter] = true;
+    var occ = 0, i;
+    for (i = 0; i < H.word.length; i++) {
+      if (hangIsLetter(H.word[i]) && hangNorm(H.word[i]) === letter) occ++;
+    }
+    if (occ > 0) {
+      var pts = occ * 10;
+      H.players[H.turn].score += pts;
+      var letters = hangWordLetters(), complete = true;
+      Object.keys(letters).forEach(function (l) { if (!H.guessed[l]) complete = false; });
+      if (complete) hangFinish(true, false);
+      else {
+        H.msg = { k: 'correct', a: letter, b: pts, c: hangName(H.turn), good: true };
+        if (!document.getElementById('hang-keep-turn').checked) hangAdvanceTurn();
+      }
+    } else {
+      H.wrong++;
+      if (H.wrong >= H.maxWrong) hangFinish(false, false);
+      else {
+        H.msg = { k: 'wrong', a: letter, bad: true };
+        hangAdvanceTurn();
+      }
+    }
+    renderHangGame();
+  }
+
+  document.querySelectorAll('.hang-mode').forEach(function (btn) {
+    btn.addEventListener('click', function () { H.mode = btn.getAttribute('data-hang-mode'); H.errorKey = ''; renderHangSetup(); });
+  });
+  document.querySelectorAll('.hang-count').forEach(function (btn) {
+    btn.addEventListener('click', function () { H.count = +btn.getAttribute('data-hang-count'); renderHangSetup(); });
+  });
+  document.querySelectorAll('.hang-attempts-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { H.maxWrong = +btn.getAttribute('data-hang-attempts'); renderHangSetup(); });
+  });
+  hangEyeEl.addEventListener('click', function () {
+    hangSecretEl.type = hangSecretEl.type === 'password' ? 'text' : 'password';
+    renderHangSetup();
+    hangSecretEl.focus();
+  });
+  document.getElementById('hang-start').addEventListener('click', hangStart);
+  hangSecretEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') hangStart(); });
+  document.getElementById('hang-next').addEventListener('click', function () {
+    if (H.mode === 'random') { hangStart(); return; }
+    if (H.count > 1 && document.getElementById('hang-rotate').checked && H.setter >= 0) {
+      document.getElementById('hang-setter').value = (H.setter + 1) % H.count;
+    }
+    H.phase = 'setup';
+    hangGameEl.hidden = true;
+    hangSetupEl.hidden = false;
+    renderHangSetup();
+    hangSecretEl.focus();
+    hangSetupEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+  document.getElementById('hang-reveal').addEventListener('click', function () {
+    if (!H.finished) { hangFinish(false, true); renderHangGame(); }
+  });
+  document.getElementById('hang-back-setup').addEventListener('click', function () {
+    H.phase = 'setup';
+    hangGameEl.hidden = true;
+    hangSetupEl.hidden = false;
+    renderHangSetup();
+    hangSetupEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+  document.getElementById('hang-reset-scores').addEventListener('click', function () {
+    H.players.forEach(function (p) { p.score = 0; });
+    H.round = 0; H.countRound = true;
+    renderHangGame();
+  });
+  document.getElementById('hang-fullscreen').addEventListener('click', function () {
+    toggleFullscreen(document.getElementById('tool-hangman'));
+  });
+  document.getElementById('hang-fullscreen-setup').addEventListener('click', function () {
+    toggleFullscreen(document.getElementById('tool-hangman'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (H.phase !== 'playing' || H.finished || hangGameEl.hidden) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (!e.key || e.key.length !== 1 || !hangIsLetter(e.key)) return;
+    hangGuess(hangNorm(e.key));
+  });
+  renderHangSetup();
+
+
+  /* ---------- Whiteboard (Pantalla de pissarra) ---------- */
+  var BSTR = {
+    ca: { page: 'Pàgina {a} de {b}', clear: 'Esborra la pàgina', clearSure: 'Segur? Esborra-ho tot',
+      cleared: 'Pàgina esborrada. Pots desfer-ho si cal.', deletePage: 'Elimina la pàgina',
+      deleteSure: 'Segur? Elimina la pàgina', deleted: 'Pàgina eliminada.',
+      needText: 'Escriu primer el text aquí dalt i després toca la pissarra on el vols posar.',
+      textPlaced: 'Text posat. Toca un altre lloc per posar-ne un altre, o canvia d\'eina.',
+      downloaded: 'Imatge PNG descarregada!', maxPages: 'Ja hi ha moltes pàgines: com a màxim 20.',
+      pageAdded: 'Pàgina nova a punt.', pageDuplicated: 'Pàgina duplicada.' },
+    es: { page: 'Página {a} de {b}', clear: 'Borrar la página', clearSure: '¿Seguro? Borrarlo todo',
+      cleared: 'Página borrada. Puedes deshacerlo si hace falta.', deletePage: 'Eliminar la página',
+      deleteSure: '¿Seguro? Eliminar la página', deleted: 'Página eliminada.',
+      needText: 'Escribe primero el texto aquí arriba y después toca la pizarra donde lo quieres poner.',
+      textPlaced: 'Texto puesto. Toca otro lugar para poner otro, o cambia de herramienta.',
+      downloaded: '¡Imagen PNG descargada!', maxPages: 'Ya hay muchas páginas: como máximo 20.',
+      pageAdded: 'Página nueva lista.', pageDuplicated: 'Página duplicada.' },
+    en: { page: 'Page {a} of {b}', clear: 'Clear the page', clearSure: 'Sure? Clear everything',
+      cleared: 'Page cleared. You can undo it if needed.', deletePage: 'Delete page',
+      deleteSure: 'Sure? Delete this page', deleted: 'Page deleted.',
+      needText: 'Type the text above first, then tap the board where you want it.',
+      textPlaced: 'Text placed. Tap somewhere else to place another, or switch tool.',
+      downloaded: 'PNG image downloaded!', maxPages: 'That is plenty of pages: 20 at most.',
+      pageAdded: 'New page ready.', pageDuplicated: 'Page duplicated.' }
+  };
+  var BW = 1000, BH = 625;
+  var BCOLORS = ['#123B3C', '#FFFFFF', '#E5484D', '#FF7A59', '#E8A13A', '#FFC24B', '#3CB371', '#14A085', '#1D6FB8', '#7C5CBF'];
+  var boardCanvas = document.getElementById('board-canvas');
+  var boardCtx = boardCanvas.getContext('2d');
+  var boardLayer = document.createElement('canvas');
+  var BD = {
+    tool: 'pen', color: '#123B3C', width: 8, pages: [], current: 0,
+    drawing: null, confirmClear: false, confirmDelete: false, msgKey: '', msgWarn: false
+  };
+  function bs() { return BSTR[lang]; }
+  function boardNewPage(bg) { return { bg: bg || 'white', objects: [], undo: [], redo: [] }; }
+  BD.pages.push(boardNewPage());
+  function boardPage() { return BD.pages[BD.current]; }
+
+  function boardDrawBg(ctx, w, h, bg) {
+    var sx = w / BW, sy = h / BH, i;
+    ctx.fillStyle = bg === 'black' ? '#1E2A2A' : bg === 'green' ? '#17594F' : '#FFFFFF';
+    ctx.fillRect(0, 0, w, h);
+    if (bg === 'grid') {
+      ctx.strokeStyle = 'rgba(29,111,184,.22)'; ctx.lineWidth = Math.max(1, sx);
+      ctx.beginPath();
+      for (i = 50; i < BW; i += 50) { ctx.moveTo(i * sx, 0); ctx.lineTo(i * sx, h); }
+      for (i = 50; i < BH; i += 50) { ctx.moveTo(0, i * sy); ctx.lineTo(w, i * sy); }
+      ctx.stroke();
+    } else if (bg === 'lines') {
+      ctx.strokeStyle = 'rgba(29,111,184,.35)'; ctx.lineWidth = Math.max(1, sx * 1.4);
+      ctx.beginPath();
+      for (i = 75; i < BH; i += 62) { ctx.moveTo(0, i * sy); ctx.lineTo(w, i * sy); }
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(232,93,61,.45)';
+      ctx.beginPath(); ctx.moveTo(70 * sx, 0); ctx.lineTo(70 * sx, h); ctx.stroke();
+    }
+  }
+  function boardDrawObject(ctx, o, sx) {
+    ctx.save();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (o.type === 'eraser') {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+    } else {
+      ctx.strokeStyle = o.color; ctx.fillStyle = o.color;
+      if (o.type === 'highlighter') { ctx.globalAlpha = 0.38; ctx.lineCap = 'square'; }
+    }
+    ctx.lineWidth = o.width * sx;
+    if (o.type === 'pen' || o.type === 'highlighter' || o.type === 'eraser') {
+      if (o.points.length === 1) {
+        ctx.beginPath();
+        ctx.arc(o.points[0][0] * sx, o.points[0][1] * sx, o.width * sx / 2, 0, Math.PI * 2);
+        ctx.fillStyle = o.type === 'eraser' ? 'rgba(0,0,0,1)' : o.color;
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(o.points[0][0] * sx, o.points[0][1] * sx);
+        for (var i = 1; i < o.points.length; i++) ctx.lineTo(o.points[i][0] * sx, o.points[i][1] * sx);
+        ctx.stroke();
+      }
+    } else if (o.type === 'shape') {
+      var x1 = o.x1 * sx, y1 = o.y1 * sx, x2 = o.x2 * sx, y2 = o.y2 * sx;
+      ctx.beginPath();
+      if (o.shape === 'line' || o.shape === 'arrow') {
+        ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        if (o.shape === 'arrow') {
+          var ang = Math.atan2(y2 - y1, x2 - x1), head = Math.max(16 * sx, o.width * sx * 2.6);
+          ctx.beginPath();
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+          ctx.stroke();
+        }
+      } else if (o.shape === 'rect') {
+        ctx.strokeRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
+      } else if (o.shape === 'circle') {
+        ctx.ellipse((x1 + x2) / 2, (y1 + y2) / 2, Math.abs(x2 - x1) / 2, Math.abs(y2 - y1) / 2, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    } else if (o.type === 'text') {
+      ctx.font = '800 ' + (o.size * sx) + 'px "Baloo 2","Nunito",sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(o.text, o.x * sx, o.y * sx);
+    }
+    ctx.restore();
+  }
+  function boardRenderTo(ctx, w, h, page, preview) {
+    boardDrawBg(ctx, w, h, page.bg);
+    boardLayer.width = w; boardLayer.height = h;
+    var lctx = boardLayer.getContext('2d');
+    lctx.clearRect(0, 0, w, h);
+    var sx = w / BW;
+    page.objects.forEach(function (o) { boardDrawObject(lctx, o, sx); });
+    if (preview) boardDrawObject(lctx, preview, sx);
+    ctx.drawImage(boardLayer, 0, 0);
+  }
+  function boardResize() {
+    var rect = boardCanvas.getBoundingClientRect();
+    if (!rect.width) { renderBoardChrome(); return; }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    boardCanvas.width = Math.round(rect.width * dpr);
+    boardCanvas.height = Math.round(rect.width * (BH / BW) * dpr);
+    boardRender();
+  }
+  function boardRender() {
+    boardRenderTo(boardCtx, boardCanvas.width, boardCanvas.height, boardPage(), BD.drawing);
+    renderBoardChrome();
+  }
+  function renderBoardChrome() {
+    var s = bs(), i, btns;
+    btns = document.querySelectorAll('[data-board-tool]');
+    for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-board-tool') === BD.tool ? 'true' : 'false');
+    btns = document.querySelectorAll('[data-board-width]');
+    for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', +btns[i].getAttribute('data-board-width') === BD.width ? 'true' : 'false');
+    btns = document.querySelectorAll('[data-board-bg]');
+    for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-board-bg') === boardPage().bg ? 'true' : 'false');
+    btns = document.querySelectorAll('.board-swatch');
+    for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-board-color') === BD.color ? 'true' : 'false');
+    document.getElementById('board-text-row').hidden = BD.tool !== 'text';
+    boardCanvas.classList.toggle('text-mode', BD.tool === 'text');
+    document.getElementById('board-undo').disabled = !boardPage().undo.length;
+    document.getElementById('board-redo').disabled = !boardPage().redo.length;
+    document.getElementById('board-clear').textContent = BD.confirmClear ? s.clearSure : s.clear;
+    document.getElementById('board-delete-page').textContent = BD.confirmDelete ? s.deleteSure : s.deletePage;
+    document.getElementById('board-delete-page').disabled = BD.pages.length < 2;
+    document.getElementById('board-page-label').textContent =
+      s.page.replace('{a}', BD.current + 1).replace('{b}', BD.pages.length);
+    var fb = document.getElementById('board-feedback');
+    fb.textContent = BD.msgKey ? s[BD.msgKey] : '';
+    fb.className = 'board-feedback' + (BD.msgWarn ? ' warn' : '');
+    var thumbs = document.getElementById('board-thumbs');
+    thumbs.innerHTML = '';
+    BD.pages.forEach(function (page, idx) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'board-thumb';
+      b.setAttribute('aria-pressed', idx === BD.current ? 'true' : 'false');
+      b.setAttribute('aria-label', s.page.replace('{a}', idx + 1).replace('{b}', BD.pages.length));
+      var c = document.createElement('canvas');
+      c.width = 320; c.height = 200;
+      boardRenderTo(c.getContext('2d'), 320, 200, page, null);
+      var num = document.createElement('span');
+      num.className = 'num'; num.textContent = idx + 1;
+      b.appendChild(c); b.appendChild(num);
+      b.addEventListener('click', function () {
+        BD.current = idx; BD.confirmClear = false; BD.confirmDelete = false; BD.msgKey = '';
+        boardRender();
+      });
+      thumbs.appendChild(b);
+    });
+  }
+  function renderBoard() { boardRender(); }
+
+  var swatchWrap = document.getElementById('board-swatches');
+  BCOLORS.forEach(function (color) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'board-swatch';
+    b.style.background = color;
+    b.setAttribute('data-board-color', color);
+    b.setAttribute('aria-label', color);
+    b.setAttribute('aria-pressed', color === BD.color ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      BD.color = color;
+      document.getElementById('board-custom-color').value = color;
+      renderBoardChrome();
+    });
+    swatchWrap.appendChild(b);
+  });
+  document.getElementById('board-custom-color').addEventListener('input', function (e) {
+    BD.color = e.target.value.toUpperCase();
+    renderBoardChrome();
+  });
+  document.querySelectorAll('[data-board-tool]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      BD.tool = btn.getAttribute('data-board-tool');
+      BD.msgKey = '';
+      renderBoardChrome();
+      if (BD.tool === 'text') document.getElementById('board-text-input').focus();
+    });
+  });
+  document.querySelectorAll('[data-board-width]').forEach(function (btn) {
+    btn.addEventListener('click', function () { BD.width = +btn.getAttribute('data-board-width'); renderBoardChrome(); });
+  });
+  document.querySelectorAll('[data-board-bg]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var bg = btn.getAttribute('data-board-bg');
+      boardPage().bg = bg;
+      if ((bg === 'black' || bg === 'green') && BD.color === '#123B3C') BD.color = '#FFFFFF';
+      if ((bg === 'white' || bg === 'grid' || bg === 'lines') && BD.color === '#FFFFFF') BD.color = '#123B3C';
+      document.getElementById('board-custom-color').value = BD.color;
+      boardRender();
+    });
+  });
+
+  function boardPushHistory() {
+    var page = boardPage();
+    page.undo.push(JSON.stringify(page.objects));
+    if (page.undo.length > 60) page.undo.shift();
+    page.redo = [];
+  }
+  function boardPos(e) {
+    var rect = boardCanvas.getBoundingClientRect();
+    return [
+      Math.max(0, Math.min(BW, (e.clientX - rect.left) / rect.width * BW)),
+      Math.max(0, Math.min(BH, (e.clientY - rect.top) / rect.height * BH))
+    ];
+  }
+  boardCanvas.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    BD.confirmClear = false; BD.confirmDelete = false;
+    var pos = boardPos(e);
+    if (BD.tool === 'text') {
+      var input = document.getElementById('board-text-input');
+      var text = input.value.trim();
+      if (!text) {
+        BD.msgKey = 'needText'; BD.msgWarn = true;
+        renderBoardChrome();
+        input.focus();
+        return;
+      }
+      boardPushHistory();
+      boardPage().objects.push({
+        type: 'text', text: text, color: BD.color,
+        size: BD.width === 4 ? 30 : BD.width === 8 ? 46 : 68,
+        x: pos[0], y: pos[1]
+      });
+      BD.msgKey = 'textPlaced'; BD.msgWarn = false;
+      boardRender();
+      return;
+    }
+    try { boardCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+    if (BD.tool === 'pen' || BD.tool === 'highlighter' || BD.tool === 'eraser') {
+      BD.drawing = {
+        type: BD.tool, color: BD.color,
+        width: BD.tool === 'highlighter' ? BD.width * 3 : BD.tool === 'eraser' ? BD.width * 4 : BD.width,
+        points: [pos]
+      };
+    } else {
+      BD.drawing = { type: 'shape', shape: BD.tool, color: BD.color, width: BD.width, x1: pos[0], y1: pos[1], x2: pos[0], y2: pos[1] };
+    }
+    boardRender();
+  });
+  boardCanvas.addEventListener('pointermove', function (e) {
+    if (!BD.drawing) return;
+    e.preventDefault();
+    var pos = boardPos(e);
+    if (BD.drawing.points) {
+      var last = BD.drawing.points[BD.drawing.points.length - 1];
+      if (Math.hypot(pos[0] - last[0], pos[1] - last[1]) < 1.5) return;
+      BD.drawing.points.push(pos);
+    } else {
+      BD.drawing.x2 = pos[0]; BD.drawing.y2 = pos[1];
+    }
+    boardRender();
+  });
+  function boardEndStroke() {
+    if (!BD.drawing) return;
+    var obj = BD.drawing;
+    BD.drawing = null;
+    var tinyShape = obj.type === 'shape' && Math.abs(obj.x2 - obj.x1) < 3 && Math.abs(obj.y2 - obj.y1) < 3;
+    if (!tinyShape) {
+      boardPushHistory();
+      boardPage().objects.push(obj);
+    }
+    BD.msgKey = '';
+    boardRender();
+  }
+  boardCanvas.addEventListener('pointerup', boardEndStroke);
+  boardCanvas.addEventListener('pointercancel', boardEndStroke);
+
+  document.getElementById('board-undo').addEventListener('click', function () {
+    var page = boardPage();
+    if (!page.undo.length) return;
+    page.redo.push(JSON.stringify(page.objects));
+    page.objects = JSON.parse(page.undo.pop());
+    BD.msgKey = '';
+    boardRender();
+  });
+  document.getElementById('board-redo').addEventListener('click', function () {
+    var page = boardPage();
+    if (!page.redo.length) return;
+    page.undo.push(JSON.stringify(page.objects));
+    page.objects = JSON.parse(page.redo.pop());
+    BD.msgKey = '';
+    boardRender();
+  });
+  document.getElementById('board-clear').addEventListener('click', function () {
+    if (!BD.confirmClear) { BD.confirmClear = true; renderBoardChrome(); return; }
+    BD.confirmClear = false;
+    boardPushHistory();
+    boardPage().objects = [];
+    BD.msgKey = 'cleared'; BD.msgWarn = false;
+    boardRender();
+  });
+  document.getElementById('board-download').addEventListener('click', function () {
+    var out = document.createElement('canvas');
+    out.width = 1920; out.height = 1200;
+    boardRenderTo(out.getContext('2d'), 1920, 1200, boardPage(), null);
+    function done() { BD.msgKey = 'downloaded'; BD.msgWarn = false; renderBoardChrome(); }
+    if (out.toBlob) {
+      out.toBlob(function (blob) {
+        if (!blob) return;
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'pissarra-aprenika-' + (BD.current + 1) + '.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        done();
+      }, 'image/png');
+    }
+  });
+  document.getElementById('board-fullscreen').addEventListener('click', function () {
+    toggleFullscreen(document.getElementById('tool-board'));
+    setTimeout(boardResize, 350);
+  });
+  document.getElementById('board-add-page').addEventListener('click', function () {
+    if (BD.pages.length >= 20) { BD.msgKey = 'maxPages'; BD.msgWarn = true; renderBoardChrome(); return; }
+    BD.pages.splice(BD.current + 1, 0, boardNewPage(boardPage().bg));
+    BD.current++;
+    BD.msgKey = 'pageAdded'; BD.msgWarn = false;
+    boardRender();
+  });
+  document.getElementById('board-duplicate-page').addEventListener('click', function () {
+    if (BD.pages.length >= 20) { BD.msgKey = 'maxPages'; BD.msgWarn = true; renderBoardChrome(); return; }
+    var copy = boardNewPage(boardPage().bg);
+    copy.objects = JSON.parse(JSON.stringify(boardPage().objects));
+    BD.pages.splice(BD.current + 1, 0, copy);
+    BD.current++;
+    BD.msgKey = 'pageDuplicated'; BD.msgWarn = false;
+    boardRender();
+  });
+  document.getElementById('board-delete-page').addEventListener('click', function () {
+    if (BD.pages.length < 2) return;
+    if (!BD.confirmDelete) { BD.confirmDelete = true; renderBoardChrome(); return; }
+    BD.confirmDelete = false;
+    BD.pages.splice(BD.current, 1);
+    if (BD.current >= BD.pages.length) BD.current = BD.pages.length - 1;
+    BD.msgKey = 'deleted'; BD.msgWarn = false;
+    boardRender();
+  });
+  window.addEventListener('resize', boardResize);
+  document.addEventListener('fullscreenchange', function () { setTimeout(boardResize, 120); });
+  boardResize();
+
   /* ---------- Language ---------- */
   function setLang(newLang) {
     lang = newLang;
@@ -7921,6 +9159,8 @@
     renderAgenda();
     renderClock();
     renderRouletteStatus();
+    renderHangman();
+    renderBoard();
     renderCellMenu();
     contactFeedback.textContent = '';
     renderContactMessage();
