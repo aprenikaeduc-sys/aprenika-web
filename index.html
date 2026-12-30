@@ -1357,7 +1357,48 @@
     .die:hover,.math-card:hover{transform:none}
   }
 
+  /* ---------- Tabs / panels ---------- */
+  .tab-panel[hidden]{display:none !important}
+  .tab-panel:focus{outline:none}
+  header nav a[role="tab"][aria-selected="true"]{background:var(--ink);color:#fff}
+  header nav a[role="tab"][aria-selected="true"]:hover{background:var(--ink);color:#fff}
+  .audiences.single{grid-template-columns:minmax(0,880px);justify-content:center}
+  #panel-families .family-feature{margin-top:0}
+  .home-summary{padding:10px 0 46px}
+  .home-summary h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:18px}
+  .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+  .summary-item{
+    position:relative;display:flex;flex-direction:column;gap:7px;text-decoration:none;
+    background:#fff;border:1px solid var(--line);border-top:5px solid var(--teal);
+    border-radius:18px;padding:18px 18px 16px;min-height:132px;
+  }
+  .summary-item:nth-child(2){border-top-color:var(--blue)}
+  .summary-item:nth-child(3){border-top-color:var(--green)}
+  .summary-item:nth-child(4){border-top-color:var(--coral)}
+  .summary-item:nth-child(5){border-top-color:var(--ink)}
+  .summary-item:hover{background:#F0F8F5}
+  .summary-name{font-family:"Baloo 2","Nunito",sans-serif;font-size:21px;font-weight:800;line-height:1.1}
+  .summary-text{color:var(--ink-soft);font-size:15.5px;font-weight:700;line-height:1.42}
+  .summary-go{margin-top:auto;font-weight:900;color:var(--teal);font-size:19px;line-height:1}
+  #inici,#xarxes{scroll-margin-top:96px}
+  @media (max-width:1150px){
+    header nav a{padding:10px 9px;font-size:15px}
+  }
+  @media (max-width:900px){
+    header nav{display:grid;grid-template-columns:repeat(6,auto);justify-content:center;gap:2px}
+    header nav a{padding:9px 10px;font-size:15px;min-height:46px;justify-content:center}
+    #inici,#eines,#aprendre,#imprimibles,#mestres,#compte-mestre,#compte-families,#families,#espai-familiar,#plans,#qui-soc,#privadesa,#preguntes,#contacte,#xarxes{scroll-margin-top:158px}
+  }
+  @media (max-width:700px){
+    header nav{grid-template-columns:repeat(3,1fr);width:100%}
+    header nav a{padding:8px 4px;font-size:14.5px;min-height:44px}
+    .home-summary{padding-bottom:36px}
+    .summary-item{min-height:0}
+    #inici,#eines,#aprendre,#imprimibles,#mestres,#compte-mestre,#compte-families,#families,#espai-familiar,#plans,#qui-soc,#privadesa,#preguntes,#contacte,#xarxes{scroll-margin-top:202px}
+  }
+  @media print{.tab-panel[hidden]{display:none !important}}
 </style>
+<noscript><style>.tab-panel[hidden]{display:block !important}</style></noscript>
 </head>
 <body>
 
@@ -1397,16 +1438,17 @@
 
 <header>
   <div class="wrap header-in">
-    <a class="brand" href="#" aria-label="Aprenika">
+    <a class="brand" href="#inici" aria-label="Aprenika">
       <svg aria-hidden="true"><use href="#ak-symbol"/></svg>
       <span class="wordmark">apreni<span class="k">k</span>a</span>
     </a>
-    <nav aria-label="Aprenika">
-      <a href="#eines" data-ca="Eines" data-es="Herramientas" data-en="Tools">Eines</a>
-      <a href="#aprendre" data-ca="Repassar" data-es="Repasar" data-en="Practise">Repassar</a>
-      <a href="#mestres" data-ca="Mestres" data-es="Docentes" data-en="Teachers">Mestres</a>
-      <a href="#families" data-ca="Famílies" data-es="Familias" data-en="Families">Famílies</a>
-      <a href="#plans" data-ca="Plans" data-es="Planes" data-en="Plans">Plans</a>
+    <nav role="tablist" aria-label="Aprenika">
+      <a id="tab-inici" role="tab" aria-controls="panel-inici" aria-selected="true" href="#inici" data-ca="Inici" data-es="Inicio" data-en="Home">Inici</a>
+      <a id="tab-eines" role="tab" aria-controls="panel-eines" aria-selected="false" tabindex="-1" href="#eines" data-ca="Eines" data-es="Herramientas" data-en="Tools">Eines</a>
+      <a id="tab-repassar" role="tab" aria-controls="panel-repassar" aria-selected="false" tabindex="-1" href="#aprendre" data-ca="Repassar" data-es="Repasar" data-en="Practise">Repassar</a>
+      <a id="tab-mestres" role="tab" aria-controls="panel-mestres" aria-selected="false" tabindex="-1" href="#mestres" data-ca="Mestres" data-es="Docentes" data-en="Teachers">Mestres</a>
+      <a id="tab-families" role="tab" aria-controls="panel-families" aria-selected="false" tabindex="-1" href="#families" data-ca="Famílies" data-es="Familias" data-en="Families">Famílies</a>
+      <a id="tab-plans" role="tab" aria-controls="panel-plans" aria-selected="false" tabindex="-1" href="#plans" data-ca="Plans" data-es="Planes" data-en="Plans">Plans</a>
     </nav>
     <div class="lang" role="group" aria-label="Idioma / Idioma / Language">
       <button type="button" id="btn-ca" aria-pressed="true">CA</button>
@@ -1417,8 +1459,9 @@
 </header>
 
 <main>
+  <div class="tab-panel" id="panel-inici" role="tabpanel" aria-labelledby="tab-inici" tabindex="-1">
   <!-- Hero -->
-  <div class="hero">
+  <div class="hero" id="inici">
     <div class="wrap hero-grid">
       <div>
         <span class="tagline">RECURSOS · APPS · ROBOTICA</span>
@@ -1444,6 +1487,42 @@
     </div>
   </div>
 
+  <section class="home-summary" aria-label="Resum d'Aprenika" data-ca-aria="Resum d'Aprenika" data-es-aria="Resumen de Aprenika" data-en-aria="Aprenika at a glance">
+    <div class="wrap">
+      <h2 data-ca="Tot Aprenika, en cinc pestanyes" data-es="Todo Aprenika, en cinco pestañas" data-en="All of Aprenika, in five tabs">Tot Aprenika, en cinc pestanyes</h2>
+      <div class="summary-grid">
+        <a class="summary-item" href="#eines">
+          <span class="summary-name" data-ca="Eines" data-es="Herramientas" data-en="Tools">Eines</span>
+          <span class="summary-text" data-ca="10 eines gratuïtes d'aula, obertes sense compte." data-es="10 herramientas gratuitas de aula, abiertas sin cuenta." data-en="10 free classroom tools, open with no account.">10 eines gratuïtes d'aula, obertes sense compte.</span>
+          <span class="summary-go" aria-hidden="true">→</span>
+        </a>
+        <a class="summary-item" href="#aprendre">
+          <span class="summary-name" data-ca="Repassar" data-es="Repasar" data-en="Practise">Repassar</span>
+          <span class="summary-text" data-ca="Activitats d'aula: mostra de 3 sense compte, fins a 10 amb el compte gratuït amb registre i totes amb pagament." data-es="Actividades de aula: muestra de 3 sin cuenta, hasta 10 con la cuenta gratuita con registro y todas con pago." data-en="Classroom activities: a sample of 3 with no account, up to 10 with the free account with registration, and all of them with payment.">Activitats d'aula: mostra de 3 sense compte, fins a 10 amb el compte gratuït amb registre i totes amb pagament.</span>
+          <span class="summary-go" aria-hidden="true">→</span>
+        </a>
+        <a class="summary-item" href="#mestres">
+          <span class="summary-name" data-ca="Mestres" data-es="Docentes" data-en="Teachers">Mestres</span>
+          <span class="summary-text" data-ca="Catàleg d'imprimibles amb cadenat i compte gratuït amb registre, en preparació." data-es="Catálogo de imprimibles con candado y cuenta gratuita con registro, en preparación." data-en="Locked printables catalogue and free account with registration, in preparation.">Catàleg d'imprimibles amb cadenat i compte gratuït amb registre, en preparació.</span>
+          <span class="summary-go" aria-hidden="true">→</span>
+        </a>
+        <a class="summary-item" href="#families">
+          <span class="summary-name" data-ca="Famílies" data-es="Familias" data-en="Families">Famílies</span>
+          <span class="summary-text" data-ca="Activitats vàries de repàs i un petit tast de la Guineu Kira." data-es="Varias actividades de repaso y una pequeña muestra de la zorra Kira." data-en="Various practice activities and a small taste of Kira the fox.">Activitats vàries de repàs i un petit tast de la Guineu Kira.</span>
+          <span class="summary-go" aria-hidden="true">→</span>
+        </a>
+        <a class="summary-item" href="#plans">
+          <span class="summary-name" data-ca="Plans" data-es="Planes" data-en="Plans">Plans</span>
+          <span class="summary-text" data-ca="Què hi ha a cada pla: gratuïts i de pagament en preparació, sense preus tancats." data-es="Qué hay en cada plan: gratuitos y de pago en preparación, sin precios cerrados." data-en="What's in each plan: free plans and paid plans in preparation, with no final prices.">Què hi ha a cada pla: gratuïts i de pagament en preparació, sense preus tancats.</span>
+          <span class="summary-go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="tab-panel" id="panel-eines" role="tabpanel" aria-labelledby="tab-eines" tabindex="-1" hidden>
   <!-- Free tools -->
   <section id="eines">
     <div class="wrap">
@@ -2192,9 +2271,118 @@
     </div>
   </section>
 
-  <!-- Teachers & families -->
-  <section style="padding-top:8px">
-    <div class="wrap audiences">
+  </div>
+
+  <div class="tab-panel" id="panel-repassar" role="tabpanel" aria-labelledby="tab-repassar" tabindex="-1" hidden>
+  <!-- Learn and practise -->
+  <section id="aprendre">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-ca="Aprendre i repassar" data-es="Aprender y repasar" data-en="Learn and practise">Aprendre i repassar</h2>
+        <p data-ca="Activitats autocorregibles per a l'aula i per a casa, ordenades per matèria. Cada targeta diu en quins idiomes està i a quin nivell de mestre pertany: mostra oberta sense compte, compte gratuït de mestres o plans de pagament." data-es="Actividades autocorregibles para el aula y para casa, ordenadas por materia. Cada tarjeta dice en qué idiomas está y a qué nivel de docente pertenece: muestra abierta sin cuenta, cuenta gratuita de docentes o planes de pago." data-en="Self-marking activities for the classroom and home, ordered by subject. Each card says which languages it is in and which teacher level it belongs to: open sample with no account, free teacher account, or paid plans.">Activitats autocorregibles per a l'aula i per a casa, ordenades per matèria. Cada targeta diu en quins idiomes està i a quin nivell de mestre pertany: mostra oberta sense compte, compte gratuït de mestres o plans de pagament.</p>
+      </div>
+
+
+      <div class="tier-strip" aria-label="Nivells d'accés a les activitats per a mestres">
+        <article class="tier-step">
+          <p class="tier-num">3</p>
+          <h3 data-ca="Sense compte: mostra oberta" data-es="Sin cuenta: muestra abierta" data-en="No account: open sample">Sense compte: mostra oberta</h3>
+          <p data-ca="3 activitats per fer a l'aula, obertes sense registre: Animals, Països d'Europa i Música." data-es="3 actividades para hacer en el aula, abiertas sin registro: Animals, Países de Europa y Música." data-en="3 classroom activities, open with no sign-up: Animals, Countries of Europe and Music.">3 activitats per fer a l'aula, obertes sense registre: Animals, Països d'Europa i Música.</p>
+        </article>
+        <article class="tier-step">
+          <p class="tier-num">10</p>
+          <h3 data-ca="Compte gratuït de mestres amb registre" data-es="Cuenta gratuita de docentes con registro" data-en="Free teacher account with registration">Compte gratuït de mestres amb registre</h3>
+          <p data-ca="Fins a 10 activitats d'aula: les 3 de mostra i 7 més dins el compte gratuït amb registre, amb els imprimibles complets. Sense guardar res." data-es="Hasta 10 actividades de aula: las 3 de muestra y 7 más dentro de la cuenta gratuita con registro, con los imprimibles completos. Sin guardar nada." data-en="Up to 10 classroom activities: the 3 sample ones plus 7 more inside the free account with registration, with the full printables. Saving nothing.">Fins a 10 activitats d'aula: les 3 de mostra i 7 més dins el compte gratuït amb registre, amb els imprimibles complets. Sense guardar res.</p>
+        </article>
+        <article class="tier-step">
+          <p class="tier-num" data-ca="Totes" data-es="Todas" data-en="All">Totes</p>
+          <h3 data-ca="Plans de pagament" data-es="Planes de pago" data-en="Paid plans">Plans de pagament</h3>
+          <p data-ca="Totes les activitats, també les noves que s'hi vagin afegint, amb guardar, sincronitzar i seguiment." data-es="Todas las actividades, también las nuevas que se vayan añadiendo, con guardar, sincronizar y seguimiento." data-en="Every activity, including new ones as they are added, with saving, syncing and tracking.">Totes les activitats, també les noves que s'hi vagin afegint, amb guardar, sincronitzar i seguiment.</p>
+        </article>
+      </div>
+      <p class="tier-note" data-ca="Ara hi ha 9 activitats: el 10 és l'exemple de fins on arribarà el compte gratuït quan el catàleg creixi, així que hi entrarien totes les actuals; a partir de la 11a, les noves seran dels plans de pagament. Mentre el registre gratuït s'activa, les activitats es poden provar des d'aquí; els imprimibles, en canvi, ja només es descarregaran dins la sessió del compte gratuït de mestres amb registre." data-es="Ahora hay 9 actividades: el 10 es el ejemplo de hasta dónde llegará la cuenta gratuita cuando el catálogo crezca, así que entrarían todas las actuales; a partir de la 11.ª, las nuevas serán de los planes de pago. Mientras el registro gratuito se activa, las actividades se pueden probar desde aquí; los imprimibles, en cambio, ya solo se descargarán dentro de la sesión de la cuenta gratuita de docentes con registro." data-en="There are 9 activities now: 10 is the example of how far the free account will reach as the catalogue grows, so all current ones would be included; from the 11th onwards, new ones will belong to the paid plans. While free registration is being activated, activities can be tried from here; printables, however, will only be downloadable inside the free teacher account with registration.">Ara hi ha 9 activitats: el 10 és l'exemple de fins on arribarà el compte gratuït quan el catàleg creixi, així que hi entrarien totes les actuals; a partir de la 11a, les noves seran dels plans de pagament. Mentre el registre gratuït s'activa, les activitats es poden provar des d'aquí; els imprimibles, en canvi, ja només es descarregaran dins la sessió del compte gratuït de mestres amb registre.</p>
+      <div class="learn-group learn-group-first">
+        <h3 data-ca="Llengua i anglès" data-es="Lengua e inglés" data-en="Language and English">Llengua i anglès</h3>
+        <p data-ca="Escoltar, llegir i escriure amb calma" data-es="Escuchar, leer y escribir con calma" data-en="Listen, read and write calmly">Escoltar, llegir i escriure amb calma</p>
+      </div>
+      <div class="learn-grid">
+        <article class="learn-card">
+          <div class="badges"><span class="lang-badge ">CA · ES · EN</span><span class="tier-badge open" data-ca="Mostra oberta · sense compte" data-es="Muestra abierta · sin cuenta" data-en="Open sample · no account">Mostra oberta · sense compte</span></div>
+          <h4 data-ca="Anglès: Animals" data-es="Inglés: Animals" data-en="English: Animals">Anglès: Animals</h4>
+          <p data-ca="Unitat d'anglès per a famílies i aula: escoltar, triar el dibuix, ordenar lletres i fer frases curtes." data-es="Unidad de inglés para familias y aula: escuchar, elegir el dibujo, ordenar letras y hacer frases cortas." data-en="An English unit for families and classroom: listening, picture choice, letter ordering and short sentences.">Unitat d'anglès per a famílies i aula: escoltar, triar el dibuix, ordenar lletres i fer frases curtes.</p>
+          <a class="tool-link" href="assets/activitats/animals/index.html"><span data-ca="Obre Animals" data-es="Abre Animals" data-en="Open Animals">Obre Animals</span><span aria-hidden="true">→</span></a>
+        </article>
+        <article class="learn-card">
+          <div class="badges"><span class="lang-badge ca-only" data-ca="Només en català" data-es="Solo en catalán" data-en="Catalan only">Només en català</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
+          <h4 data-ca="Dictats autocorregibles" data-es="Dictados autocorregibles" data-en="Self-marking dictations">Dictats autocorregibles</h4>
+          <p data-ca="Escolta el dictat, escriu-lo i rep la correcció paraula a paraula, amb pista i sense pressió. També pots preparar el teu dictat." data-es="Escucha el dictado en catalán, escríbelo y recibe la corrección palabra a palabra, con pista y sin presión." data-en="Listen to the Catalan dictation, write it and get calm word-by-word correction, with a hint and no pressure.">Escolta el dictat, escriu-lo i rep la correcció paraula a paraula, amb pista i sense pressió. També pots preparar el teu dictat.</p>
+          <a class="tool-link" href="assets/activitats/dictats/index.html"><span data-ca="Obre els dictats" data-es="Abre los dictados" data-en="Open dictations">Obre els dictats</span><span aria-hidden="true">→</span></a>
+        </article>
+        <article class="learn-card">
+          <div class="badges"><span class="lang-badge ca-only" data-ca="Només en català" data-es="Solo en catalán" data-en="Catalan only">Només en català</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
+          <h4 data-ca="Generador de vocabulari propi" data-es="Generador de vocabulario propio" data-en="Your own vocabulary generator">Generador de vocabulari propi</h4>
+          <p data-ca="Fins a 12 paraules teves amb un banc de 200 pictogrames originals: targetes, làmines A4, joc de pràctica i mides exactes de targeta (per exemple 9 × 6 cm) paginades soles." data-es="Hasta 12 palabras tuyas con un banco de 200 pictogramas originales: tarjetas, láminas A4, juego de práctica y tamaños exactos de tarjeta paginados solos." data-en="Up to 12 of your own words with a bank of 200 original pictograms: cards, A4 sheets, a practice game and exact card sizes paginated for you.">Fins a 12 paraules teves amb un banc de 200 pictogrames originals: targetes, làmines A4, joc de pràctica i mides exactes de targeta (per exemple 9 × 6 cm) paginades soles.</p>
+          <a class="tool-link" href="assets/activitats/vocabulari/index.html"><span data-ca="Crea el teu vocabulari" data-es="Crea tu vocabulario" data-en="Create your vocabulary">Crea el teu vocabulari</span><span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+
+      <div class="learn-group">
+        <h3 data-ca="Medi i món" data-es="Medio y mundo" data-en="The world around us">Medi i món</h3>
+        <p data-ca="El cos, el territori i Europa" data-es="El cuerpo, el territorio y Europa" data-en="The body, our land and Europe">El cos, el territori i Europa</p>
+      </div>
+      <div class="learn-grid">
+        <article class="learn-card">
+          <div class="badges"><span class="lang-badge ca-only" data-ca="Només en català" data-es="Solo en catalán" data-en="Catalan only">Només en català</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
+          <h4 data-ca="El cos humà" data-es="El cuerpo humano" data-en="The human body">El cos humà</h4>
+          <p data-ca="Els aparells i sistemes del cos amb làmines clares i jocs de repàs per a primària." data-es="Los aparatos y sistemas del cuerpo con láminas claras y juegos de repaso para primaria." data-en="Body systems with clear diagrams and practice games for primary.">Els aparells i sistemes del cos amb làmines clares i jocs de repàs per a primària.</p>
+          <a class="tool-link" href="assets/activitats/cos-huma/index.html"><span data-ca="Obre el cos humà" data-es="Abre el cuerpo humano" data-en="Open the human body">Obre el cos humà</span><span aria-hidden="true">→</span></a>
+        </article>
+        <article class="learn-card">
+          <div class="badges"><span class="lang-badge ca-only" data-ca="Només en català" data-es="Solo en catalán" data-en="Catalan only">Només en català</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
+          <h4 data-ca="Comarques de Catalunya" data-es="Comarcas de Cataluña" data-en="Comarques of Catalonia">Comarques de Catalunya</h4>
+          <p data-ca="Aprèn les comarques i situa-les al mapa, amb províncies, capitals i jocs autocorregibles." data-es="Aprende las comarcas y sitúalas en el mapa, con provincias, capitales y juegos autocorregibles." data-en="Learn the comarques and place them on the map, with provinces, capitals and self-marking games.">Aprèn les comarques i situa-les al mapa, amb províncies, capitals i jocs autocorregibles.</p>
+          <a class="tool-link" href="assets/activitats/comarques/index.html"><span data-ca="Obre les comarques" data-es="Abre las comarcas" data-en="Open comarques">Obre les comarques</span><span aria-hidden="true">→</span></a>
+        </article>
+        <article class="learn-card">
+          <div class="badges"><span class="lang-badge ">CA · ES</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
+          <h4 data-ca="Províncies d'Espanya" data-es="Provincias de España" data-en="Provinces of Spain">Províncies d'Espanya</h4>
+          <p data-ca="Situa les províncies al mapa, amb comunitats autònomes, capitals i jocs autocorregibles." data-es="Sitúa las provincias en el mapa, con comunidades autónomas, capitales y juegos autocorregibles." data-en="Place the provinces on the map, with autonomous communities, capitals and self-marking games.">Situa les províncies al mapa, amb comunitats autònomes, capitals i jocs autocorregibles.</p>
+          <a class="tool-link" href="assets/activitats/provincies/index.html"><span data-ca="Obre les províncies" data-es="Abre las provincias" data-en="Open provinces">Obre les províncies</span><span aria-hidden="true">→</span></a>
+        </article>
+        <article class="learn-card">
+          <div class="badges"><span class="lang-badge ">CA · ES · EN</span><span class="tier-badge open" data-ca="Mostra oberta · sense compte" data-es="Muestra abierta · sin cuenta" data-en="Open sample · no account">Mostra oberta · sense compte</span></div>
+          <h4 data-ca="Països d'Europa" data-es="Países de Europa" data-en="Countries of Europe">Països d'Europa</h4>
+          <p data-ca="Aprèn els països d'Europa i situa'ls al mapa, amb capitals i jocs autocorregibles." data-es="Aprende los países de Europa y sitúalos en el mapa, con capitales y juegos autocorregibles." data-en="Learn the countries of Europe and place them on the map, with capitals and self-marking games.">Aprèn els països d'Europa i situa'ls al mapa, amb capitals i jocs autocorregibles.</p>
+          <a class="tool-link" href="assets/activitats/europa/index.html"><span data-ca="Obre Europa" data-es="Abre Europa" data-en="Open Europe">Obre Europa</span><span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+
+      <div class="learn-group">
+        <h3 data-ca="Música i programació docent" data-es="Música y programación docente" data-en="Music and teacher planning">Música i programació docent</h3>
+        <p data-ca="Per escoltar, crear i preparar classes" data-es="Para escuchar, crear y preparar clases" data-en="To listen, create and prepare lessons">Per escoltar, crear i preparar classes</p>
+      </div>
+      <div class="learn-grid">
+        <article class="learn-card">
+          <div class="badges"><span class="lang-badge ">CA · ES · EN</span><span class="tier-badge open" data-ca="Mostra oberta · sense compte" data-es="Muestra abierta · sin cuenta" data-en="Open sample · no account">Mostra oberta · sense compte</span></div>
+          <h4 data-ca="Música" data-es="Música" data-en="Music">Música</h4>
+          <p data-ca="Reconeix instruments pel so, compon una cançó al pentagrama i escolta-la amb diferents instruments." data-es="Reconoce instrumentos por el sonido, compone una canción en el pentagrama y escúchala con diferentes instrumentos." data-en="Recognise instruments by sound, compose a song on the staff and play it back with different instruments.">Reconeix instruments pel so, compon una cançó al pentagrama i escolta-la amb diferents instruments.</p>
+          <a class="tool-link" href="assets/activitats/musica/index.html"><span data-ca="Obre la música" data-es="Abre la música" data-en="Open music">Obre la música</span><span aria-hidden="true">→</span></a>
+        </article>
+        <article class="learn-card">
+          <div class="badges"><span class="lang-badge ">CA · ES · EN</span><span class="sample-badge" data-ca="Mostra" data-es="Muestra" data-en="Sample">Mostra</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
+          <h4 data-ca="Programador de situacions d'aprenentatge" data-es="Programador de situaciones de aprendizaje" data-en="Learning situation planner">Programador de situacions d'aprenentatge</h4>
+          <p data-ca="Mostra per programar una SA/UD amb les finestres de l'àrea, el tema, els objectius, el producte final i les adaptacions NESE, amb l'esquelet editable." data-es="Muestra para programar una SA/UD con las ventanas del área, el tema, los objetivos, el producto final y las adaptaciones NESE, con el esqueleto editable." data-en="A sample for planning a learning situation: area, topic, objectives, final product and NESE adaptations, with an editable skeleton.">Mostra per programar una SA/UD amb les finestres de l'àrea, el tema, els objectius, el producte final i les adaptacions NESE, amb l'esquelet editable.</p>
+          <a class="tool-link" href="assets/activitats/programador-sa/index.html"><span data-ca="Prova la mostra de SA" data-es="Prueba la muestra de SA" data-en="Try the SA sample">Prova la mostra de SA</span><span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="tab-panel" id="panel-mestres" role="tabpanel" aria-labelledby="tab-mestres" tabindex="-1" hidden>
+  <section style="padding-top:28px">
+    <div class="wrap audiences single">
       <article class="audience teachers" id="mestres">
         <h2 data-ca="Per a mestres" data-es="Para docentes" data-en="For teachers">Per a mestres</h2>
         <p data-ca="Eines d'aula, imprimibles, generador de vocabulari i una mostra de programador de situacions d'aprenentatge, pensats des de l'aula." data-es="Herramientas de aula, imprimibles, generador de vocabulario y una muestra de programador de situaciones de aprendizaje, pensados desde el aula." data-en="Classroom tools, printables, a vocabulary generator and a sample learning-situation planner, designed in the classroom.">Eines d'aula, imprimibles, generador de vocabulari i una mostra de programador de situacions d'aprenentatge, pensats des de l'aula.</p>
@@ -2211,24 +2399,8 @@
           <a class="audience-link" href="#eines"><span data-ca="Eines gratuïtes" data-es="Herramientas gratuitas" data-en="Free tools">Eines gratuïtes</span><span aria-hidden="true">→</span></a>
         </div>
       </article>
-
-      <article class="audience families" id="families">
-        <h2 data-ca="Per a famílies" data-es="Para familias" data-en="For families">Per a famílies</h2>
-        <p data-ca="Un pla gratuït per a famílies, en preparació, amb activitats vàries de repàs i un petit tast de la Guineu Kira per fer a qualsevol lloc. La continuïtat —guardar el progrés i seguir on ho havíeu deixat— serà del pla Pro." data-es="Un plan gratuito para familias, en preparación, con varias actividades de repaso y una pequeña muestra de la zorra Kira para hacer en cualquier sitio. La continuidad —guardar el progreso y seguir donde lo habíais dejado— será del plan Pro." data-en="A free family plan, in preparation, with various practice activities and a small taste of Kira the fox to do anywhere. Continuity — saving progress and picking up where you left off — will belong to the Pro plan.">Un pla gratuït per a famílies, en preparació, amb activitats vàries de repàs i un petit tast de la Guineu Kira per fer a qualsevol lloc. La continuïtat —guardar el progrés i seguir on ho havíeu deixat— serà del pla Pro.</p>
-        <ul>
-          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Sessions de 3 a 5 minuts, autocorregibles" data-es="Sesiones de 3 a 5 minutos, autocorregibles" data-en="3 to 5 minute sessions, self-marking">Sessions de 3 a 5 minuts, autocorregibles</span></li>
-          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Nivells 1–10, infantil i primària" data-es="Niveles 1–10, infantil y primaria" data-en="Levels 1–10, early years and primary">Nivells 1–10, infantil i primària</span></li>
-          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Pla gratuït amb registre, en preparació: activitats vàries i petit tast amb la Kira, sense guardar res" data-es="Plan gratuito con registro, en preparación: varias actividades y pequeña muestra con Kira, sin guardar nada" data-en="Free plan with registration, in preparation: various activities and a small taste with Kira, saving nothing">Pla gratuït amb registre, en preparació: activitats vàries i petit tast amb la Kira, sense guardar res</span></li>
-          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Guardar el progrés, l'historial i l'espai de pares amb continuïtat" data-es="Guardar el progreso, el historial y el espacio de padres con continuidad" data-en="Save progress, history and the parent space with continuity">Guardar el progrés, l'historial i l'espai de pares amb continuïtat</span><span class="pro-badge" data-ca="Es pot fer amb el pla Pro" data-es="Se puede hacer con el plan Pro" data-en="Available with the Pro plan">Es pot fer amb el pla Pro</span></li>
-        </ul>
-        <div class="audience-actions">
-          <a class="audience-link" href="#compte-families"><span data-ca="Compte gratuït de famílies" data-es="Cuenta gratuita de familias" data-en="Free family account">Compte gratuït de famílies</span><span aria-hidden="true">→</span></a>
-          <a class="audience-link" href="#espai-familiar"><span data-ca="Prova el tast gratuït amb la Kira" data-es="Prueba la muestra gratuita con Kira" data-en="Try the free taste with Kira">Prova el tast gratuït amb la Kira</span><span aria-hidden="true">→</span></a>
-        </div>
-      </article>
     </div>
   </section>
-
 
   <!-- Free teacher account: registration preview, in preparation -->
   <section id="compte-mestre" style="padding-top:8px">
@@ -2804,108 +2976,30 @@
   </section>
 
 
-  <!-- Learn and practise -->
-  <section id="aprendre" style="padding-top:8px">
+  </div>
+
+  <div class="tab-panel" id="panel-families" role="tabpanel" aria-labelledby="tab-families" tabindex="-1" hidden>
+  <section style="padding-top:28px">
+    <div class="wrap audiences single">
+      <article class="audience families" id="families">
+        <h2 data-ca="Per a famílies" data-es="Para familias" data-en="For families">Per a famílies</h2>
+        <p data-ca="Un pla gratuït per a famílies, en preparació, amb activitats vàries de repàs i un petit tast de la Guineu Kira per fer a qualsevol lloc. La continuïtat —guardar el progrés i seguir on ho havíeu deixat— serà del pla Pro." data-es="Un plan gratuito para familias, en preparación, con varias actividades de repaso y una pequeña muestra de la zorra Kira para hacer en cualquier sitio. La continuidad —guardar el progreso y seguir donde lo habíais dejado— será del plan Pro." data-en="A free family plan, in preparation, with various practice activities and a small taste of Kira the fox to do anywhere. Continuity — saving progress and picking up where you left off — will belong to the Pro plan.">Un pla gratuït per a famílies, en preparació, amb activitats vàries de repàs i un petit tast de la Guineu Kira per fer a qualsevol lloc. La continuïtat —guardar el progrés i seguir on ho havíeu deixat— serà del pla Pro.</p>
+        <ul>
+          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Sessions de 3 a 5 minuts, autocorregibles" data-es="Sesiones de 3 a 5 minutos, autocorregibles" data-en="3 to 5 minute sessions, self-marking">Sessions de 3 a 5 minuts, autocorregibles</span></li>
+          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Nivells 1–10, infantil i primària" data-es="Niveles 1–10, infantil y primaria" data-en="Levels 1–10, early years and primary">Nivells 1–10, infantil i primària</span></li>
+          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Pla gratuït amb registre, en preparació: activitats vàries i petit tast amb la Kira, sense guardar res" data-es="Plan gratuito con registro, en preparación: varias actividades y pequeña muestra con Kira, sin guardar nada" data-en="Free plan with registration, in preparation: various activities and a small taste with Kira, saving nothing">Pla gratuït amb registre, en preparació: activitats vàries i petit tast amb la Kira, sense guardar res</span></li>
+          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Guardar el progrés, l'historial i l'espai de pares amb continuïtat" data-es="Guardar el progreso, el historial y el espacio de padres con continuidad" data-en="Save progress, history and the parent space with continuity">Guardar el progrés, l'historial i l'espai de pares amb continuïtat</span><span class="pro-badge" data-ca="Es pot fer amb el pla Pro" data-es="Se puede hacer con el plan Pro" data-en="Available with the Pro plan">Es pot fer amb el pla Pro</span></li>
+        </ul>
+        <div class="audience-actions">
+          <a class="audience-link" href="#compte-families"><span data-ca="Compte gratuït de famílies" data-es="Cuenta gratuita de familias" data-en="Free family account">Compte gratuït de famílies</span><span aria-hidden="true">→</span></a>
+          <a class="audience-link" href="#espai-familiar"><span data-ca="Prova el tast gratuït amb la Kira" data-es="Prueba la muestra gratuita con Kira" data-en="Try the free taste with Kira">Prova el tast gratuït amb la Kira</span><span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
     <div class="wrap">
-      <div class="section-head">
-        <h2 data-ca="Aprendre i repassar" data-es="Aprender y repasar" data-en="Learn and practise">Aprendre i repassar</h2>
-        <p data-ca="Activitats autocorregibles per a l'aula i per a casa, ordenades per matèria. Cada targeta diu en quins idiomes està i a quin nivell de mestre pertany: mostra oberta sense compte, compte gratuït de mestres o plans de pagament." data-es="Actividades autocorregibles para el aula y para casa, ordenadas por materia. Cada tarjeta dice en qué idiomas está y a qué nivel de docente pertenece: muestra abierta sin cuenta, cuenta gratuita de docentes o planes de pago." data-en="Self-marking activities for the classroom and home, ordered by subject. Each card says which languages it is in and which teacher level it belongs to: open sample with no account, free teacher account, or paid plans.">Activitats autocorregibles per a l'aula i per a casa, ordenades per matèria. Cada targeta diu en quins idiomes està i a quin nivell de mestre pertany: mostra oberta sense compte, compte gratuït de mestres o plans de pagament.</p>
-      </div>
-
-
-      <div class="tier-strip" aria-label="Nivells d'accés a les activitats per a mestres">
-        <article class="tier-step">
-          <p class="tier-num">3</p>
-          <h3 data-ca="Sense compte: mostra oberta" data-es="Sin cuenta: muestra abierta" data-en="No account: open sample">Sense compte: mostra oberta</h3>
-          <p data-ca="3 activitats per fer a l'aula, obertes sense registre: Animals, Països d'Europa i Música." data-es="3 actividades para hacer en el aula, abiertas sin registro: Animals, Países de Europa y Música." data-en="3 classroom activities, open with no sign-up: Animals, Countries of Europe and Music.">3 activitats per fer a l'aula, obertes sense registre: Animals, Països d'Europa i Música.</p>
-        </article>
-        <article class="tier-step">
-          <p class="tier-num">10</p>
-          <h3 data-ca="Compte gratuït de mestres amb registre" data-es="Cuenta gratuita de docentes con registro" data-en="Free teacher account with registration">Compte gratuït de mestres amb registre</h3>
-          <p data-ca="Fins a 10 activitats d'aula: les 3 de mostra i 7 més dins el compte gratuït amb registre, amb els imprimibles complets. Sense guardar res." data-es="Hasta 10 actividades de aula: las 3 de muestra y 7 más dentro de la cuenta gratuita con registro, con los imprimibles completos. Sin guardar nada." data-en="Up to 10 classroom activities: the 3 sample ones plus 7 more inside the free account with registration, with the full printables. Saving nothing.">Fins a 10 activitats d'aula: les 3 de mostra i 7 més dins el compte gratuït amb registre, amb els imprimibles complets. Sense guardar res.</p>
-        </article>
-        <article class="tier-step">
-          <p class="tier-num" data-ca="Totes" data-es="Todas" data-en="All">Totes</p>
-          <h3 data-ca="Plans de pagament" data-es="Planes de pago" data-en="Paid plans">Plans de pagament</h3>
-          <p data-ca="Totes les activitats, també les noves que s'hi vagin afegint, amb guardar, sincronitzar i seguiment." data-es="Todas las actividades, también las nuevas que se vayan añadiendo, con guardar, sincronizar y seguimiento." data-en="Every activity, including new ones as they are added, with saving, syncing and tracking.">Totes les activitats, també les noves que s'hi vagin afegint, amb guardar, sincronitzar i seguiment.</p>
-        </article>
-      </div>
-      <p class="tier-note" data-ca="Ara hi ha 9 activitats: el 10 és l'exemple de fins on arribarà el compte gratuït quan el catàleg creixi, així que hi entrarien totes les actuals; a partir de la 11a, les noves seran dels plans de pagament. Mentre el registre gratuït s'activa, les activitats es poden provar des d'aquí; els imprimibles, en canvi, ja només es descarregaran dins la sessió del compte gratuït de mestres amb registre." data-es="Ahora hay 9 actividades: el 10 es el ejemplo de hasta dónde llegará la cuenta gratuita cuando el catálogo crezca, así que entrarían todas las actuales; a partir de la 11.ª, las nuevas serán de los planes de pago. Mientras el registro gratuito se activa, las actividades se pueden probar desde aquí; los imprimibles, en cambio, ya solo se descargarán dentro de la sesión de la cuenta gratuita de docentes con registro." data-en="There are 9 activities now: 10 is the example of how far the free account will reach as the catalogue grows, so all current ones would be included; from the 11th onwards, new ones will belong to the paid plans. While free registration is being activated, activities can be tried from here; printables, however, will only be downloadable inside the free teacher account with registration.">Ara hi ha 9 activitats: el 10 és l'exemple de fins on arribarà el compte gratuït quan el catàleg creixi, així que hi entrarien totes les actuals; a partir de la 11a, les noves seran dels plans de pagament. Mentre el registre gratuït s'activa, les activitats es poden provar des d'aquí; els imprimibles, en canvi, ja només es descarregaran dins la sessió del compte gratuït de mestres amb registre.</p>
-      <div class="learn-group learn-group-first">
-        <h3 data-ca="Llengua i anglès" data-es="Lengua e inglés" data-en="Language and English">Llengua i anglès</h3>
-        <p data-ca="Escoltar, llegir i escriure amb calma" data-es="Escuchar, leer y escribir con calma" data-en="Listen, read and write calmly">Escoltar, llegir i escriure amb calma</p>
-      </div>
-      <div class="learn-grid">
-        <article class="learn-card">
-          <div class="badges"><span class="lang-badge ">CA · ES · EN</span><span class="tier-badge open" data-ca="Mostra oberta · sense compte" data-es="Muestra abierta · sin cuenta" data-en="Open sample · no account">Mostra oberta · sense compte</span></div>
-          <h4 data-ca="Anglès: Animals" data-es="Inglés: Animals" data-en="English: Animals">Anglès: Animals</h4>
-          <p data-ca="Unitat d'anglès per a famílies i aula: escoltar, triar el dibuix, ordenar lletres i fer frases curtes." data-es="Unidad de inglés para familias y aula: escuchar, elegir el dibujo, ordenar letras y hacer frases cortas." data-en="An English unit for families and classroom: listening, picture choice, letter ordering and short sentences.">Unitat d'anglès per a famílies i aula: escoltar, triar el dibuix, ordenar lletres i fer frases curtes.</p>
-          <a class="tool-link" href="assets/activitats/animals/index.html"><span data-ca="Obre Animals" data-es="Abre Animals" data-en="Open Animals">Obre Animals</span><span aria-hidden="true">→</span></a>
-        </article>
-        <article class="learn-card">
-          <div class="badges"><span class="lang-badge ca-only" data-ca="Només en català" data-es="Solo en catalán" data-en="Catalan only">Només en català</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
-          <h4 data-ca="Dictats autocorregibles" data-es="Dictados autocorregibles" data-en="Self-marking dictations">Dictats autocorregibles</h4>
-          <p data-ca="Escolta el dictat, escriu-lo i rep la correcció paraula a paraula, amb pista i sense pressió. També pots preparar el teu dictat." data-es="Escucha el dictado en catalán, escríbelo y recibe la corrección palabra a palabra, con pista y sin presión." data-en="Listen to the Catalan dictation, write it and get calm word-by-word correction, with a hint and no pressure.">Escolta el dictat, escriu-lo i rep la correcció paraula a paraula, amb pista i sense pressió. També pots preparar el teu dictat.</p>
-          <a class="tool-link" href="assets/activitats/dictats/index.html"><span data-ca="Obre els dictats" data-es="Abre los dictados" data-en="Open dictations">Obre els dictats</span><span aria-hidden="true">→</span></a>
-        </article>
-        <article class="learn-card">
-          <div class="badges"><span class="lang-badge ca-only" data-ca="Només en català" data-es="Solo en catalán" data-en="Catalan only">Només en català</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
-          <h4 data-ca="Generador de vocabulari propi" data-es="Generador de vocabulario propio" data-en="Your own vocabulary generator">Generador de vocabulari propi</h4>
-          <p data-ca="Fins a 12 paraules teves amb un banc de 200 pictogrames originals: targetes, làmines A4, joc de pràctica i mides exactes de targeta (per exemple 9 × 6 cm) paginades soles." data-es="Hasta 12 palabras tuyas con un banco de 200 pictogramas originales: tarjetas, láminas A4, juego de práctica y tamaños exactos de tarjeta paginados solos." data-en="Up to 12 of your own words with a bank of 200 original pictograms: cards, A4 sheets, a practice game and exact card sizes paginated for you.">Fins a 12 paraules teves amb un banc de 200 pictogrames originals: targetes, làmines A4, joc de pràctica i mides exactes de targeta (per exemple 9 × 6 cm) paginades soles.</p>
-          <a class="tool-link" href="assets/activitats/vocabulari/index.html"><span data-ca="Crea el teu vocabulari" data-es="Crea tu vocabulario" data-en="Create your vocabulary">Crea el teu vocabulari</span><span aria-hidden="true">→</span></a>
-        </article>
-      </div>
-
-      <div class="learn-group">
-        <h3 data-ca="Medi i món" data-es="Medio y mundo" data-en="The world around us">Medi i món</h3>
-        <p data-ca="El cos, el territori i Europa" data-es="El cuerpo, el territorio y Europa" data-en="The body, our land and Europe">El cos, el territori i Europa</p>
-      </div>
-      <div class="learn-grid">
-        <article class="learn-card">
-          <div class="badges"><span class="lang-badge ca-only" data-ca="Només en català" data-es="Solo en catalán" data-en="Catalan only">Només en català</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
-          <h4 data-ca="El cos humà" data-es="El cuerpo humano" data-en="The human body">El cos humà</h4>
-          <p data-ca="Els aparells i sistemes del cos amb làmines clares i jocs de repàs per a primària." data-es="Los aparatos y sistemas del cuerpo con láminas claras y juegos de repaso para primaria." data-en="Body systems with clear diagrams and practice games for primary.">Els aparells i sistemes del cos amb làmines clares i jocs de repàs per a primària.</p>
-          <a class="tool-link" href="assets/activitats/cos-huma/index.html"><span data-ca="Obre el cos humà" data-es="Abre el cuerpo humano" data-en="Open the human body">Obre el cos humà</span><span aria-hidden="true">→</span></a>
-        </article>
-        <article class="learn-card">
-          <div class="badges"><span class="lang-badge ca-only" data-ca="Només en català" data-es="Solo en catalán" data-en="Catalan only">Només en català</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
-          <h4 data-ca="Comarques de Catalunya" data-es="Comarcas de Cataluña" data-en="Comarques of Catalonia">Comarques de Catalunya</h4>
-          <p data-ca="Aprèn les comarques i situa-les al mapa, amb províncies, capitals i jocs autocorregibles." data-es="Aprende las comarcas y sitúalas en el mapa, con provincias, capitales y juegos autocorregibles." data-en="Learn the comarques and place them on the map, with provinces, capitals and self-marking games.">Aprèn les comarques i situa-les al mapa, amb províncies, capitals i jocs autocorregibles.</p>
-          <a class="tool-link" href="assets/activitats/comarques/index.html"><span data-ca="Obre les comarques" data-es="Abre las comarcas" data-en="Open comarques">Obre les comarques</span><span aria-hidden="true">→</span></a>
-        </article>
-        <article class="learn-card">
-          <div class="badges"><span class="lang-badge ">CA · ES</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
-          <h4 data-ca="Províncies d'Espanya" data-es="Provincias de España" data-en="Provinces of Spain">Províncies d'Espanya</h4>
-          <p data-ca="Situa les províncies al mapa, amb comunitats autònomes, capitals i jocs autocorregibles." data-es="Sitúa las provincias en el mapa, con comunidades autónomas, capitales y juegos autocorregibles." data-en="Place the provinces on the map, with autonomous communities, capitals and self-marking games.">Situa les províncies al mapa, amb comunitats autònomes, capitals i jocs autocorregibles.</p>
-          <a class="tool-link" href="assets/activitats/provincies/index.html"><span data-ca="Obre les províncies" data-es="Abre las provincias" data-en="Open provinces">Obre les províncies</span><span aria-hidden="true">→</span></a>
-        </article>
-        <article class="learn-card">
-          <div class="badges"><span class="lang-badge ">CA · ES · EN</span><span class="tier-badge open" data-ca="Mostra oberta · sense compte" data-es="Muestra abierta · sin cuenta" data-en="Open sample · no account">Mostra oberta · sense compte</span></div>
-          <h4 data-ca="Països d'Europa" data-es="Países de Europa" data-en="Countries of Europe">Països d'Europa</h4>
-          <p data-ca="Aprèn els països d'Europa i situa'ls al mapa, amb capitals i jocs autocorregibles." data-es="Aprende los países de Europa y sitúalos en el mapa, con capitales y juegos autocorregibles." data-en="Learn the countries of Europe and place them on the map, with capitals and self-marking games.">Aprèn els països d'Europa i situa'ls al mapa, amb capitals i jocs autocorregibles.</p>
-          <a class="tool-link" href="assets/activitats/europa/index.html"><span data-ca="Obre Europa" data-es="Abre Europa" data-en="Open Europe">Obre Europa</span><span aria-hidden="true">→</span></a>
-        </article>
-      </div>
-
-      <div class="learn-group">
-        <h3 data-ca="Música i programació docent" data-es="Música y programación docente" data-en="Music and teacher planning">Música i programació docent</h3>
-        <p data-ca="Per escoltar, crear i preparar classes" data-es="Para escuchar, crear y preparar clases" data-en="To listen, create and prepare lessons">Per escoltar, crear i preparar classes</p>
-      </div>
-      <div class="learn-grid">
-        <article class="learn-card">
-          <div class="badges"><span class="lang-badge ">CA · ES · EN</span><span class="tier-badge open" data-ca="Mostra oberta · sense compte" data-es="Muestra abierta · sin cuenta" data-en="Open sample · no account">Mostra oberta · sense compte</span></div>
-          <h4 data-ca="Música" data-es="Música" data-en="Music">Música</h4>
-          <p data-ca="Reconeix instruments pel so, compon una cançó al pentagrama i escolta-la amb diferents instruments." data-es="Reconoce instrumentos por el sonido, compone una canción en el pentagrama y escúchala con diferentes instrumentos." data-en="Recognise instruments by sound, compose a song on the staff and play it back with different instruments.">Reconeix instruments pel so, compon una cançó al pentagrama i escolta-la amb diferents instruments.</p>
-          <a class="tool-link" href="assets/activitats/musica/index.html"><span data-ca="Obre la música" data-es="Abre la música" data-en="Open music">Obre la música</span><span aria-hidden="true">→</span></a>
-        </article>
-        <article class="learn-card">
-          <div class="badges"><span class="lang-badge ">CA · ES · EN</span><span class="sample-badge" data-ca="Mostra" data-es="Muestra" data-en="Sample">Mostra</span><span class="tier-badge account" data-ca="Compte gratuït amb registre" data-es="Cuenta gratuita con registro" data-en="Free account with registration">Compte gratuït amb registre</span></div>
-          <h4 data-ca="Programador de situacions d'aprenentatge" data-es="Programador de situaciones de aprendizaje" data-en="Learning situation planner">Programador de situacions d'aprenentatge</h4>
-          <p data-ca="Mostra per programar una SA/UD amb les finestres de l'àrea, el tema, els objectius, el producte final i les adaptacions NESE, amb l'esquelet editable." data-es="Muestra para programar una SA/UD con las ventanas del área, el tema, los objetivos, el producto final y las adaptaciones NESE, con el esqueleto editable." data-en="A sample for planning a learning situation: area, topic, objectives, final product and NESE adaptations, with an editable skeleton.">Mostra per programar una SA/UD amb les finestres de l'àrea, el tema, els objectius, el producte final i les adaptacions NESE, amb l'esquelet editable.</p>
-          <a class="tool-link" href="assets/activitats/programador-sa/index.html"><span data-ca="Prova la mostra de SA" data-es="Prueba la muestra de SA" data-en="Try the SA sample">Prova la mostra de SA</span><span aria-hidden="true">→</span></a>
-        </article>
-      </div>
-
       <article class="family-feature" id="espai-familiar">
         <div class="kira-wrap">
           <svg viewBox="0 0 240 240" role="img" aria-label="La Guineu Kira">
@@ -2991,7 +3085,6 @@
       </div>
     </div>
   </section>
-
 
   <!-- Free family account: registration preview, in preparation -->
   <section id="compte-families" style="padding-top:8px">
@@ -3093,8 +3186,11 @@
     </div>
   </section>
 
+  </div>
+
+  <div class="tab-panel" id="panel-plans" role="tabpanel" aria-labelledby="tab-plans" tabindex="-1" hidden>
   <!-- Plans: free and paid, clearly explained -->
-  <section id="plans" style="padding-top:8px">
+  <section id="plans">
     <div class="wrap">
       <div class="section-head">
         <h2 data-ca="Plans: què hi ha a cada pla" data-es="Planes: qué hay en cada plan" data-en="Plans: what's in each plan">Plans: què hi ha a cada pla</h2>
@@ -3217,6 +3313,9 @@
     </div>
   </section>
 
+  </div>
+
+  <div class="tab-panel" id="panel-qui-soc" role="region" aria-label="Qui sóc" data-ca-aria="Qui sóc" data-es-aria="Quién soy" data-en-aria="About me" tabindex="-1" hidden>
   <!-- About me -->
   <section class="page-section" id="qui-soc">
     <div class="wrap">
@@ -3265,6 +3364,9 @@
     </div>
   </section>
 
+  </div>
+
+  <div class="tab-panel" id="panel-privadesa" role="region" aria-label="Privadesa" data-ca-aria="Privadesa" data-es-aria="Privacidad" data-en-aria="Privacy" tabindex="-1" hidden>
   <!-- Privacy in plain language -->
   <section class="page-section" id="privadesa" style="padding-top:8px">
     <div class="wrap">
@@ -3307,6 +3409,9 @@
     </div>
   </section>
 
+  </div>
+
+  <div class="tab-panel" id="panel-preguntes" role="region" aria-label="Preguntes freqüents" data-ca-aria="Preguntes freqüents" data-es-aria="Preguntas frecuentes" data-en-aria="Frequently asked questions" tabindex="-1" hidden>
   <!-- FAQ -->
   <section class="page-section" id="preguntes" style="padding-top:8px">
     <div class="wrap">
@@ -3351,8 +3456,11 @@
     </div>
   </section>
 
+  </div>
+
+  <div class="tab-panel" id="panel-contacte" role="region" aria-label="Contacte" data-ca-aria="Contacte" data-es-aria="Contacto" data-en-aria="Contact" tabindex="-1" hidden>
   <!-- Contact -->
-  <section class="page-section" id="contacte" style="padding-top:8px">
+  <section class="page-section" id="contacte">
     <div class="wrap">
       <div class="contact-grid">
         <div class="contact-intro">
@@ -3437,7 +3545,7 @@
       </div>
     </div>
   </section>
-
+  </div>
 </main>
 
 <footer>
@@ -7820,6 +7928,118 @@
   renderTimer();
   renderValueLabel();
   renderNoise();
+})();
+</script>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('header nav [role="tab"]'));
+  var panels = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.tab-panel'), function (panel) {
+    panels[panel.id] = panel;
+  });
+  // Every existing hash keeps working: it opens the panel that contains it.
+  var routes = {
+    '': ['panel-inici', null], 'inici': ['panel-inici', null],
+    'eines': ['panel-eines', null],
+    'aprendre': ['panel-repassar', null], 'repassar': ['panel-repassar', null],
+    'mestres': ['panel-mestres', null],
+    'compte-mestre': ['panel-mestres', 'compte-mestre'],
+    'imprimibles': ['panel-mestres', 'imprimibles'],
+    'families': ['panel-families', null],
+    'espai-familiar': ['panel-families', 'espai-familiar'],
+    'compte-families': ['panel-families', 'compte-families'],
+    'plans': ['panel-plans', null],
+    'qui-soc': ['panel-qui-soc', null],
+    'privadesa': ['panel-privadesa', null],
+    'preguntes': ['panel-preguntes', null],
+    'contacte': ['panel-contacte', null],
+    'xarxes': ['panel-contacte', 'xarxes']
+  };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var currentPanelId = 'panel-inici';
+
+  function activate(hash, options) {
+    options = options || {};
+    var route = routes[hash];
+    if (!route) return false;
+    var panel = panels[route[0]];
+    if (!panel) return false;
+    var switching = currentPanelId !== panel.id;
+    currentPanelId = panel.id;
+    Object.keys(panels).forEach(function (id) { panels[id].hidden = panels[id] !== panel; });
+    var anySelected = false;
+    tabs.forEach(function (tab) {
+      var selected = tab.getAttribute('aria-controls') === panel.id;
+      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+      tab.tabIndex = selected ? 0 : -1;
+      if (selected) anySelected = true;
+    });
+    if (!anySelected && tabs.length) tabs[0].tabIndex = 0;
+    var target = route[1] ? document.getElementById(route[1]) : null;
+    if (options.focusPanel) {
+      var focusEl = target || panel;
+      if (!focusEl.hasAttribute('tabindex')) focusEl.setAttribute('tabindex', '-1');
+      focusEl.focus({ preventScroll: true });
+    }
+    if (options.scroll !== false) {
+      // Changing tab is a page change: jump straight there. Moving within
+      // the same panel (e.g. Mestres -> imprimibles) scrolls smoothly.
+      var behavior = (reduced || switching) ? 'instant' : 'smooth';
+      if (target) {
+        target.scrollIntoView({ behavior: behavior, block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: behavior });
+      }
+    }
+    return true;
+  }
+
+  function hashOf(link) {
+    var href = link.getAttribute('href') || '';
+    return href.charAt(0) === '#' ? href.slice(1) : null;
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest ? event.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    var hash = hashOf(link);
+    if (hash === null || !routes.hasOwnProperty(hash)) return;
+    event.preventDefault();
+    var isTab = link.getAttribute('role') === 'tab';
+    if (window.location.hash !== '#' + hash) {
+      window.history.pushState(null, '', '#' + hash);
+    }
+    activate(hash, { focusPanel: !isTab });
+  });
+
+  var tablist = document.querySelector('header nav[role="tablist"]');
+  if (tablist) {
+    tablist.addEventListener('keydown', function (event) {
+      var current = tabs.indexOf(document.activeElement);
+      if (current < 0) return;
+      var next = null;
+      if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      var hash = hashOf(tabs[next]);
+      window.history.replaceState(null, '', '#' + hash);
+      activate(hash, {});
+      tabs[next].focus({ preventScroll: true });
+    });
+  }
+
+  window.addEventListener('hashchange', function () {
+    activate(window.location.hash.slice(1), {});
+  });
+
+  var initial = window.location.hash.slice(1);
+  if (!activate(initial, { scroll: initial !== '' })) {
+    activate('inici', { scroll: false });
+  }
 })();
 </script>
 </body>
