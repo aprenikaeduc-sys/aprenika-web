@@ -703,10 +703,12 @@
   .aid-toggle{font-weight:900;font-size:15px;min-height:48px;padding:9px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink)}
   .aid-toggle[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
   .kira-says{background:#FFF7ED;border:1px solid #F2C894;border-radius:18px;padding:16px 20px;font-weight:800;font-size:18px;margin:0 0 18px}
-  .family-question{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:clamp(30px,5vw,44px);text-align:center;margin:10px 0 6px}
-  .family-dots{text-align:center;font-size:22px;letter-spacing:6px;color:var(--teal);min-height:1.4em;margin:0 0 12px;word-break:break-all}
+  .family-question{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:clamp(26px,4.4vw,40px);text-align:center;margin:10px auto 6px;max-width:760px;text-wrap:balance}
+  .family-course-note{background:#EAF5F1;border:1px solid #BFE3D8;border-radius:16px;padding:13px 16px;font-weight:800;color:var(--ink);margin:0 0 16px}
+  .family-course-note small{display:block;font-weight:700;color:var(--ink-soft);margin-top:3px}
+  .family-dots{text-align:center;font-size:30px;letter-spacing:5px;color:var(--teal);min-height:1.4em;margin:0 0 12px;word-break:break-word}
   .family-options{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .family-option{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:28px;min-width:110px;min-height:72px;border-radius:20px;border:3px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 20px}
+  .family-option{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:clamp(21px,3vw,28px);min-width:min(150px,100%);flex:1 1 130px;max-width:280px;min-height:72px;border-radius:20px;border:3px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 16px;overflow-wrap:anywhere}
   .family-option.correct{border-color:var(--teal);background:#EAF5F1}
   .family-option.wrong{border-color:#E5484D;background:#FFE9E9}
   .family-feedback{text-align:center;font-weight:900;font-size:19px;min-height:1.5em;margin:16px 0}
@@ -3143,7 +3145,7 @@
         <p data-ca="Un pla gratuït per a famílies, en preparació, amb activitats vàries de repàs i un petit tast de la Guineu Kira per fer a qualsevol lloc. La continuïtat —guardar el progrés i seguir on ho havíeu deixat— serà del pla Pro." data-es="Un plan gratuito para familias, en preparación, con varias actividades de repaso y una pequeña muestra de la zorra Kira para hacer en cualquier sitio. La continuidad —guardar el progreso y seguir donde lo habíais dejado— será del plan Pro." data-en="A free family plan, in preparation, with various practice activities and a small taste of Kira the fox to do anywhere. Continuity — saving progress and picking up where you left off — will belong to the Pro plan.">Un pla gratuït per a famílies, en preparació, amb activitats vàries de repàs i un petit tast de la Guineu Kira per fer a qualsevol lloc. La continuïtat —guardar el progrés i seguir on ho havíeu deixat— serà del pla Pro.</p>
         <ul>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Sessions de 3 a 5 minuts, autocorregibles" data-es="Sesiones de 3 a 5 minutos, autocorregibles" data-en="3 to 5 minute sessions, self-marking">Sessions de 3 a 5 minuts, autocorregibles</span></li>
-          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Nivells 1–10, infantil i primària" data-es="Niveles 1–10, infantil y primaria" data-en="Levels 1–10, early years and primary">Nivells 1–10, infantil i primària</span></li>
+          <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Cursos reals: Infantil I3, I4 i I5 i Primària de 1r a 6è" data-es="Cursos reales: Infantil I3, I4 e I5 y Primaria de 1.º a 6.º" data-en="Real school years: Early years I3, I4 and I5 and Primary Years 1 to 6">Cursos reals: Infantil I3, I4 i I5 i Primària de 1r a 6è</span></li>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Pla gratuït amb registre, en preparació: activitats vàries i petit tast amb la Kira, sense guardar res" data-es="Plan gratuito con registro, en preparación: varias actividades y pequeña muestra con Kira, sin guardar nada" data-en="Free plan with registration, in preparation: various activities and a small taste with Kira, saving nothing">Pla gratuït amb registre, en preparació: activitats vàries i petit tast amb la Kira, sense guardar res</span></li>
           <li><svg width="24" height="24" aria-hidden="true"><use href="#check"/></svg><span data-ca="Guardar el progrés, l'historial i l'espai de pares amb continuïtat" data-es="Guardar el progreso, el historial y el espacio de padres con continuidad" data-en="Save progress, history and the parent space with continuity">Guardar el progrés, l'historial i l'espai de pares amb continuïtat</span><span class="pro-badge" data-ca="Es pot fer amb el pla Pro" data-es="Se puede hacer con el plan Pro" data-en="Available with the Pro plan">Es pot fer amb el pla Pro</span></li>
         </ul>
@@ -3185,10 +3187,10 @@
           <h3 data-ca="Espai familiar amb la Kira: tast gratuït" data-es="Espacio familiar con Kira: muestra gratuita" data-en="Family space with Kira: free taste">Espai familiar amb la Kira: tast gratuït</h3>
           <p class="lede" data-ca="Un petit tast gratuït del compte familiar de pagament que s'està preparant. Un racó tranquil per repassar a qualsevol lloc en 3–5 minuts. La Kira, sempre la mateixa companya, rep l'infant, li recomana què repassar, li llegeix les preguntes i li dona pistes. Guanya complements i creix amb el repàs: gamificació calmada, sense rànquings públics i sense perdre vides." data-es="Una pequeña muestra gratuita de la cuenta familiar de pago que se está preparando. Un rincón tranquilo para repasar en cualquier sitio en 3–5 minutos. Kira, siempre la misma compañera, recibe al niño, le recomienda qué repasar, le lee las preguntas y le da pistas. Gana complementos y crece con el repaso: gamificación calmada, sin rankings públicos y sin perder vidas." data-en="A small free taste of the paid family account in preparation. A calm corner to practise anywhere in 3–5 minutes. Kira, always the same companion, welcomes the child, recommends what to practise, reads questions aloud and gives hints. She earns accessories and grows with practice: calm gamification, no public rankings and no lives to lose.">Un petit tast gratuït del compte familiar de pagament que s'està preparant. Un racó tranquil per repassar a qualsevol lloc en 3–5 minuts. La Kira, sempre la mateixa companya, rep l'infant, li recomana què repassar, li llegeix les preguntes i li dona pistes. Guanya complements i creix amb el repàs: gamificació calmada, sense rànquings públics i sense perdre vides.</p>
           <ul class="feature-list">
-            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Infantil i primària, amb camí de nivells 1–10 a cada activitat" data-es="Infantil y primaria, con camino de niveles 1–10 en cada actividad" data-en="Early years and primary, with a level 1–10 path in every activity">Infantil i primària, amb camí de nivells 1–10 a cada activitat</span></li>
-            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="4 activitats a la mostra: balança, taules i càlcul, dictat curt i vocabulari amb pictogrames" data-es="4 actividades en la muestra: balanza, tablas y cálculo, dictado corto y vocabulario con pictogramas" data-en="4 activities in the sample: balance, tables and mental maths, a short dictation and pictogram vocabulary">4 activitats a la mostra: balança, taules i càlcul, dictat curt i vocabulari amb pictogrames</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Infantil I3, I4 i I5 i Primària de 1r a 6è: cada curs, amb les seves activitats" data-es="Infantil I3, I4 e I5 y Primaria de 1.º a 6.º: cada curso, con sus actividades" data-en="Early years I3, I4 and I5 and Primary Years 1 to 6: each year with its own activities">Infantil I3, I4 i I5 i Primària de 1r a 6è: cada curs, amb les seves activitats</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="A I3, quantitats i pictogrames sense sumes formals; a I4 i I5, patrons, sons i nombres fins a 10; a primària, càlcul, lectura i problemes del curs" data-es="En I3, cantidades y pictogramas sin sumas formales; en I4 e I5, patrones, sonidos y números hasta 10; en primaria, cálculo, lectura y problemas del curso" data-en="In I3, quantities and pictograms with no formal sums; in I4 and I5, patterns, sounds and numbers to 10; in primary, year-level maths, reading and problems">A I3, quantitats i pictogrames sense sumes formals; a I4 i I5, patrons, sons i nombres fins a 10; a primària, càlcul, lectura i problemes del curs</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Ajuts combinables: lectura fàcil (dislèxia), nombres visuals (discalcúlia) i mode calma" data-es="Ayudas combinables: lectura fácil (dislexia), números visuales (discalculia) y modo calma" data-en="Combinable support: easy reading (dyslexia), visual numbers (dyscalculia) and calm mode">Ajuts combinables: lectura fàcil (dislèxia), nombres visuals (discalcúlia) i mode calma</span></li>
-            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Recomanació segons errors i nivell, i espai de pares amb el progrés en pla" data-es="Recomendación según errores y nivel, y espacio de padres con el progreso en claro" data-en="Recommendations based on mistakes and level, and a parent space with progress in plain words">Recomanació segons errors i nivell, i espai de pares amb el progrés en pla</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Recomanació segons els errors dins el curs, i espai de pares amb el progrés en pla" data-es="Recomendación según los errores dentro del curso, y espacio de padres con el progreso en claro" data-en="Recommendations based on mistakes within the school year, and a parent space with progress in plain words">Recomanació segons els errors dins el curs, i espai de pares amb el progrés en pla</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Mostra amb 1 fill i sobrenom; el model previst és fins a 6 fills per família" data-es="Muestra con 1 hijo y apodo; el modelo previsto es hasta 6 hijos por familia" data-en="Sample with 1 child and a nickname; the planned model is up to 6 children per family">Mostra amb 1 fill i sobrenom; el model previst és fins a 6 fills per família</span></li>
             <li class="locked"><svg width="22" height="22" aria-hidden="true"><use href="#lock-icon"/></svg><span data-ca="Continuïtat de la Kira: guardar el progrés, l'historial i els complements de l'avatar entre sessions" data-es="Continuidad de Kira: guardar el progreso, el historial y los complementos del avatar entre sesiones" data-en="Kira continuity: save progress, history and avatar accessories between sessions">Continuïtat de la Kira: guardar el progrés, l'historial i els complements de l'avatar entre sessions</span><span class="pro-badge" data-ca="Es pot fer amb el pla Pro" data-es="Se puede hacer con el plan Pro" data-en="Available with the Pro plan">Es pot fer amb el pla Pro</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Sessió de mostra: es reinicia en recarregar, sense pagament activat" data-es="Sesión de muestra: se reinicia al recargar, sin pago activado" data-en="Sample session: it resets on reload, with no payment active">Sessió de mostra: es reinicia en recarregar, sense pagament activat</span></li>
@@ -3201,22 +3203,29 @@
       <div class="family-sample" id="family-sample" hidden>
         <div class="badges"><span class="lang-badge ca-only" data-ca="Només en català" data-es="Solo en catalán" data-en="Catalan only">Només en català</span><span class="sample-badge" data-ca="Tast gratuït" data-es="Muestra gratuita" data-en="Free taste">Tast gratuït</span></div>
         <h3 tabindex="-1" id="family-sample-title" data-ca="Espai familiar amb la Kira — mostra" data-es="Espacio familiar con Kira — muestra" data-en="Family space with Kira — sample">Espai familiar amb la Kira — mostra</h3>
-        <p class="panel-sub" style="margin-bottom:0" data-ca="Mostra jugable dins d'aquesta pàgina: 1 infant amb sobrenom, nivells 1–10 i ajuts combinables. La sessió es reinicia en recarregar; no es guarda res i no hi ha cap pagament activat. La subscripció familiar de pagament amb l'app de la Kira està en preparació." data-es="Muestra jugable dentro de esta página: 1 niño con apodo, niveles 1–10 y ayudas combinables. La sesión se reinicia al recargar; no se guarda nada y no hay ningún pago activado. La suscripción familiar de pago con la app de Kira está en preparación." data-en="A playable sample inside this page: 1 child with a nickname, levels 1–10 and combinable support. The session resets on reload; nothing is stored and no payment is active. The paid family subscription with the Kira app is in preparation.">Mostra jugable dins d'aquesta pàgina: 1 infant amb sobrenom, nivells 1–10 i ajuts combinables. La sessió es reinicia en recarregar; no es guarda res i no hi ha cap pagament activat. La subscripció familiar de pagament amb l'app de la Kira està en preparació.</p>
+        <p class="panel-sub" style="margin-bottom:0" data-ca="Mostra jugable dins d'aquesta pàgina: 1 infant amb sobrenom, curs d'Infantil (I3, I4 o I5) o de Primària (1r a 6è) i ajuts combinables. La sessió es reinicia en recarregar; no es guarda res i no hi ha cap pagament activat. La subscripció familiar de pagament amb l'app de la Kira està en preparació." data-es="Muestra jugable dentro de esta página: 1 niño con apodo, curso de Infantil (I3, I4 o I5) o de Primaria (1.º a 6.º) y ayudas combinables. La sesión se reinicia al recargar; no se guarda nada y no hay ningún pago activado. La suscripción familiar de pago con la app de Kira está en preparación." data-en="A playable sample inside this page: 1 child with a nickname, an Early years year (I3, I4 or I5) or Primary year (1 to 6) and combinable support. The session resets on reload; nothing is stored and no payment is active. The paid family subscription with the Kira app is in preparation.">Mostra jugable dins d'aquesta pàgina: 1 infant amb sobrenom, curs d'Infantil (I3, I4 o I5) o de Primària (1r a 6è) i ajuts combinables. La sessió es reinicia en recarregar; no es guarda res i no hi ha cap pagament activat. La subscripció familiar de pagament amb l'app de la Kira està en preparació.</p>
         <div class="family-controls">
           <div class="field">
             <label for="family-nickname" data-ca="Sobrenom de l'infant" data-es="Apodo del niño" data-en="Child's nickname">Sobrenom de l'infant</label>
             <input type="text" id="family-nickname" maxlength="20" value="Estel" />
           </div>
           <div class="field">
-            <label for="family-stage" data-ca="Etapa" data-es="Etapa" data-en="Stage">Etapa</label>
-            <select id="family-stage">
-              <option value="infantil" data-ca="Infantil" data-es="Infantil" data-en="Early years">Infantil</option>
-              <option value="primaria" selected data-ca="Primària" data-es="Primaria" data-en="Primary">Primària</option>
+            <label for="family-course" data-ca="Curs" data-es="Curso" data-en="School year">Curs</label>
+            <select id="family-course">
+              <optgroup label="Infantil">
+                <option value="i3">Infantil I3</option>
+                <option value="i4">Infantil I4</option>
+                <option value="i5">Infantil I5</option>
+              </optgroup>
+              <optgroup label="Primària">
+                <option value="p1" selected>Primària 1r</option>
+                <option value="p2">Primària 2n</option>
+                <option value="p3">Primària 3r</option>
+                <option value="p4">Primària 4t</option>
+                <option value="p5">Primària 5è</option>
+                <option value="p6">Primària 6è</option>
+              </optgroup>
             </select>
-          </div>
-          <div class="field">
-            <label for="family-level" data-ca="Nivell (1–10)" data-es="Nivel (1–10)" data-en="Level (1–10)">Nivell (1–10)</label>
-            <select id="family-level"></select>
           </div>
         </div>
         <div class="aids-row" role="group" data-ca-aria="Ajuts" data-es-aria="Ayudas" data-en-aria="Support" aria-label="Ajuts">
@@ -3224,6 +3233,7 @@
           <button type="button" class="aid-toggle" id="aid-numbers" aria-pressed="false" data-ca="Nombres visuals (discalcúlia)" data-es="Números visuales (discalculia)" data-en="Visual numbers (dyscalculia)">Nombres visuals (discalcúlia)</button>
           <button type="button" class="aid-toggle" id="aid-calm" aria-pressed="false" data-ca="Mode calma" data-es="Modo calma" data-en="Calm mode">Mode calma</button>
         </div>
+        <p class="family-course-note" id="family-course-note"></p>
         <p class="kira-says" id="kira-says" role="status"></p>
         <p class="family-progress" id="family-progress"></p>
         <p class="family-question" id="family-question"></p>
@@ -3325,7 +3335,7 @@
         <article class="account-benefits">
           <h3 data-ca="Què inclourà el pla gratuït de famílies" data-es="Qué incluirá el plan gratuito de familias" data-en="What the free family plan will include">Què inclourà el pla gratuït de famílies</h3>
           <ul class="feature-list">
-            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Activitats vàries de repàs d'infantil i primària, autocorregibles i per nivells, per fer a qualsevol lloc en sessions curtes." data-es="Varias actividades de repaso de infantil y primaria, autocorregibles y por niveles, para hacer en cualquier sitio en sesiones cortas." data-en="Various early years and primary practice activities, self-marking and by level, to do anywhere in short sessions.">Activitats vàries de repàs d'infantil i primària, autocorregibles i per nivells, per fer a qualsevol lloc en sessions curtes.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Activitats vàries de repàs d'infantil i primària, autocorregibles i per cursos (I3–I5 i 1r–6è), per fer a qualsevol lloc en sessions curtes." data-es="Varias actividades de repaso de infantil y primaria, autocorregibles y por cursos (I3–I5 y 1.º–6.º), para hacer en cualquier sitio en sesiones cortas." data-en="Various early years and primary practice activities, self-marking and by school year (I3–I5 and Years 1–6), to do anywhere in short sessions.">Activitats vàries de repàs d'infantil i primària, autocorregibles i per cursos (I3–I5 i 1r–6è), per fer a qualsevol lloc en sessions curtes.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Un petit tast de l'espai familiar amb la Guineu Kira, amb ajuts de lectura fàcil, nombres visuals i mode calma." data-es="Una pequeña muestra del espacio familiar con la zorra Kira, con ayudas de lectura fácil, números visuales y modo calma." data-en="A small taste of the family space with Kira the fox, with easy-reading, visual-number and calm-mode support.">Un petit tast de l'espai familiar amb la Guineu Kira, amb ajuts de lectura fàcil, nombres visuals i mode calma.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Fer servir les activitats dins la sessió, sense guardar res: ni progrés, ni historial, ni continuïtat entre sessions. Guardar serà del pla Pro." data-es="Usar las actividades dentro de la sesión, sin guardar nada: ni progreso, ni historial, ni continuidad entre sesiones. Guardar será del plan Pro." data-en="Use the activities inside the session, saving nothing: no progress, history or continuity between sessions. Saving will belong to the Pro plan.">Fer servir les activitats dins la sessió, sense guardar res: ni progrés, ni historial, ni continuïtat entre sessions. Guardar serà del pla Pro.</span><span class="pro-badge" data-ca="Es pot fer amb el pla Pro" data-es="Se puede hacer con el plan Pro" data-en="Available with the Pro plan">Es pot fer amb el pla Pro</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Sense anuncis i sense targeta. Gratuït és fer servir i provar; el pla Pro, quan arribi, serà la continuïtat." data-es="Sin anuncios y sin tarjeta. Gratuito es usar y probar; el plan Pro, cuando llegue, será la continuidad." data-en="No ads and no card. Free means using and trying; the Pro plan, when it arrives, will be continuity.">Sense anuncis i sense targeta. Gratuït és fer servir i provar; el pla Pro, quan arribi, serà la continuïtat.</span></li>
@@ -3335,7 +3345,7 @@
             <p class="pro-intro" data-ca="Ho veuràs marcat així, amb calma i sense pressió, quan una funció sigui de pagament. El pla Pro està en preparació: encara no hi ha cap preu anunciat ni cap pagament activat." data-es="Lo verás marcado así, con calma y sin presión, cuando una función sea de pago. El plan Pro está en preparación: todavía no hay ningún precio anunciado ni ningún pago activado." data-en="You will see it marked like this, calmly and with no pressure, when a feature is paid. The Pro plan is in preparation: no price has been announced and no payment is active yet.">Ho veuràs marcat així, amb calma i sense pressió, quan una funció sigui de pagament. El pla Pro està en preparació: encara no hi ha cap preu anunciat ni cap pagament activat.</p>
             <div class="pro-row"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><p><strong data-ca="Guardar el progrés i l'historial" data-es="Guardar el progreso y el historial" data-en="Save progress and history">Guardar el progrés i l'historial</strong><span data-ca="Seguir on ho havíeu deixat, sense començar de zero cada vegada." data-es="Seguir donde lo habíais dejado, sin empezar de cero cada vez." data-en="Pick up where you left off, without starting from zero each time.">Seguir on ho havíeu deixat, sense començar de zero cada vegada.</span></p><span class="pro-badge" data-ca="Es pot fer amb el pla Pro" data-es="Se puede hacer con el plan Pro" data-en="Available with the Pro plan">Es pot fer amb el pla Pro</span></div>
             <div class="pro-row"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><p><strong data-ca="La Kira completa, amb continuïtat" data-es="Kira completa, con continuidad" data-en="Kira in full, with continuity">La Kira completa, amb continuïtat</strong><span data-ca="L'avatar que guanya complements i creix amb el repàs, sessió rere sessió." data-es="El avatar que gana complementos y crece con el repaso, sesión tras sesión." data-en="The avatar who earns accessories and grows with practice, session after session.">L'avatar que guanya complements i creix amb el repàs, sessió rere sessió.</span></p><span class="pro-badge" data-ca="Es pot fer amb el pla Pro" data-es="Se puede hacer con el plan Pro" data-en="Available with the Pro plan">Es pot fer amb el pla Pro</span></div>
-            <div class="pro-row"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><p><strong data-ca="Fins a 6 fills, cadascun amb el seu nivell" data-es="Hasta 6 hijos, cada uno con su nivel" data-en="Up to 6 children, each with their own level">Fins a 6 fills, cadascun amb el seu nivell</strong><span data-ca="Amb la recomanació de què convé repassar i l'espai de pares per veure el progrés." data-es="Con la recomendación de qué conviene repasar y el espacio de padres para ver el progreso." data-en="With a recommendation of what to practise and the parent space to see progress.">Amb la recomanació de què convé repassar i l'espai de pares per veure el progrés.</span></p><span class="pro-badge" data-ca="Es pot fer amb el pla Pro" data-es="Se puede hacer con el plan Pro" data-en="Available with the Pro plan">Es pot fer amb el pla Pro</span></div>
+            <div class="pro-row"><svg width="24" height="24" aria-hidden="true"><use href="#lock-icon"/></svg><p><strong data-ca="Fins a 6 fills, cadascun amb el seu curs" data-es="Hasta 6 hijos, cada uno con su curso" data-en="Up to 6 children, each with their own school year">Fins a 6 fills, cadascun amb el seu curs</strong><span data-ca="Amb la recomanació de què convé repassar i l'espai de pares per veure el progrés." data-es="Con la recomendación de qué conviene repasar y el espacio de padres para ver el progreso." data-en="With a recommendation of what to practise and the parent space to see progress.">Amb la recomanació de què convé repassar i l'espai de pares per veure el progrés.</span></p><span class="pro-badge" data-ca="Es pot fer amb el pla Pro" data-es="Se puede hacer con el plan Pro" data-en="Available with the Pro plan">Es pot fer amb el pla Pro</span></div>
             <p class="pro-intro" style="margin-top:12px"><a href="#plans" data-ca="Veure què hi ha a cada pla" data-es="Ver qué hay en cada plan" data-en="See what's in each plan">Veure què hi ha a cada pla</a></p>
           </div>
         </article>
@@ -3431,7 +3441,7 @@
           <p class="plan-price" data-ca="0 € · sense compte" data-es="0 € · sin cuenta" data-en="€0 · no account">0 € · sense compte</p>
           <ul class="plan-list">
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Diverses activitats de repàs i un petit tast de l'espai familiar amb la Guineu Kira, per conèixer-lo abans de decidir." data-es="Varias actividades de repaso y una pequeña muestra del espacio familiar con la zorra Kira, para conocerlo antes de decidir." data-en="Several practice activities and a small taste of the family space with Kira the fox, to try it before deciding.">Diverses activitats de repàs i un petit tast de l'espai familiar amb la Guineu Kira, per conèixer-lo abans de decidir.</span></li>
-            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Activitats de repàs per nivells, amb ajuts de lectura fàcil, nombres visuals i mode calma." data-es="Actividades de repaso por niveles, con ayudas de lectura fácil, números visuales y modo calma." data-en="Level-based practice activities, with easy-reading, visual-number and calm-mode support.">Activitats de repàs per nivells, amb ajuts de lectura fàcil, nombres visuals i mode calma.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Activitats de repàs per cursos (I3–I5 i 1r–6è), amb ajuts de lectura fàcil, nombres visuals i mode calma." data-es="Actividades de repaso por cursos (I3–I5 y 1.º–6.º), con ayudas de lectura fácil, números visuales y modo calma." data-en="Practice activities by school year (I3–I5 and Years 1–6), with easy-reading, visual-number and calm-mode support.">Activitats de repàs per cursos (I3–I5 i 1r–6è), amb ajuts de lectura fàcil, nombres visuals i mode calma.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Sense compte i sense anuncis; res es guarda en recarregar." data-es="Sin cuenta y sin anuncios; nada se guarda al recargar." data-en="No account and no ads; nothing is stored on reload.">Sense compte i sense anuncis; res es guarda en recarregar.</span></li>
             <li class="locked"><svg width="22" height="22" aria-hidden="true"><use href="#lock-icon"/></svg><span data-ca="Guardar el progrés i seguir on ho havíeu deixat" data-es="Guardar el progreso y seguir donde lo habíais dejado" data-en="Save progress and pick up where you left off">Guardar el progrés i seguir on ho havíeu deixat</span><span class="pro-badge" data-ca="Es pot fer amb el pla Pro" data-es="Se puede hacer con el plan Pro" data-en="Available with the Pro plan">Es pot fer amb el pla Pro</span></li>
           </ul>
@@ -3445,7 +3455,7 @@
           <p class="plan-price" data-ca="0 € · sense targeta" data-es="0 € · sin tarjeta" data-en="€0 · no card">0 € · sense targeta</p>
           <ul class="plan-list">
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Tot el tast gratuït sense compte." data-es="Toda la muestra gratuita sin cuenta." data-en="Everything in the free taste with no account.">Tot el tast gratuït sense compte.</span></li>
-            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Activitats vàries de repàs d'infantil i primària per nivells, dins la teva sessió." data-es="Varias actividades de repaso de infantil y primaria por niveles, dentro de tu sesión." data-en="Various early years and primary practice activities by level, inside your session.">Activitats vàries de repàs d'infantil i primària per nivells, dins la teva sessió.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Activitats vàries de repàs d'infantil i primària per cursos (I3–I5 i 1r–6è), dins la teva sessió." data-es="Varias actividades de repaso de infantil y primaria por cursos (I3–I5 y 1.º–6.º), dentro de tu sesión." data-en="Various early years and primary practice activities by school year (I3–I5 and Years 1–6), inside your session.">Activitats vàries de repàs d'infantil i primària per cursos (I3–I5 i 1r–6è), dins la teva sessió.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Petit tast de l'espai familiar amb la Guineu Kira, amb ajuts d'accessibilitat." data-es="Pequeña muestra del espacio familiar con la zorra Kira, con ayudas de accesibilidad." data-en="A small taste of the family space with Kira the fox, with accessibility support.">Petit tast de l'espai familiar amb la Guineu Kira, amb ajuts d'accessibilitat.</span></li>
             <li class="locked"><svg width="22" height="22" aria-hidden="true"><use href="#lock-icon"/></svg><span data-ca="Sense guardar res: ni progrés, ni historial, ni continuïtat de la Kira entre sessions." data-es="Sin guardar nada: ni progreso, ni historial, ni continuidad de Kira entre sesiones." data-en="Saving nothing: no progress, history or Kira continuity between sessions.">Sense guardar res: ni progrés, ni historial, ni continuïtat de la Kira entre sessions.</span><span class="pro-badge" data-ca="Es pot fer amb el pla Pro" data-es="Se puede hacer con el plan Pro" data-en="Available with the Pro plan">Es pot fer amb el pla Pro</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Registre curt de l'adult: correu, etapa, nombre de fills i què voleu repassar. Sense noms ni cognoms dels infants." data-es="Registro corto del adulto: correo, etapa, número de hijos y qué queréis repasar. Sin nombres ni apellidos de los niños." data-en="Short adult sign-up: email, stage, number of children and what you would like to practise. No children's names or surnames.">Registre curt de l'adult: correu, etapa, nombre de fills i què voleu repassar. Sense noms ni cognoms dels infants.</span></li>
@@ -3460,8 +3470,8 @@
           <p class="plan-price" data-ca="Preu per anunciar" data-es="Precio por anunciar" data-en="Price to be announced">Preu per anunciar</p>
           <ul class="plan-list">
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Continuïtat del tast: la Guineu Kira completa, amb l'avatar que guanya complements i creix amb el repàs, amb calma i sense rànquings públics." data-es="Continuidad de la muestra: la zorra Kira completa, con el avatar que gana complementos y crece con el repaso, con calma y sin rankings públicos." data-en="Continuity from the taste: Kira the fox in full, with an avatar who earns accessories and grows with practice, calmly and with no public rankings.">Continuïtat del tast: la Guineu Kira completa, amb l'avatar que guanya complements i creix amb el repàs, amb calma i sense rànquings públics.</span></li>
-            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Fins a 6 fills per família, cadascun amb el seu nivell i la recomanació de què repassar." data-es="Hasta 6 hijos por familia, cada uno con su nivel y la recomendación de qué repasar." data-en="Up to 6 children per family, each with their own level and a recommendation of what to practise.">Fins a 6 fills per família, cadascun amb el seu nivell i la recomanació de què repassar.</span></li>
-            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Activitats autocorregibles d'infantil i primària per nivells, amb adaptació per a dislèxia i discalcúlia i mode calma." data-es="Actividades autocorregibles de infantil y primaria por niveles, con adaptación para dislexia y discalculia y modo calma." data-en="Self-marking early years and primary activities by level, with dyslexia and dyscalculia support and calm mode.">Activitats autocorregibles d'infantil i primària per nivells, amb adaptació per a dislèxia i discalcúlia i mode calma.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Fins a 6 fills per família, cadascun amb el seu curs i la recomanació de què repassar." data-es="Hasta 6 hijos por familia, cada uno con su curso y la recomendación de qué repasar." data-en="Up to 6 children per family, each with their own school year and a recommendation of what to practise.">Fins a 6 fills per família, cadascun amb el seu curs i la recomanació de què repassar.</span></li>
+            <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Activitats autocorregibles d'infantil i primària per cursos (I3–I5 i 1r–6è), amb adaptació per a dislèxia i discalcúlia i mode calma." data-es="Actividades autocorregibles de infantil y primaria por cursos (I3–I5 y 1.º–6.º), con adaptación para dislexia y discalculia y modo calma." data-en="Self-marking early years and primary activities by school year (I3–I5 and Years 1–6), with dyslexia and dyscalculia support and calm mode.">Activitats autocorregibles d'infantil i primària per cursos (I3–I5 i 1r–6è), amb adaptació per a dislèxia i discalcúlia i mode calma.</span></li>
             <li><svg width="22" height="22" aria-hidden="true"><use href="#check-teal"/></svg><span data-ca="Historial i progrés guardats de cada fill, i espai de pares per veure'ls. Sense anuncis." data-es="Historial y progreso guardados de cada hijo, y espacio de padres para verlos. Sin anuncios." data-en="Saved history and progress for each child, and a parent space to see them. No ads.">Historial i progrés guardats de cada fill, i espai de pares per veure'ls. Sense anuncis.</span></li>
           </ul>
           <p class="plan-note" data-ca="Sense pagament activat. Preu i data d'obertura, quan estiguin tancats." data-es="Sin pago activado. Precio y fecha de apertura, cuando estén cerrados." data-en="No payment active. Price and opening date when they are settled.">Sense pagament activat. Preu i data d'obertura, quan estiguin tancats.</p>
@@ -3591,7 +3601,7 @@
         </details>
         <details class="faq-item">
           <summary><span data-ca="Puc fer-ho servir amb la meva classe?" data-es="¿Puedo usarlo con mi clase?" data-en="Can I use it with my class?">Puc fer-ho servir amb la meva classe?</span></summary>
-          <p class="faq-answer" data-ca="Sí, és just per a això: infantil i primària, a l'aula i a casa. A l'espai familiar, la Guineu Kira guanya complements i creix amb el repàs, amb nivells 1–10 i recomanació de què repassar, sense rànquings públics." data-es="Sí, es justo para eso: infantil y primaria, en el aula y en casa. En el espacio familiar, la zorra Kira gana complementos y crece con el repaso, con niveles 1–10 y recomendación de qué repasar, sin rankings públicos." data-en="Yes, that's exactly what it's for: early years and primary, in class and at home. In the family space, Kira the fox earns accessories and grows with practice, with levels 1–10 and recommendations, and no public rankings.">Sí, és just per a això: infantil i primària, a l'aula i a casa. A l'espai familiar, la Guineu Kira guanya complements i creix amb el repàs, amb nivells 1–10 i recomanació de què repassar, sense rànquings públics.</p>
+          <p class="faq-answer" data-ca="Sí, és just per a això: infantil i primària, a l'aula i a casa. A l'espai familiar, la Guineu Kira guanya complements i creix amb el repàs, amb activitats per cursos —Infantil I3, I4 i I5 i Primària de 1r a 6è— i recomanació de què repassar, sense rànquings públics." data-es="Sí, es justo para eso: infantil y primaria, en el aula y en casa. En el espacio familiar, la zorra Kira gana complementos y crece con el repaso, con actividades por cursos —Infantil I3, I4 e I5 y Primaria de 1.º a 6.º— y recomendación de qué repasar, sin rankings públicos." data-en="Yes, that's exactly what it's for: early years and primary, in class and at home. In the family space, Kira the fox earns accessories and grows with practice, with activities by school year — Early years I3, I4 and I5 and Primary Years 1 to 6 — and recommendations, and no public rankings.">Sí, és just per a això: infantil i primària, a l'aula i a casa. A l'espai familiar, la Guineu Kira guanya complements i creix amb el repàs, amb activitats per cursos —Infantil I3, I4 i I5 i Primària de 1r a 6è— i recomanació de què repassar, sense rànquings públics.</p>
         </details>
         <details class="faq-item">
           <summary><span data-ca="Es guarden els noms dels alumnes?" data-es="¿Se guardan los nombres de los alumnos?" data-en="Are pupil names stored?">Es guarden els noms dels alumnes?</span></summary>
@@ -8271,12 +8281,12 @@
     if (ev.key === 'Escape' && cellMenuSpec) hideCellMenu();
   });
 
-  /* ---------- Family sample with Kira (inline) ---------- */
+  /* ---------- Family sample with Kira, by school year (inline) ---------- */
   var familyPanel = document.getElementById('family-sample');
   var familyOpenBtn = document.getElementById('family-open');
-  var familyLevelEl = document.getElementById('family-level');
-  var familyStageEl = document.getElementById('family-stage');
+  var familyCourseEl = document.getElementById('family-course');
   var familyNicknameEl = document.getElementById('family-nickname');
+  var familyCourseNoteEl = document.getElementById('family-course-note');
   var kiraSaysEl = document.getElementById('kira-says');
   var familyQuestionEl = document.getElementById('family-question');
   var familyDotsEl = document.getElementById('family-dots');
@@ -8285,71 +8295,199 @@
   var familyProgressEl = document.getElementById('family-progress');
   var familyNextBtn = document.getElementById('family-next');
   var parentSummaryEl = document.getElementById('parent-summary');
-  var fam = { level: 3, index: 0, total: 5, score: 0, answer: null, answered: false, visual: false };
-  for (var lv = 1; lv <= 10; lv++) {
-    var opt = document.createElement('option');
-    opt.value = lv; opt.textContent = lv;
-    if (lv === 3) opt.selected = true;
-    familyLevelEl.appendChild(opt);
-  }
+
+  /* Course progression is orientative within the stage/cycle sabers:
+     Infantil (Decret 21/2023) and Primària (Decret 175/2022). */
+  var FAMILY_COURSES = {
+    i3: { label: 'Infantil I3', stage: 'Infantil', focus: 'quantitats d’1 a 3, comparació i vocabulari oral amb pictogrames',
+      note: 'Sense dictats ni sumes formals: comptar, comparar i anomenar amb suport visual i oral.',
+      decree: 'Sabers d’Infantil (Decret 21/2023), progressió orientativa per curs.' },
+    i4: { label: 'Infantil I4', stage: 'Infantil', focus: 'quantitats fins a 5–6, patrons i sons inicials',
+      note: 'Comptatge fins a 5–6, patrons senzills, comparació de quantitats i consciència dels sons.',
+      decree: 'Sabers d’Infantil (Decret 21/2023), progressió orientativa per curs.' },
+    i5: { label: 'Infantil I5', stage: 'Infantil', focus: 'nombres fins a 10, composició i descomposició, sons i escriptura emergent',
+      note: 'Nombres fins a 10, parts d’un nombre, síl·labes i sons, i reconeixement de paraules conegudes.',
+      decree: 'Sabers d’Infantil (Decret 21/2023), progressió orientativa per curs.' },
+    p1: { label: 'Primària 1r', stage: 'Primària', focus: 'nombres fins a 99, suma i resta amb suport visual i lectura curta',
+      note: 'Desenes i unitats fins a 99, operacions visuals i comprensió de frases curtes.',
+      decree: 'Sabers del cicle inicial de Primària (Decret 175/2022), progressió orientativa per curs.' },
+    p2: { label: 'Primària 2n', stage: 'Primària', focus: 'nombres fins a 199, operacions portant-ne, dobles, rellotge i diners',
+      note: 'Suma i resta portant-ne, dobles, hores en punt i mitges, i monedes i bitllets senzills.',
+      decree: 'Sabers del cicle inicial de Primària (Decret 175/2022), progressió orientativa per curs.' },
+    p3: { label: 'Primària 3r', stage: 'Primària', focus: 'nombres fins a 9.999, taules, repartiments i fraccions visuals',
+      note: 'Taules de multiplicar, divisió com a repartiment, valor posicional i meitats, terços i quarts.',
+      decree: 'Sabers del cicle mitjà de Primària (Decret 175/2022), progressió orientativa per curs.' },
+    p4: { label: 'Primària 4t', stage: 'Primària', focus: 'nombres fins a 99.999, multiplicació, divisió i diners amb decimals',
+      note: 'Multiplicació i divisió, arrodoniment, fraccions equivalents senzilles i imports amb cèntims.',
+      decree: 'Sabers del cicle mitjà de Primària (Decret 175/2022), progressió orientativa per curs.' },
+    p5: { label: 'Primària 5è', stage: 'Primària', focus: 'fraccions, decimals, percentatges i problemes de diversos passos',
+      note: 'Fracció d’una quantitat, operacions amb decimals, percentatges habituals i problemes en dos passos.',
+      decree: 'Sabers del cicle superior de Primària (Decret 175/2022), progressió orientativa per curs.' },
+    p6: { label: 'Primària 6è', stage: 'Primària', focus: 'jerarquia d’operacions, proporcionalitat, àrea, dades i comprensió de textos',
+      note: 'Operacions combinades, raonament proporcional, àrees, mitjana de dades i inferències en textos curts.',
+      decree: 'Sabers del cicle superior de Primària (Decret 175/2022), progressió orientativa per curs.' }
+  };
+  var fam = { course: 'p1', index: 0, total: 5, score: 0, answeredCount: 0, answer: null, answered: false, visual: false, current: null, topics: [] };
   function famName() { return familyNicknameEl.value.trim() || 'Estel'; }
+  function courseInfo() { return FAMILY_COURSES[fam.course] || FAMILY_COURSES.p1; }
   function randInt(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); }
-  function makeQuestion() {
-    var level = fam.level, a, b, text, answer;
-    if (level <= 2) { a = randInt(2, 6 + level * 2); b = randInt(1, 5); text = a + ' + ' + b + ' = ?'; answer = a + b; }
-    else if (level <= 4) { a = randInt(6, 20); b = randInt(3, 12); if (Math.random() < .5) { text = a + ' + ' + b + ' = ?'; answer = a + b; } else { if (b > a) { var tmp = a; a = b; b = tmp; } text = a + ' − ' + b + ' = ?'; answer = a - b; } }
-    else if (level <= 6) { a = randInt(2, 6); b = randInt(2, 9); text = a + ' × ' + b + ' = ?'; answer = a * b; }
-    else if (level <= 8) { a = randInt(3, 9); b = randInt(3, 9); text = a + ' × ' + b + ' = ?'; answer = a * b; }
-    else { a = randInt(24, 89); b = randInt(13, 47); if (Math.random() < .5) { text = a + ' + ' + b + ' = ?'; answer = a + b; } else { text = a + ' − ' + b + ' = ?'; answer = a - b; } }
-    return { text: text, answer: answer, a: a, b: b };
+  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+  function dots(n) { return new Array(n + 1).join('●'); }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function money(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+  function q(topic, text, answer, options, visual, hint) {
+    return { topic: topic, text: text, answer: String(answer), options: options.map(String), visual: visual || '', hint: hint || '' };
   }
-  function dotsFor(n) { return n <= 20 ? new Array(n + 1).join('●') : ''; }
-  function renderFamily() {
-    var q = fam.current;
-    kiraSaysEl.textContent = 'Kira: «Hola, ' + famName() + '! Nivell ' + fam.level +
-      (familyStageEl.value === 'infantil' ? ' d\'infantil' : ' de primària') +
-      '. Repassem càlcul amb calma, sense presses.»';
-    familyProgressEl.textContent = 'Pregunta ' + Math.min(fam.index + 1, fam.total) + ' de ' + fam.total +
-      ' · Encerts: ' + fam.score;
-    if (q) {
-      familyQuestionEl.textContent = q.text;
-      familyDotsEl.textContent = fam.visual ? dotsFor(q.a) + '   ' + dotsFor(q.b) : '';
+  function numOptions(answer, spread, min, max) {
+    var out = [answer], guard = 0;
+    while (out.length < 3 && guard++ < 80) {
+      var cand = answer + randInt(-spread, spread);
+      if (cand !== answer && cand >= (min || 0) && (max === undefined || cand <= max) && out.indexOf(cand) === -1) out.push(cand);
     }
-    var rec = fam.score >= 4 ? 'pot provar el nivell següent' :
-      fam.score >= 2 ? 'convé seguir repassant aquest nivell uns dies' :
-      'convé baixar un nivell i repassar amb els nombres visuals';
-    parentSummaryEl.textContent = famName() + ' · ' +
-      (familyStageEl.value === 'infantil' ? 'Infantil' : 'Primària') + ' · Nivell ' + fam.level +
-      ' · ' + fam.score + '/' + fam.total + ' encerts en aquesta mostra. Recomanació de la Kira: ' + rec +
-      '. Mostra d\'una sessió: no es guarda res en recarregar.';
+    while (out.length < 3) out.push(answer + out.length + spread);
+    return out;
+  }
+
+  function makeQuestion() {
+    var step = fam.index % 5, a, b, c;
+    if (fam.course === 'i3') {
+      if (step === 0) { a = randInt(1, 3); return q('Comptar fins a 3', 'Quants punts hi ha?', a, [1, 2, 3], dots(a), 'Toca cada punt i digues: un, dos, tres.'); }
+      if (step === 1) { a = randInt(1, 2); b = a + 1; return q('Comparar quantitats', 'On hi ha més punts?', dots(b), [dots(a), dots(b), dots(b === 3 ? 1 : 3)], '', 'Compta els punts de cada grup amb el dit.'); }
+      if (step === 2) { a = randInt(1, 3); return q('Mateixa quantitat', 'Tria el grup amb la mateixa quantitat.', dots(a), [dots(1), dots(2), dots(3)], dots(a), 'Compta primer els punts de dalt.'); }
+      if (step === 3) return q('Vocabulari amb pictogrames', 'Quin és un animal?', '🐶', ['🐶', '🍎', '🚗'], '', 'Pensa en qui fa «bub-bub».');
+      return q('Formes', 'Quina forma és rodona?', '○', ['○', '△', '□'], '', 'La forma rodona no té cantonades.');
+    }
+    if (fam.course === 'i4') {
+      if (step === 0) { a = randInt(3, 6); return q('Comptar fins a 6', 'Quants punts hi ha?', a, numOptions(a, 2, 1, 6), dots(a), 'Compta a poc a poc, sense repetir cap punt.'); }
+      if (step === 1) return q('Patrons', 'Què ve després del patró?', '○', ['●', '○', '△'], '● ○ ● ○ ?', 'Mira com s’alternen el punt ple i el buit.');
+      if (step === 2) return q('Sons inicials', 'Quina paraula comença com «mà»?', 'mel', ['mel', 'sol', 'peix'], '', 'Digues «mà» i «mel» en veu alta: comencen igual.');
+      if (step === 3) { a = randInt(2, 5); b = randInt(2, 5); if (a === b) b = b === 5 ? 4 : b + 1;
+        return q('Comparar quantitats', 'Quin grup té menys punts?', dots(Math.min(a, b)), [dots(a), dots(b), dots(Math.max(a, b) + 1)], '', 'Compta cada grup i busca el nombre més petit.'); }
+      a = randInt(2, 4); return q('Seqüència numèrica', 'Quin nombre falta? ' + (a - 1) + ', ' + a + ', ?, ' + (a + 2), a + 1, numOptions(a + 1, 2, 1, 6), '', 'Compta cap endavant des del primer nombre.');
+    }
+    if (fam.course === 'i5') {
+      if (step === 0) { a = randInt(6, 10); return q('Comptar fins a 10', 'Quants punts hi ha?', a, numOptions(a, 2, 1, 10), dots(a), 'Pots fer un grup de 5 i comptar els que queden.'); }
+      if (step === 1) { a = randInt(5, 10); b = randInt(1, a - 1); return q('Composició del nombre', a + ' és ' + b + ' i…?', a - b, numOptions(a - b, 2, 0, 10), dots(b) + '  +  ?', 'Compta des de ' + b + ' fins a arribar a ' + a + '.'); }
+      if (step === 2) return q('Síl·labes', 'Quantes síl·labes té «casa» quan la dius picant de mans?', 2, [1, 2, 3], 'ca-sa', 'Digues-la a trossets: ca-sa.');
+      if (step === 3) return q('Escriptura emergent', 'Quina paraula diu el nom del dibuix? 🐱', 'gat', ['gat', 'sol', 'peix'], '', 'El dibuix és un animal que fa «miau».');
+      a = randInt(4, 9); return q('Abans i després', 'Quin nombre va just després del ' + a + '?', a + 1, numOptions(a + 1, 2, 1, 10), '', 'Compta un pas més des del ' + a + '.');
+    }
+    if (fam.course === 'p1') {
+      if (step === 0) { a = randInt(12, 68); b = randInt(3, 9); return q('Suma fins a 99', a + ' + ' + b + ' = ?', a + b, numOptions(a + b, 10, 0), fam.visual ? dots(Math.min(b, 10)) : '', 'Compta cap endavant des de ' + a + '.'); }
+      if (step === 1) { a = randInt(18, 89); b = randInt(3, 9); return q('Resta fins a 99', a + ' − ' + b + ' = ?', a - b, numOptions(a - b, 10, 0), '', 'Compta cap enrere ' + b + ' passos.'); }
+      if (step === 2) { a = randInt(2, 9); b = randInt(1, 9); if (b === a) b = b === 9 ? 8 : b + 1; c = a * 10 + b;
+        return q('Desenes i unitats', 'El nombre ' + c + ' té…', a + ' desenes i ' + b + ' unitats',
+          [a + ' desenes i ' + b + ' unitats', b + ' desenes i ' + a + ' unitats', c + ' desenes'], '', 'La primera xifra diu les desenes.'); }
+      if (step === 3) return q('Lectura curta', '«La Kira guarda 4 fulles vermelles i 2 de grogues.» De quin color n’hi ha més?', 'vermelles', ['vermelles', 'grogues', 'blaves'], '', 'Torna a llegir quants n’hi ha de cada color.');
+      a = randInt(2, 7); return q('Seqüència de desenes', 'Quin nombre falta? ' + (a * 10) + ', ' + ((a + 1) * 10) + ', ?', (a + 2) * 10, [(a + 2) * 10, (a + 1) * 10, (a + 3) * 10], '', 'Cada salt és una desena més.');
+    }
+    if (fam.course === 'p2') {
+      if (step === 0) { do { a = randInt(28, 89); b = randInt(14, 69); } while ((a % 10) + (b % 10) < 10 || a + b > 199);
+        return q('Suma portant-ne', a + ' + ' + b + ' = ?', a + b, numOptions(a + b, 12, 0), '', 'Suma primer les unitats i recorda la desena que portes.'); }
+      if (step === 1) { do { a = randInt(52, 179); b = randInt(18, 69); } while ((b % 10) <= (a % 10)); return q('Resta portant-ne', a + ' − ' + b + ' = ?', a - b, numOptions(a - b, 12, 0), '', 'Si no pots restar les unitats, agafa una desena.'); }
+      if (step === 2) { a = randInt(13, 49); return q('Dobles', 'Quin és el doble de ' + a + '?', a * 2, numOptions(a * 2, 10, 0), '', 'El doble és sumar el nombre amb ell mateix.'); }
+      if (step === 3) return q('Rellotge', 'El rellotge marca 🕒. Quina hora és?', 'les 3 en punt', ['les 3 en punt', 'les 12 i mitja', 'les 6 en punt'], '', 'La busca curta assenyala l’hora.');
+      return q('Diners', 'Tens una moneda de 50 cèntims i una de 20 cèntims. Quants cèntims tens?', 70, [60, 70, 90], '', 'Suma 50 + 20.');
+    }
+    if (fam.course === 'p3') {
+      if (step === 0) { a = randInt(3, 9); b = randInt(3, 9); return q('Taules de multiplicar', a + ' × ' + b + ' = ?', a * b, numOptions(a * b, 9, 0), '', 'Pensa en ' + a + ' grups de ' + b + '.'); }
+      if (step === 1) { b = randInt(3, 8); c = randInt(3, 9); a = b * c;
+        return q('Divisió com a repartiment', 'Reparteix ' + a + ' caramels entre ' + b + ' infants. Quants en toquen a cadascun?', c, numOptions(c, 3, 1), '', 'Busca quin nombre multiplicat per ' + b + ' dona ' + a + '.'); }
+      if (step === 2) { a = randInt(1200, 9899); return q('Valor posicional fins a 9.999', 'Quin nombre és més gran?', fmt(a + 100), [fmt(a), fmt(a + 100), fmt(a - 100)], '', 'Compara primer les xifres de l’esquerra.'); }
+      if (step === 3) return q('Fraccions visuals', 'Una pizza es parteix en 4 parts iguals i en menges 1. Quina fracció has menjat?', '1/4', ['1/4', '1/2', '4/1'], '◐ parts: 1 de 4', 'El denominador diu en quantes parts iguals s’ha partit.');
+      a = randInt(1200, 6800); b = randInt(300, 2900); return q('Suma fins a 9.999', fmt(a) + ' + ' + fmt(b) + ' = ?', fmt(a + b), numOptions(a + b, 300, 0).map(fmt), '', 'Alinea unitats, desenes, centenes i milers.');
+    }
+    if (fam.course === 'p4') {
+      if (step === 0) { a = randInt(24, 89); b = randInt(3, 9); return q('Multiplicació', a + ' × ' + b + ' = ?', a * b, numOptions(a * b, 24, 0), '', 'Multiplica primer les unitats i després les desenes.'); }
+      if (step === 1) { b = randInt(4, 9); c = randInt(12, 39); a = b * c;
+        return q('Divisió', a + ' ÷ ' + b + ' = ?', c, numOptions(c, 6, 1), '', 'Comprova-ho amb la multiplicació ' + b + ' × ? = ' + a + '.'); }
+      if (step === 2) { a = pick([1.25, 2.5, 3.75, 4.2]); b = pick([0.75, 1.5, 2.25, 1.8]);
+        return q('Diners amb decimals', money(a) + ' + ' + money(b) + ' = ?', money(a + b), [money(a + b), money(a + b + 0.5), money(Math.max(0.25, a + b - 0.75))], '', 'Alinea els cèntims amb els cèntims.'); }
+      if (step === 3) { a = randInt(12000, 94000); b = Math.round(a / 1000) * 1000;
+        return q('Arrodoniment fins a 99.999', 'Arrodoneix ' + fmt(a) + ' al miler més proper.', fmt(b), [fmt(b), fmt(b + 1000), fmt(Math.max(0, b - 1000))], '', 'Mira la xifra de les centenes.'); }
+      return q('Fraccions equivalents', 'Quina fracció és equivalent a 1/2?', '2/4', ['2/4', '1/3', '3/5'], '', 'Multiplica numerador i denominador pel mateix nombre.');
+    }
+    if (fam.course === 'p5') {
+      if (step === 0) { b = pick([20, 24, 30, 40, 60]); a = pick([2, 3, 4, 5]); if (b % a) b = 60;
+        return q('Fracció d’una quantitat', 'Quant és 1/' + a + ' de ' + b + '?', b / a, numOptions(b / a, 5, 1), '', 'Divideix ' + b + ' entre ' + a + '.'); }
+      if (step === 1) { a = pick([2.4, 3.75, 5.6, 7.25]); b = pick([1.35, 2.5, 0.8, 3.15]);
+        return q('Decimals', String(a).replace('.', ',') + ' + ' + String(b).replace('.', ',') + ' = ?', (a + b).toFixed(2).replace('.', ','),
+          [(a + b).toFixed(2).replace('.', ','), (a + b + 0.5).toFixed(2).replace('.', ','), (a + b - 0.4).toFixed(2).replace('.', ',')], '', 'Alinea la coma decimal.'); }
+      if (step === 2) { a = pick([40, 60, 80, 120, 200]); b = pick([10, 25, 50]);
+        return q('Percentatges', 'Quant és el ' + b + '% de ' + a + '?', a * b / 100, numOptions(a * b / 100, 10, 1), '', b === 50 ? 'El 50% és la meitat.' : b === 25 ? 'El 25% és la quarta part.' : 'El 10% és dividir entre 10.'); }
+      if (step === 3) { a = randInt(4, 9); b = randInt(6, 14); c = randInt(5, 20);
+        return q('Problemes de diversos passos', 'Hi ha ' + a + ' caixes amb ' + b + ' llapis cadascuna i se’n treuen ' + c + '. Quants llapis queden?', a * b - c, numOptions(a * b - c, 12, 0), '', 'Primer multiplica les caixes pels llapis i després resta.'); }
+      return q('Fraccions equivalents', 'Quina fracció és equivalent a 3/4?', '6/8', ['6/8', '4/6', '3/8'], '', 'Multiplica numerador i denominador per 2.');
+    }
+    /* Primària 6è */
+    if (step === 0) { a = randInt(3, 12); b = randInt(3, 9); c = randInt(2, 8);
+      return q('Jerarquia d’operacions', a + ' + ' + b + ' × ' + c + ' = ?', a + b * c, numOptions(a + b * c, 12, 0), '', 'Primer es fa la multiplicació i després la suma.'); }
+    if (step === 1) { a = pick([2, 3, 4]); b = pick([100, 150, 200, 250]);
+      return q('Proporcionalitat', 'Per a ' + a + ' persones calen ' + b + ' g de farina. Quanta en cal per a ' + (a * 2) + ' persones?', (b * 2) + ' g', [(b * 2) + ' g', (b * 3) + ' g', b + ' g'], '', 'Si les persones es doblen, la farina també.'); }
+    if (step === 2) { a = randInt(6, 15); b = randInt(4, 12);
+      return q('Àrea', 'Un rectangle fa ' + a + ' cm de llarg i ' + b + ' cm d’ample. Quina és la seva àrea?', (a * b) + ' cm²', [(a * b) + ' cm²', (2 * (a + b)) + ' cm²', (a + b) + ' cm²'], '', 'L’àrea del rectangle és llarg × ample.'); }
+    if (step === 3) { a = pick([[4, 6, 8], [5, 10, 15], [7, 9, 11], [12, 8, 10]]);
+      return q('Dades i mitjana', 'Quina és la mitjana de ' + a.join(', ') + '?', (a[0] + a[1] + a[2]) / 3, numOptions((a[0] + a[1] + a[2]) / 3, 3, 1), '', 'Suma les dades i divideix entre 3.'); }
+    return q('Comprensió de textos', '«Tot i que plovia, la Kira va sortir amb el paraigua groc perquè no es volia perdre el mercat.» Per què va sortir?', 'Per no perdre’s el mercat', ['Per no perdre’s el mercat', 'Perquè feia sol', 'Per comprar un paraigua'], '', 'Busca la part que comença amb «perquè».');
+  }
+
+  function renderFamily() {
+    var info = courseInfo(), question = fam.current;
+    familyCourseNoteEl.innerHTML = '';
+    var noteTitle = document.createElement('span');
+    noteTitle.textContent = info.label + ': ' + info.focus + '.';
+    var noteSmall = document.createElement('small');
+    noteSmall.textContent = info.note + ' ' + info.decree;
+    familyCourseNoteEl.appendChild(noteTitle);
+    familyCourseNoteEl.appendChild(noteSmall);
+    kiraSaysEl.textContent = 'Kira: «Hola, ' + famName() + '! Ets a ' + info.label +
+      ' i repassarem ' + info.focus + ', amb calma i sense presses.»';
+    familyProgressEl.textContent = 'Pregunta ' + Math.min(fam.index + 1, fam.total) + ' de ' + fam.total +
+      (question ? ' · ' + question.topic : '') + ' · Encerts: ' + fam.score;
+    if (question) {
+      familyQuestionEl.textContent = question.text;
+      var visualText = question.visual || '';
+      if (fam.visual && !visualText) {
+        var m = question.text.match(/^(\d+)\s*([+\u2212\u00d7])\s*(\d+)/);
+        if (m && +m[1] <= 20 && +m[3] <= 20) visualText = dots(+m[1]) + '  ' + m[2] + '  ' + dots(+m[3]);
+      }
+      familyDotsEl.textContent = visualText;
+    }
+    var topics = fam.topics.length ? fam.topics.join(', ') : info.focus;
+    var rec = fam.answeredCount === 0 ? 'comença la mostra i la recomanació s’ajustarà segons els encerts dins ' + info.label :
+      fam.score >= 4 ? 'pot provar reptes d’ampliació del mateix curs (' + info.label + ')' :
+      fam.score >= 2 ? 'convé seguir repassant aquests sabers de ' + info.label + ' uns dies: ' + topics :
+      info.stage === 'Infantil' ?
+        'convé reforçar els sabers inicials de ' + info.label + ' amb material visual i acompanyament oral, abans d’avançar dins el curs' :
+        'convé reforçar els sabers inicials de ' + info.label + ' amb exemples guiats i suport visual, abans d’avançar dins el curs';
+    parentSummaryEl.textContent = famName() + ' · ' + info.label + ' · ' + fam.score + '/' + fam.total +
+      ' encerts en aquesta mostra. Sabers treballats: ' + topics + '. Recomanació de la Kira: ' + rec +
+      '. Mostra d’una sessió: no es guarda res en recarregar.';
   }
   function nextQuestion() {
     fam.answered = false;
     fam.current = makeQuestion();
     fam.answer = fam.current.answer;
+    if (fam.topics.indexOf(fam.current.topic) === -1) fam.topics.push(fam.current.topic);
     familyFeedbackEl.textContent = '';
     familyNextBtn.hidden = true;
     familyOptionsEl.innerHTML = '';
-    var options = [fam.answer];
-    while (options.length < 3) {
-      var cand = fam.answer + randInt(-6, 6);
-      if (cand >= 0 && options.indexOf(cand) === -1) options.push(cand);
-    }
+    var options = fam.current.options.slice();
     options.sort(function () { return Math.random() - .5; });
     options.forEach(function (value) {
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'family-option'; btn.textContent = value;
       btn.addEventListener('click', function () {
         if (fam.answered) return;
-        fam.answered = true;
+        fam.answered = true; fam.answeredCount++;
         if (value === fam.answer) {
           btn.classList.add('correct'); fam.score++;
           familyFeedbackEl.textContent = 'Molt bé, ' + famName() + '! La Kira guanya una estrella calmada.';
         } else {
           btn.classList.add('wrong');
-          familyFeedbackEl.textContent = 'Gairebé! La resposta era ' + fam.answer + '. La Kira et dona una pista la pròxima vegada.';
+          familyFeedbackEl.textContent = 'Gairebé! La resposta era «' + fam.answer + '». Pista de la Kira: ' + fam.current.hint;
           Array.prototype.forEach.call(familyOptionsEl.children, function (o) {
-            if (parseInt(o.textContent, 10) === fam.answer) o.classList.add('correct');
+            if (o.textContent === fam.answer) o.classList.add('correct');
           });
         }
         familyNextBtn.hidden = false;
@@ -8361,8 +8499,8 @@
     renderFamily();
   }
   function restartFamily() {
-    fam.level = parseInt(familyLevelEl.value, 10) || 3;
-    fam.index = 0; fam.score = 0;
+    fam.course = familyCourseEl.value || 'p1';
+    fam.index = 0; fam.score = 0; fam.answeredCount = 0; fam.topics = [];
     nextQuestion();
   }
   familyNextBtn.addEventListener('click', function () {
@@ -8371,7 +8509,7 @@
       familyQuestionEl.textContent = 'Mostra acabada!';
       familyDotsEl.textContent = '';
       familyOptionsEl.innerHTML = '';
-      familyFeedbackEl.textContent = 'Gràcies per provar l\'espai familiar amb la Kira, ' + famName() + '.';
+      familyFeedbackEl.textContent = 'Gràcies per provar l’espai familiar amb la Kira, ' + famName() + '.';
       familyNextBtn.hidden = true;
       renderFamily();
       return;
@@ -8380,11 +8518,7 @@
     nextQuestion();
   });
   document.getElementById('family-restart').addEventListener('click', restartFamily);
-  familyLevelEl.addEventListener('change', restartFamily);
-  familyStageEl.addEventListener('change', function () {
-    if (familyStageEl.value === 'infantil' && parseInt(familyLevelEl.value, 10) > 3) familyLevelEl.value = '2';
-    restartFamily();
-  });
+  familyCourseEl.addEventListener('change', restartFamily);
   familyNicknameEl.addEventListener('input', renderFamily);
   [['aid-reading', 'easy-read'], ['aid-calm', 'calm']].forEach(function (pair) {
     var btn = document.getElementById(pair[0]);
