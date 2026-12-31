@@ -50,6 +50,15 @@ h3{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.15rem;margin:0 0
 .tab small{font-family:"Nunito",sans-serif;font-weight:800;color:var(--muted);font-size:.78rem;line-height:1.25}
 .tab[aria-selected="true"]{border-color:var(--teal);background:var(--soft);box-shadow:var(--shadow)}
 
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+.mode{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;
+  padding:12px 8px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(1rem,3.8vw,1.25rem);
+  display:flex;flex-direction:column;align-items:center;gap:3px;min-height:74px}
+.mode small{font-family:"Nunito",sans-serif;font-weight:800;color:var(--muted);font-size:.8rem;line-height:1.25}
+.mode[aria-pressed="true"]{border-color:var(--coral);background:#FFF1EA;box-shadow:var(--shadow)}
+.mode:disabled{opacity:.55;cursor:default}
+@media (prefers-color-scheme: dark){.mode[aria-pressed="true"]{background:#3A2A24}}
+
 .card{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
 .btn{border:0;border-radius:999px;padding:12px 26px;font-weight:900;font-size:1.05rem;
   background:var(--teal);color:#fff;display:inline-flex;align-items:center;gap:9px;min-height:54px}
@@ -103,6 +112,22 @@ h3{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.15rem;margin:0 0
 .syl:disabled{cursor:default}
 @media (prefers-color-scheme: dark){.syl.correct{background:#173D2A}.syl.wrong{background:#4A1E22}}
 
+.letters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
+.letter-cons{font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(2rem,8vw,3rem);
+  min-width:.62em;text-align:center;padding:10px 2px;color:var(--muted)}
+.letter{border:3px solid var(--line);background:var(--soft2);color:var(--ink);border-radius:16px;
+  font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(2rem,8vw,3rem);
+  min-width:1.35em;min-height:72px;padding:6px 8px}
+.letter:active{transform:scale(.97)}
+.letter.correct{border-color:var(--green);background:#E2F5E9}
+.letter.wrong{border-color:var(--red);background:#FFE9E9}
+.letter:disabled{cursor:default;opacity:.75}
+@media (prefers-color-scheme: dark){.letter.correct{background:#173D2A}.letter.wrong{background:#4A1E22}}
+.sense-row{display:flex;justify-content:center;margin-top:16px}
+.sense-row .opt{min-width:min(320px,100%)}
+.chooser-label{text-align:center;font-weight:900;color:var(--muted);margin:16px 0 0}
+.back-row{display:flex;justify-content:center;margin-top:14px}
+
 .feedback{min-height:30px;font-weight:800;font-size:1.08rem;margin:18px 0 0;line-height:1.45}
 .feedback.good{color:var(--teal-dark)}
 .feedback.bad{color:var(--coral-dark)}
@@ -145,6 +170,8 @@ h3{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.15rem;margin:0 0
 
   <div class="tabs" role="tablist" id="cycle-tabs"></div>
 
+  <div class="modes" role="group" id="mode-tabs" aria-label="Mode / Modo"></div>
+
   <section class="card" id="start-card">
     <h2 id="start-title"></h2>
     <p class="note" id="start-desc" style="margin-top:0"></p>
@@ -186,6 +213,7 @@ h3{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.15rem;margin:0 0
     <h3 id="rules-title"></h3>
     <table class="rules" id="rules-table"></table>
     <p class="note" id="guide-note"></p>
+    <p class="note" id="mode-note"></p>
     <p class="note" id="printable-note"></p>
   </section>
 </div>
@@ -297,11 +325,126 @@ superior: [
 }
 };
 
+/* Extra vocabulary (audited word by word: syllabification, tonic syllable,
+   word type, written accent and, in cicle superior, diphthong/hiatus).
+   Totals with the banks above: 250 entries per language, 500 in all
+   (70 inicial + 100 mitja + 80 superior in each language). */
+WORDS.ca.inicial.push(
+  [["ca","bra"],0,"cabra"], [["va","ca"],0,"vaca"], [["ga","lli","na"],1,"gallina"],
+  [["co","lom"],1,"colom"], [["es","qui","rol"],2,"esquirol"], [["tor","tu","ga"],1,"tortuga"],
+  [["gra","no","ta"],1,"granota"], [["for","mi","ga"],1,"formiga"], [["a","be","lla"],1,"abella"],
+  [["a","ra","nya"],1,"aranya"], [["pe","ra"],0,"pera"], [["ci","re","ra"],1,"cirera"],
+  [["lli","mo","na"],1,"llimona"], [["pas","ta","na","ga"],2,"pastanaga"], [["pa","ta","ta"],1,"patata"],
+  [["ce","ba"],0,"ceba"], [["so","pa"],0,"sopa"], [["ga","le","ta"],1,"galeta"],
+  [["su","cre"],0,"sucre"], [["mi","rall"],1,"mirall"], [["es","ca","la"],1,"escala"],
+  [["mot","xi","lla"],1,"motxilla"], [["go","ma"],0,"goma"], [["re","gla"],0,"regla"],
+  [["ti","so","res"],1,"tisores"], [["car","pe","ta"],1,"carpeta"], [["re","to","la","dor"],3,"retolador"],
+  [["ca","ra"],0,"cara"], [["bo","ca"],0,"boca"], [["o","re","lla"],1,"orella"],
+  [["ca","bell"],1,"cabell"], [["ca","ma"],0,"cama"], [["ge","noll"],1,"genoll"],
+  [["es","que","na"],1,"esquena"], [["plu","ja"],0,"pluja"], [["mun","ta","nya"],1,"muntanya"],
+  [["fu","lla"],0,"fulla"], [["pe","dra"],0,"pedra"], [["i","lla"],0,"illa"],
+  [["po","ble"],0,"poble"], [["ca","rrer"],1,"carrer"], [["pla","ça"],0,"plaça"],
+  [["bo","ti","ga"],1,"botiga"], [["mer","cat"],1,"mercat"]
+);
+WORDS.ca.mitja.push(
+  [["a","ni","mal"],2,"animal"], [["co","lor"],1,"color"], [["ca","lor"],1,"calor"],
+  [["ho","tel"],1,"hotel"], [["a","bril"],1,"abril"], [["ta","ller"],1,"taller"],
+  [["bom","ber"],1,"bomber"], [["hos","pi","tal"],2,"hospital"], [["trac","tor"],1,"tractor"],
+  [["pin","tor"],1,"pintor"], [["can","tar"],1,"cantar"], [["par","len"],0,"parlen"],
+  [["mi","rar"],1,"mirar"], [["ju","guen"],0,"juguen"], [["ba","llar"],1,"ballar"],
+  [["ne","dar"],1,"nedar"], [["lle","gir"],1,"llegir"], [["dor","men"],0,"dormen"],
+  [["sor","tir"],1,"sortir"], [["ve","nir"],1,"venir"], [["sa","ber"],1,"saber"],
+  [["po","der"],1,"poder"], [["set","ma","na"],1,"setmana"], [["ves","pre"],0,"vespre"],
+  [["pri","ma","ve","ra"],2,"primavera"], [["pro","ble","ma"],1,"problema"], [["pre","gun","ta"],1,"pregunta"],
+  [["res","pos","ta"],1,"resposta"], [["fra","se"],0,"frase"], [["con","te"],0,"conte"],
+  [["es","port"],1,"esport"], [["fut","bol"],1,"futbol"], [["pan","ta","lla"],1,"pantalla"],
+  [["te","clat"],1,"teclat"], [["re","llot","ge"],1,"rellotge"], [["jar","dí"],1,"jardí"],
+  [["ca","mí"],1,"camí"], [["ma","tí"],1,"matí"], [["car","bó"],1,"carbó"],
+  [["me","ló"],1,"meló"], [["pan","ta","ló"],2,"pantaló"], [["can","çó"],1,"cançó"],
+  [["bal","có"],1,"balcó"], [["ra","to","lí"],2,"ratolí"], [["do","fí"],1,"dofí"],
+  [["ar","ròs"],1,"arròs"], [["com","pàs"],1,"compàs"], [["fran","cès"],1,"francès"],
+  [["en","tén"],1,"entén"], [["a","prèn"],1,"aprèn"], [["com","prèn"],1,"comprèn"],
+  [["can","ta","rà"],2,"cantarà"], [["vin","drà"],1,"vindrà"], [["càn","cer"],0,"càncer"],
+  [["mò","bil"],0,"mòbil"], [["rà","pid"],0,"ràpid"], [["cà","me","ra"],0,"càmera"],
+  [["fà","bri","ca"],0,"fàbrica"], [["làm","pa","da"],0,"làmpada"]
+);
+WORDS.ca.superior.push(
+  [["au","la"],0,"aula",["au","d"]], [["cai","xa"],0,"caixa",["ai","d"]], [["ai","xò"],1,"això",["ai","d"]],
+  [["boi","rós"],1,"boirós",["oi","d"]], [["au","tor"],1,"autor",["au","d"]], [["ai","xe","ta"],1,"aixeta",["ai","d"]],
+  [["bai","xar"],1,"baixar",["ai","d"]], [["dei","xar"],1,"deixar",["ei","d"]], [["pei","xe","ra"],1,"peixera",["ei","d"]],
+  [["à","gui","la"],0,"àguila",["ui","d"]], [["brúi","xo","la"],0,"brúixola",["úi","d"]], [["es","drúi","xo","la"],1,"esdrúixola",["úi","d"]],
+  [["beu","re"],0,"beure",["eu","d"]], [["cou","re"],0,"coure",["ou","d"]], [["mou","re"],0,"moure",["ou","d"]],
+  [["càus","tic"],0,"càustic",["àu","d"]], [["frui","ta"],0,"fruita",["ui","d"]], [["cui","xa"],0,"cuixa",["ui","d"]],
+  [["llui","ta"],0,"lluita",["ui","d"]], [["cui","ner"],1,"cuiner",["ui","d"]], [["viu","re"],0,"viure",["iu","d"]],
+  [["riu","re"],0,"riure",["iu","d"]], [["me","mò","ri","a"],1,"memòria",["ia","h"]], [["vic","tò","ri","a"],1,"victòria",["ia","h"]],
+  [["glò","ri","a"],0,"glòria",["ia","h"]], [["grà","ci","a"],0,"gràcia",["ia","h"]], [["pà","tri","a"],0,"pàtria",["ia","h"]],
+  [["ma","tè","ri","a"],1,"matèria",["ia","h"]], [["ac","ci","ó"],2,"acció",["ió","h"]], [["fun","ci","ó"],2,"funció",["ió","h"]],
+  [["so","lu","ci","ó"],3,"solució",["ió","h"]], [["es","ta","ci","ó"],3,"estació",["ió","h"]], [["po","bla","ci","ó"],3,"població",["ió","h"]],
+  [["te","le","vi","si","ó"],4,"televisió",["ió","h"]], [["po","e","ma"],1,"poema",["oe","h"]], [["lle","o","na"],1,"lleona",["eo","h"]],
+  [["a","e","ro","port"],3,"aeroport",["ae","h"]], [["a","le","gri","a"],2,"alegria",["ia","h"]], [["e","ner","gi","a"],2,"energia",["ia","h"]],
+  [["lli","bre","ri","a"],2,"llibreria",["ia","h"]], [["o","est"],1,"oest",["oe","h"]], [["co","o","pe","rar"],3,"cooperar",["oo","h"]],
+  [["cre","ar"],1,"crear",["ea","h"]], [["tra","du","ir"],2,"traduir",["ui","h"]]
+);
+WORDS.es.inicial.push(
+  [["pe","rro"],0,"perro"], [["ga","to"],0,"gato"], [["pa","to"],0,"pato"],
+  [["va","ca"],0,"vaca"], [["cer","do"],0,"cerdo"], [["tor","tu","ga"],1,"tortuga"],
+  [["ra","na"],0,"rana"], [["hor","mi","ga"],1,"hormiga"], [["a","be","ja"],1,"abeja"],
+  [["a","ra","ña"],1,"araña"], [["ca","ra","col"],2,"caracol"], [["pe","ra"],0,"pera"],
+  [["fre","sa"],0,"fresa"], [["ce","re","za"],1,"cereza"], [["pa","ta","ta"],1,"patata"],
+  [["ce","bo","lla"],1,"cebolla"], [["so","pa"],0,"sopa"], [["ga","lle","ta"],1,"galleta"],
+  [["le","che"],0,"leche"], [["ca","ma"],0,"cama"], [["es","pe","jo"],1,"espejo"],
+  [["co","ci","na"],1,"cocina"], [["ba","ño"],0,"baño"], [["te","rra","za"],1,"terraza"],
+  [["es","ca","le","ra"],2,"escalera"], [["mo","chi","la"],1,"mochila"], [["go","ma"],0,"goma"],
+  [["re","gla"],0,"regla"], [["ti","je","ras"],1,"tijeras"], [["car","pe","ta"],1,"carpeta"],
+  [["ca","ra"],0,"cara"], [["na","riz"],1,"nariz"], [["bo","ca"],0,"boca"],
+  [["o","re","ja"],1,"oreja"], [["ro","di","lla"],1,"rodilla"], [["es","pal","da"],1,"espalda"],
+  [["llu","via"],0,"lluvia"], [["mon","ta","ña"],1,"montaña"], [["ho","ja"],0,"hoja"],
+  [["is","la"],0,"isla"], [["ca","lle"],0,"calle"], [["pla","za"],0,"plaza"],
+  [["mer","ca","do"],1,"mercado"]
+);
+WORDS.es.mitja.push(
+  [["a","ni","mal"],2,"animal"], [["co","lor"],1,"color"], [["ca","lor"],1,"calor"],
+  [["ho","tel"],1,"hotel"], [["a","bril"],1,"abril"], [["ta","ller"],1,"taller"],
+  [["hos","pi","tal"],2,"hospital"], [["trac","tor"],1,"tractor"], [["pin","tor"],1,"pintor"],
+  [["can","tar"],1,"cantar"], [["ha","blar"],1,"hablar"], [["mi","rar"],1,"mirar"],
+  [["ju","gar"],1,"jugar"], [["na","dar"],1,"nadar"], [["es","cri","bir"],2,"escribir"],
+  [["dor","mir"],1,"dormir"], [["sa","lir"],1,"salir"], [["ve","nir"],1,"venir"],
+  [["sa","ber"],1,"saber"], [["po","der"],1,"poder"], [["se","ma","na"],1,"semana"],
+  [["tar","de"],0,"tarde"], [["no","che"],0,"noche"], [["ma","ña","na"],1,"mañana"],
+  [["pri","ma","ve","ra"],2,"primavera"], [["ve","ra","no"],1,"verano"], [["o","to","ño"],1,"otoño"],
+  [["pro","ble","ma"],1,"problema"], [["pre","gun","ta"],1,"pregunta"], [["fra","se"],0,"frase"],
+  [["pan","ta","lla"],1,"pantalla"], [["te","cla","do"],1,"teclado"], [["re","loj"],1,"reloj"],
+  [["ha","blan"],0,"hablan"], [["jue","gan"],0,"juegan"], [["duer","men"],0,"duermen"],
+  [["ca","sas"],0,"casas"], [["jar","dín"],1,"jardín"], [["ra","tón"],1,"ratón"],
+  [["me","lón"],1,"melón"], [["li","món"],1,"limón"], [["pan","ta","lón"],2,"pantalón"],
+  [["bal","cón"],1,"balcón"], [["cal","ce","tín"],2,"calcetín"], [["ma","rrón"],1,"marrón"],
+  [["be","bé"],1,"bebé"], [["pa","pá"],1,"papá"], [["fran","cés"],1,"francés"],
+  [["can","ta","rá"],2,"cantará"], [["ven","drá"],1,"vendrá"], [["cán","cer"],0,"cáncer"],
+  [["mó","vil"],0,"móvil"], [["a","zú","car"],1,"azúcar"], [["fút","bol"],0,"fútbol"],
+  [["cá","ma","ra"],0,"cámara"], [["fá","bri","ca"],0,"fábrica"], [["lám","pa","ra"],0,"lámpara"],
+  [["sá","ba","do"],0,"sábado"], [["pá","ja","ro"],0,"pájaro"], [["rá","pi","do"],0,"rápido"]
+);
+WORDS.es.superior.push(
+  [["au","la"],0,"aula",["au","d"]], [["bai","le"],0,"baile",["ai","d"]], [["pei","ne"],0,"peine",["ei","d"]],
+  [["rei","na"],0,"reina",["ei","d"]], [["a","cei","te"],1,"aceite",["ei","d"]], [["boi","na"],0,"boina",["oi","d"]],
+  [["deu","da"],0,"deuda",["eu","d"]], [["cua","der","no"],1,"cuaderno",["ua","d"]], [["len","gua"],0,"lengua",["ua","d"]],
+  [["jue","go"],0,"juego",["ue","d"]], [["nue","vo"],0,"nuevo",["ue","d"]], [["pue","blo"],0,"pueblo",["ue","d"]],
+  [["nie","ve"],0,"nieve",["ie","d"]], [["vien","to"],0,"viento",["ie","d"]], [["far","ma","cia"],1,"farmacia",["ia","d"]],
+  [["ac","ción"],1,"acción",["ió","d"]], [["es","ta","ción"],2,"estación",["ió","d"]], [["miér","co","les"],0,"miércoles",["ié","d"]],
+  [["diá","lo","go"],0,"diálogo",["iá","d"]], [["po","e","ma"],1,"poema",["oe","h"]], [["ma","es","tro"],1,"maestro",["ae","h"]],
+  [["le","o","na"],1,"leona",["eo","h"]], [["o","es","te"],1,"oeste",["oe","h"]], [["co","o","pe","rar"],3,"cooperar",["oo","h"]],
+  [["cre","ar"],1,"crear",["ea","h"]], [["le","er"],1,"leer",["ee","h"]], [["re","u","nir"],2,"reunir",["eu","h"]],
+  [["pa","se","o"],1,"paseo",["eo","h"]], [["mu","se","o"],1,"museo",["eo","h"]], [["tí","o"],0,"tío",["ío","h"]],
+  [["guí","a"],0,"guía",["ía","h"]], [["po","li","cí","a"],2,"policía",["ía","h"]], [["a","le","grí","a"],2,"alegría",["ía","h"]],
+  [["e","ner","gí","a"],2,"energía",["ía","h"]], [["li","bre","rí","a"],2,"librería",["ía","h"]], [["a","ta","úd"],2,"ataúd",["aú","h"]],
+  [["o","ír"],1,"oír",["oí","h"]], [["á","re","a"],0,"área",["ea","h"]]
+);
+
 var T = {
 ca: {
   back:"Torna a les eines",
   title:'Síl·labes i <span class="k">accentuació</span>',
-  lead:"Un joc tranquil per aprendre a separar les paraules en síl·labes, trobar la síl·laba tònica i saber si porten accent. Sense temps i sense punts que pressionin: cada pas s'explica.",
+  lead:"Un joc tranquil per aprendre a separar les paraules en síl·labes, trobar la síl·laba tònica i saber si porten accent. Al mode «Posa l'accent» la paraula surt sense accent i l'hi poses tu, si cal. Sense temps i sense punts que pressionin: cada pas s'explica.",
   cycles:[
     {id:"inicial",name:"Cicle inicial",icon:"ca · sa",sub:"Només separar síl·labes",
      desc:"Per començar: tria com se separa cada paraula en síl·labes. Pots picar de mans una vegada per cada síl·laba mentre la dius en veu alta.",
@@ -314,8 +457,27 @@ ca: {
      how:["Separa la paraula en síl·labes.","Digues si les vocals marcades fan diftong o hiat.","Toca la síl·laba tònica i classifica la paraula.","Decideix si porta accent i comprova la regla."]}
   ],
   start:"Comença a jugar",
+  modes:[
+    {id:"learn",name:"Aprèn",sub:"L'accent es veu des del principi"},
+    {id:"place",name:"Posa l'accent",sub:"La paraula surt sense accent"}
+  ],
+  placeLockedSub:"Des de cicle mitjà",
+  placeDesc:"Ara la paraula surt sense accent, només en aquest mode. Digues-la en veu alta, pensa quina síl·laba sona més forta i toca la vocal que porta accent, o «Sense accent» si no en porta. Amb la e i la o, tria també si l'accent és obert (è, ò) o tancat (é, ó).",
+  placeHow:["Digues la paraula en veu alta i troba la síl·laba tònica.","Separa-la mentalment: aguda, plana o esdrúixola?","Toca la vocal accentuada, o «Sense accent» si no en porta.","Comprova la grafia correcta, la separació i la regla."],
+  promptPlace:"Posa l'accent si cal: toca la vocal accentuada o «Sense accent».",
+  placeHint:"Digues-la en veu alta: quina síl·laba sona més forta?",
+  senseAccent:"Sense accent",
+  chooserLabel:"Accent obert o tancat?",
+  openAccent:"obert", closedAccent:"tancat",
+  backToWord:"Torna a la paraula",
+  placeTryAgain:"Gairebé! Digues-la en veu alta i torna-ho a provar.",
+  placeAccentTypeHint:"Aquesta vocal sí, però prova l'altre accent: obert o tancat?",
+  placeReveal:function(word,split,tonic,type,accentMsg){
+    return "La paraula és «"+word+"» ("+split+"). La tònica és «"+tonic+"»: és "+type+". "+accentMsg;
+  },
+  modeNote:"<strong>Mode «Posa l'accent» (cicle mitjà i superior):</strong> només en aquest mode la paraula es mostra sense accent, perquè l'hi posis tu. Al mode «Aprèn» l'accent correcte es veu des del primer pas. La meitat de les paraules de cada partida en porten i l'altra meitat no: decidir que no en porta també és part del joc.",
   wordOf:function(i,n){return "Paraula "+i+" de "+n;},
-  steps:{split:"Pas 1 · Separar",feature:"Pas 2 · Diftong o hiat",tonic:"Síl·laba tònica",type:"Classificar",accent:"L'accent"},
+  steps:{split:"Pas 1 · Separar",feature:"Pas 2 · Diftong o hiat",tonic:"Síl·laba tònica",type:"Classificar",accent:"L'accent",place:"Posa l'accent"},
   promptSplit:"Com se separa en síl·labes?",
   promptFeature:function(pair){return "Les vocals «"+pair+"» fan diftong o hiat?";},
   promptTonic:"Toca la síl·laba tònica, la que sona més forta.",
@@ -377,7 +539,7 @@ ca: {
 es: {
   back:"Volver a las herramientas",
   title:'Sílabas y <span class="k">acentuación</span>',
-  lead:"Un juego tranquilo para aprender a separar las palabras en sílabas, encontrar la sílaba tónica y saber si llevan tilde. Sin tiempo y sin puntos que presionen: cada paso se explica.",
+  lead:"Un juego tranquilo para aprender a separar las palabras en sílabas, encontrar la sílaba tónica y saber si llevan tilde. En el modo «Pon la tilde» la palabra sale sin tilde y la pones tú, si hace falta. Sin tiempo y sin puntos que presionen: cada paso se explica.",
   cycles:[
     {id:"inicial",name:"Ciclo inicial",icon:"ca · sa",sub:"Solo separar sílabas",
      desc:"Para empezar: elige cómo se separa cada palabra en sílabas. Puedes dar una palmada por cada sílaba mientras la dices en voz alta.",
@@ -390,8 +552,27 @@ es: {
      how:["Separa la palabra en sílabas.","Di si las vocales marcadas forman diptongo o hiato.","Toca la sílaba tónica y clasifica la palabra.","Decide si lleva tilde y comprueba la regla."]}
   ],
   start:"Empezar a jugar",
+  modes:[
+    {id:"learn",name:"Aprende",sub:"La tilde se ve desde el principio"},
+    {id:"place",name:"Pon la tilde",sub:"La palabra sale sin tilde"}
+  ],
+  placeLockedSub:"Desde ciclo medio",
+  placeDesc:"Ahora la palabra sale sin tilde, solo en este modo. Dila en voz alta, piensa qué sílaba suena más fuerte y toca la vocal que lleva tilde, o «Sin tilde» si no lleva. En castellano la tilde siempre es aguda: á, é, í, ó, ú.",
+  placeHow:["Di la palabra en voz alta y encuentra la sílaba tónica.","Sepárala mentalmente: ¿aguda, llana o esdrújula?","Toca la vocal acentuada, o «Sin tilde» si no lleva.","Comprueba la grafía correcta, la separación y la regla."],
+  promptPlace:"Pon la tilde si hace falta: toca la vocal acentuada o «Sin tilde».",
+  placeHint:"Dila en voz alta: ¿qué sílaba suena más fuerte?",
+  senseAccent:"Sin tilde",
+  chooserLabel:"¿Acento abierto o cerrado?",
+  openAccent:"abierto", closedAccent:"cerrado",
+  backToWord:"Volver a la palabra",
+  placeTryAgain:"¡Casi! Dila en voz alta e inténtalo otra vez.",
+  placeAccentTypeHint:"Esa vocal sí, pero prueba el otro acento.",
+  placeReveal:function(word,split,tonic,type,accentMsg){
+    return "La palabra es «"+word+"» ("+split+"). La tónica es «"+tonic+"»: es "+type+". "+accentMsg;
+  },
+  modeNote:"<strong>Modo «Pon la tilde» (ciclo medio y superior):</strong> solo en este modo la palabra se muestra sin tilde, para que la pongas tú. En el modo «Aprende» la tilde correcta se ve desde el primer paso. La mitad de las palabras de cada partida llevan tilde y la otra mitad no: decidir que no lleva también es parte del juego.",
   wordOf:function(i,n){return "Palabra "+i+" de "+n;},
-  steps:{split:"Paso 1 · Separar",feature:"Paso 2 · Diptongo o hiato",tonic:"Sílaba tónica",type:"Clasificar",accent:"La tilde"},
+  steps:{split:"Paso 1 · Separar",feature:"Paso 2 · Diptongo o hiato",tonic:"Sílaba tónica",type:"Clasificar",accent:"La tilde",place:"Pon la tilde"},
   promptSplit:"¿Cómo se separa en sílabas?",
   promptFeature:function(pair){return "Las vocales «"+pair+"» ¿forman diptongo o hiato?";},
   promptTonic:"Toca la sílaba tónica, la que suena más fuerte.",
@@ -452,6 +633,7 @@ es: {
 
 var lang = "ca";
 var cycle = "inicial";
+var mode = "learn"; /* "learn": accent visible. "place": word shown without its accent, only in this mode. */
 var ROUND = 8;
 var state = null;
 
@@ -461,10 +643,26 @@ function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floo
 function plain(w){ return w[0].join(""); }
 function splitStr(w){ return w[0].join("-"); }
 function typeIndex(w){ return w[0].length-1-w[1]; } /* 0 aguda,1 plana/llana,2 esdrúixola (or more) */
-function isVowel(c){ return "aeiouàèéíïòóúü".indexOf(c.toLowerCase())>=0; }
+function isVowel(c){ return "aeiouàèéíïòóúüáéíóú".indexOf(c.toLowerCase())>=0; }
+function stripAccents(s){
+  return s.replace(/[àá]/g,"a").replace(/[èé]/g,"e").replace(/[íï]/g,"i")
+          .replace(/[òó]/g,"o").replace(/[úü]/g,"u")
+          .replace(/[ÀÁ]/g,"A").replace(/[ÈÉ]/g,"E").replace(/[ÍÏ]/g,"I")
+          .replace(/[ÒÓ]/g,"O").replace(/[ÚÜ]/g,"U");
+}
+function accentMark(w){ /* {pos, ch} of the written accent in the correct spelling, or null */
+  var word=w[2];
+  for(var i=0;i<word.length;i++){
+    if("àèéíòóúáéíóú".indexOf(word.charAt(i).toLowerCase())>=0)
+      return {pos:i, ch:word.charAt(i).toLowerCase()};
+  }
+  return null;
+}
 
 function accentInfo(w){
-  var word = plain(w).toLowerCase();
+  /* Endings are checked without the written accent, so that aguda words
+     ending in -én/-ín (entén, aprèn) match the -en/-in rule. */
+  var word = stripAccents(plain(w).toLowerCase());
   var ti = typeIndex(w);
   var R = t().reasons;
   var weak = null;
@@ -526,6 +724,7 @@ function splitOptions(w){
 }
 
 function stepsFor(w){
+  if(mode==="place" && cycle!=="inicial") return ["place"];
   if(cycle==="inicial") return ["split"];
   var s=["split"];
   if(cycle==="superior" && w[3]) s.push("feature");
@@ -547,14 +746,32 @@ function renderStatic(){
     b.setAttribute("aria-selected", c.id===cycle ? "true":"false");
     b.innerHTML='<span class="ic" aria-hidden="true"></span><span></span><small></small>';
     b.children[0].textContent=c.icon; b.children[1].textContent=c.name; b.children[2].textContent=c.sub;
-    b.addEventListener("click",function(){ cycle=c.id; state=null; renderStatic(); showStart(); });
+    b.addEventListener("click",function(){
+      cycle=c.id;
+      if(cycle==="inicial") mode="learn"; /* inicial is separation only */
+      state=null; renderStatic(); showStart();
+    });
     tabs.appendChild(b);
   });
+  var modes=$("mode-tabs"); modes.innerHTML="";
+  t().modes.forEach(function(m){
+    var b=document.createElement("button");
+    b.type="button"; b.className="mode";
+    var locked = m.id==="place" && cycle==="inicial";
+    b.disabled = locked;
+    b.setAttribute("aria-pressed", m.id===mode ? "true":"false");
+    b.innerHTML='<span></span><small></small>';
+    b.children[0].textContent=m.name;
+    b.children[1].textContent=locked ? t().placeLockedSub : m.sub;
+    b.addEventListener("click",function(){ mode=m.id; state=null; renderStatic(); showStart(); });
+    modes.appendChild(b);
+  });
   var cyc = t().cycles.filter(function(c){return c.id===cycle;})[0];
-  $("start-title").textContent=cyc.name;
-  $("start-desc").textContent=cyc.desc;
+  var placing = mode==="place" && cycle!=="inicial";
+  $("start-title").textContent=placing ? cyc.name+" · "+t().modes[1].name : cyc.name;
+  $("start-desc").textContent=placing ? t().placeDesc : cyc.desc;
   var how=$("how-list"); how.innerHTML="";
-  cyc.how.forEach(function(h,i){
+  (placing ? t().placeHow : cyc.how).forEach(function(h,i){
     var li=document.createElement("li");
     li.innerHTML='<span class="n" aria-hidden="true">'+(i+1)+'</span><span></span>';
     li.children[1].textContent=h; how.appendChild(li);
@@ -575,6 +792,7 @@ function renderStatic(){
   t().rules.forEach(function(r){ html+="<tr><th scope='row'>"+r[0]+"</th><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>"; });
   table.innerHTML=html+"</tbody>";
   $("guide-note").innerHTML=t().guideNote;
+  $("mode-note").innerHTML=t().modeNote;
   $("printable-note").innerHTML=t().printableNote;
 }
 
@@ -584,7 +802,23 @@ function showStart(){
 
 function startGame(){
   var bank = WORDS[lang][cycle];
-  state = { words: shuffle(bank).slice(0,ROUND), idx:0, stepIdx:0, tries:0, score:0, total:0, resolved:false };
+  var words;
+  if(mode==="place" && cycle!=="inicial"){
+    /* Half the round takes a written accent, half does not, so that
+       "no accent" is a real decision. Words with a diaeresis (ï, ü)
+       stay out: removing it would change more than the accent. */
+    var usable = bank.filter(function(w){ return !/[ïü]/i.test(w[2]); });
+    var accented = shuffle(usable.filter(function(w){ return !!accentMark(w); }));
+    var plainWords = shuffle(usable.filter(function(w){ return !accentMark(w); }));
+    var half = Math.floor(ROUND/2);
+    words = accented.slice(0,half).concat(plainWords.slice(0,ROUND-half));
+    if(words.length<ROUND)
+      words = words.concat(accented.slice(half).concat(plainWords.slice(ROUND-half))).slice(0,ROUND);
+    words = shuffle(words);
+  } else {
+    words = shuffle(bank).slice(0,ROUND);
+  }
+  state = { words: words, idx:0, stepIdx:0, tries:0, score:0, total:0, resolved:false, placeDisabled:[] };
   $("start-card").hidden=true; $("end-card").hidden=true; $("game-card").hidden=false;
   renderStep();
   $("game-card").scrollIntoView({block:"start"});
@@ -611,6 +845,12 @@ function setFeedback(msg,good){
 function wordDisplay(step){
   var w=currentWord(), el=$("word-big"), sub=$("word-sub");
   sub.textContent="";
+  if(step==="place"){
+    /* Only in this mode is the word shown without its written accent. */
+    el.textContent=stripAccents(plain(w));
+    sub.textContent=t().placeHint;
+    return;
+  }
   if(step==="feature" && w[3]){
     var word=plain(w), pair=w[3][0];
     var at=word.toLowerCase().indexOf(pair.toLowerCase());
@@ -685,14 +925,146 @@ function showNext(){
   b.hidden=false; b.focus();
 }
 
+function placeRevealMsg(w){
+  var info=accentInfo(w);
+  var ti=Math.min(typeIndex(w),2);
+  var accentMsg=info.accent ? t().accentYes(info.reason,w[2]) : t().accentNo(info.reason,w[2]);
+  return t().placeReveal(w[2],splitStr(w),w[0][w[1]],t().types[ti].toLowerCase(),accentMsg);
+}
+function placeCorrect(){
+  if(state.tries===0) state.score++;
+  state.resolved=true;
+  disableAnswers();
+  setFeedback(t().good[Math.floor(Math.random()*t().good.length)]+" "+placeRevealMsg(currentWord()),true);
+  showNext();
+}
+function placeReveal(){
+  state.resolved=true;
+  markCorrect();
+  disableAnswers();
+  setFeedback(placeRevealMsg(currentWord()),true);
+  showNext();
+}
+function renderPlaceLetters(){
+  var w=currentWord(), area=$("answer-area");
+  area.innerHTML="";
+  var bare=stripAccents(plain(w));
+  var mark=accentMark(w);
+  var row=document.createElement("div"); row.className="letters";
+  bare.split("").forEach(function(ch,i){
+    if("aeiou".indexOf(ch.toLowerCase())>=0){
+      var b=document.createElement("button");
+      b.type="button"; b.className="letter"; b.textContent=ch;
+      b.setAttribute("aria-label",ch);
+      if(mark && mark.pos===i) b.setAttribute("data-correct","1");
+      if(state.placeDisabled.indexOf(i)>=0){ b.disabled=true; b.classList.add("wrong"); }
+      b.addEventListener("click",function(){ onPlaceVowel(i,ch.toLowerCase()); });
+      row.appendChild(b);
+    } else {
+      var s=document.createElement("span"); s.className="letter-cons"; s.textContent=ch;
+      row.appendChild(s);
+    }
+  });
+  area.appendChild(row);
+  var senseRow=document.createElement("div"); senseRow.className="sense-row";
+  var sense=optionButton(t().senseAccent);
+  if(!mark) sense.setAttribute("data-correct","1");
+  if(state.placeDisabled.indexOf("sense")>=0){ sense.disabled=true; sense.classList.add("wrong"); }
+  sense.addEventListener("click",function(){ submitPlaceSense(); });
+  senseRow.appendChild(sense);
+  area.appendChild(senseRow);
+}
+function onPlaceVowel(i,ch){
+  if(state.resolved) return;
+  if(lang==="ca" && (ch==="e" || ch==="o")){ renderPlaceChooser(i,ch); return; }
+  var accented={a:"à",e:"é",i:"í",o:"ó",u:"ú"};
+  if(lang==="es") accented={a:"á",e:"é",i:"í",o:"ó",u:"ú"};
+  submitPlace(i,accented[ch],false);
+}
+function renderPlaceChooser(i,ch){
+  var w=currentWord(), area=$("answer-area");
+  area.innerHTML="";
+  var mark=accentMark(w);
+  var label=document.createElement("p"); label.className="chooser-label";
+  label.textContent=t().chooserLabel;
+  area.appendChild(label);
+  var options = ch==="e" ? [["è",t().openAccent],["é",t().closedAccent]]
+                         : [["ò",t().openAccent],["ó",t().closedAccent]];
+  var grid=document.createElement("div"); grid.className="options cols2";
+  options.forEach(function(o){
+    var b=optionButton(o[0],o[1]);
+    if(mark && mark.pos===i && mark.ch===o[0]) b.setAttribute("data-correct","1");
+    b.addEventListener("click",function(){ submitPlace(i,o[0],true); });
+    grid.appendChild(b);
+  });
+  area.appendChild(grid);
+  var backRow=document.createElement("div"); backRow.className="back-row";
+  var back=optionButton(t().backToWord,null,"btn ghost");
+  back.addEventListener("click",function(){ if(!state.resolved) renderPlaceLetters(); });
+  backRow.appendChild(back);
+  area.appendChild(backRow);
+}
+function submitPlace(i,accentedCh,fromChooser){
+  if(state.resolved) return;
+  var w=currentWord(), mark=accentMark(w);
+  var correct = !!mark && mark.pos===i && mark.ch===accentedCh;
+  if(correct){
+    if(fromChooser){
+      var btns=$("answer-area").querySelectorAll("button[data-correct='1']");
+      for(var k=0;k<btns.length;k++) btns[k].classList.add("correct");
+    } else {
+      renderPlaceLetters(); markCorrect();
+    }
+    placeCorrect();
+    return;
+  }
+  state.tries++;
+  var rightVowelWrongAccent = !!mark && mark.pos===i;
+  if(state.tries>=2){
+    if(fromChooser && rightVowelWrongAccent){
+      placeReveal();
+    } else {
+      renderPlaceLetters();
+      placeReveal();
+    }
+    return;
+  }
+  if(rightVowelWrongAccent){
+    renderPlaceLetters();
+    setFeedback(t().placeAccentTypeHint,false);
+  } else {
+    if(state.placeDisabled.indexOf(i)<0) state.placeDisabled.push(i);
+    renderPlaceLetters();
+    setFeedback(t().placeTryAgain,false);
+  }
+}
+function submitPlaceSense(){
+  if(state.resolved) return;
+  var w=currentWord(), mark=accentMark(w);
+  if(!mark){
+    markCorrect();
+    placeCorrect();
+    return;
+  }
+  state.tries++;
+  if(state.tries>=2){
+    renderPlaceLetters();
+    placeReveal();
+    return;
+  }
+  if(state.placeDisabled.indexOf("sense")<0) state.placeDisabled.push("sense");
+  renderPlaceLetters();
+  setFeedback(t().placeTryAgain,false);
+}
+
 function renderStep(){
   var w=currentWord(), step=currentStep();
-  state.tries=0; state.resolved=false; state.total++;
+  state.tries=0; state.resolved=false; state.total++; state.placeDisabled=[];
   renderDots();
   $("next-btn").hidden=true;
   setFeedback("");
   var area=$("answer-area"); area.innerHTML="";
-  var stepNames={split:t().steps.split,feature:t().steps.feature,tonic:t().steps.tonic,type:t().steps.type,accent:t().steps.accent};
+  var stepNames={split:t().steps.split,feature:t().steps.feature,tonic:t().steps.tonic,type:t().steps.type,accent:t().steps.accent,place:t().steps.place};
   $("step-label").textContent=stepNames[step];
   wordDisplay(step);
 
@@ -757,6 +1129,10 @@ function renderStep(){
       grid4.appendChild(b);
     });
     area.appendChild(grid4);
+  }
+  else if(step==="place"){
+    $("prompt").textContent=t().promptPlace;
+    renderPlaceLetters();
   }
 }
 
