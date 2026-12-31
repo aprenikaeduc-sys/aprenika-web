@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Aprenika · Síl·labes i accentuació</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1D6FB8; --teal:#14A085; --teal-dark:#0E7C6B; --green:#3CB371; --coral:#FF7A59;
+  --coral-dark:#D9532F; --ink:#123B3C; --bg:#F4FAF8; --card:#ffffff; --soft:#E7F3EF; --soft2:#EAF5F1;
+  --line:#CFE6DE; --muted:#4A6B6A; --amber:#FFC24B; --red:#E5484D;
+  --shadow:0 10px 28px rgba(18,59,60,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ink:#EAF5F1; --bg:#0E2426; --card:#163335; --soft:#1B4042; --soft2:#1B4042;
+    --line:#2A5557; --muted:#A9C8C2; --shadow:0 10px 28px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:14px 16px 48px}
+
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.back{color:var(--teal-dark);font-weight:900;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+@media (prefers-color-scheme: dark){.back{color:#3EC9AE}}
+.back:hover{text-decoration:underline}
+.lang{display:flex;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.lang button{border:0;background:transparent;color:var(--muted);font-weight:900;padding:6px 16px;border-radius:999px;min-height:38px}
+.lang button[aria-pressed="true"]{background:var(--teal);color:#fff}
+
+h1{font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(1.8rem,5.5vw,2.7rem);margin:4px 0 4px;line-height:1.08}
+h1 .k{color:var(--coral)}
+.lead{color:var(--muted);font-weight:700;margin:0 0 18px;max-width:64ch;font-size:1.05rem}
+h2{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.45rem;margin:0 0 6px}
+h3{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.15rem;margin:0 0 6px}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.tab{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;
+  padding:13px 8px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(.98rem,3.6vw,1.22rem);
+  display:flex;flex-direction:column;align-items:center;gap:3px;min-height:82px}
+.tab .ic{font-size:1.45rem;line-height:1;font-family:"Fredoka",sans-serif}
+.tab small{font-family:"Nunito",sans-serif;font-weight:800;color:var(--muted);font-size:.78rem;line-height:1.25}
+.tab[aria-selected="true"]{border-color:var(--teal);background:var(--soft);box-shadow:var(--shadow)}
+
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.btn{border:0;border-radius:999px;padding:12px 26px;font-weight:900;font-size:1.05rem;
+  background:var(--teal);color:#fff;display:inline-flex;align-items:center;gap:9px;min-height:54px}
+.btn:active{transform:scale(.97)}
+.btn.coral{background:var(--coral)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+
+.how{list-style:none;margin:14px 0 4px;padding:0;display:grid;gap:10px}
+.how li{display:flex;gap:12px;align-items:flex-start;font-weight:700;color:var(--muted)}
+.how .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--teal-dark);
+  display:grid;place-items:center;font-weight:900}
+@media (prefers-color-scheme: dark){.how .n{color:#3EC9AE}}
+
+/* game */
+.game-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.progress-label{font-weight:900;color:var(--muted)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:13px;height:13px;border-radius:50%;background:var(--line);display:block}
+.dots i.done{background:var(--teal)}
+.dots i.now{background:var(--amber);box-shadow:0 0 0 3px var(--soft)}
+.step-label{font-weight:900;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.05em;font-size:.82rem;margin:14px 0 2px}
+@media (prefers-color-scheme: dark){.step-label{color:#3EC9AE}}
+.prompt{font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(1.25rem,4vw,1.6rem);margin:0 0 6px;line-height:1.2}
+.word-big{font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(2.6rem,11vw,4.2rem);
+  text-align:center;line-height:1.15;margin:10px 0 4px;letter-spacing:.01em;word-break:break-word}
+.word-big .pair{color:var(--coral-dark);text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:8px}
+@media (prefers-color-scheme: dark){.word-big .pair{color:var(--coral)}}
+.word-big .tonic{color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.word-big .tonic{color:#3EC9AE}}
+.word-sub{text-align:center;color:var(--muted);font-weight:800;margin:0 0 8px;min-height:1.4em}
+
+.options{display:grid;gap:12px;margin-top:16px}
+.options.cols3{grid-template-columns:repeat(3,1fr)}
+.options.cols2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:560px){.options.cols3{grid-template-columns:1fr}}
+.opt{border:3px solid var(--line);background:var(--soft2);color:var(--ink);border-radius:20px;
+  padding:16px 10px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(1.25rem,5vw,1.7rem);
+  min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;word-break:break-word}
+.opt small{font-family:"Nunito",sans-serif;font-weight:800;color:var(--muted);font-size:.85rem}
+.opt:active{transform:scale(.98)}
+.opt.correct{border-color:var(--green);background:#E2F5E9}
+.opt.wrong{border-color:var(--red);background:#FFE9E9}
+.opt:disabled{cursor:default}
+@media (prefers-color-scheme: dark){.opt.correct{background:#173D2A}.opt.wrong{background:#4A1E22}}
+.syl-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.syl{border:3px solid var(--line);background:var(--soft2);color:var(--ink);border-radius:18px;
+  padding:14px 20px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(1.5rem,6vw,2.1rem);min-height:72px}
+.syl.correct{border-color:var(--green);background:#E2F5E9}
+.syl.wrong{border-color:var(--red);background:#FFE9E9}
+.syl:disabled{cursor:default}
+@media (prefers-color-scheme: dark){.syl.correct{background:#173D2A}.syl.wrong{background:#4A1E22}}
+
+.feedback{min-height:30px;font-weight:800;font-size:1.08rem;margin:18px 0 0;line-height:1.45}
+.feedback.good{color:var(--teal-dark)}
+.feedback.bad{color:var(--coral-dark)}
+@media (prefers-color-scheme: dark){.feedback.good{color:#3EC9AE}.feedback.bad{color:#FF9B7A}}
+.summary-word{text-align:center;margin:8px 0 0}
+.summary-word .w{font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(2.2rem,9vw,3.4rem)}
+.summary-word .meta{color:var(--muted);font-weight:900;margin-top:2px}
+.end-score{font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(1.5rem,5vw,2rem);text-align:center;margin:6px 0}
+.end-msg{text-align:center;color:var(--muted);font-weight:800;margin:0}
+.center-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+
+/* guide */
+.guide-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;margin:14px 0}
+.guide-step{background:var(--soft2);border:2px solid var(--line);border-radius:18px;padding:14px}
+.guide-step .n{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:8px}
+.guide-step p{margin:0;font-weight:700;color:var(--muted);font-size:.96rem;line-height:1.45}
+.guide-step p strong{color:var(--ink)}
+.rules{width:100%;border-collapse:collapse;margin:10px 0 4px;font-weight:700}
+.rules th,.rules td{border:2px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.4}
+.rules th{background:var(--soft);font-family:"Fredoka",sans-serif;font-weight:600}
+.rules td .ex{color:var(--muted);font-weight:800}
+.note{color:var(--muted);font-weight:700;line-height:1.5;margin:12px 0 0}
+.note a{color:var(--teal-dark);font-weight:900}
+@media (prefers-color-scheme: dark){.note a{color:#3EC9AE}}
+@media (prefers-reduced-motion:reduce){.btn:active,.opt:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="../../../index.html#eines"><span aria-hidden="true">←</span><span id="back-label">Torna a les eines</span></a>
+    <div class="lang" role="group" aria-label="Idioma / Idioma">
+      <button type="button" id="lang-ca" aria-pressed="true">Català</button>
+      <button type="button" id="lang-es" aria-pressed="false">Castellano</button>
+    </div>
+  </div>
+
+  <h1 id="title">Síl·labes i <span class="k">accentuació</span></h1>
+  <p class="lead" id="lead"></p>
+
+  <div class="tabs" role="tablist" id="cycle-tabs"></div>
+
+  <section class="card" id="start-card">
+    <h2 id="start-title"></h2>
+    <p class="note" id="start-desc" style="margin-top:0"></p>
+    <ol class="how" id="how-list"></ol>
+    <div class="btn-row">
+      <button type="button" class="btn coral" id="start-btn"></button>
+    </div>
+  </section>
+
+  <section class="card" id="game-card" hidden>
+    <div class="game-head">
+      <span class="progress-label" id="progress-label"></span>
+      <span class="dots" id="dots" aria-hidden="true"></span>
+    </div>
+    <p class="step-label" id="step-label"></p>
+    <p class="prompt" id="prompt"></p>
+    <div class="word-big" id="word-big"></div>
+    <p class="word-sub" id="word-sub"></p>
+    <div id="answer-area"></div>
+    <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    <div class="btn-row">
+      <button type="button" class="btn" id="next-btn" hidden></button>
+    </div>
+  </section>
+
+  <section class="card" id="end-card" hidden>
+    <h2 id="end-title" style="text-align:center"></h2>
+    <p class="end-score" id="end-score"></p>
+    <p class="end-msg" id="end-msg"></p>
+    <div class="center-row">
+      <button type="button" class="btn coral" id="again-btn"></button>
+      <button type="button" class="btn ghost" id="change-btn"></button>
+    </div>
+  </section>
+
+  <section class="card" id="guide-card">
+    <h2 id="guide-title"></h2>
+    <div class="guide-steps" id="guide-steps"></div>
+    <h3 id="rules-title"></h3>
+    <table class="rules" id="rules-table"></table>
+    <p class="note" id="guide-note"></p>
+    <p class="note" id="printable-note"></p>
+  </section>
+</div>
+
+<script>
+"use strict";
+/* Word data: [syllables without written accent, tonic index, correct spelling, feature?]
+   feature: [vowel pair as written without accent, "d" diphthong | "h" hiatus] */
+var WORDS = {
+ca: {
+inicial: [
+  [["ca","sa"],0,"casa"],[["tau","la"],0,"taula"],[["es","co","la"],1,"escola"],
+  [["pi","lo","ta"],1,"pilota"],[["fi","nes","tra"],1,"finestra"],[["lli","bre"],0,"llibre"],
+  [["ar","bre"],0,"arbre"],[["cot","xe"],0,"cotxe"],[["plat","ja"],0,"platja"],
+  [["ne","na"],0,"nena"],[["llu","na"],0,"lluna"],[["es","tre","lla"],1,"estrella"],
+  [["bi","ci","cle","ta"],2,"bicicleta"],[["xo","co","la","ta"],2,"xocolata"],[["gi","ra","fa"],1,"girafa"],
+  [["e","le","fant"],2,"elefant"],[["pa","pa","llo","na"],2,"papallona"],[["ta","ron","ja"],1,"taronja"],
+  [["po","ma"],0,"poma"],[["for","mat","ge"],1,"formatge"],[["ca","di","ra"],1,"cadira"],
+  [["por","ta"],0,"porta"],[["o","cell"],1,"ocell"],[["ca","vall"],1,"cavall"],
+  [["co","nill"],1,"conill"],[["car","gol"],1,"cargol"]
+],
+mitja: [
+  [["ca","fe"],1,"cafè"],[["pa","per"],1,"paper"],[["ca","mi","o"],2,"camió"],
+  [["e","xa","men"],1,"examen"],[["jo","ve"],0,"jove"],[["a","nec"],0,"ànec"],
+  [["mu","si","ca"],0,"música"],[["pa","gi","na"],0,"pàgina"],[["te","le","fon"],1,"telèfon"],
+  [["can","ten"],0,"canten"],[["mi","rin"],0,"mirin"],[["de","ma"],1,"demà"],
+  [["ciu","tat"],1,"ciutat"],[["lla","pis"],0,"llapis"],[["di","fi","cil"],1,"difícil"],
+  [["fa","mi","li","a"],1,"família"],[["a","vi","o"],2,"avió"],[["ger","ma"],1,"germà"],
+  [["co","si"],1,"cosí"],[["tam","be"],1,"també"],[["des","pres"],1,"després"],
+  [["in","te","res"],2,"interès"],[["an","gles"],1,"anglès"],[["or","di","na","dor"],3,"ordinador"],
+  [["pro","fes","sor"],2,"professor"],[["fi","nes","tra"],1,"finestra"],[["ca","di","ra"],1,"cadira"],
+  [["ma","qui","na"],0,"màquina"],[["gra","ma","ti","ca"],1,"gramàtica"],[["nu","me","ro"],0,"número"],
+  [["lla","gri","ma"],0,"llàgrima"],[["pe","sol"],0,"pèsol"],[["cre","dit"],0,"crèdit"],
+  [["fa","cil"],0,"fàcil"],[["u","til"],0,"útil"],[["al","bum"],0,"àlbum"],
+  [["ca","rac","ter"],1,"caràcter"],[["jo","ves"],0,"joves"],[["es","co","la"],1,"escola"]
+],
+superior: [
+  [["ai","gua"],0,"aigua",["ai","d"]],[["cui","na"],0,"cuina",["ui","d"]],
+  [["ciu","tat"],1,"ciutat",["iu","d"]],[["qua","tre"],0,"quatre",["ua","d"]],
+  [["diu","men","ge"],1,"diumenge",["iu","d"]],[["ai","re"],0,"aire",["ai","d"]],
+  [["boi","ra"],0,"boira",["oi","d"]],[["fei","na"],0,"feina",["ei","d"]],
+  [["Eu","ro","pa"],1,"Europa",["eu","d"]],[["au","to","bus"],2,"autobús",["au","d"]],
+  [["creu","re"],0,"creure",["eu","d"]],[["tau","la"],0,"taula",["au","d"]],
+  [["pa","rau","la"],1,"paraula",["au","d"]],[["rei","na"],0,"reina",["ei","d"]],
+  [["bui","dar"],1,"buidar",["ui","d"]],[["cui","dar"],1,"cuidar",["ui","d"]],
+  [["pa","is"],1,"país",["ai","h"]],[["ve","i"],1,"veí",["ei","h"]],
+  [["te","a","tre"],1,"teatre",["ea","h"]],[["po","e","ta"],1,"poeta",["oe","h"]],
+  [["re","al"],1,"real",["ea","h"]],[["lle","o"],1,"lleó",["eo","h"]],
+  [["a","vi","o"],2,"avió",["io","h"]],[["ca","mi","o"],2,"camió",["io","h"]],
+  [["his","to","ri","a"],1,"història",["ia","h"]],[["fa","mi","li","a"],1,"família",["ia","h"]],
+  [["ci","en","ci","a"],1,"ciència",["ia","h"]],[["di","a","ri"],1,"diari",["ia","h"]],
+  [["pi","a","no"],1,"piano",["ia","h"]],[["vi","at","ge"],1,"viatge",["ia","h"]],
+  [["o","a","si"],1,"oasi",["oa","h"]],[["cre","a","ci","o"],3,"creació",["ea","h"]],
+  [["na","ci","o"],2,"nació",["io","h"]],[["re","u","ni","o"],3,"reunió",["eu","h"]],
+  [["po","e","si","a"],2,"poesia",["oe","h"]],[["Ma","ri","a"],1,"Maria",["ia","h"]]
+]
+},
+es: {
+inicial: [
+  [["ca","sa"],0,"casa"],[["me","sa"],0,"mesa"],[["es","cue","la"],1,"escuela"],
+  [["pe","lo","ta"],1,"pelota"],[["ven","ta","na"],1,"ventana"],[["li","bro"],0,"libro"],
+  [["co","che"],0,"coche"],[["pla","ya"],0,"playa"],[["ni","ña"],0,"niña"],
+  [["lu","na"],0,"luna"],[["es","tre","lla"],1,"estrella"],[["bi","ci","cle","ta"],2,"bicicleta"],
+  [["cho","co","la","te"],2,"chocolate"],[["ji","ra","fa"],1,"jirafa"],[["e","le","fan","te"],2,"elefante"],
+  [["ma","ri","po","sa"],2,"mariposa"],[["na","ran","ja"],1,"naranja"],[["man","za","na"],1,"manzana"],
+  [["que","so"],0,"queso"],[["si","lla"],0,"silla"],[["puer","ta"],0,"puerta"],
+  [["co","ne","jo"],1,"conejo"],[["ca","ba","llo"],1,"caballo"],[["za","pa","to"],1,"zapato"],
+  [["to","ma","te"],1,"tomate"],[["ga","lli","na"],1,"gallina"],[["o","ve","ja"],1,"oveja"]
+],
+mitja: [
+  [["ca","fe"],1,"café"],[["pa","pel"],1,"papel"],[["ca","mion"],1,"camión"],
+  [["e","xa","men"],1,"examen"],[["jo","ven"],0,"joven"],[["ar","bol"],0,"árbol"],
+  [["mu","si","ca"],0,"música"],[["pa","gi","na"],0,"página"],[["te","le","fo","no"],1,"teléfono"],
+  [["can","tan"],0,"cantan"],[["ciu","dad"],1,"ciudad"],[["la","piz"],0,"lápiz"],
+  [["di","fi","cil"],1,"difícil"],[["his","to","ria"],1,"historia"],[["fa","mi","lia"],1,"familia"],
+  [["a","vion"],1,"avión"],[["tam","bien"],1,"también"],[["des","pues"],1,"después"],
+  [["in","gles"],1,"inglés"],[["or","de","na","dor"],3,"ordenador"],[["pro","fe","sor"],2,"profesor"],
+  [["ven","ta","na"],1,"ventana"],[["si","lla"],0,"silla"],[["ma","qui","na"],0,"máquina"],
+  [["si","la","ba"],0,"sílaba"],[["gra","ma","ti","ca"],1,"gramática"],[["nu","me","ro"],0,"número"],
+  [["la","gri","ma"],0,"lágrima"],[["fa","cil"],0,"fácil"],[["u","til"],0,"útil"],
+  [["al","bum"],0,"álbum"],[["ca","rac","ter"],1,"carácter"],[["can","cion"],1,"canción"],
+  [["co","ra","zon"],2,"corazón"],[["so","fa"],1,"sofá"],[["ma","ma"],1,"mamá"],
+  [["com","pas"],1,"compás"],[["es","cue","la"],1,"escuela"]
+],
+superior: [
+  [["a","gua"],0,"agua",["ua","d"]],[["ciu","dad"],1,"ciudad",["iu","d"]],
+  [["cua","tro"],0,"cuatro",["ua","d"]],[["ai","re"],0,"aire",["ai","d"]],
+  [["Eu","ro","pa"],1,"Europa",["eu","d"]],[["au","to","bus"],2,"autobús",["au","d"]],
+  [["ca","mion"],1,"camión",["io","d"]],[["a","vion"],1,"avión",["io","d"]],
+  [["can","cion"],1,"canción",["io","d"]],[["tam","bien"],1,"también",["ie","d"]],
+  [["des","pues"],1,"después",["ue","d"]],[["his","to","ria"],1,"historia",["ia","d"]],
+  [["fa","mi","lia"],1,"familia",["ia","d"]],[["cui","da","do"],1,"cuidado",["ui","d"]],
+  [["rui","do"],0,"ruido",["ui","d"]],[["bue","no"],0,"bueno",["ue","d"]],
+  [["puer","ta"],0,"puerta",["ue","d"]],[["cie","lo"],0,"cielo",["ie","d"]],
+  [["tie","rra"],0,"tierra",["ie","d"]],[["fue","go"],0,"fuego",["ue","d"]],
+  [["hie","lo"],0,"hielo",["ie","d"]],[["viu","da"],0,"viuda",["iu","d"]],
+  [["triun","fo"],0,"triunfo",["iu","d"]],[["diur","no"],0,"diurno",["iu","d"]],
+  [["pa","is"],1,"país",["ai","h"]],[["ba","ul"],1,"baúl",["au","h"]],
+  [["ri","o"],0,"río",["io","h"]],[["ti","a"],0,"tía",["ia","h"]],
+  [["di","a"],0,"día",["ia","h"]],[["fri","o"],0,"frío",["io","h"]],
+  [["te","a","tro"],1,"teatro",["ea","h"]],[["po","e","ta"],1,"poeta",["oe","h"]],
+  [["re","al"],1,"real",["ea","h"]],[["le","on"],1,"león",["eo","h"]],
+  [["o","i","do"],1,"oído",["oi","h"]],[["ma","iz"],1,"maíz",["ai","h"]],
+  [["ra","iz"],1,"raíz",["ai","h"]],[["pia","no"],0,"piano",["ia","d"]],
+  [["dia","rio"],0,"diario",["ia","d"]],[["via","je"],0,"viaje",["ia","d"]],
+  [["o","a","sis"],1,"oasis",["oa","h"]],[["he","ro","e"],0,"héroe",["oe","h"]]
+]
+}
+};
+
+var T = {
+ca: {
+  back:"Torna a les eines",
+  title:'Síl·labes i <span class="k">accentuació</span>',
+  lead:"Un joc tranquil per aprendre a separar les paraules en síl·labes, trobar la síl·laba tònica i saber si porten accent. Sense temps i sense punts que pressionin: cada pas s'explica.",
+  cycles:[
+    {id:"inicial",name:"Cicle inicial",icon:"ca · sa",sub:"Només separar síl·labes",
+     desc:"Per començar: tria com se separa cada paraula en síl·labes. Pots picar de mans una vegada per cada síl·laba mentre la dius en veu alta.",
+     how:["Mira la paraula i digue-la en veu alta, a poc a poc.","Tria la separació correcta entre les tres opcions.","Fixa't en quantes síl·labes té i quina sona més forta."]},
+    {id:"mitja",name:"Cicle mitjà",icon:"ca-fè",sub:"Aguda, plana o esdrúixola",
+     desc:"Quatre passos per paraula: separar, trobar la síl·laba tònica, dir si és aguda, plana o esdrúixola, i decidir si porta accent escrit.",
+     how:["Separa la paraula en síl·labes.","Toca la síl·laba tònica, la que sona més forta.","Classifica la paraula: aguda, plana o esdrúixola.","Decideix si porta accent i comprova la regla."]},
+    {id:"superior",name:"Cicle superior",icon:"pa-ís",sub:"Amb diftongs i hiats",
+     desc:"Com el cicle mitjà, però amb un pas més: distingir si dues vocals juntes fan diftong (una síl·laba) o hiat (dues síl·labes), també amb la í i la ú tòniques.",
+     how:["Separa la paraula en síl·labes.","Digues si les vocals marcades fan diftong o hiat.","Toca la síl·laba tònica i classifica la paraula.","Decideix si porta accent i comprova la regla."]}
+  ],
+  start:"Comença a jugar",
+  wordOf:function(i,n){return "Paraula "+i+" de "+n;},
+  steps:{split:"Pas 1 · Separar",feature:"Pas 2 · Diftong o hiat",tonic:"Síl·laba tònica",type:"Classificar",accent:"L'accent"},
+  promptSplit:"Com se separa en síl·labes?",
+  promptFeature:function(pair){return "Les vocals «"+pair+"» fan diftong o hiat?";},
+  promptTonic:"Toca la síl·laba tònica, la que sona més forta.",
+  promptType:"Quina mena de paraula és?",
+  promptAccent:"Porta accent escrit?",
+  diphthong:"Diftong", diphthongSub:"les dues vocals, en una sola síl·laba",
+  hiatus:"Hiat", hiatusSub:"cada vocal, en una síl·laba diferent",
+  types:["Aguda","Plana","Esdrúixola"],
+  typeSubs:["tònica a l'última síl·laba","tònica a la penúltima","tònica a l'antepenúltima"],
+  yesAccent:"Sí, porta accent", noAccent:"No en porta",
+  tryAgain:"Gairebé! Torna-ho a provar.",
+  good:["Molt bé!","Exacte!","Ben fet!","Perfecte!"],
+  next:"Següent", nextWord:"Paraula següent", seeResult:"Veure el resultat",
+  splitOk:function(split,n){return split+": "+n+(n===1?" síl·laba.":" síl·labes.");},
+  splitReveal:function(split,n){return "Se separa així: "+split+" ("+n+" síl·labes).";},
+  tonicNote:function(s){return " La síl·laba forta és «"+s+"».";},
+  featureD:function(split){return "Les dues vocals sonen juntes en una sola síl·laba: "+split+". És un diftong.";},
+  featureH:function(split){return "Cada vocal va en una síl·laba diferent: "+split+". És un hiat.";},
+  tonicOk:function(s){return "La síl·laba tònica és «"+s+"».";},
+  typeOk:function(type,pos){return "La tònica és "+pos+": és "+type.toLowerCase()+".";},
+  typePos:["l'última síl·laba","la penúltima síl·laba","l'antepenúltima síl·laba"],
+  accentYes:function(reason,word){return reason+" Porta accent: "+word+".";},
+  accentNo:function(reason,word){return reason+" No porta accent: "+word+".";},
+  reasons:{
+    esd:"Les esdrúixoles sempre porten accent.",
+    hiatWeak:function(v){return "La "+v+" és tònica i fa hiat amb l'altra vocal, i sempre porta accent.";},
+    agudaVowel:"És aguda i acaba en vocal.",
+    agudaVowelS:"És aguda i acaba en vocal + s.",
+    agudaEnIn:function(end){return "És aguda i acaba en -"+end+".";},
+    agudaNo:"És aguda i no acaba en vocal, vocal + s, -en ni -in.",
+    planaVowel:"És plana i acaba en vocal.",
+    planaVowelS:"És plana i acaba en vocal + s.",
+    planaEnIn:function(end){return "És plana i acaba en -"+end+".";},
+    planaAccent:"És plana i no acaba en vocal, vocal + s, -en ni -in."
+  },
+  endTitle:"Partida acabada",
+  endScore:function(x,n){return "Has encertat "+x+" de "+n+" a la primera";},
+  endMsg:function(r){return r>=0.85?"Domines les síl·labes i els accents. Prova el cicle següent o juga una altra partida.":
+    r>=0.55?"Vas per bon camí. Torna a jugar i fixa't en les explicacions de cada pas.":
+    "És un bon començament. Mira la guia ràpida de sota i torna-ho a provar a poc a poc.";},
+  again:"Juga una altra partida", change:"Canvia de cicle",
+  guideTitle:"Guia ràpida en 4 passos",
+  guideSteps:[
+    "<strong>Separa</strong> la paraula en síl·labes. Cada síl·laba té una vocal.",
+    "<strong>Troba la tònica</strong>, la síl·laba que sona més forta en dir-la.",
+    "<strong>Classifica</strong>: aguda (última), plana (penúltima) o esdrúixola (antepenúltima).",
+    "<strong>Decideix l'accent</strong> amb la regla de la taula, segons com acaba la paraula."
+  ],
+  rulesTitle:"Quan porta accent en català?",
+  rulesHead:["Mena de paraula","Porta accent si…","Exemples"],
+  rules:[
+    ["Aguda","acaba en vocal, vocal + s, -en o -in","<span class='ex'>cafè, després, entén</span> · paper, ciutat (sense)"],
+    ["Plana","NO acaba en vocal, vocal + s, -en ni -in","<span class='ex'>ànec, telèfon, difícil</span> · jove, llapis, canten (sense)"],
+    ["Esdrúixola","sempre","<span class='ex'>música, pàgina, història</span>"]
+  ],
+  guideNote:"<strong>Diftong i hiat (cicle superior):</strong> si dues vocals sonen en una sola síl·laba fan diftong (<em>ai</em>gua, c<em>ui</em>na). Si cada vocal va en una síl·laba diferent fan hiat (te<em>a</em>tre, po<em>e</em>ta). Quan la í o la ú és tònica i fa hiat, sempre porta accent: pa<em>ís</em>, ve<em>í</em>.",
+  printableNote:"Aquest joc té un <strong>imprimible en català i castellà</strong> amb guia, exercicis per cicles i solucions, dins el catàleg d'imprimibles del compte gratuït de mestres amb registre. <a href='../../../index.html#imprimibles'>Veure el catàleg d'imprimibles</a>."
+},
+es: {
+  back:"Volver a las herramientas",
+  title:'Sílabas y <span class="k">acentuación</span>',
+  lead:"Un juego tranquilo para aprender a separar las palabras en sílabas, encontrar la sílaba tónica y saber si llevan tilde. Sin tiempo y sin puntos que presionen: cada paso se explica.",
+  cycles:[
+    {id:"inicial",name:"Ciclo inicial",icon:"ca · sa",sub:"Solo separar sílabas",
+     desc:"Para empezar: elige cómo se separa cada palabra en sílabas. Puedes dar una palmada por cada sílaba mientras la dices en voz alta.",
+     how:["Mira la palabra y dila en voz alta, despacio.","Elige la separación correcta entre las tres opciones.","Fíjate en cuántas sílabas tiene y cuál suena más fuerte."]},
+    {id:"mitja",name:"Ciclo medio",icon:"ca-fé",sub:"Aguda, llana o esdrújula",
+     desc:"Cuatro pasos por palabra: separar, encontrar la sílaba tónica, decir si es aguda, llana o esdrújula, y decidir si lleva tilde.",
+     how:["Separa la palabra en sílabas.","Toca la sílaba tónica, la que suena más fuerte.","Clasifica la palabra: aguda, llana o esdrújula.","Decide si lleva tilde y comprueba la regla."]},
+    {id:"superior",name:"Ciclo superior",icon:"pa-ís",sub:"Con diptongos e hiatos",
+     desc:"Como el ciclo medio, pero con un paso más: distinguir si dos vocales juntas forman diptongo (una sílaba) o hiato (dos sílabas), también con la í y la ú tónicas.",
+     how:["Separa la palabra en sílabas.","Di si las vocales marcadas forman diptongo o hiato.","Toca la sílaba tónica y clasifica la palabra.","Decide si lleva tilde y comprueba la regla."]}
+  ],
+  start:"Empezar a jugar",
+  wordOf:function(i,n){return "Palabra "+i+" de "+n;},
+  steps:{split:"Paso 1 · Separar",feature:"Paso 2 · Diptongo o hiato",tonic:"Sílaba tónica",type:"Clasificar",accent:"La tilde"},
+  promptSplit:"¿Cómo se separa en sílabas?",
+  promptFeature:function(pair){return "Las vocales «"+pair+"» ¿forman diptongo o hiato?";},
+  promptTonic:"Toca la sílaba tónica, la que suena más fuerte.",
+  promptType:"¿Qué clase de palabra es?",
+  promptAccent:"¿Lleva tilde?",
+  diphthong:"Diptongo", diphthongSub:"las dos vocales, en una sola sílaba",
+  hiatus:"Hiato", hiatusSub:"cada vocal, en una sílaba diferente",
+  types:["Aguda","Llana","Esdrújula"],
+  typeSubs:["tónica en la última sílaba","tónica en la penúltima","tónica en la antepenúltima"],
+  yesAccent:"Sí, lleva tilde", noAccent:"No lleva",
+  tryAgain:"¡Casi! Inténtalo otra vez.",
+  good:["¡Muy bien!","¡Exacto!","¡Bien hecho!","¡Perfecto!"],
+  next:"Siguiente", nextWord:"Palabra siguiente", seeResult:"Ver el resultado",
+  splitOk:function(split,n){return split+": "+n+(n===1?" sílaba.":" sílabas.");},
+  splitReveal:function(split,n){return "Se separa así: "+split+" ("+n+" sílabas).";},
+  tonicNote:function(s){return " La sílaba fuerte es «"+s+"».";},
+  featureD:function(split){return "Las dos vocales suenan juntas en una sola sílaba: "+split+". Es un diptongo.";},
+  featureH:function(split){return "Cada vocal va en una sílaba diferente: "+split+". Es un hiato.";},
+  tonicOk:function(s){return "La sílaba tónica es «"+s+"».";},
+  typeOk:function(type,pos){return "La tónica es "+pos+": es "+type.toLowerCase()+".";},
+  typePos:["la última sílaba","la penúltima sílaba","la antepenúltima sílaba"],
+  accentYes:function(reason,word){return reason+" Lleva tilde: "+word+".";},
+  accentNo:function(reason,word){return reason+" No lleva tilde: "+word+".";},
+  reasons:{
+    esd:"Las esdrújulas siempre llevan tilde.",
+    hiatWeak:function(v){return "La "+v+" es tónica y forma hiato con la otra vocal, y siempre lleva tilde.";},
+    agudaVowel:"Es aguda y termina en vocal.",
+    agudaNS:function(end){return "Es aguda y termina en -"+end+".";},
+    agudaNo:"Es aguda y no termina en vocal, -n ni -s.",
+    llanaVowel:"Es llana y termina en vocal.",
+    llanaNS:function(end){return "Es llana y termina en -"+end+".";},
+    llanaAccent:"Es llana y no termina en vocal, -n ni -s."
+  },
+  endTitle:"Partida terminada",
+  endScore:function(x,n){return "Has acertado "+x+" de "+n+" a la primera";},
+  endMsg:function(r){return r>=0.85?"Dominas las sílabas y las tildes. Prueba el ciclo siguiente o juega otra partida.":
+    r>=0.55?"Vas por buen camino. Vuelve a jugar y fíjate en las explicaciones de cada paso.":
+    "Es un buen comienzo. Mira la guía rápida de abajo y vuelve a intentarlo despacio.";},
+  again:"Jugar otra partida", change:"Cambiar de ciclo",
+  guideTitle:"Guía rápida en 4 pasos",
+  guideSteps:[
+    "<strong>Separa</strong> la palabra en sílabas. Cada sílaba tiene una vocal.",
+    "<strong>Encuentra la tónica</strong>, la sílaba que suena más fuerte al decirla.",
+    "<strong>Clasifica</strong>: aguda (última), llana (penúltima) o esdrújula (antepenúltima).",
+    "<strong>Decide la tilde</strong> con la regla de la tabla, según cómo termina la palabra."
+  ],
+  rulesTitle:"¿Cuándo lleva tilde en castellano?",
+  rulesHead:["Clase de palabra","Lleva tilde si…","Ejemplos"],
+  rules:[
+    ["Aguda","termina en vocal, -n o -s","<span class='ex'>café, camión, inglés</span> · papel, ciudad (sin)"],
+    ["Llana","NO termina en vocal, -n ni -s","<span class='ex'>árbol, lápiz, difícil</span> · joven, examen, ventana (sin)"],
+    ["Esdrújula","siempre","<span class='ex'>música, página, teléfono</span>"]
+  ],
+  guideNote:"<strong>Diptongo e hiato (ciclo superior):</strong> si dos vocales suenan en una sola sílaba forman diptongo (<em>ai</em>re, c<em>ie</em>lo). Si cada vocal va en una sílaba diferente forman hiato (te<em>a</em>tro, po<em>e</em>ta). Cuando la í o la ú es tónica y forma hiato, siempre lleva tilde: pa<em>ís</em>, ba<em>úl</em>, r<em>ío</em>.",
+  printableNote:"Este juego tiene un <strong>imprimible en catalán y castellano</strong> con guía, ejercicios por ciclos y soluciones, dentro del catálogo de imprimibles de la cuenta gratuita de docentes con registro. <a href='../../../index.html#imprimibles'>Ver el catálogo de imprimibles</a>."
+}
+};
+
+var lang = "ca";
+var cycle = "inicial";
+var ROUND = 8;
+var state = null;
+
+function $(id){ return document.getElementById(id); }
+function t(){ return T[lang]; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=a[i];a[i]=a[j];a[j]=x; } return a; }
+function plain(w){ return w[0].join(""); }
+function splitStr(w){ return w[0].join("-"); }
+function typeIndex(w){ return w[0].length-1-w[1]; } /* 0 aguda,1 plana/llana,2 esdrúixola (or more) */
+function isVowel(c){ return "aeiouàèéíïòóúü".indexOf(c.toLowerCase())>=0; }
+
+function accentInfo(w){
+  var word = plain(w).toLowerCase();
+  var ti = typeIndex(w);
+  var R = t().reasons;
+  var weak = null;
+  if(w[3] && w[3][1]==="h"){
+    if(w[2].indexOf("í")>=0) weak="í";
+    if(w[2].indexOf("ú")>=0) weak="ú";
+  }
+  if(ti>=2) return {accent:true, reason:R.esd};
+  if(weak) return {accent:true, reason:R.hiatWeak(weak)};
+  var last = word.charAt(word.length-1);
+  var endsVowel = isVowel(last);
+  var endsVowelS = last==="s" && word.length>1 && isVowel(word.charAt(word.length-2));
+  if(lang==="ca"){
+    var enIn = word.slice(-2)==="en" ? "en" : (word.slice(-2)==="in" ? "in" : null);
+    if(ti===0){
+      if(endsVowel) return {accent:true, reason:R.agudaVowel};
+      if(endsVowelS) return {accent:true, reason:R.agudaVowelS};
+      if(enIn) return {accent:true, reason:R.agudaEnIn(enIn)};
+      return {accent:false, reason:R.agudaNo};
+    }
+    if(endsVowel) return {accent:false, reason:R.planaVowel};
+    if(endsVowelS) return {accent:false, reason:R.planaVowelS};
+    if(enIn) return {accent:false, reason:R.planaEnIn(enIn)};
+    return {accent:true, reason:R.planaAccent};
+  }
+  var ns = (last==="n"||last==="s") ? last : null;
+  if(ti===0){
+    if(endsVowel) return {accent:true, reason:R.agudaVowel};
+    if(ns) return {accent:true, reason:R.agudaNS(ns)};
+    return {accent:false, reason:R.agudaNo};
+  }
+  if(endsVowel) return {accent:false, reason:R.llanaVowel};
+  if(ns) return {accent:false, reason:R.llanaNS(ns)};
+  return {accent:true, reason:R.llanaAccent};
+}
+
+function splitOptions(w){
+  var syl = w[0], correct = splitStr(w), pool = [];
+  function ok(parts){
+    if(parts.join("")!==plain(w)) return false;
+    for(var i=0;i<parts.length;i++){
+      if(!parts[i]) return false;
+      var has=false;
+      for(var j=0;j<parts[i].length;j++) if(isVowel(parts[i].charAt(j))) has=true;
+      if(!has) return false;
+    }
+    var s=parts.join("-");
+    return s!==correct && pool.indexOf(s)<0;
+  }
+  var i, parts;
+  for(i=0;i<syl.length-1;i++){
+    if(syl[i].length>1){ parts=syl.slice(); parts[i]=syl[i].slice(0,-1); parts[i+1]=syl[i].slice(-1)+syl[i+1]; if(ok(parts)) pool.push(parts.join("-")); }
+    if(syl[i+1].length>1){ parts=syl.slice(); parts[i]=syl[i]+syl[i+1].charAt(0); parts[i+1]=syl[i+1].slice(1); if(ok(parts)) pool.push(parts.join("-")); }
+    if(syl.length>2){ parts=syl.slice(); parts.splice(i,2,syl[i]+syl[i+1]); if(ok(parts)) pool.push(parts.join("-")); }
+  }
+  if(pool.length<2 && syl.length===2) pool.push(plain(w));
+  var wrong = shuffle(pool).slice(0,2);
+  return shuffle([correct].concat(wrong));
+}
+
+function stepsFor(w){
+  if(cycle==="inicial") return ["split"];
+  var s=["split"];
+  if(cycle==="superior" && w[3]) s.push("feature");
+  s.push("tonic","type","accent");
+  return s;
+}
+
+function renderStatic(){
+  document.documentElement.lang = lang;
+  $("back-label").textContent = t().back;
+  $("title").innerHTML = t().title;
+  $("lead").textContent = t().lead;
+  $("lang-ca").setAttribute("aria-pressed", lang==="ca" ? "true":"false");
+  $("lang-es").setAttribute("aria-pressed", lang==="es" ? "true":"false");
+  var tabs=$("cycle-tabs"); tabs.innerHTML="";
+  t().cycles.forEach(function(c){
+    var b=document.createElement("button");
+    b.type="button"; b.className="tab"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", c.id===cycle ? "true":"false");
+    b.innerHTML='<span class="ic" aria-hidden="true"></span><span></span><small></small>';
+    b.children[0].textContent=c.icon; b.children[1].textContent=c.name; b.children[2].textContent=c.sub;
+    b.addEventListener("click",function(){ cycle=c.id; state=null; renderStatic(); showStart(); });
+    tabs.appendChild(b);
+  });
+  var cyc = t().cycles.filter(function(c){return c.id===cycle;})[0];
+  $("start-title").textContent=cyc.name;
+  $("start-desc").textContent=cyc.desc;
+  var how=$("how-list"); how.innerHTML="";
+  cyc.how.forEach(function(h,i){
+    var li=document.createElement("li");
+    li.innerHTML='<span class="n" aria-hidden="true">'+(i+1)+'</span><span></span>';
+    li.children[1].textContent=h; how.appendChild(li);
+  });
+  $("start-btn").textContent=t().start;
+  $("again-btn").textContent=t().again;
+  $("change-btn").textContent=t().change;
+  $("guide-title").textContent=t().guideTitle;
+  var gs=$("guide-steps"); gs.innerHTML="";
+  t().guideSteps.forEach(function(g,i){
+    var d=document.createElement("div"); d.className="guide-step";
+    d.innerHTML='<span class="n" aria-hidden="true">'+(i+1)+'</span><p>'+g+'</p>';
+    gs.appendChild(d);
+  });
+  $("rules-title").textContent=t().rulesTitle;
+  var table=$("rules-table");
+  var html="<thead><tr>"+t().rulesHead.map(function(h){return "<th>"+h+"</th>";}).join("")+"</tr></thead><tbody>";
+  t().rules.forEach(function(r){ html+="<tr><th scope='row'>"+r[0]+"</th><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>"; });
+  table.innerHTML=html+"</tbody>";
+  $("guide-note").innerHTML=t().guideNote;
+  $("printable-note").innerHTML=t().printableNote;
+}
+
+function showStart(){
+  $("start-card").hidden=false; $("game-card").hidden=true; $("end-card").hidden=true;
+}
+
+function startGame(){
+  var bank = WORDS[lang][cycle];
+  state = { words: shuffle(bank).slice(0,ROUND), idx:0, stepIdx:0, tries:0, score:0, total:0, resolved:false };
+  $("start-card").hidden=true; $("end-card").hidden=true; $("game-card").hidden=false;
+  renderStep();
+  $("game-card").scrollIntoView({block:"start"});
+}
+
+function currentWord(){ return state.words[state.idx]; }
+function currentStep(){ return stepsFor(currentWord())[state.stepIdx]; }
+
+function renderDots(){
+  var dots=$("dots"); dots.innerHTML="";
+  for(var i=0;i<state.words.length;i++){
+    var d=document.createElement("i");
+    if(i<state.idx) d.className="done"; else if(i===state.idx) d.className="now";
+    dots.appendChild(d);
+  }
+  $("progress-label").textContent=t().wordOf(state.idx+1,state.words.length);
+}
+
+function setFeedback(msg,good){
+  var f=$("feedback"); f.textContent=msg||"";
+  f.className="feedback"+(msg?(good?" good":" bad"):"");
+}
+
+function wordDisplay(step){
+  var w=currentWord(), el=$("word-big"), sub=$("word-sub");
+  sub.textContent="";
+  if(step==="feature" && w[3]){
+    var word=plain(w), pair=w[3][0];
+    var at=word.toLowerCase().indexOf(pair.toLowerCase());
+    if(at>=0){
+      el.innerHTML="";
+      el.appendChild(document.createTextNode(word.slice(0,at)));
+      var s=document.createElement("span"); s.className="pair"; s.textContent=word.slice(at,at+pair.length);
+      el.appendChild(s);
+      el.appendChild(document.createTextNode(word.slice(at+pair.length)));
+      return;
+    }
+  }
+  if(step==="tonic"||step==="type"||step==="accent"){
+    el.innerHTML="";
+    w[0].forEach(function(syl,i){
+      if(i>0) el.appendChild(document.createTextNode("-"));
+      var s=document.createElement("span");
+      if(step!=="tonic" && i===w[1]) s.className="tonic";
+      s.textContent=syl; el.appendChild(s);
+    });
+    if(step==="accent") sub.textContent=plain(w);
+    return;
+  }
+  el.textContent=plain(w);
+}
+
+function optionButton(label,sub,cls){
+  var b=document.createElement("button");
+  b.type="button"; b.className=cls||"opt";
+  b.appendChild(document.createTextNode(label));
+  if(sub){ var s=document.createElement("small"); s.textContent=sub; b.appendChild(s); }
+  return b;
+}
+
+function answer(btn, correct, revealMsg){
+  if(state.resolved) return;
+  if(correct){
+    if(state.tries===0) state.score++;
+    state.resolved=true;
+    btn.classList.add("correct");
+    disableAnswers();
+    setFeedback(t().good[Math.floor(Math.random()*t().good.length)]+" "+revealMsg,true);
+    showNext();
+  } else {
+    state.tries++;
+    btn.classList.add("wrong"); btn.disabled=true;
+    if(state.tries>=2){
+      state.resolved=true;
+      markCorrect();
+      disableAnswers();
+      setFeedback(revealMsg,true);
+      showNext();
+    } else {
+      setFeedback(t().tryAgain,false);
+    }
+  }
+}
+function disableAnswers(){
+  var btns=$("answer-area").querySelectorAll("button");
+  for(var i=0;i<btns.length;i++) btns[i].disabled=true;
+}
+function markCorrect(){
+  var btns=$("answer-area").querySelectorAll("button[data-correct='1']");
+  for(var i=0;i<btns.length;i++) btns[i].classList.add("correct");
+}
+function showNext(){
+  var steps=stepsFor(currentWord());
+  var lastStep = state.stepIdx>=steps.length-1;
+  var lastWord = state.idx>=state.words.length-1;
+  var b=$("next-btn");
+  b.textContent = !lastStep ? t().next : (lastWord ? t().seeResult : t().nextWord);
+  b.hidden=false; b.focus();
+}
+
+function renderStep(){
+  var w=currentWord(), step=currentStep();
+  state.tries=0; state.resolved=false; state.total++;
+  renderDots();
+  $("next-btn").hidden=true;
+  setFeedback("");
+  var area=$("answer-area"); area.innerHTML="";
+  var stepNames={split:t().steps.split,feature:t().steps.feature,tonic:t().steps.tonic,type:t().steps.type,accent:t().steps.accent};
+  $("step-label").textContent=stepNames[step];
+  wordDisplay(step);
+
+  if(step==="split"){
+    $("prompt").textContent=t().promptSplit;
+    var opts=splitOptions(w), correct=splitStr(w);
+    var grid=document.createElement("div"); grid.className="options cols3";
+    opts.forEach(function(o){
+      var b=optionButton(o);
+      if(o===correct) b.setAttribute("data-correct","1");
+      var msg=t().splitOk(correct,w[0].length)+(cycle==="inicial"?t().tonicNote(w[0][w[1]]):"");
+      b.addEventListener("click",function(){ answer(b,o===correct,msg); });
+      grid.appendChild(b);
+    });
+    area.appendChild(grid);
+  }
+  else if(step==="feature"){
+    $("prompt").textContent=t().promptFeature(w[3][0]);
+    var isD=w[3][1]==="d";
+    var grid2=document.createElement("div"); grid2.className="options cols2";
+    [[t().diphthong,t().diphthongSub,isD],[t().hiatus,t().hiatusSub,!isD]].forEach(function(o){
+      var b=optionButton(o[0],o[1]);
+      if(o[2]) b.setAttribute("data-correct","1");
+      var msg=isD?t().featureD(splitStr(w)):t().featureH(splitStr(w));
+      b.addEventListener("click",function(){ answer(b,o[2],msg); });
+      grid2.appendChild(b);
+    });
+    area.appendChild(grid2);
+  }
+  else if(step==="tonic"){
+    $("prompt").textContent=t().promptTonic;
+    var row=document.createElement("div"); row.className="syl-row";
+    w[0].forEach(function(syl,i){
+      var b=optionButton(syl,null,"syl");
+      if(i===w[1]) b.setAttribute("data-correct","1");
+      b.addEventListener("click",function(){ answer(b,i===w[1],t().tonicOk(w[0][w[1]])); });
+      row.appendChild(b);
+    });
+    area.appendChild(row);
+  }
+  else if(step==="type"){
+    $("prompt").textContent=t().promptType;
+    var ti=Math.min(typeIndex(w),2);
+    var grid3=document.createElement("div"); grid3.className="options cols3";
+    t().types.forEach(function(name,i){
+      var b=optionButton(name,t().typeSubs[i]);
+      if(i===ti) b.setAttribute("data-correct","1");
+      b.addEventListener("click",function(){ answer(b,i===ti,t().typeOk(t().types[ti],t().typePos[ti])); });
+      grid3.appendChild(b);
+    });
+    area.appendChild(grid3);
+  }
+  else if(step==="accent"){
+    $("prompt").textContent=t().promptAccent;
+    var info=accentInfo(w);
+    var grid4=document.createElement("div"); grid4.className="options cols2";
+    [[t().yesAccent,info.accent],[t().noAccent,!info.accent]].forEach(function(o){
+      var b=optionButton(o[0]);
+      if(o[1]) b.setAttribute("data-correct","1");
+      var msg=info.accent?t().accentYes(info.reason,w[2]):t().accentNo(info.reason,w[2]);
+      b.addEventListener("click",function(){ answer(b,o[1],msg); });
+      grid4.appendChild(b);
+    });
+    area.appendChild(grid4);
+  }
+}
+
+function next(){
+  var steps=stepsFor(currentWord());
+  if(state.stepIdx<steps.length-1){ state.stepIdx++; renderStep(); return; }
+  if(state.idx<state.words.length-1){ state.idx++; state.stepIdx=0; renderStep(); return; }
+  $("game-card").hidden=true; $("end-card").hidden=false;
+  $("end-title").textContent=t().endTitle;
+  $("end-score").textContent=t().endScore(state.score,state.total);
+  $("end-msg").textContent=t().endMsg(state.total?state.score/state.total:0);
+  $("end-card").scrollIntoView({block:"start"});
+}
+
+$("start-btn").addEventListener("click",startGame);
+$("next-btn").addEventListener("click",next);
+$("again-btn").addEventListener("click",startGame);
+$("change-btn").addEventListener("click",function(){ state=null; showStart(); window.scrollTo({top:0}); });
+$("lang-ca").addEventListener("click",function(){ if(lang!=="ca"){ lang="ca"; state=null; renderStatic(); showStart(); } });
+$("lang-es").addEventListener("click",function(){ if(lang!=="es"){ lang="es"; state=null; renderStatic(); showStart(); } });
+
+renderStatic();
+showStart();
+</script>
+</body>
+</html>
