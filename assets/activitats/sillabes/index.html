@@ -192,8 +192,9 @@ h3{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.15rem;margin:0 0
 
 <script>
 "use strict";
-/* Word data: [syllables without written accent, tonic index, correct spelling, feature?]
-   feature: [vowel pair as written without accent, "d" diphthong | "h" hiatus] */
+/* Word data: [syllables with the correct written accent, tonic index, correct spelling, feature?]
+   The word is always shown correctly spelled, with its accent, from the first step.
+   feature: [vowel pair as written, with its accent if it has one, "d" diphthong | "h" hiatus] */
 var WORDS = {
 ca: {
 inicial: [
@@ -208,38 +209,38 @@ inicial: [
   [["co","nill"],1,"conill"],[["car","gol"],1,"cargol"]
 ],
 mitja: [
-  [["ca","fe"],1,"cafè"],[["pa","per"],1,"paper"],[["ca","mi","o"],2,"camió"],
-  [["e","xa","men"],1,"examen"],[["jo","ve"],0,"jove"],[["a","nec"],0,"ànec"],
-  [["mu","si","ca"],0,"música"],[["pa","gi","na"],0,"pàgina"],[["te","le","fon"],1,"telèfon"],
-  [["can","ten"],0,"canten"],[["mi","rin"],0,"mirin"],[["de","ma"],1,"demà"],
-  [["ciu","tat"],1,"ciutat"],[["lla","pis"],0,"llapis"],[["di","fi","cil"],1,"difícil"],
-  [["fa","mi","li","a"],1,"família"],[["a","vi","o"],2,"avió"],[["ger","ma"],1,"germà"],
-  [["co","si"],1,"cosí"],[["tam","be"],1,"també"],[["des","pres"],1,"després"],
-  [["in","te","res"],2,"interès"],[["an","gles"],1,"anglès"],[["or","di","na","dor"],3,"ordinador"],
+  [["ca","fè"],1,"cafè"],[["pa","per"],1,"paper"],[["ca","mi","ó"],2,"camió"],
+  [["e","xa","men"],1,"examen"],[["jo","ve"],0,"jove"],[["à","nec"],0,"ànec"],
+  [["mú","si","ca"],0,"música"],[["pà","gi","na"],0,"pàgina"],[["te","lè","fon"],1,"telèfon"],
+  [["can","ten"],0,"canten"],[["mi","rin"],0,"mirin"],[["de","mà"],1,"demà"],
+  [["ciu","tat"],1,"ciutat"],[["lla","pis"],0,"llapis"],[["di","fí","cil"],1,"difícil"],
+  [["fa","mí","li","a"],1,"família"],[["a","vi","ó"],2,"avió"],[["ger","mà"],1,"germà"],
+  [["co","sí"],1,"cosí"],[["tam","bé"],1,"també"],[["des","prés"],1,"després"],
+  [["in","te","rès"],2,"interès"],[["an","glès"],1,"anglès"],[["tú","nel"],0,"túnel"],[["so","fà"],1,"sofà"],[["or","di","na","dor"],3,"ordinador"],
   [["pro","fes","sor"],2,"professor"],[["fi","nes","tra"],1,"finestra"],[["ca","di","ra"],1,"cadira"],
-  [["ma","qui","na"],0,"màquina"],[["gra","ma","ti","ca"],1,"gramàtica"],[["nu","me","ro"],0,"número"],
-  [["lla","gri","ma"],0,"llàgrima"],[["pe","sol"],0,"pèsol"],[["cre","dit"],0,"crèdit"],
-  [["fa","cil"],0,"fàcil"],[["u","til"],0,"útil"],[["al","bum"],0,"àlbum"],
-  [["ca","rac","ter"],1,"caràcter"],[["jo","ves"],0,"joves"],[["es","co","la"],1,"escola"]
+  [["mà","qui","na"],0,"màquina"],[["gra","mà","ti","ca"],1,"gramàtica"],[["nú","me","ro"],0,"número"],
+  [["llà","gri","ma"],0,"llàgrima"],[["pè","sol"],0,"pèsol"],[["crè","dit"],0,"crèdit"],
+  [["fà","cil"],0,"fàcil"],[["ú","til"],0,"útil"],[["àl","bum"],0,"àlbum"],
+  [["ca","ràc","ter"],1,"caràcter"],[["jo","ves"],0,"joves"],[["es","co","la"],1,"escola"]
 ],
 superior: [
   [["ai","gua"],0,"aigua",["ai","d"]],[["cui","na"],0,"cuina",["ui","d"]],
   [["ciu","tat"],1,"ciutat",["iu","d"]],[["qua","tre"],0,"quatre",["ua","d"]],
   [["diu","men","ge"],1,"diumenge",["iu","d"]],[["ai","re"],0,"aire",["ai","d"]],
   [["boi","ra"],0,"boira",["oi","d"]],[["fei","na"],0,"feina",["ei","d"]],
-  [["Eu","ro","pa"],1,"Europa",["eu","d"]],[["au","to","bus"],2,"autobús",["au","d"]],
+  [["Eu","ro","pa"],1,"Europa",["eu","d"]],[["au","to","bús"],2,"autobús",["au","d"]],
   [["creu","re"],0,"creure",["eu","d"]],[["tau","la"],0,"taula",["au","d"]],
   [["pa","rau","la"],1,"paraula",["au","d"]],[["rei","na"],0,"reina",["ei","d"]],
   [["bui","dar"],1,"buidar",["ui","d"]],[["cui","dar"],1,"cuidar",["ui","d"]],
-  [["pa","is"],1,"país",["ai","h"]],[["ve","i"],1,"veí",["ei","h"]],
+  [["pa","ís"],1,"país",["aí","h"]],[["ve","í"],1,"veí",["eí","h"]],
   [["te","a","tre"],1,"teatre",["ea","h"]],[["po","e","ta"],1,"poeta",["oe","h"]],
-  [["re","al"],1,"real",["ea","h"]],[["lle","o"],1,"lleó",["eo","h"]],
-  [["a","vi","o"],2,"avió",["io","h"]],[["ca","mi","o"],2,"camió",["io","h"]],
-  [["his","to","ri","a"],1,"història",["ia","h"]],[["fa","mi","li","a"],1,"família",["ia","h"]],
-  [["ci","en","ci","a"],1,"ciència",["ia","h"]],[["di","a","ri"],1,"diari",["ia","h"]],
+  [["re","al"],1,"real",["ea","h"]],[["lle","ó"],1,"lleó",["eó","h"]],
+  [["a","vi","ó"],2,"avió",["ió","h"]],[["ca","mi","ó"],2,"camió",["ió","h"]],
+  [["his","tò","ri","a"],1,"història",["ia","h"]],[["fa","mí","li","a"],1,"família",["ia","h"]],
+  [["ci","èn","ci","a"],1,"ciència",["ia","h"]],[["di","a","ri"],1,"diari",["ia","h"]],
   [["pi","a","no"],1,"piano",["ia","h"]],[["vi","at","ge"],1,"viatge",["ia","h"]],
-  [["o","a","si"],1,"oasi",["oa","h"]],[["cre","a","ci","o"],3,"creació",["ea","h"]],
-  [["na","ci","o"],2,"nació",["io","h"]],[["re","u","ni","o"],3,"reunió",["eu","h"]],
+  [["o","a","si"],1,"oasi",["oa","h"]],[["cre","a","ci","ó"],3,"creació",["ea","h"]],
+  [["na","ci","ó"],2,"nació",["ió","h"]],[["re","u","ni","ó"],3,"reunió",["eu","h"]],
   [["po","e","si","a"],2,"poesia",["oe","h"]],[["Ma","ri","a"],1,"Maria",["ia","h"]]
 ]
 },
@@ -256,42 +257,42 @@ inicial: [
   [["to","ma","te"],1,"tomate"],[["ga","lli","na"],1,"gallina"],[["o","ve","ja"],1,"oveja"]
 ],
 mitja: [
-  [["ca","fe"],1,"café"],[["pa","pel"],1,"papel"],[["ca","mion"],1,"camión"],
-  [["e","xa","men"],1,"examen"],[["jo","ven"],0,"joven"],[["ar","bol"],0,"árbol"],
-  [["mu","si","ca"],0,"música"],[["pa","gi","na"],0,"página"],[["te","le","fo","no"],1,"teléfono"],
-  [["can","tan"],0,"cantan"],[["ciu","dad"],1,"ciudad"],[["la","piz"],0,"lápiz"],
-  [["di","fi","cil"],1,"difícil"],[["his","to","ria"],1,"historia"],[["fa","mi","lia"],1,"familia"],
-  [["a","vion"],1,"avión"],[["tam","bien"],1,"también"],[["des","pues"],1,"después"],
-  [["in","gles"],1,"inglés"],[["or","de","na","dor"],3,"ordenador"],[["pro","fe","sor"],2,"profesor"],
-  [["ven","ta","na"],1,"ventana"],[["si","lla"],0,"silla"],[["ma","qui","na"],0,"máquina"],
-  [["si","la","ba"],0,"sílaba"],[["gra","ma","ti","ca"],1,"gramática"],[["nu","me","ro"],0,"número"],
-  [["la","gri","ma"],0,"lágrima"],[["fa","cil"],0,"fácil"],[["u","til"],0,"útil"],
-  [["al","bum"],0,"álbum"],[["ca","rac","ter"],1,"carácter"],[["can","cion"],1,"canción"],
-  [["co","ra","zon"],2,"corazón"],[["so","fa"],1,"sofá"],[["ma","ma"],1,"mamá"],
-  [["com","pas"],1,"compás"],[["es","cue","la"],1,"escuela"]
+  [["ca","fé"],1,"café"],[["pa","pel"],1,"papel"],[["ca","mión"],1,"camión"],
+  [["e","xa","men"],1,"examen"],[["jo","ven"],0,"joven"],[["ár","bol"],0,"árbol"],
+  [["mú","si","ca"],0,"música"],[["pá","gi","na"],0,"página"],[["te","lé","fo","no"],1,"teléfono"],
+  [["can","tan"],0,"cantan"],[["ciu","dad"],1,"ciudad"],[["lá","piz"],0,"lápiz"],
+  [["di","fí","cil"],1,"difícil"],[["his","to","ria"],1,"historia"],[["fa","mi","lia"],1,"familia"],
+  [["a","vión"],1,"avión"],[["tam","bién"],1,"también"],[["des","pués"],1,"después"],
+  [["in","glés"],1,"inglés"],[["tú","nel"],0,"túnel"],[["in","te","rés"],2,"interés"],[["or","de","na","dor"],3,"ordenador"],[["pro","fe","sor"],2,"profesor"],
+  [["ven","ta","na"],1,"ventana"],[["si","lla"],0,"silla"],[["má","qui","na"],0,"máquina"],
+  [["sí","la","ba"],0,"sílaba"],[["gra","má","ti","ca"],1,"gramática"],[["nú","me","ro"],0,"número"],
+  [["lá","gri","ma"],0,"lágrima"],[["fá","cil"],0,"fácil"],[["ú","til"],0,"útil"],
+  [["ál","bum"],0,"álbum"],[["ca","rác","ter"],1,"carácter"],[["can","ción"],1,"canción"],
+  [["co","ra","zón"],2,"corazón"],[["so","fá"],1,"sofá"],[["ma","má"],1,"mamá"],
+  [["com","pás"],1,"compás"],[["es","cue","la"],1,"escuela"]
 ],
 superior: [
   [["a","gua"],0,"agua",["ua","d"]],[["ciu","dad"],1,"ciudad",["iu","d"]],
   [["cua","tro"],0,"cuatro",["ua","d"]],[["ai","re"],0,"aire",["ai","d"]],
-  [["Eu","ro","pa"],1,"Europa",["eu","d"]],[["au","to","bus"],2,"autobús",["au","d"]],
-  [["ca","mion"],1,"camión",["io","d"]],[["a","vion"],1,"avión",["io","d"]],
-  [["can","cion"],1,"canción",["io","d"]],[["tam","bien"],1,"también",["ie","d"]],
-  [["des","pues"],1,"después",["ue","d"]],[["his","to","ria"],1,"historia",["ia","d"]],
+  [["Eu","ro","pa"],1,"Europa",["eu","d"]],[["au","to","bús"],2,"autobús",["au","d"]],
+  [["ca","mión"],1,"camión",["ió","d"]],[["a","vión"],1,"avión",["ió","d"]],
+  [["can","ción"],1,"canción",["ió","d"]],[["tam","bién"],1,"también",["ié","d"]],
+  [["des","pués"],1,"después",["ué","d"]],[["his","to","ria"],1,"historia",["ia","d"]],
   [["fa","mi","lia"],1,"familia",["ia","d"]],[["cui","da","do"],1,"cuidado",["ui","d"]],
   [["rui","do"],0,"ruido",["ui","d"]],[["bue","no"],0,"bueno",["ue","d"]],
   [["puer","ta"],0,"puerta",["ue","d"]],[["cie","lo"],0,"cielo",["ie","d"]],
   [["tie","rra"],0,"tierra",["ie","d"]],[["fue","go"],0,"fuego",["ue","d"]],
   [["hie","lo"],0,"hielo",["ie","d"]],[["viu","da"],0,"viuda",["iu","d"]],
   [["triun","fo"],0,"triunfo",["iu","d"]],[["diur","no"],0,"diurno",["iu","d"]],
-  [["pa","is"],1,"país",["ai","h"]],[["ba","ul"],1,"baúl",["au","h"]],
-  [["ri","o"],0,"río",["io","h"]],[["ti","a"],0,"tía",["ia","h"]],
-  [["di","a"],0,"día",["ia","h"]],[["fri","o"],0,"frío",["io","h"]],
+  [["pa","ís"],1,"país",["aí","h"]],[["ba","úl"],1,"baúl",["aú","h"]],
+  [["rí","o"],0,"río",["ío","h"]],[["tí","a"],0,"tía",["ía","h"]],
+  [["dí","a"],0,"día",["ía","h"]],[["frí","o"],0,"frío",["ío","h"]],
   [["te","a","tro"],1,"teatro",["ea","h"]],[["po","e","ta"],1,"poeta",["oe","h"]],
-  [["re","al"],1,"real",["ea","h"]],[["le","on"],1,"león",["eo","h"]],
-  [["o","i","do"],1,"oído",["oi","h"]],[["ma","iz"],1,"maíz",["ai","h"]],
-  [["ra","iz"],1,"raíz",["ai","h"]],[["pia","no"],0,"piano",["ia","d"]],
+  [["re","al"],1,"real",["ea","h"]],[["le","ón"],1,"león",["eó","h"]],
+  [["o","í","do"],1,"oído",["oí","h"]],[["ma","íz"],1,"maíz",["aí","h"]],
+  [["ra","íz"],1,"raíz",["aí","h"]],[["pia","no"],0,"piano",["ia","d"]],
   [["dia","rio"],0,"diario",["ia","d"]],[["via","je"],0,"viaje",["ia","d"]],
-  [["o","a","sis"],1,"oasis",["oa","h"]],[["he","ro","e"],0,"héroe",["oe","h"]]
+  [["o","a","sis"],1,"oasis",["oa","h"]],[["hé","ro","e"],0,"héroe",["oe","h"]]
 ]
 }
 };
@@ -304,7 +305,7 @@ ca: {
   cycles:[
     {id:"inicial",name:"Cicle inicial",icon:"ca · sa",sub:"Només separar síl·labes",
      desc:"Per començar: tria com se separa cada paraula en síl·labes. Pots picar de mans una vegada per cada síl·laba mentre la dius en veu alta.",
-     how:["Mira la paraula i digue-la en veu alta, a poc a poc.","Tria la separació correcta entre les tres opcions.","Fixa't en quantes síl·labes té i quina sona més forta."]},
+     how:["Mira la paraula i digues-la en veu alta, a poc a poc.","Tria la separació correcta entre les tres opcions.","Fixa't en quantes síl·labes té i quina sona més forta."]},
     {id:"mitja",name:"Cicle mitjà",icon:"ca-fè",sub:"Aguda, plana o esdrúixola",
      desc:"Quatre passos per paraula: separar, trobar la síl·laba tònica, dir si és aguda, plana o esdrúixola, i decidir si porta accent escrit.",
      how:["Separa la paraula en síl·labes.","Toca la síl·laba tònica, la que sona més forta.","Classifica la paraula: aguda, plana o esdrúixola.","Decideix si porta accent i comprova la regla."]},
