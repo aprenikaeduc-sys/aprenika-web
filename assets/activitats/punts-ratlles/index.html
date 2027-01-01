@@ -103,7 +103,7 @@
   .scores.n4{grid-template-columns:1fr 1fr}
   @media (min-width:640px){.scores.n4{grid-template-columns:repeat(4,1fr)}}
   .score{border:2.5px solid var(--line);border-radius:16px;padding:9px 11px;background:var(--card);
-    display:flex;align-items:center;gap:9px;min-width:0;transition:border-color .15s, box-shadow .15s}
+    display:flex;align-items:center;flex-wrap:wrap;column-gap:9px;row-gap:2px;min-width:0;transition:border-color .15s, box-shadow .15s}
   .score.active{border-color:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 22%,transparent)}
   .score .sym{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;background:var(--pc)}
   .score .who{min-width:0;flex:1}
@@ -117,6 +117,12 @@
   .score .tag{display:block;font-size:.72rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--pc);min-height:.9em;line-height:1.2}
   .score .pts{font-family:"Baloo 2",sans-serif;font-size:1.7rem;font-weight:800;line-height:1;color:var(--pc);
     padding-left:8px;min-width:1.3em;text-align:right;flex:none}
+  .score .rolls{flex-basis:100%;display:flex;align-items:center;gap:2px;min-height:1.15em;
+    font-size:.84rem;font-weight:800;color:var(--muted);line-height:1.15;white-space:nowrap;overflow:hidden}
+  .score .rolls-label{font-size:.66rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;margin-right:4px}
+  .score .roll-num{font-variant-numeric:tabular-nums;padding:0 1px}
+  .score .roll-num.latest{color:var(--pc);font-weight:900;text-decoration:underline;text-underline-offset:2px}
+  .score .rolls-sep{opacity:.55}
 
   .progress-row{display:flex;align-items:center;gap:10px;margin:2px 2px 10px;color:var(--muted);font-weight:800;font-size:.9rem}
   .progress{flex:1;height:10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
@@ -351,7 +357,7 @@ var I18N = {
     diceWaitSub: "El número del dau diu quantes ratlles es poden dibuixar.",
     diceRolledMain: "Ha sortit un {v}",
     diceOverMain: "Partida acabada", diceLastSub: "Últim dau: {v}",
-    diceLabel: "Dau: {v}", diceLabelWaiting: "Dau sense tirar",
+    diceLabel: "Dau: {v}", diceLabelWaiting: "Dau sense tirar", diceHistory: "Daus",
     rollHint: "Tira el dau per començar el torn.",
     computerRolling: "L’ordinador tira el dau…",
     linesLeftYou: "Et queden {n} ratlles", linesLeftYou1: "Et queda 1 ratlla",
@@ -375,6 +381,7 @@ var I18N = {
     rulesTitle: "Com es juga",
     rules: [
       "Variant amb dau (la principal): a l’inici de cada torn, tira el dau. Has de dibuixar exactament tantes ratlles com indica el dau: si surt un 2, fas 2 ratlles i després hi ha canvi de torn. No es pot dibuixar abans de tirar.",
+      "El dau és just: cada cara, de l’1 al 6, té exactament la mateixa probabilitat per a tothom, també per a l’ordinador, i cada tirada és independent de l’anterior. Per això de tant en tant poden sortir ratxes de sisos o d’uns seguits: és l’atzar, i no fa que la tirada següent sigui més o menys probable. Sota cada jugador podeu veure els seus últims daus per comprovar-ho al llarg de moltes tirades.",
       "Cada ratlla uneix dos punts veïns, en horitzontal o en vertical. Toca l’espai entre els punts per dibuixar-la.",
       "Si una ratlla tanca el quart costat d’un quadrat, el quadrat és teu: es pinta del teu color, hi surt la teva inicial i sumes un punt. En la variant amb dau, tancar quadrats no dona ratlles extra: quan s’acaben les ratlles del dau, el torn passa al següent jugador, encara que hagis tancat un quadrat amb l’última.",
       "Variant clàssica (a Configuració): sense dau, cada torn és 1 sola ratlla, i si tanques un quadrat tornes a tirar.",
@@ -408,7 +415,7 @@ var I18N = {
     diceWaitSub: "El número del dado dice cuántas rayas se pueden dibujar.",
     diceRolledMain: "Ha salido un {v}",
     diceOverMain: "Partida terminada", diceLastSub: "Último dado: {v}",
-    diceLabel: "Dado: {v}", diceLabelWaiting: "Dado sin tirar",
+    diceLabel: "Dado: {v}", diceLabelWaiting: "Dado sin tirar", diceHistory: "Dados",
     rollHint: "Tira el dado para empezar el turno.",
     computerRolling: "El ordenador tira el dado…",
     linesLeftYou: "Te quedan {n} rayas", linesLeftYou1: "Te queda 1 raya",
@@ -432,6 +439,7 @@ var I18N = {
     rulesTitle: "Cómo se juega",
     rules: [
       "Variante con dado (la principal): al inicio de cada turno, tira el dado. Tienes que dibujar exactamente tantas rayas como indica el dado: si sale un 2, haces 2 rayas y después hay cambio de turno. No se puede dibujar antes de tirar.",
+      "El dado es justo: cada cara, del 1 al 6, tiene exactamente la misma probabilidad para todo el mundo, también para el ordenador, y cada tirada es independiente de la anterior. Por eso de vez en cuando pueden salir rachas de seises o de unos seguidos: es el azar, y no hace que la tirada siguiente sea más o menos probable. Debajo de cada jugador podéis ver sus últimos dados para comprobarlo a lo largo de muchas tiradas.",
       "Cada raya une dos puntos vecinos, en horizontal o en vertical. Toca el espacio entre los puntos para dibujarla.",
       "Si una raya cierra el cuarto lado de un cuadrado, el cuadrado es tuyo: se pinta de tu color, aparece tu inicial y sumas un punto. En la variante con dado, cerrar cuadrados no da rayas extra: cuando se acaban las rayas del dado, el turno pasa al siguiente jugador, aunque hayas cerrado un cuadrado con la última.",
       "Variante clásica (en Configuración): sin dado, cada turno es 1 sola raya, y si cierras un cuadrado vuelves a tirar.",
@@ -465,7 +473,7 @@ var I18N = {
     diceWaitSub: "The number on the die tells you how many lines can be drawn.",
     diceRolledMain: "It’s a {v}",
     diceOverMain: "Game over", diceLastSub: "Last roll: {v}",
-    diceLabel: "Die: {v}", diceLabelWaiting: "Die not rolled yet",
+    diceLabel: "Die: {v}", diceLabelWaiting: "Die not rolled yet", diceHistory: "Rolls",
     rollHint: "Roll the die to start your turn.",
     computerRolling: "The computer is rolling the die…",
     linesLeftYou: "You have {n} lines left", linesLeftYou1: "You have 1 line left",
@@ -489,6 +497,7 @@ var I18N = {
     rulesTitle: "How to play",
     rules: [
       "Die variant (the main one): at the start of each turn, roll the die. You must draw exactly as many lines as the die shows: roll a 2, draw 2 lines, and then the turn passes. You cannot draw before rolling.",
+      "The die is fair: every face, from 1 to 6, has exactly the same probability for everyone, including the computer, and each roll is independent of the one before. That is why streaks of sixes or ones sometimes happen: it is chance, and it does not make the next roll more or less likely. Under each player you can see their latest rolls to check this over many rolls.",
       "Each line joins two neighbouring dots, horizontally or vertically. Tap the space between the dots to draw it.",
       "If a line closes the fourth side of a box, the box is yours: it fills with your colour, shows your initial and scores a point. In the die variant, closing boxes gives no extra lines: when your rolled lines run out, the turn passes to the next player, even if your last line closed a box.",
       "Classic variant (in Settings): no die, each turn is just 1 line, and closing a box lets you play again.",
@@ -584,6 +593,7 @@ function newState(n, numPlayers, variant) {
     v: grid(n, n + 1),          /* ratlles verticals:   v[fila][columna de punts] */
     boxes: grid(n, n),          /* propietari de cada quadrat */
     scores: Array(numPlayers).fill(0),
+    rollHistory: Array.from({ length: numPlayers }, function () { return []; }),
     turn: 0, moves: 0, over: false,
     variant: variant === "dice" ? "dice" : "classic",
     dice: null,                 /* valor del dau del torn actual (null = encara no tirat) */
@@ -707,15 +717,37 @@ function canDraw() {
   return !!state && !state.over && !rolling && !isComputerTurn() &&
     (!isDice() || state.linesLeft > 0);
 }
+/* Dau just i uniforme per a tothom (jugadors i ordinador fan servir
+   exactament aquesta mateixa funció): cada cara de l’1 al 6 té la mateixa
+   probabilitat, sense ponderacions, sense llavor per jugador i sense
+   compensar ratxes anteriors — atzar pur, perquè també ensenya probabilitat.
+   Es fa servir crypto.getRandomValues amb rebuig: els valors a partir de
+   4.294.967.292 (el múltiple de 6 més gran dins de 2^32) es descarten i es
+   torna a demanar un número, així el residu mòdul 6 no afavoreix cap cara.
+   Si crypto no hi és, alternativa amb Math.random, també uniforme 1-6. */
+function rollDieValue() {
+  try {
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      var buf = new Uint32Array(1);
+      var limit = Math.floor(4294967296 / 6) * 6;   /* 4294967292 */
+      do { window.crypto.getRandomValues(buf); } while (buf[0] >= limit);
+      return 1 + (buf[0] % 6);
+    }
+  } catch (e) { /* sense crypto: caiem a Math.random */ }
+  return 1 + Math.floor(Math.random() * 6);
+}
 /* Tira el dau del torn actual. El valor queda fixat de seguida;
    l’animació només fa rodar les cares uns instants amb el tauler bloquejat. */
 function performRoll(forced) {
   if (!isDice() || !state || state.over || rolling || state.linesLeft > 0) return false;
+  /* El resultat es decideix aquí, una sola vegada, abans de l’animació. */
   var value = (typeof forced === "number" && forced >= 1 && forced <= 6 && Math.floor(forced) === forced)
-    ? forced : 1 + Math.floor(Math.random() * 6);
+    ? forced : rollDieValue();
   moveHistory.push(cloneState(state));   /* desfer també pot desfer la tirada */
   state.dice = value;
   state.linesLeft = value;
+  if (!state.rollHistory) state.rollHistory = Array.from({ length: state.numPlayers }, function () { return []; });
+  state.rollHistory[state.turn].push(value);
   statusMsg = rollResultText();
   var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   if (reduce) {
@@ -734,7 +766,7 @@ function performRoll(forced) {
       render();
       if (isComputerTurn()) scheduleComputer(600);
     } else {
-      showDieFace(1 + Math.floor(Math.random() * 6));
+      showDieFace(rollDieValue());   /* cara només visual de l’animació: es descarta i no canvia el resultat ja decidit */
     }
   }, 75);
   return true;
@@ -919,10 +951,24 @@ function renderScores() {
   for (var i = 0; i < config.numPlayers; i++) {
     var active = !state.over && state.turn === i;
     var tag = active ? (config.mode === "computer" && i === 0 ? t("yourTurnTag") : t("turnTag")) : "&nbsp;";
+    var rollsHtml = "";
+    if (isDice()) {
+      /* Últimes tirades d’aquest jugador, perquè a l’aula es vegi l’atzar.
+         La fila hi és sempre (amb «—» si encara no ha tirat) perquè el
+         tauler no es mogui quan apareix la primera tirada. */
+      var hist = (state.rollHistory && state.rollHistory[i]) || [];
+      var last = hist.slice(-8);
+      var nums = last.length
+        ? last.map(function (v, j) {
+            return '<span class="roll-num' + (j === last.length - 1 ? " latest" : "") + '">' + v + "</span>";
+          }).join('<span class="rolls-sep" aria-hidden="true">·</span>')
+        : '<span class="roll-num">—</span>';
+      rollsHtml = '<span class="rolls"><span class="rolls-label">' + esc(t("diceHistory")) + "</span>" + nums + "</span>";
+    }
     html += '<div class="score' + (active ? " active" : "") + '" style="--pc:' + PLAYERS_META[i].color + '">' +
       '<span class="sym" aria-hidden="true">' + PLAYERS_META[i].symbol + "</span>" +
       '<span class="who"><span class="name">' + esc(displayName(i)) + '</span><span class="tag">' + tag + "</span></span>" +
-      '<span class="pts">' + state.scores[i] + "</span></div>";
+      '<span class="pts">' + state.scores[i] + "</span>" + rollsHtml + "</div>";
   }
   scoresEl.innerHTML = html;
 }
@@ -1145,7 +1191,7 @@ applyLanguage();
 /* Ganxo de verificació de la lògica (no es veu a la interfície) */
 window.PuntsGame = {
   newState: newState, applyMove: applyMove, winners: winners,
-  computerMove: computerMove, freeEdges: freeEdges,
+  computerMove: computerMove, freeEdges: freeEdges, rollDieValue: rollDieValue,
   getState: function () { return state; },
   getConfig: function () { return JSON.parse(JSON.stringify(config)); },
   getHistoryLength: function () { return moveHistory.length; },
