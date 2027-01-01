@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Aprenika · Punts i ratlles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1D6FB8; --teal:#14A085; --green:#3CB371; --coral:#FF7A59;
+    --ink:#123B3C; --bg:#F4FAF8; --card:#ffffff; --card2:#EAF4F1;
+    --muted:#4d6d6c; --line:#d7e8e2; --board:#ffffff; --dot:#123B3C;
+    --shadow:0 10px 30px rgba(18,59,60,.10);
+    --turn-color:#7C3AED;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#EAF6F2; --bg:#0C2224; --card:#143236; --card2:#1A3E42;
+      --muted:#A9C6C0; --line:#285057; --board:#102B2E; --dot:#EAF6F2;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit;color:inherit}
+  button{min-height:44px;cursor:pointer}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:14px 14px 34px}
+
+  /* ---------- capçalera ---------- */
+  header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+  .crumb{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1.5px solid var(--line);
+    border-radius:999px;padding:5px 12px;font-weight:800;font-size:.82rem;color:var(--muted)}
+  .crumb .ak{background:var(--blue);color:#fff;border-radius:7px;padding:1px 6px;font-family:"Baloo 2",sans-serif;letter-spacing:.02em}
+  .crumb b{color:var(--teal)}
+  h1{font-family:"Baloo 2","Nunito",sans-serif;font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.02;margin:10px 0 4px;font-weight:800}
+  h1 .h-lila{color:#7C3AED} h1 .h-rosa{color:#D81B7A}
+  @media (prefers-color-scheme: dark){ h1 .h-lila{color:#B794F6} h1 .h-rosa{color:#F687B3} }
+  .subtitle{margin:0;color:var(--muted);font-weight:700;font-size:1.02rem;max-width:34rem}
+  .lang{display:flex;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px;gap:2px;flex:none}
+  .lang button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font-weight:900;min-height:38px;color:var(--muted)}
+  .lang button[aria-pressed="true"]{background:var(--blue);color:#fff}
+
+  /* ---------- disposició ---------- */
+  .layout{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+  @media (min-width:900px){
+    .layout{grid-template-columns:minmax(0,1fr) 330px}
+    aside{position:sticky;top:14px}
+  }
+
+  .panel{background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px}
+  .game-panel{padding:14px}
+  @media (min-width:640px){.game-panel{padding:20px}}
+
+  /* torn */
+  .turn-banner{display:flex;align-items:center;gap:12px;border-radius:16px;padding:11px 14px;
+    background:var(--card2);border:2px solid var(--line);margin-bottom:12px;min-height:62px}
+  .turn-chip{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;
+    font-size:1.25rem;font-weight:900;background:var(--turn-color)}
+  .turn-text{font-family:"Baloo 2",sans-serif;font-size:1.28rem;font-weight:700;line-height:1.15}
+  .turn-sub{color:var(--muted);font-weight:700;font-size:.92rem;line-height:1.25}
+
+  /* dau */
+  .dice-bar{display:flex;align-items:center;gap:13px;border-radius:16px;padding:10px 13px;
+    background:var(--card2);border:2px solid var(--line);margin-bottom:12px}
+  .die{position:relative;flex:none;width:60px;height:60px;border-radius:15px;background:var(--board);
+    border:3px solid var(--turn-color);display:grid;grid-template-columns:repeat(3,1fr);
+    grid-template-rows:repeat(3,1fr);padding:9px;gap:2px;box-shadow:0 4px 12px rgba(18,59,60,.14)}
+  .die .pip{border-radius:50%;background:transparent;align-self:center;justify-self:center;width:11px;height:11px}
+  .die .pip.on{background:var(--turn-color)}
+  .die-num{position:absolute;right:-9px;bottom:-9px;width:27px;height:27px;border-radius:50%;
+    background:var(--turn-color);color:#fff;display:grid;place-items:center;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.02rem;line-height:1;
+    border:2.5px solid var(--card2)}
+  .dice-info{flex:1;min-width:0}
+  .dice-main{font-family:"Baloo 2",sans-serif;font-size:1.18rem;font-weight:700;line-height:1.15}
+  .dice-sub{color:var(--muted);font-weight:700;font-size:.93rem;line-height:1.3}
+  .dice-bar .roll-btn{flex:none;margin-left:auto;font-size:1.05rem;padding:12px 20px;border-radius:14px}
+  @media (max-width:520px){
+    .dice-bar{gap:10px;padding:8px 10px;margin-bottom:9px}
+    .die{width:50px;height:50px;padding:7px;border-radius:13px}
+    .die .pip{width:9px;height:9px}
+    .die-num{width:24px;height:24px;right:-7px;bottom:-7px;font-size:.92rem}
+    .dice-main{font-size:1.02rem}
+    .dice-sub{font-size:.86rem}
+    .dice-bar .roll-btn{padding:10px 13px;font-size:.98rem}
+  }
+
+  /* marcador */
+  .scores{display:grid;gap:9px;margin-bottom:12px}
+  .scores.n2{grid-template-columns:1fr 1fr}
+  .scores.n3{grid-template-columns:repeat(3,1fr)}
+  .scores.n4{grid-template-columns:1fr 1fr}
+  @media (min-width:640px){.scores.n4{grid-template-columns:repeat(4,1fr)}}
+  .score{border:2.5px solid var(--line);border-radius:16px;padding:9px 11px;background:var(--card);
+    display:flex;align-items:center;gap:9px;min-width:0;transition:border-color .15s, box-shadow .15s}
+  .score.active{border-color:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 22%,transparent)}
+  .score .sym{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;background:var(--pc)}
+  .score .who{min-width:0;flex:1}
+  .score .name{font-weight:900;line-height:1.12;display:block;overflow-wrap:anywhere}
+  @media (max-width:520px){
+    .score{padding:8px;gap:6px}
+    .score .sym{width:26px;height:26px;border-radius:8px;font-size:.85rem}
+    .score .name{font-size:.88rem}
+    .score .pts{font-size:1.35rem;min-width:.7em;padding-left:4px}
+  }
+  .score .tag{display:block;font-size:.72rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--pc);min-height:.9em;line-height:1.2}
+  .score .pts{font-family:"Baloo 2",sans-serif;font-size:1.7rem;font-weight:800;line-height:1;color:var(--pc);
+    padding-left:8px;min-width:1.3em;text-align:right;flex:none}
+
+  .progress-row{display:flex;align-items:center;gap:10px;margin:2px 2px 10px;color:var(--muted);font-weight:800;font-size:.9rem}
+  .progress{flex:1;height:10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:99px;transition:width .25s}
+
+  /* tauler */
+  .board-box{position:relative;margin:0 auto;width:min(100%,640px)}
+  .board-box::before{content:"";display:block;padding-top:100%}
+  svg.board{position:absolute;inset:0;display:block;width:100%;height:100%;background:var(--board);
+    border:2px solid var(--line);border-radius:20px;touch-action:manipulation}
+  .box-fill{opacity:.20}
+  .box-initial{font-family:"Baloo 2",sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .box-sym{text-anchor:middle;dominant-baseline:central;pointer-events:none;font-weight:900}
+  .dot{pointer-events:none}
+  .edge-claimed{stroke-linecap:round;pointer-events:none}
+  .edge-last-under{stroke-linecap:round;opacity:.28;pointer-events:none}
+  .edge-guide{stroke-linecap:round;pointer-events:none}
+  .edge-preview{stroke-linecap:round;opacity:0;pointer-events:none;transition:opacity .12s}
+  .edge-hit{stroke:transparent;stroke-linecap:round;cursor:pointer;outline:none}
+  g.edge:hover .edge-preview, g.edge:focus .edge-preview, g.edge:focus-visible .edge-preview{opacity:.38}
+  g.edge:focus-visible .edge-preview{opacity:.55}
+  svg.board.locked g.edge{pointer-events:none}
+
+  .status{min-height:1.5em;text-align:center;font-weight:800;color:var(--muted);margin:12px 4px 0;font-size:1rem}
+  .status strong{color:var(--ink)}
+
+  .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+  .btn{border-radius:14px;border:2px solid var(--line);background:var(--card);padding:10px 18px;font-weight:900;
+    display:inline-flex;align-items:center;gap:8px;font-size:1rem}
+  .btn:hover{border-color:var(--teal)}
+  .btn:disabled{opacity:.42;cursor:not-allowed}
+  .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn.primary:hover{background:#0f8a70}
+  .btn.big{font-size:1.12rem;padding:13px 26px;border-radius:16px}
+  .hidden{display:none !important}
+
+  /* configuració */
+  aside .panel + .panel{margin-top:16px}
+  .panel h2{font-family:"Baloo 2",sans-serif;font-size:1.25rem;margin:0 0 12px;font-weight:700}
+  .field{margin-bottom:16px}
+  .field:last-child{margin-bottom:2px}
+  .field > .flabel{display:block;font-weight:900;font-size:.86rem;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .seg{display:flex;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:4px;gap:3px}
+  .seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:8px 4px;font-weight:900;color:var(--muted);min-height:42px;line-height:1.15}
+  .seg button small{display:block;font-size:.72rem;font-weight:800;opacity:.85}
+  .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(18,59,60,.14)}
+  .seg button:disabled{opacity:.4;cursor:not-allowed}
+  .name-row{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+  .name-row .sym{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:900}
+  .name-row input{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;background:var(--card);
+    padding:9px 12px;font-weight:800;min-height:44px}
+  .name-row input:focus{border-color:var(--blue);outline:none}
+  .name-row input:disabled{opacity:.65}
+
+  details.rules summary{cursor:pointer;font-family:"Baloo 2",sans-serif;font-size:1.25rem;font-weight:700;
+    list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+  details.rules summary::-webkit-details-marker{display:none}
+  details.rules summary .chev{transition:transform .2s;color:var(--teal);font-size:1.1rem}
+  details.rules[open ] summary .chev{transform:rotate(180deg)}
+  details.rules ol{margin:8px 0 2px;padding-left:1.35em;line-height:1.5;font-weight:600;color:var(--ink)}
+  details.rules li{margin-bottom:7px}
+  details.rules li::marker{color:var(--teal);font-weight:900}
+
+  /* modal de confirmació */
+  .overlay{position:fixed;inset:0;background:rgba(10,35,36,.55);display:grid;place-items:center;padding:18px;z-index:50}
+  .dialog{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;max-width:400px;width:100%;box-shadow:var(--shadow)}
+  .dialog h2{font-family:"Baloo 2",sans-serif;margin:0 0 8px;font-size:1.4rem}
+  .dialog p{margin:0 0 18px;color:var(--muted);font-weight:700;line-height:1.45}
+  .dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  .btn.danger{background:var(--coral);border-color:var(--coral);color:#fff}
+
+  footer{margin-top:18px;text-align:center;color:var(--muted);font-weight:700;font-size:.9rem}
+
+  @media (max-width:640px){
+    .wrap{padding:10px 10px 28px}
+    header.top{margin-bottom:8px;gap:6px}
+    h1{font-size:1.75rem;margin:6px 0 2px}
+    .subtitle{font-size:.95rem}
+    .game-panel{padding:10px}
+    .turn-banner{min-height:52px;padding:8px 10px;margin-bottom:8px}
+    .turn-chip{width:36px;height:36px}
+    .turn-text{font-size:1.12rem}
+    .scores{margin-bottom:8px}
+    .progress-row{margin-bottom:6px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <span class="crumb"><span class="ak">AK</span> Aprenika · <span data-i18n="crumbTools">Eines ràpides</span> › <b data-i18n="crumbGames">Jocs</b></span>
+      <h1 id="gameTitle">Punts <span class="h-lila">i</span> <span class="h-rosa">ratlles</span></h1>
+      <p class="subtitle" data-i18n="subtitle">Tira el dau i dibuixa tantes ratlles com surti. Qui tanqui més quadrats, guanya!</p>
+    </div>
+    <nav class="lang" aria-label="Idioma / Idioma / Language">
+      <button type="button" data-lang="ca" aria-pressed="true">CA</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="panel game-panel">
+      <div class="turn-banner" id="turnBanner">
+        <div class="turn-chip" id="turnChip" aria-hidden="true">♥</div>
+        <div>
+          <div class="turn-text" id="turnText">Torn de Jugador 1</div>
+          <div class="turn-sub" id="turnSub">Tira el dau per començar el torn.</div>
+        </div>
+      </div>
+
+      <div class="dice-bar" id="diceBar">
+        <div class="die" id="die" role="img" aria-label="Dau sense tirar">
+          <span class="die-num" id="dieNum" aria-hidden="true">?</span>
+        </div>
+        <div class="dice-info">
+          <div class="dice-main" id="diceMain">Tira el dau!</div>
+          <div class="dice-sub" id="diceSub">El número del dau diu quantes ratlles fas.</div>
+        </div>
+        <button type="button" class="btn primary roll-btn" id="rollBtn">Tira el dau</button>
+      </div>
+
+      <div class="scores n2" id="scores" aria-label="Marcador"></div>
+
+      <div class="progress-row">
+        <span id="progressLabel">Quadrats tancats: 0 de 25</span>
+        <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+      </div>
+
+      <div class="board-box">
+        <svg class="board" id="board" role="group" aria-label="Tauler de punts" viewBox="-7 -7 114 114" width="114" height="114" preserveAspectRatio="xMidYMid meet"><g aria-hidden="true"><line x1="0" y1="0" x2="20" y2="0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="0" x2="40" y2="0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="40" y1="0" x2="60" y2="0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="60" y1="0" x2="80" y2="0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="80" y1="0" x2="100" y2="0" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="0" y1="20" x2="20" y2="20" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="20" x2="40" y2="20" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="40" y1="20" x2="60" y2="20" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="60" y1="20" x2="80" y2="20" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="80" y1="20" x2="100" y2="20" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="0" y1="40" x2="20" y2="40" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="40" x2="40" y2="40" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="40" y1="40" x2="60" y2="40" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="60" y1="40" x2="80" y2="40" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="80" y1="40" x2="100" y2="40" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="0" y1="60" x2="20" y2="60" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="60" x2="40" y2="60" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="40" y1="60" x2="60" y2="60" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="60" y1="60" x2="80" y2="60" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="80" y1="60" x2="100" y2="60" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="0" y1="80" x2="20" y2="80" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="80" x2="40" y2="80" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="40" y1="80" x2="60" y2="80" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="60" y1="80" x2="80" y2="80" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="80" y1="80" x2="100" y2="80" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="0" y1="100" x2="20" y2="100" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="100" x2="40" y2="100" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="40" y1="100" x2="60" y2="100" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="60" y1="100" x2="80" y2="100" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="80" y1="100" x2="100" y2="100" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="20" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="0" x2="20" y2="20" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="40" y1="0" x2="40" y2="20" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="60" y1="0" x2="60" y2="20" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="80" y1="0" x2="80" y2="20" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="100" y1="0" x2="100" y2="20" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="0" y1="20" x2="0" y2="40" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="20" x2="20" y2="40" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="40" y1="20" x2="40" y2="40" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="60" y1="20" x2="60" y2="40" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="80" y1="20" x2="80" y2="40" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="100" y1="20" x2="100" y2="40" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="0" y1="40" x2="0" y2="60" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="40" x2="20" y2="60" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="40" y1="40" x2="40" y2="60" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="60" y1="40" x2="60" y2="60" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="80" y1="40" x2="80" y2="60" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="100" y1="40" x2="100" y2="60" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="0" y1="60" x2="0" y2="80" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="60" x2="20" y2="80" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="40" y1="60" x2="40" y2="80" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="60" y1="60" x2="60" y2="80" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="80" y1="60" x2="80" y2="80" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="100" y1="60" x2="100" y2="80" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="0" y1="80" x2="0" y2="100" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="80" x2="20" y2="100" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="40" y1="80" x2="40" y2="100" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="60" y1="80" x2="60" y2="100" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="80" y1="80" x2="80" y2="100" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><line x1="100" y1="80" x2="100" y2="100" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><circle cx="0" cy="0" r="1.9" fill="currentColor"/><circle cx="20" cy="0" r="1.9" fill="currentColor"/><circle cx="40" cy="0" r="1.9" fill="currentColor"/><circle cx="60" cy="0" r="1.9" fill="currentColor"/><circle cx="80" cy="0" r="1.9" fill="currentColor"/><circle cx="100" cy="0" r="1.9" fill="currentColor"/><circle cx="0" cy="20" r="1.9" fill="currentColor"/><circle cx="20" cy="20" r="1.9" fill="currentColor"/><circle cx="40" cy="20" r="1.9" fill="currentColor"/><circle cx="60" cy="20" r="1.9" fill="currentColor"/><circle cx="80" cy="20" r="1.9" fill="currentColor"/><circle cx="100" cy="20" r="1.9" fill="currentColor"/><circle cx="0" cy="40" r="1.9" fill="currentColor"/><circle cx="20" cy="40" r="1.9" fill="currentColor"/><circle cx="40" cy="40" r="1.9" fill="currentColor"/><circle cx="60" cy="40" r="1.9" fill="currentColor"/><circle cx="80" cy="40" r="1.9" fill="currentColor"/><circle cx="100" cy="40" r="1.9" fill="currentColor"/><circle cx="0" cy="60" r="1.9" fill="currentColor"/><circle cx="20" cy="60" r="1.9" fill="currentColor"/><circle cx="40" cy="60" r="1.9" fill="currentColor"/><circle cx="60" cy="60" r="1.9" fill="currentColor"/><circle cx="80" cy="60" r="1.9" fill="currentColor"/><circle cx="100" cy="60" r="1.9" fill="currentColor"/><circle cx="0" cy="80" r="1.9" fill="currentColor"/><circle cx="20" cy="80" r="1.9" fill="currentColor"/><circle cx="40" cy="80" r="1.9" fill="currentColor"/><circle cx="60" cy="80" r="1.9" fill="currentColor"/><circle cx="80" cy="80" r="1.9" fill="currentColor"/><circle cx="100" cy="80" r="1.9" fill="currentColor"/><circle cx="0" cy="100" r="1.9" fill="currentColor"/><circle cx="20" cy="100" r="1.9" fill="currentColor"/><circle cx="40" cy="100" r="1.9" fill="currentColor"/><circle cx="60" cy="100" r="1.9" fill="currentColor"/><circle cx="80" cy="100" r="1.9" fill="currentColor"/><circle cx="100" cy="100" r="1.9" fill="currentColor"/></g></svg>
+      </div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+
+      <div class="actions">
+        <button type="button" class="btn primary big hidden" id="playAgainBtn">▶ <span data-i18n="playAgain">Tornar a jugar</span></button>
+        <button type="button" class="btn" id="undoBtn">↩ <span data-i18n="undo">Desfer</span></button>
+        <button type="button" class="btn" id="restartBtn">⟳ <span data-i18n="restart">Reiniciar partida</span></button>
+      </div>
+    </main>
+
+    <aside>
+      <section class="panel" aria-labelledby="configTitle">
+        <h2 id="configTitle" data-i18n="config">Configuració</h2>
+
+        <div class="field">
+          <span class="flabel" data-i18n="variant">Variant</span>
+          <div class="seg" id="variantSeg">
+            <button type="button" data-variant="dice" aria-pressed="true" data-i18n="variantDice">Amb dau</button>
+            <button type="button" data-variant="classic" aria-pressed="false" data-i18n="variantClassic">Clàssic</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="flabel" data-i18n="mode">Mode de joc</span>
+          <div class="seg" id="modeSeg">
+            <button type="button" data-mode="local" aria-pressed="true" data-i18n="modeLocal">Amb amics o equips</button>
+            <button type="button" data-mode="computer" aria-pressed="false" data-i18n="modeComputer">Contra l’ordinador</button>
+          </div>
+        </div>
+
+        <div class="field" id="playersField">
+          <span class="flabel" data-i18n="players">Jugadors o equips</span>
+          <div class="seg" id="playersSeg">
+            <button type="button" data-players="2" aria-pressed="true">2</button>
+            <button type="button" data-players="3" aria-pressed="false">3</button>
+            <button type="button" data-players="4" aria-pressed="false">4</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="flabel" data-i18n="boardSize">Mida del tauler</span>
+          <div class="seg" id="sizeSeg">
+            <button type="button" data-size="3" aria-pressed="false"><span data-i18n="small">Petit</span><small>3 × 3</small></button>
+            <button type="button" data-size="5" aria-pressed="true"><span data-i18n="medium">Mitjà</span><small>5 × 5</small></button>
+            <button type="button" data-size="7" aria-pressed="false"><span data-i18n="large">Gran</span><small>7 × 7</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="flabel" data-i18n="names">Noms</span>
+          <div id="nameRows"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <details class="rules" id="rulesDetails">
+          <summary><span data-i18n="rulesTitle">Com es juga</span><span class="chev" aria-hidden="true">▾</span></summary>
+          <ol id="rulesList"></ol>
+        </details>
+      </section>
+    </aside>
+  </div>
+
+  <footer data-i18n="footer">Eina ràpida gratuïta d’Aprenika · Sense compte · Sense anuncis</footer>
+</div>
+
+<div class="overlay hidden" id="overlay">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <h2 id="dialogTitle"></h2>
+    <p id="dialogBody"></p>
+    <div class="row">
+      <button type="button" class="btn" id="dialogCancel"></button>
+      <button type="button" class="btn danger" id="dialogConfirm"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ================= Traduccions ================= */
+var I18N = {
+  ca: {
+    titleHTML: 'Punts <span class="h-lila">i</span> <span class="h-rosa">ratlles</span>',
+    crumbTools: "Eines ràpides", crumbGames: "Jocs",
+    subtitle: "Tira el dau i dibuixa tantes ratlles com surti. Qui tanqui més quadrats, guanya!",
+    turnOf: "Torn de {name}", turnHint: "Toca una ratlla entre dos punts.",
+    thinking: "L’ordinador està pensant…",
+    start: "Toca una ratlla entre dos punts per començar.",
+    startDice: "Tira el dau per començar: el número diu quantes ratlles fas en el teu torn.",
+    variant: "Variant", variantDice: "Amb dau", variantClassic: "Clàssic",
+    rollDice: "Tira el dau", rolling: "Rodant…",
+    diceWaitMain: "Encara no has tirat el dau",
+    diceWaitMainOther: "{name} ha de tirar el dau",
+    diceWaitSub: "El número del dau diu quantes ratlles es poden dibuixar.",
+    diceRolledMain: "Ha sortit un {v}",
+    diceOverMain: "Partida acabada", diceLastSub: "Últim dau: {v}",
+    diceLabel: "Dau: {v}", diceLabelWaiting: "Dau sense tirar",
+    rollHint: "Tira el dau per començar el torn.",
+    computerRolling: "L’ordinador tira el dau…",
+    linesLeftYou: "Et queden {n} ratlles", linesLeftYou1: "Et queda 1 ratlla",
+    linesLeftName: "A {name} li queden {n} ratlles", linesLeftName1: "A {name} li queda 1 ratlla",
+    rollResult: "{name} ha tret un {v}: ha de fer {v} ratlles.",
+    rollResult1: "{name} ha tret un 1: ha de fer 1 ratlla.",
+    turnPass: "Canvi de torn: ara juga {name}.",
+    closed1: "{name} ha tancat 1 quadrat!",
+    closed2: "{name} ha tancat 2 quadrats de cop!",
+    closedEnd1: "{name} ha tancat 1 quadrat i ha acabat el seu torn.",
+    closedEnd2: "{name} ha tancat 2 quadrats de cop i ha acabat el seu torn.",
+    extra1: "{name} ha tancat 1 quadrat i torna a tirar!",
+    extra2: "{name} ha tancat 2 quadrats de cop i torna a tirar!",
+    winner: "Guanya {name}!", winnerSub: "Partida acabada. Bona feina!",
+    draw: "Empat!", drawSub: "Partida acabada. Ningú no ha guanyat… aquesta vegada.",
+    playAgain: "Tornar a jugar", undo: "Desfer", restart: "Reiniciar partida",
+    config: "Configuració", mode: "Mode de joc",
+    modeLocal: "Amb amics o equips", modeComputer: "Contra l’ordinador",
+    players: "Jugadors o equips", boardSize: "Mida del tauler",
+    small: "Petit", medium: "Mitjà", large: "Gran", names: "Noms",
+    rulesTitle: "Com es juga",
+    rules: [
+      "Variant amb dau (la principal): a l’inici de cada torn, tira el dau. Has de dibuixar exactament tantes ratlles com indica el dau: si surt un 2, fas 2 ratlles i després hi ha canvi de torn. No es pot dibuixar abans de tirar.",
+      "Cada ratlla uneix dos punts veïns, en horitzontal o en vertical. Toca l’espai entre els punts per dibuixar-la.",
+      "Si una ratlla tanca el quart costat d’un quadrat, el quadrat és teu: es pinta del teu color, hi surt la teva inicial i sumes un punt. En la variant amb dau, tancar quadrats no dona ratlles extra: quan s’acaben les ratlles del dau, el torn passa al següent jugador, encara que hagis tancat un quadrat amb l’última.",
+      "Variant clàssica (a Configuració): sense dau, cada torn és 1 sola ratlla, i si tanques un quadrat tornes a tirar.",
+      "La partida s’acaba quan tots els quadrats estan tancats, encara que sigui a mitjan torn. Guanya qui en tingui més."
+    ],
+    progress: "Quadrats tancats: {done} de {total}",
+    scoreboard: "Marcador", boardLabel: "Tauler de punts",
+    yourTurnTag: "El teu torn", turnTag: "Torn",
+    playerDefault: "Jugador {n}", computerName: "Ordinador",
+    edgeH: "Ratlla horitzontal, fila {r}, columna {c}",
+    edgeV: "Ratlla vertical, fila {r}, columna {c}",
+    confirmRestartTitle: "Reiniciar la partida?",
+    confirmRestartBody: "Es perdrà la partida actual i el tauler quedarà buit.",
+    confirmChangeTitle: "Començar una partida nova?",
+    confirmChangeBody: "Canviar la configuració comença una partida nova i es perdrà l’actual.",
+    cancel: "Cancel·la", confirm: "Sí, endavant",
+    footer: "Eina ràpida gratuïta d’Aprenika · Sense compte · Sense anuncis"
+  },
+  es: {
+    titleHTML: 'Puntos <span class="h-lila">y</span> <span class="h-rosa">rayas</span>',
+    crumbTools: "Herramientas rápidas", crumbGames: "Juegos",
+    subtitle: "Tira el dado y dibuja tantas rayas como salga. ¡Quien cierre más cuadrados, gana!",
+    turnOf: "Turno de {name}", turnHint: "Toca una raya entre dos puntos.",
+    thinking: "El ordenador está pensando…",
+    start: "Toca una raya entre dos puntos para empezar.",
+    startDice: "Tira el dado para empezar: el número dice cuántas rayas haces en tu turno.",
+    variant: "Variante", variantDice: "Con dado", variantClassic: "Clásico",
+    rollDice: "Tira el dado", rolling: "Rodando…",
+    diceWaitMain: "Todavía no has tirado el dado",
+    diceWaitMainOther: "{name} tiene que tirar el dado",
+    diceWaitSub: "El número del dado dice cuántas rayas se pueden dibujar.",
+    diceRolledMain: "Ha salido un {v}",
+    diceOverMain: "Partida terminada", diceLastSub: "Último dado: {v}",
+    diceLabel: "Dado: {v}", diceLabelWaiting: "Dado sin tirar",
+    rollHint: "Tira el dado para empezar el turno.",
+    computerRolling: "El ordenador tira el dado…",
+    linesLeftYou: "Te quedan {n} rayas", linesLeftYou1: "Te queda 1 raya",
+    linesLeftName: "A {name} le quedan {n} rayas", linesLeftName1: "A {name} le queda 1 raya",
+    rollResult: "{name} ha sacado un {v}: tiene que hacer {v} rayas.",
+    rollResult1: "{name} ha sacado un 1: tiene que hacer 1 raya.",
+    turnPass: "Cambio de turno: ahora juega {name}.",
+    closed1: "¡{name} ha cerrado 1 cuadrado!",
+    closed2: "¡{name} ha cerrado 2 cuadrados de golpe!",
+    closedEnd1: "{name} ha cerrado 1 cuadrado y ha terminado su turno.",
+    closedEnd2: "{name} ha cerrado 2 cuadrados de golpe y ha terminado su turno.",
+    extra1: "¡{name} ha cerrado 1 cuadrado y vuelve a tirar!",
+    extra2: "¡{name} ha cerrado 2 cuadrados de golpe y vuelve a tirar!",
+    winner: "¡Gana {name}!", winnerSub: "Partida terminada. ¡Buen trabajo!",
+    draw: "¡Empate!", drawSub: "Partida terminada. Nadie ha ganado… esta vez.",
+    playAgain: "Jugar otra vez", undo: "Deshacer", restart: "Reiniciar partida",
+    config: "Configuración", mode: "Modo de juego",
+    modeLocal: "Con amigos o equipos", modeComputer: "Contra el ordenador",
+    players: "Jugadores o equipos", boardSize: "Tamaño del tablero",
+    small: "Pequeño", medium: "Mediano", large: "Grande", names: "Nombres",
+    rulesTitle: "Cómo se juega",
+    rules: [
+      "Variante con dado (la principal): al inicio de cada turno, tira el dado. Tienes que dibujar exactamente tantas rayas como indica el dado: si sale un 2, haces 2 rayas y después hay cambio de turno. No se puede dibujar antes de tirar.",
+      "Cada raya une dos puntos vecinos, en horizontal o en vertical. Toca el espacio entre los puntos para dibujarla.",
+      "Si una raya cierra el cuarto lado de un cuadrado, el cuadrado es tuyo: se pinta de tu color, aparece tu inicial y sumas un punto. En la variante con dado, cerrar cuadrados no da rayas extra: cuando se acaban las rayas del dado, el turno pasa al siguiente jugador, aunque hayas cerrado un cuadrado con la última.",
+      "Variante clásica (en Configuración): sin dado, cada turno es 1 sola raya, y si cierras un cuadrado vuelves a tirar.",
+      "La partida termina cuando todos los cuadrados están cerrados, aunque sea a mitad de turno. Gana quien tenga más."
+    ],
+    progress: "Cuadrados cerrados: {done} de {total}",
+    scoreboard: "Marcador", boardLabel: "Tablero de puntos",
+    yourTurnTag: "Tu turno", turnTag: "Turno",
+    playerDefault: "Jugador {n}", computerName: "Ordenador",
+    edgeH: "Raya horizontal, fila {r}, columna {c}",
+    edgeV: "Raya vertical, fila {r}, columna {c}",
+    confirmRestartTitle: "¿Reiniciar la partida?",
+    confirmRestartBody: "Se perderá la partida actual y el tablero quedará vacío.",
+    confirmChangeTitle: "¿Empezar una partida nueva?",
+    confirmChangeBody: "Cambiar la configuración empieza una partida nueva y se perderá la actual.",
+    cancel: "Cancelar", confirm: "Sí, adelante",
+    footer: "Herramienta rápida gratuita de Aprenika · Sin cuenta · Sin anuncios"
+  },
+  en: {
+    titleHTML: 'Dots <span class="h-lila">and</span> <span class="h-rosa">Boxes</span>',
+    crumbTools: "Quick tools", crumbGames: "Games",
+    subtitle: "Roll the die and draw as many lines as it shows. Whoever closes the most boxes wins!",
+    turnOf: "{name}’s turn", turnHint: "Tap a line between two dots.",
+    thinking: "The computer is thinking…",
+    start: "Tap a line between two dots to start.",
+    startDice: "Roll the die to start: the number tells you how many lines you draw on your turn.",
+    variant: "Variant", variantDice: "With a die", variantClassic: "Classic",
+    rollDice: "Roll the die", rolling: "Rolling…",
+    diceWaitMain: "You haven’t rolled the die yet",
+    diceWaitMainOther: "{name} has to roll the die",
+    diceWaitSub: "The number on the die tells you how many lines can be drawn.",
+    diceRolledMain: "It’s a {v}",
+    diceOverMain: "Game over", diceLastSub: "Last roll: {v}",
+    diceLabel: "Die: {v}", diceLabelWaiting: "Die not rolled yet",
+    rollHint: "Roll the die to start your turn.",
+    computerRolling: "The computer is rolling the die…",
+    linesLeftYou: "You have {n} lines left", linesLeftYou1: "You have 1 line left",
+    linesLeftName: "{name} has {n} lines left", linesLeftName1: "{name} has 1 line left",
+    rollResult: "{name} rolled {v}: draw {v} lines.",
+    rollResult1: "{name} rolled 1: draw 1 line.",
+    turnPass: "Turn passes to {name}.",
+    closed1: "{name} closed 1 box!",
+    closed2: "{name} closed 2 boxes at once!",
+    closedEnd1: "{name} closed 1 box and finished their turn.",
+    closedEnd2: "{name} closed 2 boxes at once and finished their turn.",
+    extra1: "{name} closed 1 box and plays again!",
+    extra2: "{name} closed 2 boxes at once and plays again!",
+    winner: "{name} wins!", winnerSub: "Game over. Well played!",
+    draw: "It’s a draw!", drawSub: "Game over. Nobody won… this time.",
+    playAgain: "Play again", undo: "Undo", restart: "Restart game",
+    config: "Settings", mode: "Game mode",
+    modeLocal: "With friends or teams", modeComputer: "Against the computer",
+    players: "Players or teams", boardSize: "Board size",
+    small: "Small", medium: "Medium", large: "Large", names: "Names",
+    rulesTitle: "How to play",
+    rules: [
+      "Die variant (the main one): at the start of each turn, roll the die. You must draw exactly as many lines as the die shows: roll a 2, draw 2 lines, and then the turn passes. You cannot draw before rolling.",
+      "Each line joins two neighbouring dots, horizontally or vertically. Tap the space between the dots to draw it.",
+      "If a line closes the fourth side of a box, the box is yours: it fills with your colour, shows your initial and scores a point. In the die variant, closing boxes gives no extra lines: when your rolled lines run out, the turn passes to the next player, even if your last line closed a box.",
+      "Classic variant (in Settings): no die, each turn is just 1 line, and closing a box lets you play again.",
+      "The game ends when every box is closed, even in the middle of a turn. Whoever has the most boxes wins."
+    ],
+    progress: "Boxes closed: {done} of {total}",
+    scoreboard: "Scoreboard", boardLabel: "Dot board",
+    yourTurnTag: "Your turn", turnTag: "Turn",
+    playerDefault: "Player {n}", computerName: "Computer",
+    edgeH: "Horizontal line, row {r}, column {c}",
+    edgeV: "Vertical line, row {r}, column {c}",
+    confirmRestartTitle: "Restart the game?",
+    confirmRestartBody: "The current game will be lost and the board will be empty.",
+    confirmChangeTitle: "Start a new game?",
+    confirmChangeBody: "Changing the settings starts a new game and the current one will be lost.",
+    cancel: "Cancel", confirm: "Yes, go ahead",
+    footer: "Free Aprenika quick tool · No account · No ads"
+  }
+};
+
+var PLAYERS_META = [
+  { color: "#7C3AED", symbol: "♥" },   /* lila, com a la foto */
+  { color: "#D81B7A", symbol: "★" },   /* rosa / magenta, com a la foto */
+  { color: "#1D6FB8", symbol: "◆" },   /* blau Aprenika */
+  { color: "#E85D2F", symbol: "▲" }    /* taronja */
+];
+
+/* ================= Estat ================= */
+var lang = "ca";
+var config = { variant: "dice", mode: "local", numPlayers: 2, size: 5 };
+var playerNames = ["", "", "", ""];      /* buit = nom per defecte */
+var nameIsCustom = [false, false, false, false];
+var state = null;
+var moveHistory = [];                        /* instantànies abans de cada jugada */
+var lastMove = null;
+var aiTimer = null;
+var diceTimer = null;
+var rolling = false;
+var statusMsg = "";
+
+function t(key, vars) {
+  var s = I18N[lang][key] || key;
+  if (vars) for (var k in vars) s = s.split("{" + k + "}").join(vars[k]);
+  return s;
+}
+function displayName(i) {
+  if (config.mode === "computer" && i === 1) return t("computerName");
+  if (nameIsCustom[i] && playerNames[i].trim()) return playerNames[i].trim();
+  return t("playerDefault", { n: i + 1 });
+}
+function initialOf(i) {
+  var name = displayName(i);
+  var m = name.match(/[A-Za-z\u00C0-\u024F0-9]/);
+  return m ? m[0].toUpperCase() : PLAYERS_META[i].symbol;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+function isDice() { return config.variant === "dice"; }
+function linesLeftText() {
+  var n = state.linesLeft;
+  if (config.mode === "computer" && state.turn === 1)
+    return n === 1 ? t("linesLeftName1", { name: displayName(1) })
+                   : t("linesLeftName", { name: displayName(1), n: n });
+  return n === 1 ? t("linesLeftYou1") : t("linesLeftYou", { n: n });
+}
+function startMessage() { return isDice() ? t("startDice") : t("start"); }
+function rollResultText() {
+  return state.dice === 1
+    ? t("rollResult1", { name: displayName(state.turn) })
+    : t("rollResult", { name: displayName(state.turn), v: state.dice });
+}
+function statusForState() {
+  if (!state || state.over) return "";
+  if (isDice() && state.dice !== null && state.linesLeft > 0) return rollResultText();
+  if (state.moves === 0 && !(isDice() && state.dice !== null)) return startMessage();
+  return "";
+}
+
+/* ================= Lògica pura del joc ================= */
+function newState(n, numPlayers, variant) {
+  function grid(rows, cols) {
+    var g = [];
+    for (var r = 0; r < rows; r++) { g.push([]); for (var c = 0; c < cols; c++) g[r].push(-1); }
+    return g;
+  }
+  return {
+    n: n, numPlayers: numPlayers,
+    h: grid(n + 1, n),          /* ratlles horitzontals: h[fila de punts][columna] */
+    v: grid(n, n + 1),          /* ratlles verticals:   v[fila][columna de punts] */
+    boxes: grid(n, n),          /* propietari de cada quadrat */
+    scores: Array(numPlayers).fill(0),
+    turn: 0, moves: 0, over: false,
+    variant: variant === "dice" ? "dice" : "classic",
+    dice: null,                 /* valor del dau del torn actual (null = encara no tirat) */
+    linesLeft: 0                /* ratlles que queden en aquest torn (variant amb dau) */
+  };
+}
+function cloneState(s) { return JSON.parse(JSON.stringify(s)); }
+
+function boxSides(s, r, c) {
+  var count = 0;
+  if (s.h[r][c] !== -1) count++;
+  if (s.h[r + 1][c] !== -1) count++;
+  if (s.v[r][c] !== -1) count++;
+  if (s.v[r][c + 1] !== -1) count++;
+  return count;
+}
+function adjacentBoxes(s, type, r, c) {
+  var out = [];
+  if (type === "h") {
+    if (r - 1 >= 0) out.push([r - 1, c]);
+    if (r < s.n) out.push([r, c]);
+  } else {
+    if (c - 1 >= 0) out.push([r, c - 1]);
+    if (c < s.n) out.push([r, c]);
+  }
+  return out;
+}
+/* Aplica una jugada. Retorna el nombre de quadrats tancats, o -1 si no és vàlida. */
+function applyMove(s, type, r, c) {
+  if (s.over) return -1;
+  if (s.variant === "dice" && s.linesLeft <= 0) return -1;  /* primer cal tirar el dau */
+  var grid = type === "h" ? s.h : s.v;
+  if (!grid[r] || grid[r][c] === undefined || grid[r][c] !== -1) return -1;
+  var player = s.turn;
+  grid[r][c] = player;
+  s.moves++;
+  if (s.variant === "dice") s.linesLeft--;
+  var closed = 0;
+  adjacentBoxes(s, type, r, c).forEach(function (b) {
+    if (s.boxes[b[0]][b[1]] === -1 && boxSides(s, b[0], b[1]) === 4) {
+      s.boxes[b[0]][b[1]] = player;
+      s.scores[player]++;
+      closed++;
+    }
+  });
+  var claimed = s.scores.reduce(function (a, b) { return a + b; }, 0);
+  if (claimed >= s.n * s.n) s.over = true;
+  if (!s.over) {
+    if (s.variant === "dice") {
+      /* Tancar quadrats suma punts, però no afegeix ratlles:
+         quan s’acaben les del dau, canvi de torn automàtic. */
+      if (s.linesLeft <= 0) {
+        s.turn = (s.turn + 1) % s.numPlayers;
+        s.dice = null;
+        s.linesLeft = 0;
+      }
+    } else if (closed === 0) {
+      s.turn = (s.turn + 1) % s.numPlayers;
+    }
+  }
+  return closed;
+}
+function winners(s) {
+  var best = Math.max.apply(null, s.scores);
+  var out = [];
+  s.scores.forEach(function (sc, i) { if (sc === best) out.push(i); });
+  return out;
+}
+function freeEdges(s) {
+  var out = [], r, c;
+  for (r = 0; r <= s.n; r++) for (c = 0; c < s.n; c++) if (s.h[r][c] === -1) out.push({ type: "h", r: r, c: c });
+  for (r = 0; r < s.n; r++) for (c = 0; c <= s.n; c++) if (s.v[r][c] === -1) out.push({ type: "v", r: r, c: c });
+  return out;
+}
+
+/* Ordinador (dificultat suau): tanca si pot; si no, evita regalar quadrats
+   la majoria de vegades, sense estratègia de cadenes. */
+function computerMove(s) {
+  var free = freeEdges(s);
+  if (!free.length) return null;
+  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+  var closing = free.filter(function (e) {
+    return adjacentBoxes(s, e.type, e.r, e.c).some(function (b) { return boxSides(s, b[0], b[1]) === 3; });
+  });
+  if (closing.length) {
+    var best = -1, bestList = [];
+    closing.forEach(function (e) {
+      var k = adjacentBoxes(s, e.type, e.r, e.c).filter(function (b) { return boxSides(s, b[0], b[1]) === 3; }).length;
+      if (k > best) { best = k; bestList = [e]; } else if (k === best) bestList.push(e);
+    });
+    return pick(bestList);
+  }
+  var safe = free.filter(function (e) {
+    return adjacentBoxes(s, e.type, e.r, e.c).every(function (b) { return boxSides(s, b[0], b[1]) <= 1; });
+  });
+  if (safe.length && Math.random() < 0.85) return pick(safe);
+  return pick(free);
+}
+
+/* ================= Flux de partida ================= */
+function stopTimers() {
+  clearTimeout(aiTimer); aiTimer = null;
+  if (diceTimer) { clearInterval(diceTimer); diceTimer = null; }
+  rolling = false;
+}
+function startGame() {
+  stopTimers();
+  state = newState(config.size, config.numPlayers, config.variant);
+  moveHistory = [];
+  lastMove = null;
+  statusMsg = startMessage();
+  render();
+}
+function isComputerTurn() {
+  return config.mode === "computer" && state && !state.over && state.turn === 1;
+}
+function waitingRoll() {
+  return isDice() && state && !state.over && state.linesLeft <= 0;
+}
+function canDraw() {
+  return !!state && !state.over && !rolling && !isComputerTurn() &&
+    (!isDice() || state.linesLeft > 0);
+}
+/* Tira el dau del torn actual. El valor queda fixat de seguida;
+   l’animació només fa rodar les cares uns instants amb el tauler bloquejat. */
+function performRoll(forced) {
+  if (!isDice() || !state || state.over || rolling || state.linesLeft > 0) return false;
+  var value = (typeof forced === "number" && forced >= 1 && forced <= 6 && Math.floor(forced) === forced)
+    ? forced : 1 + Math.floor(Math.random() * 6);
+  moveHistory.push(cloneState(state));   /* desfer també pot desfer la tirada */
+  state.dice = value;
+  state.linesLeft = value;
+  statusMsg = rollResultText();
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (reduce) {
+    render();
+    if (isComputerTurn()) scheduleComputer(650);
+    return true;
+  }
+  rolling = true;
+  render();
+  var ticks = 0;
+  diceTimer = setInterval(function () {
+    ticks++;
+    if (ticks >= 7) {
+      clearInterval(diceTimer); diceTimer = null;
+      rolling = false;
+      render();
+      if (isComputerTurn()) scheduleComputer(600);
+    } else {
+      showDieFace(1 + Math.floor(Math.random() * 6));
+    }
+  }, 75);
+  return true;
+}
+function doMove(type, r, c) {
+  if (!state || state.over || rolling) return;
+  if (isDice() && state.linesLeft <= 0) return;   /* primer cal tirar el dau */
+  var before = cloneState(state);
+  var mover = state.turn;
+  var closed = applyMove(state, type, r, c);
+  if (closed < 0) return;               /* segment ocupat o invàlid: no passa res */
+  moveHistory.push(before);
+  lastMove = { type: type, r: r, c: c, player: mover };
+  var switched = !state.over && state.turn !== mover;
+  if (state.over) statusMsg = "";
+  else if (isDice()) {
+    if (closed > 0 && switched) statusMsg = t(closed === 2 ? "closedEnd2" : "closedEnd1", { name: displayName(mover) });
+    else if (closed > 0) statusMsg = t(closed === 2 ? "closed2" : "closed1", { name: displayName(mover) });
+    else if (switched) statusMsg = t("turnPass", { name: displayName(state.turn) });
+    else statusMsg = "";
+  }
+  else if (closed === 1) statusMsg = t("extra1", { name: displayName(mover) });
+  else if (closed === 2) statusMsg = t("extra2", { name: displayName(mover) });
+  else statusMsg = "";
+  render();
+  scheduleComputer();
+}
+function scheduleComputer(delay) {
+  clearTimeout(aiTimer); aiTimer = null;
+  if (!isComputerTurn() || rolling) return;
+  aiTimer = setTimeout(function () {
+    aiTimer = null;
+    if (!isComputerTurn() || rolling) return;
+    if (waitingRoll()) { performRoll(); return; }   /* l’ordinador també tira el dau */
+    var mv = computerMove(state);
+    if (mv) doMove(mv.type, mv.r, mv.c);
+  }, typeof delay === "number" ? delay : 700);
+}
+function undo() {
+  if (!moveHistory.length || rolling) return;
+  clearTimeout(aiTimer); aiTimer = null;
+  state = moveHistory.pop();
+  /* Contra l’ordinador, desfem tot el seu torn (dau i ratlles) i també
+     l’última ratlla humana, perquè la persona pugui tornar a decidir.
+     Les instantànies restauren dau, ratlles restants, torn i marcador. */
+  while (config.mode === "computer" && state.turn === 1 && moveHistory.length) {
+    state = moveHistory.pop();
+  }
+  lastMove = null;
+  statusMsg = statusForState();
+  render();
+  scheduleComputer();
+}
+
+/* ================= Representació ================= */
+var boardEl = document.getElementById("board");
+var scoresEl = document.getElementById("scores");
+
+/* cares del dau: posicions dels punts en una graella 3×3 */
+var DIE_PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8],
+                 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+(function buildDie() {
+  var die = document.getElementById("die");
+  var num = document.getElementById("dieNum");
+  for (var i = 0; i < 9; i++) {
+    var pip = document.createElement("span");
+    pip.className = "pip";
+    die.insertBefore(pip, num);
+  }
+})();
+function showDieFace(value) {
+  var pips = document.querySelectorAll("#die .pip");
+  var on = DIE_PIPS[value] || [];
+  for (var i = 0; i < pips.length; i++)
+    pips[i].classList.toggle("on", on.indexOf(i) !== -1);
+  document.getElementById("dieNum").textContent = value ? String(value) : "?";
+}
+function renderDice() {
+  var bar = document.getElementById("diceBar");
+  bar.classList.toggle("hidden", !isDice());
+  if (!isDice()) return;
+  var main = document.getElementById("diceMain");
+  var sub = document.getElementById("diceSub");
+  var btn = document.getElementById("rollBtn");
+  var die = document.getElementById("die");
+  if (!rolling) showDieFace(state.dice);
+  die.setAttribute("aria-label", state.dice ? t("diceLabel", { v: state.dice }) : t("diceLabelWaiting"));
+  if (state.over) {
+    main.textContent = t("diceOverMain");
+    sub.textContent = state.dice ? t("diceLastSub", { v: state.dice }) : "";
+  } else if (waitingRoll()) {
+    main.textContent = isComputerTurn()
+      ? t("diceWaitMainOther", { name: displayName(state.turn) })
+      : t("diceWaitMain");
+    sub.textContent = t("diceWaitSub");
+  } else {
+    main.textContent = t("diceRolledMain", { v: state.dice });
+    sub.textContent = linesLeftText();
+  }
+  btn.textContent = rolling ? t("rolling") : t("rollDice");
+  btn.disabled = rolling || state.over || isComputerTurn() || !waitingRoll();
+}
+
+var SVGNS = "http://www.w3.org/2000/svg";
+function svgEl(name, attrs, text) {
+  var el = document.createElementNS(SVGNS, name);
+  for (var k in attrs) el.setAttribute(k, attrs[k]);
+  if (text !== undefined && text !== null) el.textContent = text;
+  return el;
+}
+
+function renderBoard() {
+  var n = state.n, cell = 100 / n;
+  var dotR = Math.max(1.5, cell * 0.11);
+  var edgeW = Math.max(1.8, cell * 0.17);
+  var hitW = cell * 0.62;
+  var locked = isComputerTurn() || state.over || rolling ||
+    (isDice() && state.linesLeft <= 0);   /* sense tirar el dau no es dibuixa */
+  var dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var dotColor = dark ? "#EAF6F2" : "#123B3C";
+  var guideColor = dark ? "#9FC4BD" : "#476B68";
+  boardEl.setAttribute("viewBox", "-7 -7 114 114"); /* marge perquè els punts de la vora es vegin sencers */
+  boardEl.setAttribute("aria-label", t("boardLabel"));
+  boardEl.classList.toggle("locked", locked);
+  document.documentElement.style.setProperty("--turn-color", PLAYERS_META[state.turn].color);
+  while (boardEl.firstChild) boardEl.removeChild(boardEl.firstChild);
+
+  var r, c, owner;
+
+  /* quadrats tancats */
+  for (r = 0; r < n; r++) for (c = 0; c < n; c++) {
+    owner = state.boxes[r][c];
+    if (owner === -1) continue;
+    var col = PLAYERS_META[owner].color;
+    boardEl.appendChild(svgEl("rect", { "class": "box-fill", x: c * cell, y: r * cell,
+      width: cell, height: cell, fill: col }));
+    boardEl.appendChild(svgEl("text", { "class": "box-initial", x: (c + 0.5) * cell,
+      y: (r + 0.44) * cell, "font-size": cell * 0.44, fill: col }, initialOf(owner)));
+    boardEl.appendChild(svgEl("text", { "class": "box-sym", x: (c + 0.5) * cell,
+      y: (r + 0.78) * cell, "font-size": cell * 0.24, fill: col }, PLAYERS_META[owner].symbol));
+  }
+
+  /* ratlles: les guies de les lliures es veuen sempre, també en torn de l'ordinador */
+  function edgeSVG(type, r, c, x1, y1, x2, y2) {
+    var val = type === "h" ? state.h[r][c] : state.v[r][c];
+    if (val !== -1) {
+      if (lastMove && lastMove.type === type && lastMove.r === r && lastMove.c === c) {
+        boardEl.appendChild(svgEl("line", { "class": "edge-last-under", x1: x1, y1: y1, x2: x2, y2: y2,
+          stroke: dotColor, "stroke-width": edgeW * 2.1 }));
+      }
+      boardEl.appendChild(svgEl("line", { "class": "edge-claimed", x1: x1, y1: y1, x2: x2, y2: y2,
+        stroke: PLAYERS_META[val].color, "stroke-width": edgeW }));
+      return;
+    }
+    boardEl.appendChild(svgEl("line", { "class": "edge-guide", x1: x1, y1: y1, x2: x2, y2: y2,
+      stroke: guideColor, "stroke-opacity": 0.38, "stroke-width": edgeW * 0.62 }));
+    if (!locked) {
+      var label = t(type === "h" ? "edgeH" : "edgeV", { r: r + 1, c: c + 1 });
+      var g = svgEl("g", { "class": "edge", tabindex: "0", focusable: "true", role: "button",
+        "aria-label": label, "data-type": type, "data-r": r, "data-c": c });
+      g.appendChild(svgEl("line", { "class": "edge-preview", x1: x1, y1: y1, x2: x2, y2: y2,
+        stroke: PLAYERS_META[state.turn].color, "stroke-width": edgeW }));
+      g.appendChild(svgEl("line", { "class": "edge-hit", x1: x1, y1: y1, x2: x2, y2: y2,
+        "stroke-width": hitW }));
+      boardEl.appendChild(g);
+    }
+  }
+  for (r = 0; r <= n; r++) for (c = 0; c < n; c++)
+    edgeSVG("h", r, c, c * cell, r * cell, (c + 1) * cell, r * cell);
+  for (r = 0; r < n; r++) for (c = 0; c <= n; c++)
+    edgeSVG("v", r, c, c * cell, r * cell, c * cell, (r + 1) * cell);
+
+  /* punts, a sobre de tot i ben visibles */
+  for (r = 0; r <= n; r++) for (c = 0; c <= n; c++)
+    boardEl.appendChild(svgEl("circle", { "class": "dot", cx: c * cell, cy: r * cell,
+      r: dotR, fill: dotColor }));
+}
+function renderScores() {
+  scoresEl.className = "scores n" + config.numPlayers;
+  scoresEl.setAttribute("aria-label", t("scoreboard"));
+  var html = "";
+  for (var i = 0; i < config.numPlayers; i++) {
+    var active = !state.over && state.turn === i;
+    var tag = active ? (config.mode === "computer" && i === 0 ? t("yourTurnTag") : t("turnTag")) : "&nbsp;";
+    html += '<div class="score' + (active ? " active" : "") + '" style="--pc:' + PLAYERS_META[i].color + '">' +
+      '<span class="sym" aria-hidden="true">' + PLAYERS_META[i].symbol + "</span>" +
+      '<span class="who"><span class="name">' + esc(displayName(i)) + '</span><span class="tag">' + tag + "</span></span>" +
+      '<span class="pts">' + state.scores[i] + "</span></div>";
+  }
+  scoresEl.innerHTML = html;
+}
+
+function renderTurn() {
+  var chip = document.getElementById("turnChip");
+  var text = document.getElementById("turnText");
+  var sub = document.getElementById("turnSub");
+  if (state.over) {
+    var w = winners(state);
+    if (w.length === 1) {
+      chip.textContent = PLAYERS_META[w[0]].symbol;
+      chip.style.background = PLAYERS_META[w[0]].color;
+      text.textContent = t("winner", { name: displayName(w[0]) });
+    } else {
+      chip.textContent = "=";
+      chip.style.background = "var(--teal)";
+      text.textContent = t("draw");
+    }
+    sub.textContent = w.length === 1 ? t("winnerSub") : t("drawSub");
+  } else {
+    chip.textContent = PLAYERS_META[state.turn].symbol;
+    chip.style.background = PLAYERS_META[state.turn].color;
+    text.textContent = t("turnOf", { name: displayName(state.turn) });
+    if (isDice() && waitingRoll())
+      sub.textContent = isComputerTurn() ? t("computerRolling") : t("rollHint");
+    else if (isDice())
+      sub.textContent = linesLeftText() + (isComputerTurn() ? " · " + t("thinking") : "");
+    else
+      sub.textContent = isComputerTurn() ? t("thinking") : t("turnHint");
+  }
+  var done = state.scores.reduce(function (a, b) { return a + b; }, 0);
+  var total = state.n * state.n;
+  document.getElementById("progressLabel").textContent = t("progress", { done: done, total: total });
+  document.getElementById("progressBar").style.width = (total ? (done / total) * 100 : 0) + "%";
+  document.getElementById("status").innerHTML = statusMsg ? "<strong>" + esc(statusMsg) + "</strong>" : "";
+  document.getElementById("undoBtn").disabled = moveHistory.length === 0 || rolling;
+  document.getElementById("playAgainBtn").classList.toggle("hidden", !state.over);
+}
+
+function render() { renderBoard(); renderScores(); renderTurn(); renderDice(); }
+
+/* ================= Configuració ================= */
+function renderNameRows() {
+  var box = document.getElementById("nameRows");
+  var html = "";
+  for (var i = 0; i < config.numPlayers; i++) {
+    var isComp = config.mode === "computer" && i === 1;
+    var val = isComp ? t("computerName") : (nameIsCustom[i] ? playerNames[i] : t("playerDefault", { n: i + 1 }));
+    html += '<div class="name-row">' +
+      '<span class="sym" style="background:' + PLAYERS_META[i].color + '" aria-hidden="true">' + PLAYERS_META[i].symbol + "</span>" +
+      '<input type="text" maxlength="18" data-player="' + i + '" value="' + esc(val) + '"' +
+      (isComp ? " disabled" : "") + ' aria-label="' + esc(t("names")) + " " + (i + 1) + '"></div>';
+  }
+  box.innerHTML = html;
+  box.querySelectorAll("input").forEach(function (input) {
+    input.addEventListener("input", function () {
+      var i = Number(input.dataset.player);
+      playerNames[i] = input.value;
+      nameIsCustom[i] = input.value.trim() !== "" &&
+        input.value.trim() !== t("playerDefault", { n: i + 1 });
+      render();
+    });
+    input.addEventListener("blur", function () {
+      var i = Number(input.dataset.player);
+      if (!input.value.trim()) { nameIsCustom[i] = false; playerNames[i] = ""; renderNameRows(); render(); }
+    });
+  });
+}
+
+function syncConfigUI() {
+  document.querySelectorAll("#variantSeg button").forEach(function (b) {
+    b.setAttribute("aria-pressed", String(b.dataset.variant === config.variant));
+  });
+  document.querySelectorAll("#modeSeg button").forEach(function (b) {
+    b.setAttribute("aria-pressed", String(b.dataset.mode === config.mode));
+  });
+  document.querySelectorAll("#playersSeg button").forEach(function (b) {
+    b.setAttribute("aria-pressed", String(Number(b.dataset.players) === config.numPlayers));
+    b.disabled = config.mode === "computer";
+  });
+  document.querySelectorAll("#sizeSeg button").forEach(function (b) {
+    b.setAttribute("aria-pressed", String(Number(b.dataset.size) === config.size));
+  });
+  renderNameRows();
+}
+
+/* Confirmació en pantalla (res d’alert/confirm del navegador) */
+var pendingAction = null;
+function askConfirm(title, body, action) {
+  document.getElementById("dialogTitle").textContent = title;
+  document.getElementById("dialogBody").textContent = body;
+  document.getElementById("dialogCancel").textContent = t("cancel");
+  document.getElementById("dialogConfirm").textContent = t("confirm");
+  pendingAction = action;
+  document.getElementById("overlay").classList.remove("hidden");
+  document.getElementById("dialogConfirm").focus();
+}
+function closeDialog() {
+  document.getElementById("overlay").classList.add("hidden");
+  pendingAction = null;
+  syncConfigUI();
+}
+document.getElementById("dialogCancel").addEventListener("click", closeDialog);
+document.getElementById("dialogConfirm").addEventListener("click", function () {
+  var action = pendingAction;
+  document.getElementById("overlay").classList.add("hidden");
+  pendingAction = null;
+  if (action) action();
+});
+document.getElementById("overlay").addEventListener("click", function (e) {
+  if (e.target === this) closeDialog();
+});
+
+function changeConfig(mutator) {
+  function apply() { mutator(); syncConfigUI(); startGame(); }
+  if (state && state.moves > 0 && !state.over) {
+    askConfirm(t("confirmChangeTitle"), t("confirmChangeBody"), apply);
+  } else apply();
+}
+
+document.querySelectorAll("#variantSeg button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    if (b.dataset.variant === config.variant) return;
+    changeConfig(function () { config.variant = b.dataset.variant; });
+  });
+});
+document.querySelectorAll("#modeSeg button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    if (b.dataset.mode === config.mode) return;
+    changeConfig(function () {
+      config.mode = b.dataset.mode;
+      if (config.mode === "computer") config.numPlayers = 2;
+    });
+  });
+});
+document.querySelectorAll("#playersSeg button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var v = Number(b.dataset.players);
+    if (v === config.numPlayers) return;
+    changeConfig(function () { config.numPlayers = v; });
+  });
+});
+document.querySelectorAll("#sizeSeg button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var v = Number(b.dataset.size);
+    if (v === config.size) return;
+    changeConfig(function () { config.size = v; });
+  });
+});
+
+document.getElementById("rollBtn").addEventListener("click", function () {
+  if (!isComputerTurn()) performRoll();
+});
+document.getElementById("undoBtn").addEventListener("click", undo);
+document.getElementById("playAgainBtn").addEventListener("click", startGame);
+document.getElementById("restartBtn").addEventListener("click", function () {
+  if (state.moves > 0 && !state.over) {
+    askConfirm(t("confirmRestartTitle"), t("confirmRestartBody"), startGame);
+  } else startGame();
+});
+
+/* Tocar / fer clic / teclat sobre una ratlla lliure */
+boardEl.addEventListener("click", function (e) {
+  if (!canDraw()) return;   /* inclou: no dibuixar abans de tirar el dau */
+  var g = e.target.closest ? e.target.closest("g.edge") : null;
+  if (g) { doMove(g.getAttribute("data-type"), Number(g.getAttribute("data-r")), Number(g.getAttribute("data-c"))); return; }
+  /* Si el toc cau entre segments, triem el segment lliure més proper:
+     més fàcil per a dits petits i per projectar a l’aula. */
+  var rect = boardEl.getBoundingClientRect();
+  if (!rect.width) return;
+  var px = ((e.clientX - rect.left) / rect.width) * 114 - 7;
+  var py = ((e.clientY - rect.top) / rect.height) * 114 - 7;
+  var cell = 100 / state.n, best = null, bestDist = cell * 0.48;
+  freeEdges(state).forEach(function (ed) {
+    var x1, y1, x2, y2;
+    if (ed.type === "h") { x1 = ed.c * cell; y1 = ed.r * cell; x2 = (ed.c + 1) * cell; y2 = y1; }
+    else { x1 = ed.c * cell; y1 = ed.r * cell; x2 = x1; y2 = (ed.r + 1) * cell; }
+    var dx = x2 - x1, dy = y2 - y1;
+    var tt = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy)));
+    var dist = Math.hypot(px - (x1 + tt * dx), py - (y1 + tt * dy));
+    if (dist < bestDist) { bestDist = dist; best = ed; }
+  });
+  if (best) doMove(best.type, best.r, best.c);
+});
+boardEl.addEventListener("keydown", function (e) {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  var g = e.target.closest ? e.target.closest("g.edge") : null;
+  if (!g || !canDraw()) return;
+  e.preventDefault();
+  doMove(g.getAttribute("data-type"), Number(g.getAttribute("data-r")), Number(g.getAttribute("data-c")));
+});
+
+/* ================= Idioma ================= */
+function applyLanguage() {
+  document.documentElement.lang = lang;
+  document.getElementById("gameTitle").innerHTML = I18N[lang].titleHTML;
+  document.title = "Aprenika · " + document.getElementById("gameTitle").textContent;
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.getElementById("rulesList").innerHTML =
+    I18N[lang].rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  });
+  statusMsg = statusForState();
+  syncConfigUI();
+  render();
+}
+document.querySelectorAll(".lang button").forEach(function (b) {
+  b.addEventListener("click", function () { lang = b.dataset.lang; applyLanguage(); });
+});
+
+/* ================= Arrencada ================= */
+state = newState(config.size, config.numPlayers, config.variant);
+statusMsg = startMessage();
+applyLanguage();
+
+/* Ganxo de verificació de la lògica (no es veu a la interfície) */
+window.PuntsGame = {
+  newState: newState, applyMove: applyMove, winners: winners,
+  computerMove: computerMove, freeEdges: freeEdges,
+  getState: function () { return state; },
+  getConfig: function () { return JSON.parse(JSON.stringify(config)); },
+  getHistoryLength: function () { return moveHistory.length; },
+  isRolling: function () { return rolling; },
+  rollDice: function (v) { return isComputerTurn() ? false : performRoll(v); },
+  doMove: doMove, undo: undo, startGame: startGame
+};
+</script>
+</body>
+</html>
