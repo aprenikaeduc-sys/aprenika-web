@@ -56,7 +56,7 @@ h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.08;margin:12px 0 8px}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
 .stagecard{padding:14px}
 .stage{background:var(--stage);border-radius:16px;display:grid;place-items:center;padding:8px}
-.stage svg{width:min(100%,380px);height:auto;display:block}
+.stage svg{width:min(100%,430px);height:auto;display:block}
 .stagehint{text-align:center;color:#4A6B6C;margin:10px 4px 2px;font-size:.98rem}
 .panel{padding:20px}
 .panel h2{margin:0 0 6px;font-size:1.55rem;line-height:1.15}
@@ -105,11 +105,19 @@ h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.08;margin:12px 0 8px}
 .gate{text-align:center;padding:26px 10px}
 .gate p{color:var(--muted);line-height:1.55;max-width:30rem;margin:8px auto 18px}
 .hotspot{cursor:pointer}
-.hotspot circle.ring{fill:rgba(255,255,255,.88);stroke-width:3}
+.hotspot circle.ring{fill:rgba(255,255,255,.94);stroke-width:3.5}
 .hotspot circle.core{stroke:none}
-.hotspot.selected circle.ring{stroke:#FF7A59;stroke-width:4.5}
-.hotspot.found circle.ring{stroke:#3CB371;fill:#E2F4E8}
-.hotspot text{font-size:15px;font-weight:700;fill:#123B3C;text-anchor:middle;pointer-events:none}
+.hotspot .leader{stroke:#123B3C;stroke-width:2.2;stroke-dasharray:.1 6;stroke-linecap:round;opacity:.7;pointer-events:none}
+.hotspot .halo{fill:none;stroke:#FF7A59;stroke-width:3;stroke-dasharray:6 5;pointer-events:none}
+.hotspot.selected circle.ring{stroke:#FF7A59;stroke-width:5}
+.hotspot.found circle.ring{stroke:#1E7A4C;fill:#E2F4E8}
+.hotspot text{font-size:16px;font-weight:700;fill:#123B3C;text-anchor:middle;pointer-events:none}
+.hotspot .callout{pointer-events:none}
+.hotspot .callout rect{fill:#123B3C}
+.hotspot .callout text{fill:#fff;font-size:15px}
+.zone-label text{font-size:15px;font-weight:700;fill:#123B3C;text-anchor:middle}
+.zone-label rect{fill:rgba(255,255,255,.92);stroke:#123B3C;stroke-width:1.6}
+.zone-label path{stroke:#123B3C;stroke-width:2;stroke-dasharray:.1 5;stroke-linecap:round;fill:none;opacity:.7}
 footer{margin-top:26px;color:var(--muted);line-height:1.6;font-size:.96rem;
   border-top:1.5px solid var(--line);padding-top:16px}
 .hidden{display:none!important}
@@ -222,8 +230,8 @@ textarea.answer{width:100%;min-height:96px;border:1.5px solid var(--line);border
     <p><strong>Mostra gratuïta d’Aprenika.</strong> Explorar i jugar és gratuït i no cal cap compte;
     res no es guarda en recarregar la pàgina. Més endavant, la subscripció guardarà l’historial
     i el repàs adaptat de cada infant.</p>
-    <p>El dibuix és esquemàtic i original, pensat per a primària: les posicions són aproximades
-    i no substitueixen una làmina anatòmica. Contingut pendent de validació del mestre abans de publicar.
+    <p>El dibuix és original d’Aprenika i esquemàtic, pensat per a primària: cada part va separada
+    i amb el seu color perquè es distingeixi, però no substitueix una làmina anatòmica. Contingut pendent de validació del mestre abans de publicar.
     Els resultats de «Comprova el que saps» viuen només en aquesta sessió; més endavant,
     l’historial i la Zona Mestre aniran amb la subscripció.</p>
   </footer>
@@ -244,81 +252,81 @@ var SYSTEMS = {
   nervios:    {label:"Sistema nerviós", color:"#E8C33A", cicle:3, desc:"El cervell és el centre de control: pensa, recorda i envia ordres per tot el cos a través dels nervis."},
   reproductor:{label:"Aparell reproductor", color:"#14A085", cicle:2, desc:"Làmina esquemàtica per a cicle mitjà i superior, amb vocabulari correcte. L’adult decideix quan obrir-la."}
 };
-/* x,y sobre un cos de 320x600. cicle = cicle mínim recomanat. */
+/* x,y sobre un cos de 360x640 (de front: la dreta de la persona és a l'esquerra del dibuix). */
 var ITEMS = [
  /* Parts del cos */
- {id:"cap",sys:"cos",name:"El cap",x:160,y:52,cicle:1,func:"Al cap hi ha el cervell i la majoria dels sentits.",cur:"El crani, l’os del cap, protegeix el cervell com un casc."},
- {id:"ulls",sys:"cos",name:"Els ulls",x:143,y:72,cicle:1,func:"Amb els ulls veiem els colors, les formes i el moviment.",cur:"Parpellegem unes 15 vegades per minut per netejar els ulls."},
- {id:"nas",sys:"cos",name:"El nas",x:160,y:88,cicle:1,func:"Pel nas respirem i olorem.",cur:"El nas pot distingir milers d’olors diferents."},
- {id:"boca",sys:"cos",name:"La boca",x:160,y:104,cicle:1,func:"Amb la boca mengem, parlem i tastem.",cur:"La llengua té milers de petites papil·les per notar els sabors."},
- {id:"coll",sys:"cos",name:"El coll",x:160,y:128,cicle:1,func:"El coll aguanta el cap i el deixa girar.",cur:"Pel coll passen l’aire cap als pulmons i el menjar cap a l’estómac."},
- {id:"colze",sys:"cos",name:"El colze",x:72,y:238,cicle:1,func:"El colze és l’articulació que permet doblegar el braç.",cur:"Quan et dones un cop al colze, de vegades notes un formigueig: és un nervi que hi passa a prop."},
- {id:"ma",sys:"cos",name:"La mà",x:52,y:338,cicle:1,func:"Amb les mans agafem, escrivim, dibuixem i toquem.",cur:"Cada mà té 27 ossos. Entre les dues, més d’una quarta part dels ossos del cos!"},
- {id:"panxa",sys:"cos",name:"La panxa",x:160,y:272,cicle:1,func:"A la panxa hi ha l’estómac i els intestins, que digereixen el menjar.",cur:"El melic és la cicatriu d’on estàvem units a la mare abans de néixer."},
- {id:"genoll",sys:"cos",name:"El genoll",x:136,y:442,cicle:1,func:"El genoll permet doblegar la cama per caminar, córrer i saltar.",cur:"La ròtula és l’os petit que protegeix el genoll per davant."},
- {id:"peu",sys:"cos",name:"El peu",x:196,y:562,cicle:1,func:"Els peus ens aguanten drets i ens permeten caminar.",cur:"Cada peu té 26 ossos i un arc que fa de molla en caminar."},
- {id:"brac",sys:"cos",name:"El braç",x:252,y:205,cicle:1,func:"Els braços ens permeten agafar, abraçar i llançar.",cur:"El múscul més conegut del braç és el bíceps."},
- {id:"cama",sys:"cos",name:"La cama",x:184,y:392,cicle:1,func:"Les cames ens sostenen i ens desplacen.",cur:"L’os de la cuixa, el fèmur, és l’os més llarg del cos."},
+ {id:"cap",sys:"cos",name:"El cap",x:180,y:36,cicle:1,func:"Al cap hi ha el cervell i la majoria dels sentits.",cur:"El crani, l’os del cap, protegeix el cervell com un casc."},
+ {id:"ulls",sys:"cos",name:"Els ulls",x:158,y:80,cicle:1,func:"Amb els ulls veiem els colors, les formes i el moviment.",cur:"Parpellegem unes 15 vegades per minut per netejar els ulls."},
+ {id:"nas",sys:"cos",name:"El nas",x:180,y:100,cicle:1,func:"Pel nas respirem i olorem.",cur:"El nas pot distingir milers d’olors diferents."},
+ {id:"boca",sys:"cos",name:"La boca",x:180,y:120,cicle:1,func:"Amb la boca mengem, parlem i tastem.",cur:"La llengua té milers de petites papil·les per notar els sabors."},
+ {id:"coll",sys:"cos",name:"El coll",x:180,y:142,cicle:1,func:"El coll aguanta el cap i el deixa girar.",cur:"Pel coll passen l’aire cap als pulmons i el menjar cap a l’estómac."},
+ {id:"colze",sys:"cos",name:"El colze",x:72,y:268,cicle:1,func:"El colze és l’articulació que permet doblegar el braç.",cur:"Quan et dones un cop al colze, de vegades notes un formigueig: és un nervi que hi passa a prop."},
+ {id:"ma",sys:"cos",name:"La mà",x:52,y:392,cicle:1,func:"Amb les mans agafem, escrivim, dibuixem i toquem.",cur:"Cada mà té 27 ossos. Entre les dues, més d’una quarta part dels ossos del cos!"},
+ {id:"panxa",sys:"cos",name:"La panxa",x:180,y:282,cicle:1,func:"A la panxa hi ha l’estómac i els intestins, que digereixen el menjar.",cur:"El melic és la cicatriu d’on estàvem units a la mare abans de néixer."},
+ {id:"genoll",sys:"cos",name:"El genoll",x:142,y:478,cicle:1,func:"El genoll permet doblegar la cama per caminar, córrer i saltar.",cur:"La ròtula és l’os petit que protegeix el genoll per davant."},
+ {id:"peu",sys:"cos",name:"El peu",x:222,y:606,cicle:1,func:"Els peus ens aguanten drets i ens permeten caminar.",cur:"Cada peu té 26 ossos i un arc que fa de molla en caminar."},
+ {id:"brac",sys:"cos",name:"El braç",x:268,y:218,cicle:1,func:"Els braços ens permeten agafar, abraçar i llançar.",cur:"El múscul més conegut del braç és el bíceps."},
+ {id:"cama",sys:"cos",name:"La cama",x:212,y:398,cicle:1,func:"Les cames ens sostenen i ens desplacen.",cur:"L’os de la cuixa, el fèmur, és l’os més llarg del cos."},
  /* Sentits */
- {id:"vista",sys:"sentits",name:"La vista · els ulls",x:143,y:72,cicle:1,func:"Els ulls recullen la llum i el cervell la converteix en imatges.",cur:"La pupil·la es fa gran a les fosques i petita amb molta llum."},
- {id:"oida",sys:"sentits",name:"L’oïda · les orelles",x:116,y:78,cicle:1,func:"Les orelles recullen els sons i ens ajuden a mantenir l’equilibri.",cur:"Dins l’orella hi ha els tres ossos més petits del cos."},
- {id:"olfacte",sys:"sentits",name:"L’olfacte · el nas",x:160,y:90,cicle:1,func:"El nas detecta les olors de l’aire que respirem.",cur:"L’olfacte i el gust treballen junts: per això amb el nas tapat el menjar no té tant de gust."},
- {id:"gust",sys:"sentits",name:"El gust · la llengua",x:160,y:106,cicle:1,func:"La llengua nota els sabors: dolç, salat, àcid, amarg i umami.",cur:"Notem tots els sabors per tota la llengua, no només en zones separades."},
- {id:"tacte",sys:"sentits",name:"El tacte · la pell",x:268,y:338,cicle:1,func:"La pell nota el contacte, la temperatura i el dolor.",cur:"Les puntes dels dits són de les zones amb més tacte del cos."},
+ {id:"vista",sys:"sentits",name:"La vista · els ulls",x:158,y:80,cicle:1,func:"Els ulls recullen la llum i el cervell la converteix en imatges.",cur:"La pupil·la es fa gran a les fosques i petita amb molta llum."},
+ {id:"oida",sys:"sentits",name:"L’oïda · les orelles",x:234,y:84,cicle:1,func:"Les orelles recullen els sons i ens ajuden a mantenir l’equilibri.",cur:"Dins l’orella hi ha els tres ossos més petits del cos."},
+ {id:"olfacte",sys:"sentits",name:"L’olfacte · el nas",x:180,y:100,cicle:1,func:"El nas detecta les olors de l’aire que respirem.",cur:"L’olfacte i el gust treballen junts: per això amb el nas tapat el menjar no té tant de gust."},
+ {id:"gust",sys:"sentits",name:"El gust · la llengua",x:180,y:120,cicle:1,func:"La llengua nota els sabors: dolç, salat, àcid, amarg i umami.",cur:"Notem tots els sabors per tota la llengua, no només en zones separades."},
+ {id:"tacte",sys:"sentits",name:"El tacte · la pell",x:308,y:392,cicle:1,func:"La pell nota el contacte, la temperatura i el dolor.",cur:"Les puntes dels dits són de les zones amb més tacte del cos."},
  /* Esquelet */
- {id:"crani",sys:"esquelet",name:"El crani",x:160,y:58,cicle:2,func:"El crani protegeix el cervell.",cur:"El crani està format per diversos ossos units com un trencaclosques."},
- {id:"costelles",sys:"esquelet",name:"Les costelles",x:128,y:205,cicle:2,func:"Les costelles formen una gàbia que protegeix el cor i els pulmons.",cur:"Tenim 12 parells de costelles."},
- {id:"columna",sys:"esquelet",name:"La columna vertebral",x:160,y:252,cicle:2,func:"La columna sosté el cos i protegeix la medul·la espinal.",cur:"Està feta de 33 vèrtebres apilades, com una torre de peces."},
- {id:"pelvis",sys:"esquelet",name:"La pelvis",x:160,y:330,cicle:2,func:"La pelvis uneix les cames amb el tronc i protegeix òrgans de la panxa.",cur:"És com un bol d’os que aguanta el pes de la part de dalt del cos."},
- {id:"humer",sys:"esquelet",name:"L’húmer",x:250,y:200,cicle:2,func:"L’húmer és l’os del braç, entre l’espatlla i el colze.",cur:"És l’os més llarg del braç."},
- {id:"radi",sys:"esquelet",name:"El radi i el cúbit",x:64,y:288,cicle:3,func:"Són els dos ossos de l’avantbraç, entre el colze i el canell.",cur:"En girar la mà, el radi gira al voltant del cúbit."},
- {id:"femur",sys:"esquelet",name:"El fèmur",x:184,y:392,cicle:2,func:"El fèmur és l’os de la cuixa, entre la pelvis i el genoll.",cur:"És l’os més llarg i fort del cos."},
- {id:"tibia",sys:"esquelet",name:"La tíbia i el peroné",x:136,y:495,cicle:3,func:"Són els dos ossos de la cama, entre el genoll i el turmell. La tíbia és el gruixut.",cur:"La tíbia és el segon os més llarg del cos."},
+ {id:"crani",sys:"esquelet",name:"El crani",x:180,y:66,cicle:2,func:"El crani protegeix el cervell.",cur:"El crani està format per diversos ossos units com un trencaclosques."},
+ {id:"costelles",sys:"esquelet",name:"Les costelles",x:128,y:228,cicle:2,func:"Les costelles formen una gàbia que protegeix el cor i els pulmons.",cur:"Tenim 12 parells de costelles."},
+ {id:"columna",sys:"esquelet",name:"La columna vertebral",x:180,y:304,cicle:2,func:"La columna sosté el cos i protegeix la medul·la espinal.",cur:"Està feta de 33 vèrtebres apilades, com una torre de peces."},
+ {id:"pelvis",sys:"esquelet",name:"La pelvis",x:180,y:348,cicle:2,func:"La pelvis uneix les cames amb el tronc i protegeix òrgans de la panxa.",cur:"És com un bol d’os que aguanta el pes de la part de dalt del cos."},
+ {id:"humer",sys:"esquelet",name:"L’húmer",x:268,y:214,cicle:2,func:"L’húmer és l’os del braç, entre l’espatlla i el colze.",cur:"És l’os més llarg del braç."},
+ {id:"radi",sys:"esquelet",name:"El radi i el cúbit",x:63,y:318,cicle:3,func:"Són els dos ossos de l’avantbraç, entre el colze i el canell.",cur:"En girar la mà, el radi gira al voltant del cúbit."},
+ {id:"femur",sys:"esquelet",name:"El fèmur",x:212,y:410,cicle:2,func:"El fèmur és l’os de la cuixa, entre la pelvis i el genoll.",cur:"És l’os més llarg i fort del cos."},
+ {id:"tibia",sys:"esquelet",name:"La tíbia i el peroné",x:141,y:536,cicle:3,func:"Són els dos ossos de la cama, entre el genoll i el turmell. La tíbia és el gruixut.",cur:"La tíbia és el segon os més llarg del cos."},
  /* Músculs */
- {id:"deltoides",sys:"musculs",name:"El deltoides",x:228,y:158,cicle:3,func:"El deltoides és el múscul de l’espatlla: aixeca el braç cap al costat.",cur:"Es diu així perquè té forma de delta, una lletra grega triangular."},
- {id:"pectorals",sys:"musculs",name:"Els pectorals",x:132,y:182,cicle:2,func:"Els pectorals són els músculs del pit: ajuden a moure els braços cap endavant.",cur:"Els fem servir en empènyer una porta o fer una abraçada forta."},
- {id:"biceps",sys:"musculs",name:"El bíceps",x:74,y:205,cicle:2,func:"El bíceps doblega el braç pel colze.",cur:"Quan fas força amb el braç doblegat, el bíceps es nota dur i inflat."},
- {id:"triceps",sys:"musculs",name:"El tríceps",x:258,y:232,cicle:3,func:"El tríceps estira el braç, fent la feina contrària del bíceps.",cur:"Bíceps i tríceps són una parella: quan un es contreu, l’altre es relaxa."},
- {id:"abdominals",sys:"musculs",name:"Els abdominals",x:160,y:262,cicle:2,func:"Els abdominals aguanten el tronc i protegeixen la panxa.",cur:"Els fem servir en riure, tossir i aixecar-nos del llit."},
- {id:"quadriceps",sys:"musculs",name:"El quàdriceps",x:136,y:392,cicle:2,func:"El quàdriceps és el múscul gros de la cuixa: estira la cama pel genoll.",cur:"És clau per xutar una pilota, saltar i pujar escales."},
- {id:"bessons",sys:"musculs",name:"Els bessons",x:186,y:492,cicle:2,func:"Els bessons són els músculs del panxell de la cama: ens posen de puntetes.",cur:"A cada pas, els bessons empenyen el peu contra terra."},
+ {id:"deltoides",sys:"musculs",name:"El deltoides",x:250,y:176,cicle:3,func:"El deltoides és el múscul de l’espatlla: aixeca el braç cap al costat.",cur:"Es diu així perquè té forma de delta, una lletra grega triangular."},
+ {id:"pectorals",sys:"musculs",name:"Els pectorals",x:146,y:206,cicle:2,func:"Els pectorals són els músculs del pit: ajuden a moure els braços cap endavant.",cur:"Els fem servir en empènyer una porta o fer una abraçada forta."},
+ {id:"biceps",sys:"musculs",name:"El bíceps",x:84,y:216,cicle:2,func:"El bíceps doblega el braç pel colze.",cur:"Quan fas força amb el braç doblegat, el bíceps es nota dur i inflat."},
+ {id:"triceps",sys:"musculs",name:"El tríceps",x:282,y:240,cicle:3,func:"El tríceps estira el braç, fent la feina contrària del bíceps.",cur:"Bíceps i tríceps són una parella: quan un es contreu, l’altre es relaxa."},
+ {id:"abdominals",sys:"musculs",name:"Els abdominals",x:180,y:278,cicle:2,func:"Els abdominals aguanten el tronc i protegeixen la panxa.",cur:"Els fem servir en riure, tossir i aixecar-nos del llit."},
+ {id:"quadriceps",sys:"musculs",name:"El quàdriceps",x:142,y:410,cicle:2,func:"El quàdriceps és el múscul gros de la cuixa: estira la cama pel genoll.",cur:"És clau per xutar una pilota, saltar i pujar escales."},
+ {id:"bessons",sys:"musculs",name:"Els bessons",x:218,y:532,cicle:2,func:"Els bessons són els músculs del panxell de la cama: ens posen de puntetes.",cur:"A cada pas, els bessons empenyen el peu contra terra."},
  /* Respiratori */
- {id:"nasresp",sys:"respiratori",name:"El nas i la boca",x:160,y:92,cicle:2,func:"L’aire entra pel nas, on s’escalfa i es neteja una mica.",cur:"Respirar pel nas és millor que per la boca: l’aire arriba més net als pulmons."},
- {id:"traquea",sys:"respiratori",name:"La tràquea",x:160,y:148,cicle:2,func:"La tràquea és el tub que porta l’aire del coll cap als pulmons.",cur:"Té anells durs que la mantenen sempre oberta, com una mànega reforçada."},
- {id:"bronquis",sys:"respiratori",name:"Els bronquis",x:160,y:190,cicle:3,func:"Els bronquis reparteixen l’aire dins de cada pulmó, com les branques d’un arbre.",cur:"Dins els pulmons es ramifiquen en tubs cada cop més prims."},
- {id:"pulmons",sys:"respiratori",name:"Els pulmons",x:122,y:222,cicle:2,func:"Als pulmons, l’oxigen de l’aire passa a la sang.",cur:"Si estenguessim tots els alvèols dels pulmons, cobririen mitja pista de tennis."},
- {id:"diafragma",sys:"respiratori",name:"El diafragma",x:160,y:262,cicle:3,func:"El diafragma és el múscul que fa entrar i sortir l’aire en respirar.",cur:"El singlot és el diafragma que es contreu de cop, sense voler."},
+ {id:"nasresp",sys:"respiratori",name:"El nas i la boca",x:180,y:100,cicle:2,func:"L’aire entra pel nas, on s’escalfa i es neteja una mica.",cur:"Respirar pel nas és millor que per la boca: l’aire arriba més net als pulmons."},
+ {id:"traquea",sys:"respiratori",name:"La tràquea",x:180,y:156,cicle:2,func:"La tràquea és el tub que porta l’aire del coll cap als pulmons.",cur:"Té anells durs que la mantenen sempre oberta, com una mànega reforçada."},
+ {id:"bronquis",sys:"respiratori",name:"Els bronquis",x:180,y:214,cicle:3,func:"Els bronquis reparteixen l’aire dins de cada pulmó, com les branques d’un arbre.",cur:"Dins els pulmons es ramifiquen en tubs cada cop més prims."},
+ {id:"pulmons",sys:"respiratori",name:"Els pulmons",x:130,y:248,cicle:2,func:"Als pulmons, l’oxigen de l’aire passa a la sang.",cur:"Si estenguessim tots els alvèols dels pulmons, cobririen mitja pista de tennis."},
+ {id:"diafragma",sys:"respiratori",name:"El diafragma",x:180,y:306,cicle:3,func:"El diafragma és el múscul que fa entrar i sortir l’aire en respirar.",cur:"El singlot és el diafragma que es contreu de cop, sense voler."},
  /* Circulatori */
- {id:"cor",sys:"circulatori",name:"El cor",x:172,y:212,cicle:2,func:"El cor és un múscul que bomba la sang per tot el cos sense parar.",cur:"El cor batega unes 100.000 vegades cada dia."},
- {id:"arteries",sys:"circulatori",name:"Les artèries",x:196,y:400,cicle:2,func:"Les artèries porten la sang amb oxigen des del cor cap a tot el cos.",cur:"El pols que notes al canell és una artèria que batega amb cada cop del cor."},
- {id:"venes",sys:"circulatori",name:"Les venes",x:124,y:400,cicle:2,func:"Les venes tornen la sang cap al cor per carregar-la d’oxigen una altra vegada.",cur:"La sang de les venes es veu blavosa a través de la pell, però és vermella fosca."},
- {id:"capillars",sys:"circulatori",name:"Els capil·lars",x:262,y:330,cicle:3,func:"Els capil·lars són vasos finíssims que arriben a totes les cèl·lules.",cur:"Són tan prims que els glòbuls vermells hi passen en fila índia."},
+ {id:"cor",sys:"circulatori",name:"El cor",x:196,y:232,cicle:2,func:"El cor és un múscul que bomba la sang per tot el cos sense parar.",cur:"El cor batega unes 100.000 vegades cada dia."},
+ {id:"arteries",sys:"circulatori",name:"Les artèries",x:214,y:430,cicle:2,func:"Les artèries porten la sang amb oxigen des del cor cap a tot el cos.",cur:"El pols que notes al canell és una artèria que batega amb cada cop del cor."},
+ {id:"venes",sys:"circulatori",name:"Les venes",x:146,y:430,cicle:2,func:"Les venes tornen la sang cap al cor per carregar-la d’oxigen una altra vegada.",cur:"La sang de les venes es veu blavosa a través de la pell, però és vermella fosca."},
+ {id:"capillars",sys:"circulatori",name:"Els capil·lars",x:308,y:392,cicle:3,func:"Els capil·lars són vasos finíssims que arriben a totes les cèl·lules.",cur:"Són tan prims que els glòbuls vermells hi passen en fila índia."},
  /* Digestiu */
- {id:"bocadig",sys:"digestiu",name:"La boca i les dents",x:160,y:104,cicle:2,func:"A la boca, les dents trituren el menjar i la saliva comença a desfer-lo.",cur:"Mastegar bé ajuda la panxa a fer la seva feina."},
- {id:"esofag",sys:"digestiu",name:"L’esòfag",x:160,y:152,cicle:3,func:"L’esòfag és el tub que baixa el menjar de la boca a l’estómac.",cur:"Empeny el menjar amb moviments propis: funcionaria fins i tot cap per avall."},
- {id:"fetge",sys:"digestiu",name:"El fetge",x:196,y:242,cicle:3,func:"El fetge neteja la sang i ajuda a digerir els greixos.",cur:"És l’òrgan intern més gros del cos."},
- {id:"estomac",sys:"digestiu",name:"L’estómac",x:138,y:250,cicle:2,func:"L’estómac barreja el menjar amb sucs que el desfan com una sopa.",cur:"L’estómac es renova per dins contínuament perquè els seus sucs no el facin malbé."},
- {id:"intestip",sys:"digestiu",name:"L’intestí prim",x:160,y:300,cicle:2,func:"A l’intestí prim, els nutrients del menjar passen a la sang.",cur:"Estirat, l’intestí prim faria uns 6 metres: més que una girafa d’alta!"},
- {id:"intestig",sys:"digestiu",name:"L’intestí gros",x:204,y:292,cicle:3,func:"L’intestí gros recull l’aigua que queda i forma la femta.",cur:"Hi viuen bilions de bacteris bons que ens ajuden."},
+ {id:"bocadig",sys:"digestiu",name:"La boca i les dents",x:180,y:120,cicle:2,func:"A la boca, les dents trituren el menjar i la saliva comença a desfer-lo.",cur:"Mastegar bé ajuda la panxa a fer la seva feina."},
+ {id:"esofag",sys:"digestiu",name:"L’esòfag",x:180,y:168,cicle:3,func:"L’esòfag és el tub que baixa el menjar de la boca a l’estómac.",cur:"Empeny el menjar amb moviments propis: funcionaria fins i tot cap per avall."},
+ {id:"fetge",sys:"digestiu",name:"El fetge",x:138,y:268,cicle:3,func:"El fetge neteja la sang i ajuda a digerir els greixos.",cur:"És l’òrgan intern més gros del cos."},
+ {id:"estomac",sys:"digestiu",name:"L’estómac",x:216,y:272,cicle:2,func:"L’estómac barreja el menjar amb sucs que el desfan com una sopa.",cur:"L’estómac es renova per dins contínuament perquè els seus sucs no el facin malbé."},
+ {id:"intestip",sys:"digestiu",name:"L’intestí prim",x:180,y:338,cicle:2,func:"A l’intestí prim, els nutrients del menjar passen a la sang.",cur:"Estirat, l’intestí prim faria uns 6 metres: més que una girafa d’alta!"},
+ {id:"intestig",sys:"digestiu",name:"L’intestí gros",x:238,y:330,cicle:3,func:"L’intestí gros recull l’aigua que queda i forma la femta.",cur:"Hi viuen bilions de bacteris bons que ens ajuden."},
  /* Nerviós */
- {id:"cervell",sys:"nervios",name:"El cervell",x:160,y:58,cicle:2,func:"El cervell pensa, recorda, sent i controla tot el cos.",cur:"El cervell fa servir una cinquena part de l’energia del cos, encara que només pesa com una ampolla d’aigua."},
- {id:"cerebel",sys:"nervios",name:"El cerebel",x:188,y:92,cicle:3,func:"El cerebel coordina els moviments i l’equilibri.",cur:"Gràcies al cerebel pots anar en bicicleta sense pensar en cada pedalada."},
- {id:"medulla",sys:"nervios",name:"La medul·la espinal",x:160,y:240,cicle:3,func:"La medul·la espinal porta els missatges entre el cervell i el cos, protegida per la columna.",cur:"Alguns reflexos, com retirar la mà d’una cosa calenta, es decideixen a la medul·la sense esperar el cervell."},
- {id:"nervis",sys:"nervios",name:"Els nervis",x:70,y:300,cicle:2,func:"Els nervis són com cables que porten missatges del cos al cervell i ordres del cervell al cos.",cur:"Els missatges nerviosos poden viatjar a més de 300 km/h."}
+ {id:"cervell",sys:"nervios",name:"El cervell",x:180,y:62,cicle:2,func:"El cervell pensa, recorda, sent i controla tot el cos.",cur:"El cervell fa servir una cinquena part de l’energia del cos, encara que només pesa com una ampolla d’aigua."},
+ {id:"cerebel",sys:"nervios",name:"El cerebel",x:216,y:104,cicle:3,func:"El cerebel coordina els moviments i l’equilibri.",cur:"Gràcies al cerebel pots anar en bicicleta sense pensar en cada pedalada."},
+ {id:"medulla",sys:"nervios",name:"La medul·la espinal",x:180,y:258,cicle:3,func:"La medul·la espinal porta els missatges entre el cervell i el cos, protegida per la columna.",cur:"Alguns reflexos, com retirar la mà d’una cosa calenta, es decideixen a la medul·la sense esperar el cervell."},
+ {id:"nervis",sys:"nervios",name:"Els nervis",x:63,y:318,cicle:2,func:"Els nervis són com cables que porten missatges del cos al cervell i ordres del cervell al cos.",cur:"Els missatges nerviosos poden viatjar a més de 300 km/h."}
 ];
-/* Reproductor: làmines esquemàtiques separades (coordenades 320x400) */
+/* Reproductor: làmines esquemàtiques separades (coordenades 360x420) */
 var REPRO = {
   nen:{label:"Nen", items:[
-    {id:"penis",name:"El penis",x:196,y:238,func:"El penis és l’òrgan extern de l’aparell reproductor masculí. També hi surt l’orina.",cur:"Cada cos és diferent i tots són normals."},
-    {id:"testicles",name:"Els testicles",x:150,y:292,func:"Els testicles fabriquen els espermatozoides quan el noi es fa gran, a la pubertat.",cur:"Estan dins l’escrot, una bossa de pell que els protegeix."},
-    {id:"escrot",name:"L’escrot",x:112,y:318,func:"L’escrot és la bossa de pell que conté i protegeix els testicles.",cur:"Manté els testicles a la temperatura adequada."}
+    {id:"penis",name:"El penis",x:262,y:238,func:"El penis és l’òrgan extern de l’aparell reproductor masculí. També hi surt l’orina.",cur:"Cada cos és diferent i tots són normals."},
+    {id:"testicles",name:"Els testicles",x:168,y:300,func:"Els testicles fabriquen els espermatozoides quan el noi es fa gran, a la pubertat.",cur:"Estan dins l’escrot, una bossa de pell que els protegeix."},
+    {id:"escrot",name:"L’escrot",x:92,y:344,tx:126,ty:326,func:"L’escrot és la bossa de pell que conté i protegeix els testicles.",cur:"Manté els testicles a la temperatura adequada."}
   ], note:"Esquema senzill, sense detall innecessari per a l’edat. Vocabulari correcte i naturalitat científica."},
   nena:{label:"Nena", items:[
-    {id:"ovaris",name:"Els ovaris",x:92,y:150,func:"Els ovaris contenen els òvuls. A partir de la pubertat, cada mes un òvul madura.",cur:"Una nena neix ja amb tots els òvuls que tindrà."},
-    {id:"trompes",name:"Les trompes de Fal·lopi",x:112,y:118,func:"Les trompes porten l’òvul des de l’ovari fins a l’úter.",cur:"És a la trompa on l’òvul es pot trobar amb un espermatozoide."},
-    {id:"uter",name:"L’úter",x:160,y:196,func:"L’úter és l’òrgan on creix el nadó durant l’embaràs.",cur:"L’úter té la mida d’una pera petita i es pot estirar molt."},
-    {id:"vagina",name:"La vagina",x:160,y:292,func:"La vagina és el conducte que uneix l’úter amb l’exterior del cos.",cur:"Per la vagina surt la sang de la menstruació i, en un part, el nadó."},
-    {id:"vulva",name:"La vulva",x:160,y:356,func:"La vulva és la part externa de l’aparell reproductor femení.",cur:"Cada cos és diferent i tots són normals."}
+    {id:"ovaris",name:"Els ovaris",x:92,y:168,func:"Els ovaris contenen els òvuls. A partir de la pubertat, cada mes un òvul madura.",cur:"Una nena neix ja amb tots els òvuls que tindrà."},
+    {id:"trompes",name:"Les trompes de Fal·lopi",x:100,y:104,tx:130,ty:134,func:"Les trompes porten l’òvul des de l’ovari fins a l’úter.",cur:"És a la trompa on l’òvul es pot trobar amb un espermatozoide."},
+    {id:"uter",name:"L’úter",x:180,y:208,func:"L’úter és l’òrgan on creix el nadó durant l’embaràs.",cur:"L’úter té la mida d’una pera petita i es pot estirar molt."},
+    {id:"vagina",name:"La vagina",x:180,y:306,func:"La vagina és el conducte que uneix l’úter amb l’exterior del cos.",cur:"Per la vagina surt la sang de la menstruació i, en un part, el nadó."},
+    {id:"vulva",name:"La vulva",x:180,y:374,func:"La vulva és la part externa de l’aparell reproductor femení.",cur:"Cada cos és diferent i tots són normals."}
   ], note:"Esquema intern senzill, sense detall innecessari per a l’edat. Vocabulari correcte i naturalitat científica."}
 };
 
@@ -336,143 +344,543 @@ function itemsOf(sys){return ITEMS.filter(function(i){return i.sys===sys;});}
 function byId(id){for(var k=0;k<ITEMS.length;k++)if(ITEMS[k].id===id)return ITEMS[k];return null;}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 
-/* ---------- Dibuix del cos (SVG original, esquemàtic) ---------- */
-function bodySVG(layers, hotspots){
-  var s = '<svg viewBox="0 0 320 600" role="img" aria-label="Dibuix esquemàtic d’un infant de front">';
-  /* cames i braços (pell) */
-  s += '<path d="M136 320 L132 540" stroke="#F6C79B" stroke-width="40" stroke-linecap="round"/>';
-  s += '<path d="M184 320 L188 540" stroke="#F6C79B" stroke-width="40" stroke-linecap="round"/>';
-  s += '<path d="M104 152 L62 330" stroke="#F6C79B" stroke-width="34" stroke-linecap="round"/>';
-  s += '<path d="M216 152 L258 330" stroke="#F6C79B" stroke-width="34" stroke-linecap="round"/>';
-  /* peus */
-  s += '<ellipse cx="128" cy="556" rx="26" ry="13" fill="#F6C79B"/>';
-  s += '<ellipse cx="196" cy="556" rx="26" ry="13" fill="#F6C79B"/>';
-  /* tronc */
-  s += '<path d="M104 138 Q160 118 216 138 L206 318 Q160 336 114 318 Z" fill="#FBD9B8"/>';
-  /* cap */
-  s += '<rect x="146" y="104" width="28" height="34" rx="10" fill="#F6C79B"/>';
-  s += '<circle cx="160" cy="70" r="46" fill="#FBD9B8"/>';
-  s += '<circle cx="114" cy="78" r="9" fill="#F6C79B"/><circle cx="206" cy="78" r="9" fill="#F6C79B"/>';
-  /* cabells */
-  s += '<path d="M114 66 Q118 22 160 22 Q202 22 206 66 Q188 40 160 42 Q132 40 114 66Z" fill="#7A4A21"/>';
-  /* cara */
-  s += '<circle cx="143" cy="72" r="4.5" fill="#123B3C"/><circle cx="177" cy="72" r="4.5" fill="#123B3C"/>';
-  s += '<path d="M160 78 Q166 88 160 92" fill="none" stroke="#C98A54" stroke-width="3" stroke-linecap="round"/>';
-  s += '<path d="M146 102 Q160 112 174 102" fill="none" stroke="#B85C4A" stroke-width="3.5" stroke-linecap="round"/>';
-  s += '<circle cx="128" cy="92" r="7" fill="#F6A48B" opacity=".65"/><circle cx="192" cy="92" r="7" fill="#F6A48B" opacity=".65"/>';
-
-  layers.forEach(function(L){ s += LAYERS[L] || ""; });
-
-  if(hotspots){
-    hotspots.forEach(function(h){
-      var cls = "hotspot" + (h.state ? " "+h.state : "");
-      s += '<g class="'+cls+'" data-hot="'+h.id+'" tabindex="0" role="button" aria-label="'+esc(h.label)+'">'
-         + '<circle class="ring" cx="'+h.x+'" cy="'+h.y+'" r="15" stroke="'+h.color+'"/>'
-         + '<circle class="core" cx="'+h.x+'" cy="'+h.y+'" r="5.5" fill="'+h.color+'"/>'
-         + (h.num ? '<text x="'+h.x+'" y="'+(h.y+5.5)+'">'+h.num+'</text>' : '')
-         + '</g>';
+/* ---------- Dibuix del cos (SVG original Aprenika, detallat per a primària) ---------- */
+var SKIN="#FBD9B8", SKIN2="#F6C79B", OUT="#B97A4A", INK="#123B3C";
+function limb(x1,y1,x2,y2,w,fill){
+  return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+OUT+'" stroke-width="'+(w+5)+'" stroke-linecap="round"/>'
+       + '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+(fill||SKIN2)+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+}
+/* Mans i peus detallats. Coordenades locals de la mà: dits cap amunt, polze a +x.
+   Dors (cos): ungles, nusos i tendons. Palma (sentits): plecs i empremtes, sense ungles.
+   Cinc dits separats: del mig el més llarg, petit el més curt, polze oposable i curt. */
+var FINGERS=[{x:19.5,tip:-45,w:7},{x:6.5,tip:-51,w:7.2},{x:-6.5,tip:-47,w:7},{x:-19.5,tip:-39,w:6.4}];
+/* Peu de front: +x és el costat lateral (dit petit); el dit gros, medial, és el més gran. */
+var TOES=[{x:-25,tip:27,w:8},{x:-12,tip:25.5,w:6.4},{x:0,tip:23,w:6},{x:11.5,tip:20,w:5.6},{x:22.5,tip:16.5,w:5.2}];
+function capsule(x1,y1,x2,y2,w,fill,outline){
+  return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+outline+'" stroke-width="'+(w+3.6)+'" stroke-linecap="round"/>'
+       + '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="'+fill+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+}
+function handShape(view,fill,outline){
+  fill=fill||SKIN; outline=outline||OUT;
+  var plain=(fill!==SKIN), s="";
+  s+=capsule(16,14,35,-13,8.6,fill,outline); /* polze oposable, més curt i gruixut */
+  FINGERS.forEach(function(f){ s+=capsule(f.x,-8,f.x,f.tip+4,f.w,fill,outline); });
+  s+='<path d="M-13 32 C-20 22 -23 6 -23 -10 Q-23 -19 -14 -20 Q0 -22 14 -20 Q23 -19 23 -10'
+    +' C25 6 22 22 14 32 Q0 36 -13 32Z" fill="'+fill+'" stroke="'+outline+'" stroke-width="2.2"/>';
+  if(plain) return s;
+  if(view==="palma"){
+    s+='<ellipse cx="12" cy="12" rx="8" ry="13" fill="'+SKIN2+'" opacity=".4" transform="rotate(-18 12 12)"/>'
+      +'<ellipse cx="-14" cy="10" rx="6.5" ry="12" fill="'+SKIN2+'" opacity=".32"/>';
+    s+='<g fill="none" stroke="'+OUT+'" stroke-width="1.9" stroke-linecap="round" opacity=".78">'
+      +'<path d="M-19 -7 Q-6 -12 10 -8"/>'          /* plec superior de la palma */
+      +'<path d="M-19 3 Q-2 -1 13 4"/>'            /* plec mitjà */
+      +'<path d="M12 -8 Q21 4 12 22 Q6 29 -3 28"/>' /* plec del polze */
+      +'<path d="M-12 27 Q0 30 12 27"/></g>'
+      +'<path d="M-11 31 Q0 34 11 31" fill="none" stroke="'+OUT+'" stroke-width="1.6" opacity=".5"/>';
+    s+='<g fill="none" stroke="'+OUT+'" stroke-width="1.5" stroke-linecap="round" opacity=".55">';
+    FINGERS.forEach(function(f){
+      s+='<path d="M'+(f.x-3)+' -14 Q'+f.x+' -11 '+(f.x+3)+' -14"/>'                 /* coixinet */
+        +'<path d="M'+(f.x-2.5)+' '+(f.tip+13)+' Q'+f.x+' '+(f.tip+15)+' '+(f.x+2.5)+' '+(f.tip+13)+'"/>' /* articulació */
+        +'<path d="M'+(f.x-2.5)+' '+(f.tip+23)+' Q'+f.x+' '+(f.tip+25)+' '+(f.x+2.5)+' '+(f.tip+23)+'"/>'
+        +'<path d="M'+(f.x-2.4)+' '+(f.tip+9)+' Q'+f.x+' '+(f.tip+5.5)+' '+(f.x+2.4)+' '+(f.tip+9)+'"/>'  /* empremta */
+        +'<path d="M'+(f.x-1.5)+' '+(f.tip+11.5)+' Q'+f.x+' '+(f.tip+8.5)+' '+(f.x+1.5)+' '+(f.tip+11.5)+'"/>';
     });
+    s+='<path d="M27 -4 Q31 -1 34 2"/><path d="M29 -10 Q33 -13 36 -10"/><path d="M30.5 -7.5 Q33 -9.5 35 -7.5"/>'
+      +'<path d="M6 2 Q14 8 10 18"/><path d="M-17 6 Q-12 12 -15 20"/></g>';
+  } else { /* dors */
+    s+='<ellipse cx="12" cy="12" rx="8" ry="13" fill="'+SKIN2+'" opacity=".38" transform="rotate(-18 12 12)"/>'
+      +'<ellipse cx="-14" cy="10" rx="6.5" ry="12" fill="'+SKIN2+'" opacity=".3"/>';
+    s+='<g fill="none" stroke="'+OUT+'" stroke-width="1.5" stroke-linecap="round" opacity=".34">';
+    FINGERS.forEach(function(f){ s+='<path d="M'+f.x+' -13 L'+(f.x*0.35)+' 27"/>'; }); /* tendons */
+    s+='</g><g fill="none" stroke="'+OUT+'" stroke-width="1.6" stroke-linecap="round" opacity=".6">';
+    FINGERS.forEach(function(f){
+      s+='<path d="M'+(f.x-2.6)+' '+(f.tip+13)+' Q'+f.x+' '+(f.tip+15)+' '+(f.x+2.6)+' '+(f.tip+13)+'"/>'
+        +'<path d="M'+(f.x-2.6)+' '+(f.tip+23)+' Q'+f.x+' '+(f.tip+25)+' '+(f.x+2.6)+' '+(f.tip+23)+'"/>';
+    });
+    s+='<path d="M23.5 -5 Q27 -1 30.5 1"/><path d="M-12 27 Q0 30 12 27"/></g>';
+    FINGERS.forEach(function(f){ /* nusos i ungles */
+      s+='<ellipse cx="'+f.x+'" cy="-16" rx="3.4" ry="2.6" fill="'+SKIN2+'" opacity=".7"/>'
+        +'<ellipse cx="'+f.x+'" cy="'+(f.tip+6.5)+'" rx="2.4" ry="3.9" fill="#FFF3E8" stroke="'+OUT+'" stroke-width="1.2"/>';
+    });
+    s+='<ellipse cx="32.5" cy="-9.5" rx="2.7" ry="4.1" fill="#FFF3E8" stroke="'+OUT+'" stroke-width="1.2" transform="rotate(35 32.5 -9.5)"/>';
   }
-  s += '</svg>';
   return s;
 }
-var LAYERS = {
-cos:'<path d="M104 138 Q160 118 216 138 L210 236 Q160 252 110 236 Z" fill="#14A085"/>'
-   +'<path d="M110 236 Q160 252 210 236 L206 330 L168 330 L160 292 L152 330 L114 330 Z" fill="#1D6FB8"/>'
-   +'<path d="M104 138 L84 176 L108 190 L112 150Z" fill="#14A085"/><path d="M216 138 L236 176 L212 190 L208 150Z" fill="#14A085"/>',
-sentits:'<circle cx="143" cy="72" r="11" fill="none" stroke="#E8A13A" stroke-width="3.5"/>'
-   +'<circle cx="177" cy="72" r="11" fill="none" stroke="#E8A13A" stroke-width="3.5"/>'
-   +'<circle cx="114" cy="78" r="13" fill="none" stroke="#E8A13A" stroke-width="3.5"/>'
-   +'<circle cx="206" cy="78" r="13" fill="none" stroke="#E8A13A" stroke-width="3.5"/>'
-   +'<ellipse cx="160" cy="104" rx="17" ry="10" fill="none" stroke="#E8A13A" stroke-width="3.5"/>'
-   +'<circle cx="58" cy="338" r="20" fill="none" stroke="#E8A13A" stroke-width="3.5"/>'
-   +'<circle cx="262" cy="338" r="20" fill="none" stroke="#E8A13A" stroke-width="3.5"/>',
-esquelet:'<g stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" fill="none">'
-   +'<path d="M98 158 L74 236"/><path d="M74 236 L60 322"/>'
-   +'<path d="M222 158 L246 236"/><path d="M246 236 L260 322"/>'
-   +'<path d="M140 344 L136 436"/><path d="M136 452 L133 536"/>'
-   +'<path d="M180 344 L184 436"/><path d="M184 452 L187 536"/></g>'
-   +'<g fill="#FFFFFF"><circle cx="160" cy="62" r="38"/><rect x="140" y="92" width="40" height="18" rx="8"/></g>'
-   +'<circle cx="143" cy="66" r="7.5" fill="#8A9BA8" opacity=".8"/><circle cx="177" cy="66" r="7.5" fill="#8A9BA8" opacity=".8"/>'
-   +'<path d="M160 78 L155 90 L165 90Z" fill="#8A9BA8" opacity=".8"/>'
-   +'<g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round">'
-   +'<path d="M160 168 Q118 176 116 202"/><path d="M160 168 Q202 176 204 202"/>'
-   +'<path d="M160 192 Q114 202 114 230"/><path d="M160 192 Q206 202 206 230"/>'
-   +'<path d="M160 216 Q118 228 120 252"/><path d="M160 216 Q202 228 200 252"/></g>'
-   +'<g fill="#FFFFFF">'
-   +[150,172,194,216,238,260,282].map(function(y){return '<rect x="148" y="'+y+'" width="24" height="15" rx="5"/>';}).join("")
-   +'</g>'
-   +'<path d="M116 312 Q160 296 204 312 Q200 348 168 346 L160 332 L152 346 Q120 348 116 312Z" fill="#FFFFFF"/>'
-   +'<g fill="#FFFFFF"><circle cx="136" cy="444" r="11"/><circle cx="184" cy="444" r="11"/>'
-   +'<circle cx="72" cy="240" r="9"/><circle cx="248" cy="240" r="9"/></g>',
-musculs:'<g fill="#D94F4F">'
-   +'<ellipse cx="132" cy="182" rx="27" ry="20"/><ellipse cx="188" cy="182" rx="27" ry="20"/>'
-   +'<ellipse cx="228" cy="158" rx="17" ry="22" transform="rotate(-24 228 158)"/>'
-   +'<ellipse cx="92" cy="158" rx="17" ry="22" transform="rotate(24 92 158)"/>'
-   +'<ellipse cx="80" cy="205" rx="14" ry="30" transform="rotate(14 80 205)"/>'
-   +'<ellipse cx="240" cy="205" rx="14" ry="30" transform="rotate(-14 240 205)"/>'
-   +'<ellipse cx="136" cy="392" rx="19" ry="46"/><ellipse cx="184" cy="392" rx="19" ry="46"/>'
-   +'<ellipse cx="134" cy="492" rx="16" ry="34"/><ellipse cx="186" cy="492" rx="16" ry="34"/></g>'
-   +'<g fill="#C23E3E"><rect x="138" y="222" width="20" height="24" rx="7"/><rect x="162" y="222" width="20" height="24" rx="7"/>'
-   +'<rect x="138" y="250" width="20" height="24" rx="7"/><rect x="162" y="250" width="20" height="24" rx="7"/>'
-   +'<rect x="138" y="278" width="20" height="24" rx="7"/><rect x="162" y="278" width="20" height="24" rx="7"/></g>',
-respiratori:'<path d="M160 96 L160 176" stroke="#7FC4E8" stroke-width="15" stroke-linecap="round"/>'
-   +'<g stroke="#FFFFFF" stroke-width="3"><path d="M152 116 L168 116"/><path d="M152 132 L168 132"/><path d="M152 148 L168 148"/></g>'
-   +'<path d="M160 176 L128 202 M160 176 L192 202" stroke="#7FC4E8" stroke-width="10" stroke-linecap="round"/>'
-   +'<path d="M150 178 Q112 186 110 232 Q112 268 140 264 Q154 260 152 226 L150 190Z" fill="#F2A0B5"/>'
-   +'<path d="M170 178 Q208 186 210 232 Q208 268 180 264 Q166 260 168 226 L170 190Z" fill="#F2A0B5"/>'
-   +'<path d="M112 272 Q160 248 208 272 Q160 292 112 272Z" fill="#E07B39"/>',
-circulatori:'<g fill="none" stroke-linecap="round">'
-   +'<path d="M168 206 L160 150 L140 84 M160 150 L182 84" stroke="#C0392B" stroke-width="6"/>'
-   +'<path d="M170 214 L232 168 L254 322" stroke="#C0392B" stroke-width="6"/>'
-   +'<path d="M162 214 L92 168 L68 322" stroke="#2E6FB8" stroke-width="6"/>'
-   +'<path d="M170 232 L178 330 L186 528" stroke="#C0392B" stroke-width="7"/>'
-   +'<path d="M160 232 L146 330 L138 528" stroke="#2E6FB8" stroke-width="7"/></g>'
-   +'<path d="M172 188 Q196 186 194 210 Q192 232 170 244 Q150 230 150 208 Q151 190 172 188Z" fill="#D93A2B"/>'
-   +'<path d="M164 188 Q164 172 178 170" fill="none" stroke="#A93226" stroke-width="8" stroke-linecap="round"/>',
-digestiu:'<path d="M160 112 L160 214" stroke="#E8A13A" stroke-width="13" stroke-linecap="round"/>'
-   +'<path d="M150 216 Q118 220 122 248 Q128 272 156 266 Q176 262 172 238 Q168 216 150 216Z" fill="#F08A4B"/>'
-   +'<path d="M168 222 Q214 214 210 240 Q206 258 176 254 Q162 240 168 222Z" fill="#A85B32"/>'
-   +'<path d="M122 272 L122 322 Q122 336 138 336 L186 336 Q202 336 202 320 L202 272" fill="none" stroke="#C96A8A" stroke-width="15" stroke-linecap="round"/>'
-   +'<g fill="none" stroke="#F2A0B5" stroke-width="11" stroke-linecap="round">'
-   +'<path d="M138 288 Q162 278 186 288"/><path d="M138 306 Q162 296 186 306"/><path d="M140 322 Q162 314 184 322"/></g>',
-nervios:'<path d="M126 66 Q122 34 152 32 Q160 22 172 30 Q196 30 194 58 Q202 78 184 86 Q176 98 158 92 Q136 96 132 82 Q120 78 126 66Z" fill="#F2A0B5"/>'
-   +'<path d="M138 52 Q150 44 160 54 M166 42 Q178 50 176 64 M140 74 Q152 68 162 76" fill="none" stroke="#D97B96" stroke-width="3.5" stroke-linecap="round"/>'
-   +'<ellipse cx="188" cy="92" rx="15" ry="10" fill="#E88CA5"/>'
-   +'<path d="M160 104 L160 330" stroke="#E8C33A" stroke-width="9" stroke-linecap="round"/>'
-   +'<g stroke="#E8C33A" stroke-width="4" stroke-linecap="round" fill="none">'
-   +'<path d="M160 160 L104 190 L76 300"/><path d="M160 160 L216 190 L244 300"/>'
-   +'<path d="M160 210 L118 240"/><path d="M160 210 L202 240"/>'
-   +'<path d="M160 320 L140 430 L136 530"/><path d="M160 320 L180 430 L184 530"/></g>'
-};
-function reproSVG(plate, hotspots){
-  var s = '<svg viewBox="0 0 320 400" role="img" aria-label="Làmina esquemàtica de l’aparell reproductor">';
-  if(plate==="nen"){
-    s += '<path d="M70 40 L250 40 L244 190 Q160 224 76 190Z" fill="#FBD9B8"/>';
-    s += '<ellipse cx="160" cy="150" rx="46" ry="38" fill="#F7C873"/>';
-    s += '<text x="160" y="155" text-anchor="middle" font-size="15" fill="#123B3C">bufeta</text>';
-    s += '<path d="M160 186 L188 232" stroke="#E8A13A" stroke-width="9" stroke-linecap="round"/>';
-    s += '<path d="M178 208 Q214 214 212 246 Q210 272 186 268 Q168 262 170 234Z" fill="#F6C79B"/>';
-    s += '<path d="M104 236 Q160 214 196 240 Q200 306 150 322 Q100 316 100 272 Q100 248 104 236Z" fill="#EFA87E"/>';
-    s += '<ellipse cx="136" cy="288" rx="21" ry="27" fill="#F2A0B5"/>';
-    s += '<ellipse cx="172" cy="288" rx="21" ry="27" fill="#F2A0B5"/>';
+function handSVG(cx,cy,opts){
+  opts=opts||{}; var sc=opts.scale||1;
+  return '<g transform="translate('+cx+' '+cy+') scale('+(opts.flipX?-sc:sc)+' '+(opts.flipY?-sc:sc)+')">'
+       + handShape(opts.view||"dors") + '</g>';
+}
+function footShape(fill,outline){
+  fill=fill||SKIN; outline=outline||OUT;
+  var plain=(fill!==SKIN), s="";
+  TOES.forEach(function(t){ s+=capsule(t.x,0,t.x,t.tip-(t.w+3.6)/2,t.w,fill,outline); });
+  /* turmell estret, dors que s'eixampla, arc al costat medial (-x), taló als costats */
+  s+='<path d="M-15 -26 Q0 -31 15 -26 C20 -16 25 -4 26 5 Q26 11 19 10 Q4 15 -12 14'
+    +' Q-24 13 -25 5 C-21 -5 -18 -16 -15 -26Z" fill="'+fill+'" stroke="'+outline+'" stroke-width="2.2"/>';
+  s+='<ellipse cx="-16" cy="-19" rx="5.5" ry="7" fill="'+fill+'" stroke="'+outline+'" stroke-width="2"/>'   /* mal·lèol medial */
+    +'<ellipse cx="16" cy="-15" rx="5" ry="6.5" fill="'+fill+'" stroke="'+outline+'" stroke-width="2"/>';  /* mal·lèol lateral, més baix */
+  if(plain) return s;
+  s+='<ellipse cx="2" cy="-8" rx="12" ry="9" fill="'+SKIN2+'" opacity=".35"/>'
+    +'<ellipse cx="-17" cy="2" rx="4" ry="10" fill="'+SKIN2+'" opacity=".4" transform="rotate(8 -17 2)"/>';
+  s+='<g fill="none" stroke="'+OUT+'" stroke-linecap="round">'
+    +'<path d="M-13 -13 Q0 -9 13 -13" stroke-width="1.8" opacity=".6"/>'              /* plec del turmell */
+    +'<path d="M-21 9 Q-14 -2 -15 -16" stroke-width="1.9" opacity=".55"/>'            /* arc plantar, costat medial */
+    +'<path d="M-24 2 Q-20 10 -13 12" stroke-width="1.7" opacity=".5"/>'              /* taló medial */
+    +'<path d="M25 0 Q22 8 16 9" stroke-width="1.7" opacity=".5"/>'                   /* taló lateral */
+    +'<path d="M-20 12 Q0 17 20 9" stroke-width="1.7" opacity=".45"/>';               /* coixinet de la planta */
+  [-25,-12,0].forEach(function(x){ s+='<path d="M'+(x*0.3)+' -12 L'+(x*0.85)+' 8" stroke-width="1.4" opacity=".3"/>'; }); /* tendons */
+  s+='</g>';
+  TOES.forEach(function(t,i){ /* ungles i plec de cada dit */
+    s+='<path d="M'+(t.x-t.w/2)+' '+(t.tip-11)+' Q'+t.x+' '+(t.tip-9)+' '+(t.x+t.w/2)+' '+(t.tip-11)
+      +'" fill="none" stroke="'+OUT+'" stroke-width="1.5" opacity=".55"/>'
+      +'<ellipse cx="'+t.x+'" cy="'+(t.tip-5)+'" rx="'+(i===0?3.2:2.3)+'" ry="'+(i===0?4.2:3.4)
+      +'" fill="#FFF3E8" stroke="'+OUT+'" stroke-width="1.2"/>';
+  });
+  return s;
+}
+function footSVG(cx,cy,opts){
+  opts=opts||{}; var sc=opts.scale||1;
+  return '<g transform="translate('+cx+' '+cy+') scale('+(opts.flipX?-sc:sc)+' '+sc+')">'
+       + footShape() + '</g>';
+}
+/* Ossos de mà i peu per a l'esquelet: carp/metacarp/falanges i tars/metatars/falanges,
+   simplificats però comptables, dins la silueta clara de la mà o el peu. */
+function boneCapsule(x1,y1,x2,y2,w){
+  return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="#8A9BA8" stroke-width="'+(w+2.2)+'" stroke-linecap="round"/>'
+       + '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="#FFFFFF" stroke-width="'+w+'" stroke-linecap="round"/>';
+}
+function boneSegments(x,y1,y2,n,w){
+  var total=Math.abs(y1-y2), gap=2.2, seg=(total-gap*(n-1))/n, dir=(y2>y1?1:-1), s="", i, a, b;
+  for(i=0;i<n;i++){ a=y1+dir*i*(seg+gap); b=a+dir*seg;
+    s+=boneCapsule(x,a+dir*1,x,b-dir*1,w); }
+  return s;
+}
+function handBonesSVG(cx,cy,opts){
+  opts=opts||{}; var sc=opts.scale||1, s=handShape("dors","#FFF9F1","#C7D3DC");
+  FINGERS.forEach(function(f){
+    s+=boneCapsule(f.x*0.55,13,f.x,-16,4.8);                 /* metacarpians */
+    s+=boneSegments(f.x,-19,f.tip+3,3,f.w>6.6?4.6:4.1);     /* falanges */
+  });
+  s+=boneCapsule(13,18,23,0,5)+boneCapsule(25,-3,30,-9,4.6)+boneCapsule(32,-11,35,-15,4.1); /* polze: 2 falanges */
+  s+='<g fill="#FFFFFF" stroke="#8A9BA8" stroke-width="1.8">'; /* carp: dues fileres */
+  [-14,-5,4,13].forEach(function(x){ s+='<ellipse cx="'+x+'" cy="20" rx="4.6" ry="3.6"/>'; });
+  [-10,-1,8].forEach(function(x){ s+='<ellipse cx="'+x+'" cy="27" rx="4.4" ry="3.4"/>'; });
+  s+='</g>';
+  return '<g transform="translate('+cx+' '+cy+') scale('+(opts.flipX?-sc:sc)+' '+(opts.flipY?-sc:sc)+')">'+s+'</g>';
+}
+function footBonesSVG(cx,cy,opts){
+  opts=opts||{}; var sc=opts.scale||1, s=footShape("#FFF9F1","#C7D3DC");
+  s+='<g fill="#FFFFFF" stroke="#8A9BA8" stroke-width="1.8">'; /* tars */
+  s+='<ellipse cx="-9" cy="-16" rx="8" ry="6.5"/><ellipse cx="9" cy="-15" rx="7.5" ry="6"/>'
+    +'<ellipse cx="-11" cy="-5" rx="6" ry="5"/><ellipse cx="0" cy="-6" rx="6.5" ry="5.5"/>'
+    +'<ellipse cx="11" cy="-5" rx="6" ry="5"/><ellipse cx="0" cy="1" rx="9" ry="5.5"/></g>';
+  TOES.forEach(function(t,i){
+    s+=boneCapsule(t.x*0.42,-1,t.x,8,4.6);                   /* metatarsians */
+    s+=boneSegments(t.x,10,t.tip-2,i===0?2:3,i===0?5.4:4);  /* falanges: el gros en té 2 */
+  });
+  return '<g transform="translate('+cx+' '+cy+') scale('+(opts.flipX?-sc:sc)+' '+sc+')">'+s+'</g>';
+}
+/* Vasos (capil·lars) i nervis per damunt de la mà o el peu, en coordenades locals */
+function handOverlaySVG(cx,cy,opts,kind){
+  var sc=opts.scale||1, s="";
+  if(kind==="circulatori"){
+    s+='<g fill="none" stroke-linecap="round">'
+      +'<path d="M1 31 L2 2 L6 -16" stroke="#C0392B" stroke-width="3.4"/>'
+      +'<path d="M-8 31 L-6 2 L-11 -14" stroke="#2E6FB8" stroke-width="3.2"/>'
+      +'<path d="M2 4 L17 -12 M2 0 L-18 -10 M6 -16 L19 -26 M6 -16 L6 -34 M-11 -14 L-19 -24" stroke="#C0392B" stroke-width="2.2"/>'
+      +'<path d="M-6 6 L12 16 M-6 -2 L-16 12 M2 10 L24 -2" stroke="#2E6FB8" stroke-width="2"/></g>';
   } else {
-    s += '<path d="M70 30 L250 30 L244 330 Q160 362 76 330Z" fill="#FBD9B8"/>';
-    s += '<path d="M160 150 Q104 108 92 146 M160 150 Q216 108 228 146" fill="none" stroke="#D97B96" stroke-width="10" stroke-linecap="round"/>';
-    s += '<ellipse cx="90" cy="152" rx="19" ry="24" fill="#F2A0B5"/>';
-    s += '<ellipse cx="230" cy="152" rx="19" ry="24" fill="#F2A0B5"/>';
-    s += '<path d="M160 128 Q196 128 194 176 Q192 216 168 232 L152 232 Q128 216 126 176 Q124 128 160 128Z" fill="#E88CA5"/>';
-    s += '<path d="M160 232 L160 338" stroke="#D97B96" stroke-width="20" stroke-linecap="round"/>';
-    s += '<ellipse cx="160" cy="352" rx="34" ry="15" fill="#EFA87E"/>';
+    s+='<g fill="none" stroke-linecap="round"><path d="M0 32 L0 6" stroke="#C9A227" stroke-width="5"/>'
+      +'<path d="M0 32 L0 6 M0 10 L17 -14 M0 8 L6 -20 M0 8 L-6 -20 M0 10 L-17 -12 M0 16 L24 0" stroke="#E8C33A" stroke-width="3.2"/></g>';
   }
-  if(hotspots){
-    hotspots.forEach(function(h){
-      s += '<g class="hotspot'+(h.state?" "+h.state:"")+'" data-hot="'+h.id+'" tabindex="0" role="button" aria-label="'+esc(h.label)+'">'
-         + '<circle class="ring" cx="'+h.x+'" cy="'+h.y+'" r="15" stroke="'+h.color+'"/>'
-         + '<circle class="core" cx="'+h.x+'" cy="'+h.y+'" r="5.5" fill="'+h.color+'"/></g>';
-    });
+  return '<g transform="translate('+cx+' '+cy+') scale('+(opts.flipX?-sc:sc)+' '+(opts.flipY?-sc:sc)+')">'+s+'</g>';
+}
+function footOverlaySVG(cx,cy,opts,kind){
+  var sc=opts.scale||1, s="";
+  if(kind==="circulatori"){
+    s+='<g fill="none" stroke-linecap="round">'
+      +'<path d="M2 -26 L0 -6 L-6 10" stroke="#C0392B" stroke-width="3.2"/>'
+      +'<path d="M-7 -26 L-9 -6 L-16 8" stroke="#2E6FB8" stroke-width="3"/>'
+      +'<path d="M0 -6 L-22 12 M0 -4 L10 12 M-6 10 L0 17 M10 12 L20 10" stroke="#C0392B" stroke-width="2"/></g>';
+  } else {
+    s+='<g fill="none" stroke-linecap="round"><path d="M0 -27 L0 -6" stroke="#C9A227" stroke-width="5"/>'
+      +'<path d="M0 -27 L0 -6 M0 -8 L-20 10 M0 -8 L-6 14 M0 -8 L9 12 M0 -10 L19 6" stroke="#E8C33A" stroke-width="3.2"/></g>';
   }
-  return s + '</svg>';
+  return '<g transform="translate('+cx+' '+cy+') scale('+(opts.flipX?-sc:sc)+' '+sc+')">'+s+'</g>';
+}
+function eyeSVG(cx,cy,r){
+  return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(r*1.25)+'" ry="'+r+'" fill="#fff" stroke="'+INK+'" stroke-width="2.2"/>'
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*0.62)+'" fill="#5B3A1E"/>'
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*0.32)+'" fill="'+INK+'"/>'
+    +'<circle cx="'+(cx-r*0.22)+'" cy="'+(cy-r*0.25)+'" r="'+(r*0.16)+'" fill="#fff"/>'
+    +'<path d="M'+(cx-r*1.25)+' '+(cy-r*0.35)+' Q'+cx+' '+(cy-r*1.45)+' '+(cx+r*1.25)+' '+(cy-r*0.35)+'" fill="none" stroke="'+INK+'" stroke-width="2.4" stroke-linecap="round"/>';
+}
+function headSVG(cx,cy,r,opts){
+  opts=opts||{};
+  var s="";
+  /* orelles amb forma interna */
+  [-1,1].forEach(function(d){
+    s+='<ellipse cx="'+(cx+d*(r+3))+'" cy="'+(cy+r*0.12)+'" rx="'+(r*0.20)+'" ry="'+(r*0.32)+'" fill="'+SKIN2+'" stroke="'+OUT+'" stroke-width="2.5"/>'
+      +'<path d="M'+(cx+d*(r+5))+' '+(cy-r*0.05)+' Q'+(cx+d*(r-3))+' '+(cy+r*0.12)+' '+(cx+d*(r+4))+' '+(cy+r*0.30)+'" fill="none" stroke="'+OUT+'" stroke-width="2.2" stroke-linecap="round"/>';
+  });
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+SKIN+'" stroke="'+OUT+'" stroke-width="2.8"/>';
+  /* cabells */
+  s+='<path d="M'+(cx-r)+' '+(cy-r*0.18)+' Q'+(cx-r*0.92)+' '+(cy-r*1.02)+' '+cx+' '+(cy-r*1.0)
+    +' Q'+(cx+r*0.92)+' '+(cy-r*1.02)+' '+(cx+r)+' '+(cy-r*0.18)
+    +' Q'+(cx+r*0.62)+' '+(cy-r*0.62)+' '+cx+' '+(cy-r*0.60)
+    +' Q'+(cx-r*0.62)+' '+(cy-r*0.62)+' '+(cx-r)+' '+(cy-r*0.18)+'Z" fill="#7A4A21"/>';
+  /* celles */
+  [-1,1].forEach(function(d){
+    s+='<path d="M'+(cx+d*r*0.20)+' '+(cy-r*0.24)+' Q'+(cx+d*r*0.43)+' '+(cy-r*0.36)+' '+(cx+d*r*0.66)+' '+(cy-r*0.24)
+      +'" fill="none" stroke="#5B3A1E" stroke-width="'+(r*0.075)+'" stroke-linecap="round"/>';
+  });
+  s+=eyeSVG(cx-r*0.42,cy+r*0.02,r*0.17)+eyeSVG(cx+r*0.42,cy+r*0.02,r*0.17);
+  /* nas amb narius */
+  s+='<path d="M'+cx+' '+(cy+r*0.10)+' Q'+(cx+r*0.13)+' '+(cy+r*0.34)+' '+(cx+r*0.05)+' '+(cy+r*0.42)
+    +'" fill="none" stroke="'+OUT+'" stroke-width="2.6" stroke-linecap="round"/>'
+    +'<ellipse cx="'+(cx-r*0.13)+'" cy="'+(cy+r*0.45)+'" rx="'+(r*0.075)+'" ry="'+(r*0.05)+'" fill="#8A5632"/>'
+    +'<ellipse cx="'+(cx+r*0.13)+'" cy="'+(cy+r*0.45)+'" rx="'+(r*0.075)+'" ry="'+(r*0.05)+'" fill="#8A5632"/>'
+    +'<path d="M'+(cx-r*0.20)+' '+(cy+r*0.48)+' Q'+cx+' '+(cy+r*0.56)+' '+(cx+r*0.20)+' '+(cy+r*0.48)+'" fill="none" stroke="'+OUT+'" stroke-width="2.2" stroke-linecap="round"/>';
+  /* galtes */
+  s+='<circle cx="'+(cx-r*0.62)+'" cy="'+(cy+r*0.42)+'" r="'+(r*0.15)+'" fill="#F6A48B" opacity=".55"/>'
+    +'<circle cx="'+(cx+r*0.62)+'" cy="'+(cy+r*0.42)+'" r="'+(r*0.15)+'" fill="#F6A48B" opacity=".55"/>';
+  /* boca: llavis i, si cal, dents i llengua */
+  if(opts.openMouth){
+    s+='<path d="M'+(cx-r*0.34)+' '+(cy+r*0.66)+' Q'+cx+' '+(cy+r*0.58)+' '+(cx+r*0.34)+' '+(cy+r*0.66)
+      +' Q'+(cx+r*0.30)+' '+(cy+r*0.98)+' '+cx+' '+(cy+r*0.98)
+      +' Q'+(cx-r*0.30)+' '+(cy+r*0.98)+' '+(cx-r*0.34)+' '+(cy+r*0.66)+'Z" fill="#8A3B34" stroke="#B85C4A" stroke-width="3"/>'
+      +'<path d="M'+(cx-r*0.30)+' '+(cy+r*0.67)+' Q'+cx+' '+(cy+r*0.74)+' '+(cx+r*0.30)+' '+(cy+r*0.67)
+      +' L'+(cx+r*0.26)+' '+(cy+r*0.78)+' Q'+cx+' '+(cy+r*0.84)+' '+(cx-r*0.26)+' '+(cy+r*0.78)+'Z" fill="#fff"/>'
+      +'<ellipse cx="'+cx+'" cy="'+(cy+r*0.92)+'" rx="'+(r*0.20)+'" ry="'+(r*0.09)+'" fill="#F08CA5"/>'
+      +'<path d="M'+cx+' '+(cy+r*0.86)+' L'+cx+' '+(cy+r*0.97)+'" stroke="#D97B96" stroke-width="2.4" stroke-linecap="round"/>';
+  } else {
+    s+='<path d="M'+(cx-r*0.30)+' '+(cy+r*0.72)+' Q'+cx+' '+(cy+r*0.62)+' '+(cx+r*0.30)+' '+(cy+r*0.72)
+      +' Q'+cx+' '+(cy+r*0.90)+' '+(cx-r*0.30)+' '+(cy+r*0.72)+'Z" fill="#E88A7A" stroke="#B85C4A" stroke-width="2.4"/>'
+      +'<path d="M'+(cx-r*0.30)+' '+(cy+r*0.72)+' Q'+cx+' '+(cy+r*0.78)+' '+(cx+r*0.30)+' '+(cy+r*0.72)+'" fill="none" stroke="#8A3B34" stroke-width="2"/>';
+  }
+  return s;
+}
+function torsoPath(){
+  return 'M112 156 Q180 138 248 156 Q256 216 240 262 Q234 306 242 344 Q180 366 118 344 Q126 306 120 262 Q104 216 112 156Z';
+}
+function zoneLabel(x,y,text,tx,ty){
+  var w=text.length*8.6+18;
+  return '<g class="zone-label"><path d="M'+x+' '+y+' L'+tx+' '+ty+'"/>'
+    +'<rect x="'+(x-w/2)+'" y="'+(y-14)+'" width="'+w+'" height="28" rx="14"/>'
+    +'<text x="'+x+'" y="'+(y+5)+'">'+text+'</text></g>';
+}
+var LAYERS = {
+cos:function(){
+  return '<path d="M112 156 Q180 138 248 156 Q254 202 246 244 L114 244 Q106 202 112 156Z" fill="#14A085" stroke="#0E7A66" stroke-width="3"/>'
+   +'<path d="M114 232 L246 232" stroke="#FFD166" stroke-width="7"/>'
+   +'<path d="M112 158 L82 206 L112 224 L122 176Z" fill="#14A085" stroke="#0E7A66" stroke-width="3"/>'
+   +'<path d="M248 158 L278 206 L248 224 L238 176Z" fill="#14A085" stroke="#0E7A66" stroke-width="3"/>'
+   +'<path d="M148 150 Q180 166 212 150" fill="none" stroke="#0E7A66" stroke-width="5" stroke-linecap="round"/>'
+   /* panxa descoberta i delimitada: entre la samarreta i els pantalons, amb melic */
+   +'<rect x="126" y="248" width="108" height="66" rx="20" fill="none" stroke="#FF7A59" stroke-width="3" stroke-dasharray="7 6"/>'
+   +'<circle cx="180" cy="282" r="5" fill="none" stroke="'+OUT+'" stroke-width="2.6"/><circle cx="180" cy="282" r="1.8" fill="'+OUT+'"/>'
+   +'<path d="M118 318 L242 318 L240 384 L192 384 L180 344 L168 384 L120 384Z" fill="#1D6FB8" stroke="#155A94" stroke-width="3"/>'
+   +'<path d="M118 332 L242 332" stroke="#FFD166" stroke-width="5"/>'
+   + zoneLabel(62,314,"panxa",150,300);
+},
+guia:function(){
+  return '<path d="M112 156 Q180 138 248 156 Q254 202 246 244 L114 244 Q106 202 112 156Z" fill="#DFF2EC" stroke="#14A085" stroke-width="2.6" stroke-dasharray="7 5"/>'
+   +'<rect x="126" y="248" width="108" height="66" rx="20" fill="none" stroke="#FF7A59" stroke-width="3" stroke-dasharray="7 6"/>'
+   +'<circle cx="180" cy="282" r="5" fill="none" stroke="'+OUT+'" stroke-width="2.6"/><circle cx="180" cy="282" r="1.8" fill="'+OUT+'"/>'
+   +'<path d="M118 318 L242 318 L240 384 L192 384 L180 344 L168 384 L120 384Z" fill="#DCEBF7" stroke="#1D6FB8" stroke-width="2.6" stroke-dasharray="7 5"/>'
+   + zoneLabel(62,314,"panxa",150,300);
+},
+esquelet:function(){
+  var bones='<g stroke="#B9C9D4" stroke-linecap="round" fill="none">'
+   +'<path d="M104 170 L76 258" stroke-width="19"/><path d="M256 170 L284 258" stroke-width="19"/>'
+   +'<path d="M148 362 L144 466" stroke-width="21"/><path d="M212 362 L216 466" stroke-width="21"/>'
+   +'<path d="M136 492 L136 578" stroke-width="15"/><path d="M224 492 L224 578" stroke-width="15"/></g>'
+   +'<g stroke="#FFFFFF" stroke-linecap="round" fill="none">'
+   +'<path d="M104 170 L76 258" stroke-width="15"/><path d="M68 280 L58 356" stroke-width="9"/>'
+   +'<path d="M82 282 L70 356" stroke-width="8"/>'
+   +'<path d="M256 170 L284 258" stroke-width="15"/><path d="M292 280 L302 356" stroke-width="9"/>'
+   +'<path d="M278 282 L290 356" stroke-width="8"/>'
+   +'<path d="M148 362 L144 466" stroke-width="17"/><path d="M136 492 L136 578" stroke-width="11"/>'
+   +'<path d="M154 492 L152 578" stroke-width="7"/>'
+   +'<path d="M212 362 L216 466" stroke-width="17"/><path d="M224 492 L224 578" stroke-width="11"/>'
+   +'<path d="M206 492 L208 578" stroke-width="7"/></g>'
+   +'<g fill="#FFFFFF" stroke="#8A9BA8" stroke-width="2">'
+   +'<circle cx="72" cy="268" r="12"/><circle cx="288" cy="268" r="12"/>'
+   +'<circle cx="142" cy="478" r="14"/><circle cx="218" cy="478" r="14"/>'
+   +'<circle cx="112" cy="162" r="13"/><circle cx="248" cy="162" r="13"/></g>';
+  /* costelles separades, amb estèrnum */
+  var ribs='<g fill="none" stroke="#B9C9D4" stroke-width="14" stroke-linecap="round">';
+  [186,212,238,262].forEach(function(y,i){
+    var w=52+i*5;
+    ribs+='<path d="M172 '+y+' Q'+(180-w-14)+' '+(y+4)+' '+(180-w)+' '+(y+30)+'"/>'
+         +'<path d="M188 '+y+' Q'+(180+w+14)+' '+(y+4)+' '+(180+w)+' '+(y+30)+'"/>';
+  });
+  ribs+='</g><g fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round">';
+  [186,212,238,262].forEach(function(y,i){
+    var w=52+i*5;
+    ribs+='<path d="M172 '+y+' Q'+(180-w-14)+' '+(y+4)+' '+(180-w)+' '+(y+30)+'"/>'
+         +'<path d="M188 '+y+' Q'+(180+w+14)+' '+(y+4)+' '+(180+w)+' '+(y+30)+'"/>';
+  });
+  ribs+='</g><rect x="171" y="168" width="18" height="104" rx="9" fill="#FFFFFF" stroke="#8A9BA8" stroke-width="2"/>';
+  /* columna: vèrtebres apilades, visibles sota les costelles */
+  var spine='<g fill="#FFFFFF" stroke="#8A9BA8" stroke-width="2">';
+  [282,304,326].forEach(function(y){ spine+='<rect x="166" y="'+y+'" width="28" height="17" rx="6"/>'; });
+  spine+='</g>';
+  var pelvis='<path d="M120 330 Q180 312 240 330 Q238 372 200 376 L180 354 L160 376 Q122 372 120 330Z" fill="#FFFFFF" stroke="#8A9BA8" stroke-width="2.5"/>'
+   +'<circle cx="148" cy="348" r="10" fill="#DCE6EC"/><circle cx="212" cy="348" r="10" fill="#DCE6EC"/>';
+  /* crani amb conques, nas i dents */
+  var skull='<circle cx="180" cy="72" r="50" fill="#FFFFFF" stroke="#8A9BA8" stroke-width="3"/>'
+   +'<path d="M148 104 L212 104 L206 132 Q180 140 154 132Z" fill="#FFFFFF" stroke="#8A9BA8" stroke-width="3"/>'
+   +'<circle cx="158" cy="78" r="13" fill="#5B6B78"/><circle cx="202" cy="78" r="13" fill="#5B6B78"/>'
+   +'<path d="M180 88 L170 106 L190 106Z" fill="#5B6B78"/>'
+   +'<g stroke="#8A9BA8" stroke-width="2.4"><path d="M162 112 L162 128"/><path d="M174 114 L174 130"/><path d="M186 114 L186 130"/><path d="M198 112 L198 128"/></g>'
+   +'<path d="M132 52 Q180 30 228 52" fill="none" stroke="#C7D3DC" stroke-width="4" stroke-linecap="round"/>';
+  return bones+ribs+spine+pelvis+skull;
+},
+musculs:function(){
+  function fib(x1,y1,x2,y2){ return '<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" stroke="#F2A0A0" stroke-width="3" stroke-linecap="round" opacity=".8"/>'; }
+  var s='<g fill="#D94F4F" stroke="#A93226" stroke-width="2.6">'
+   +'<ellipse cx="110" cy="178" rx="23" ry="31"/>'
+   +'<ellipse cx="250" cy="178" rx="23" ry="31"/>'
+   +'<path d="M176 176 Q128 168 120 202 Q126 232 172 230 Q182 204 176 176Z"/>'
+   +'<path d="M184 176 Q232 168 240 202 Q234 232 188 230 Q178 204 184 176Z"/>'
+   +'<ellipse cx="88" cy="224" rx="17" ry="39"/>'
+   +'<ellipse cx="272" cy="224" rx="17" ry="39"/>'
+   +'<ellipse cx="64" cy="318" rx="14" ry="37"/>'
+   +'<ellipse cx="296" cy="318" rx="14" ry="37"/>'
+   +'<path d="M142 372 Q118 420 130 462 Q142 482 156 460 Q164 416 158 378Z"/>'
+   +'<path d="M218 372 Q242 420 230 462 Q218 482 204 460 Q196 416 202 378Z"/>'
+   +'<ellipse cx="128" cy="532" rx="15" ry="38"/><ellipse cx="154" cy="532" rx="13" ry="34"/>'
+   +'<ellipse cx="232" cy="532" rx="15" ry="38"/><ellipse cx="206" cy="532" rx="13" ry="34"/></g>';
+  /* abdominals en sis blocs separats */
+  s+='<g fill="#C23E3E" stroke="#A93226" stroke-width="2.4">';
+  [240,268,296].forEach(function(y){
+    s+='<rect x="146" y="'+y+'" width="30" height="24" rx="8"/><rect x="184" y="'+y+'" width="30" height="24" rx="8"/>';
+  });
+  s+='</g><path d="M180 236 L180 324" stroke="#F2A0A0" stroke-width="3" stroke-linecap="round"/>';
+  s+=fib(132,190,166,206)+fib(228,190,194,206)+fib(80,196,92,248)+fib(280,196,268,248)
+    +fib(136,392,146,446)+fib(224,392,214,446)+fib(124,506,132,556)+fib(236,506,228,556)
+    +fib(102,156,116,196)+fib(258,156,244,196);
+  return s;
+},
+respiratori:function(){
+  var s='<path d="M180 104 L180 196" stroke="#7FC4E8" stroke-width="17" stroke-linecap="round"/>';
+  s+='<g stroke="#FFFFFF" stroke-width="3.4"><path d="M171 122 L189 122"/><path d="M171 138 L189 138"/><path d="M171 154 L189 154"/><path d="M171 170 L189 170"/></g>';
+  /* pulmons separats del cor i entre ells, amb arbre bronquial */
+  s+='<path d="M168 198 Q116 198 110 248 Q108 292 140 296 Q166 298 168 262Z" fill="#F2A0B5" stroke="#C96A8A" stroke-width="3"/>'
+    +'<path d="M192 198 Q244 198 250 248 Q252 292 220 296 Q194 298 192 262Z" fill="#F2A0B5" stroke="#C96A8A" stroke-width="3"/>';
+  s+='<g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round">'
+    +'<path d="M180 196 L146 224 L128 252"/><path d="M146 224 L158 258"/><path d="M128 252 L118 278"/>'
+    +'<path d="M180 196 L214 224 L232 252"/><path d="M214 224 L202 258"/><path d="M232 252 L242 278"/></g>';
+  s+='<path d="M112 306 Q180 276 248 306 Q180 332 112 306Z" fill="#E07B39" stroke="#B85C1E" stroke-width="3"/>';
+  return s;
+},
+circulatori:function(){
+  var s='<g fill="none" stroke-linecap="round">'
+   /* artèries vermelles i venes blaves, paral·leles però separades */
+   +'<path d="M188 216 L172 150 L152 96" stroke="#C0392B" stroke-width="7"/>'
+   +'<path d="M206 216 L196 150 L204 96" stroke="#2E6FB8" stroke-width="7"/>'
+   +'<path d="M204 228 L252 196 L282 330 L300 378" stroke="#C0392B" stroke-width="7"/>'
+   +'<path d="M188 244 L240 226 L264 336" stroke="#2E6FB8" stroke-width="6"/>'
+   +'<path d="M172 228 L108 196 L78 330 L60 378" stroke="#2E6FB8" stroke-width="7"/>'
+   +'<path d="M188 244 L120 226 L96 336" stroke="#C0392B" stroke-width="6"/>'
+   +'<path d="M192 262 L204 356 L214 470 L218 580" stroke="#C0392B" stroke-width="8"/>'
+   +'<path d="M168 262 L156 356 L146 470 L142 580" stroke="#2E6FB8" stroke-width="8"/>'
+   +'<path d="M204 356 L226 470" stroke="#2E6FB8" stroke-width="5"/>'
+   +'<path d="M156 356 L134 470" stroke="#C0392B" stroke-width="5"/></g>';
+  /* cor amb cavitats esquemàtiques i arc aòrtic */
+  s+='<path d="M196 196 Q196 172 218 174 Q234 176 232 192" fill="none" stroke="#A93226" stroke-width="11" stroke-linecap="round"/>'
+    +'<path d="M196 198 Q232 196 230 232 Q228 262 196 278 Q164 260 164 230 Q164 202 196 198Z" fill="#D93A2B" stroke="#A93226" stroke-width="3"/>'
+    +'<path d="M196 202 L196 272 M168 232 Q196 222 226 232" fill="none" stroke="#F2A0A0" stroke-width="4" stroke-linecap="round"/>'
+    +'<circle cx="182" cy="216" r="7" fill="#F6C7C7"/><circle cx="211" cy="216" r="7" fill="#F6C7C7"/>';
+  /* els capil·lars es dibuixen per damunt de la mà a bodySVG (handOverlaySVG) */
+  return s;
+},
+digestiu:function(){
+  var s="";
+  /* esòfag darrere, desplaçat perquè no es confongui amb la tràquea */
+  s+='<path d="M172 124 L172 232" stroke="#E8A13A" stroke-width="13" stroke-linecap="round"/>'
+    +'<path d="M172 150 Q184 158 172 168 Q160 178 172 188" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>';
+  /* fetge a la dreta de la persona (esquerra del dibuix), estómac a l'altra banda: separats */
+  s+='<path d="M112 252 Q150 236 176 248 Q182 272 156 284 Q118 290 110 270Z" fill="#A85B32" stroke="#7C3F20" stroke-width="3"/>'
+    +'<path d="M142 244 L140 284" stroke="#7C3F20" stroke-width="3"/>';
+  s+='<path d="M196 240 Q238 238 240 268 Q240 296 210 298 Q186 296 188 268 Q188 246 196 240Z" fill="#F08A4B" stroke="#C25E28" stroke-width="3"/>'
+    +'<path d="M200 262 Q216 252 230 264" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".85"/>';
+  /* intestí gros com a marc segmentat, intestí prim enrotllat a dins, amb espai entre tots dos */
+  s+='<path d="M124 306 L124 362 Q124 378 142 378 L218 378 Q236 378 236 362 L236 306" fill="none" stroke="#C96A8A" stroke-width="17" stroke-linecap="round"/>'
+    +'<g stroke="#A84A6E" stroke-width="3"><path d="M116 326 L132 326"/><path d="M116 348 L132 348"/><path d="M228 326 L244 326"/><path d="M228 348 L244 348"/><path d="M156 370 L156 386"/><path d="M204 370 L204 386"/></g>';
+  s+='<g fill="none" stroke="#F2A0B5" stroke-width="12" stroke-linecap="round">'
+    +'<path d="M148 322 Q180 310 212 322"/><path d="M148 342 Q180 330 212 342"/><path d="M152 360 Q180 350 208 360"/></g>'
+    +'<g fill="none" stroke="#D97B96" stroke-width="2.6"><path d="M164 314 L164 330"/><path d="M196 314 L196 330"/><path d="M164 334 L164 350"/><path d="M196 334 L196 350"/></g>';
+  return s;
+},
+nervios:function(){
+  var s="";
+  /* cervell amb dos hemisferis i plecs, cerebel ratllat */
+  s+='<path d="M180 26 Q138 24 132 58 Q120 78 140 92 Q146 112 172 108 L180 100 L188 108 Q214 112 220 92 Q240 78 228 58 Q222 24 180 26Z" fill="#F2A0B5" stroke="#C96A8A" stroke-width="3"/>'
+    +'<path d="M180 28 L180 100" stroke="#C96A8A" stroke-width="3"/>'
+    +'<g fill="none" stroke="#D97B96" stroke-width="3.2" stroke-linecap="round">'
+    +'<path d="M142 52 Q156 42 168 52"/><path d="M140 76 Q154 68 166 76"/>'
+    +'<path d="M218 52 Q204 42 192 52"/><path d="M220 76 Q206 68 194 76"/></g>'
+    +'<ellipse cx="216" cy="104" rx="20" ry="13" fill="#E88CA5" stroke="#C96A8A" stroke-width="2.6"/>'
+    +'<g stroke="#C96A8A" stroke-width="2.2"><path d="M202 98 L230 98"/><path d="M200 106 L232 106"/></g>';
+  /* medul·la i nervis principals, ramificats per parelles */
+  s+='<path d="M180 112 L180 352" stroke="#E8C33A" stroke-width="11" stroke-linecap="round"/>'
+    +'<g stroke="#E8C33A" stroke-width="4.5" stroke-linecap="round" fill="none">'
+    +'<path d="M180 168 L118 196 L76 300 L58 368"/><path d="M180 168 L242 196 L284 300 L302 368"/>'
+    +'<path d="M180 214 L126 240"/><path d="M180 214 L234 240"/>'
+    +'<path d="M180 262 L130 288"/><path d="M180 262 L230 288"/>'
+    +'<path d="M180 344 L150 440 L144 576"/><path d="M180 344 L210 440 L216 576"/></g>'
+    +'<g fill="#E8C33A"><circle cx="118" cy="196" r="6"/><circle cx="242" cy="196" r="6"/>'
+    +'<circle cx="150" cy="440" r="6"/><circle cx="210" cy="440" r="6"/></g>';
+  return s;
+}
+};
+function hotspotsSVG(hotspots){
+  if(!hotspots) return "";
+  var s="";
+  hotspots.forEach(function(h){
+    var tx=(h.tx!==undefined?h.tx:h.x), ty=(h.ty!==undefined?h.ty:h.y);
+    var cls="hotspot"+(h.state?" "+h.state:"");
+    s+='<g class="'+cls+'" data-hot="'+h.id+'" tabindex="0" role="button" aria-label="'+esc(h.label)+'">';
+    if(tx!==h.x||ty!==h.y)
+      s+='<path class="leader" d="M'+h.x+' '+h.y+' L'+tx+' '+ty+'"/><circle cx="'+tx+'" cy="'+ty+'" r="4.5" fill="'+h.color+'" stroke="#fff" stroke-width="1.8"/>';
+    if(h.state==="selected")
+      s+='<circle class="halo" cx="'+tx+'" cy="'+ty+'" r="25"/>';
+    s+='<circle class="ring" cx="'+h.x+'" cy="'+h.y+'" r="16" stroke="'+h.color+'"/>';
+    if(h.num) s+='<text x="'+h.x+'" y="'+(h.y+6)+'">'+h.num+'</text>';
+    else if(h.state==="found")
+      s+='<path d="M'+(h.x-7)+' '+h.y+' L'+(h.x-2)+' '+(h.y+6)+' L'+(h.x+8)+' '+(h.y-6)+'" fill="none" stroke="#1E7A4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    else s+='<circle class="core" cx="'+h.x+'" cy="'+h.y+'" r="5.5" fill="'+h.color+'"/>';
+    if(h.state==="selected" && h.name){
+      var w=h.name.length*8.2+22, px=Math.max(4,Math.min(356-w,h.x-w/2));
+      var py=h.y>64 ? h.y-52 : h.y+24;
+      s+='<g class="callout"><rect x="'+px+'" y="'+py+'" width="'+w+'" height="30" rx="15"/>'
+        +'<text x="'+(px+w/2)+'" y="'+(py+20)+'">'+esc(h.name)+'</text></g>';
+    }
+    s+='</g>';
+  });
+  return s;
+}
+/* Punt de l'anell desplaçat amb línia guia quan les parts són molt a prop (cara, columna…) */
+var RING_OFFSET={cap:[180,18],ulls:[100,56],nas:[260,86],boca:[260,130],coll:[100,150],
+  nasresp:[260,86],bocadig:[260,130],traquea:[258,156],esofag:[258,172],
+  crani:[98,50],columna:[262,304],cervell:[98,44],cerebel:[268,104],medulla:[262,258]};
+var SENTITS_POS={vista:[130,198],oida:[301,210],olfacte:[180,240],gust:[180,292],tacte:[96,452]};
+function displayPoint(item, sysKey){
+  if(sysKey==="sentits" && SENTITS_POS[item.id]){
+    var p=SENTITS_POS[item.id]; return {x:p[0],y:p[1],tx:p[0],ty:p[1]};
+  }
+  var o=RING_OFFSET[item.id];
+  if(o) return {x:o[0],y:o[1],tx:item.x,ty:item.y};
+  return {x:item.x,y:item.y,tx:item.x,ty:item.y};
+}
+function sentitsSVG(hotspots){
+  var numbered = hotspots && hotspots.some(function(h){return h.num;});
+  var s='<svg viewBox="0 0 360 540" role="img" aria-label="Cap ampliat amb els òrgans dels sentits i una mà de palma, amb cinc dits, per al tacte">';
+  s+='<path d="M138 316 L138 356 Q180 374 222 356 L222 316" fill="'+SKIN2+'" stroke="'+OUT+'" stroke-width="2.8"/>';
+  s+='<path d="M84 392 Q180 352 276 392 L286 430 L74 430Z" fill="#14A085" stroke="#0E7A66" stroke-width="3"/>';
+  s+=headSVG(180,196,118,{openMouth:true});
+  /* mà ampliada per al tacte: la palma, amb plecs i empremtes (la més detallada) */
+  s+='<circle cx="96" cy="452" r="66" fill="#FFFFFF" stroke="#14A085" stroke-width="3.5"/>';
+  s+=handSVG(96,468,{view:"palma",scale:1.26,flipX:true});
+  /* capes de la pell */
+  s+='<rect x="226" y="398" width="108" height="108" rx="16" fill="#FFFFFF" stroke="#14A085" stroke-width="3.5"/>'
+    +'<path d="M226 428 L334 428 L334 414 Q226 414 226 428Z" fill="#F2C894"/>'
+    +'<rect x="226" y="428" width="108" height="34" fill="#F6A48B"/>'
+    +'<rect x="226" y="462" width="108" height="44" fill="#FBD9B8"/>'
+    +'<path d="M262 414 Q258 448 268 478" fill="none" stroke="#7A4A21" stroke-width="4" stroke-linecap="round"/>'
+    +'<circle cx="306" cy="446" r="9" fill="#E8C33A" stroke="'+INK+'" stroke-width="2"/>'
+    +'<path d="M306 455 L306 492" stroke="#E8C33A" stroke-width="5" stroke-linecap="round"/>';
+  if(!numbered){
+    s+=zoneLabel(56,64,"vista",128,164)
+      +zoneLabel(304,64,"oïda",296,168)
+      +zoneLabel(308,252,"olfacte",198,230)
+      +zoneLabel(52,332,"gust",150,296)
+      +zoneLabel(196,452,"tacte · pell",150,452);
+  }
+  /* les etiquetes ja diuen cada sentit: sense cartell extra que tapi el nas o la boca */
+  s+=hotspotsSVG((hotspots||[]).map(function(h){
+    var c={}; for(var k in h) c[k]=h[k]; c.name=""; return c; }));
+  return s+'</svg>';
+}
+function bodySVG(layers, hotspots){
+  if(layers.length===1 && layers[0]==="sentits") return sentitsSVG(hotspots);
+  var main=layers[0];
+  var internal=["esquelet","musculs","respiratori","circulatori","digestiu","nervios"].indexOf(main)>=0;
+  var limbFill=internal?"#FDEBD7":SKIN2;
+  var s='<svg viewBox="0 0 360 640" role="img" aria-label="Dibuix detallat d’un infant de front">';
+  /* cames i braços amb articulacions marcades */
+  s+=limb(148,352,142,478,44,limbFill)+limb(212,352,218,478,44,limbFill);
+  s+=limb(142,478,140,588,34,limbFill)+limb(218,478,220,588,34,limbFill);
+  s+=limb(112,168,72,268,36,limbFill)+limb(248,168,288,268,36,limbFill);
+  s+=limb(72,268,54,368,29,limbFill)+limb(288,268,306,368,29,limbFill);
+  s+='<circle cx="72" cy="268" r="17" fill="'+limbFill+'" stroke="'+OUT+'" stroke-width="2.5"/>'
+    +'<circle cx="288" cy="268" r="17" fill="'+limbFill+'" stroke="'+OUT+'" stroke-width="2.5"/>'
+    +'<circle cx="142" cy="478" r="20" fill="'+limbFill+'" stroke="'+OUT+'" stroke-width="2.5"/>'
+    +'<circle cx="218" cy="478" r="20" fill="'+limbFill+'" stroke="'+OUT+'" stroke-width="2.5"/>'
+    +'<ellipse cx="142" cy="478" rx="10" ry="12" fill="none" stroke="'+OUT+'" stroke-width="2.2" opacity=".7"/>'
+    +'<ellipse cx="218" cy="478" rx="10" ry="12" fill="none" stroke="'+OUT+'" stroke-width="2.2" opacity=".7"/>';
+  /* coll i tronc */
+  s+='<rect x="162" y="118" width="36" height="40" rx="12" fill="'+SKIN2+'" stroke="'+OUT+'" stroke-width="2.5"/>';
+  s+='<path d="'+torsoPath()+'" fill="'+(internal?"#FDEBD7":SKIN)+'" stroke="'+OUT+'" stroke-width="2.8"/>';
+  layers.forEach(function(L){ if(LAYERS[L]) s+=LAYERS[L](); });
+  /* contorn del tronc per damunt dels òrgans, perquè cap peça surti del cos */
+  if(internal) s+='<path d="'+torsoPath()+'" fill="none" stroke="'+OUT+'" stroke-width="2.8"/>';
+  /* cap (l'esquelet i el sistema nerviós ja dibuixen crani/cervell a la seva capa) */
+  if(main!=="esquelet" && main!=="nervios") s+=headSVG(180,78,52,{});
+  if(main==="nervios"){
+    s+='<circle cx="180" cy="78" r="52" fill="none" stroke="'+OUT+'" stroke-width="2.8"/>'
+      +'<path d="M128 62 Q134 24 180 24 Q226 24 232 62 Q206 40 180 42 Q154 40 128 62Z" fill="#7A4A21" opacity=".9"/>';
+  }
+  /* mans de dors amb els dits cap avall i el polze cap endins, com quan pengen;
+     peus de front amb el dit gros al costat medial. A l'esquelet, els ossos. */
+  var handL={view:"dors",scale:0.92,flipY:true}, handR={view:"dors",scale:0.92,flipX:true,flipY:true};
+  var footL={flipX:true}, footR={};
+  if(main==="esquelet"){
+    s+=handBonesSVG(52,392,handL)+handBonesSVG(308,392,handR);
+    s+=footBonesSVG(138,606,footL)+footBonesSVG(222,606,footR);
+  } else {
+    s+=handSVG(52,392,handL)+handSVG(308,392,handR);
+    s+=footSVG(138,606,footL)+footSVG(222,606,footR);
+    if(main==="circulatori"){
+      s+=handOverlaySVG(308,392,handR,"circulatori")
+        +footOverlaySVG(138,606,footL,"circulatori")+footOverlaySVG(222,606,footR,"circulatori");
+    }
+    if(main==="nervios"){
+      s+=handOverlaySVG(52,392,handL,"nervios")+handOverlaySVG(308,392,handR,"nervios")
+        +footOverlaySVG(138,606,footL,"nervios")+footOverlaySVG(222,606,footR,"nervios");
+    }
+  }
+  s+=hotspotsSVG(hotspots);
+  return s+'</svg>';
+}
+function reproSVG(plate, hotspots){
+  var s='<svg viewBox="0 0 360 420" role="img" aria-label="Làmina esquemàtica de l’aparell reproductor">';
+  if(plate==="nen"){
+    s+='<path d="M76 36 L284 36 L276 196 Q180 232 84 196Z" fill="'+SKIN+'" stroke="'+OUT+'" stroke-width="2.8"/>';
+    s+='<ellipse cx="180" cy="146" rx="52" ry="42" fill="#F7C873" stroke="#C98A2E" stroke-width="3"/>'
+      +'<text x="180" y="152" text-anchor="middle" font-size="16" fill="'+INK+'">bufeta</text>';
+    s+='<path d="M180 186 Q196 214 232 232" fill="none" stroke="#E8A13A" stroke-width="9" stroke-linecap="round"/>'
+      +'<path d="M206 214 Q216 254 196 292" fill="none" stroke="#D97B96" stroke-width="7" stroke-linecap="round"/>';
+    s+='<path d="M222 208 Q272 212 270 250 Q268 284 238 280 Q216 274 218 240Z" fill="'+SKIN2+'" stroke="'+OUT+'" stroke-width="2.8"/>';
+    s+='<path d="M108 238 Q180 212 224 244 Q232 322 168 340 Q104 334 102 280 Q102 254 108 238Z" fill="#EFA87E" stroke="'+OUT+'" stroke-width="2.8"/>'
+      +'<ellipse cx="146" cy="296" rx="24" ry="31" fill="#F2A0B5" stroke="#C96A8A" stroke-width="3"/>'
+      +'<ellipse cx="194" cy="296" rx="24" ry="31" fill="#F2A0B5" stroke="#C96A8A" stroke-width="3"/>';
+  } else {
+    s+='<path d="M76 28 L284 28 L276 344 Q180 378 84 344Z" fill="'+SKIN+'" stroke="'+OUT+'" stroke-width="2.8"/>';
+    s+='<path d="M180 158 Q118 112 94 158 M180 158 Q242 112 266 158" fill="none" stroke="#D97B96" stroke-width="11" stroke-linecap="round"/>'
+      +'<ellipse cx="92" cy="168" rx="22" ry="28" fill="#F2A0B5" stroke="#C96A8A" stroke-width="3"/>'
+      +'<ellipse cx="268" cy="168" rx="22" ry="28" fill="#F2A0B5" stroke="#C96A8A" stroke-width="3"/>'
+      +'<g fill="#fff" opacity=".8"><circle cx="86" cy="158" r="4"/><circle cx="98" cy="176" r="4"/><circle cx="262" cy="158" r="4"/><circle cx="274" cy="176" r="4"/></g>';
+    s+='<path d="M180 132 Q222 132 220 186 Q218 230 192 248 L168 248 Q142 230 140 186 Q138 132 180 132Z" fill="#E88CA5" stroke="#C96A8A" stroke-width="3"/>'
+      +'<path d="M180 152 Q202 152 200 190 Q198 220 180 232 Q162 220 160 190 Q158 152 180 152Z" fill="#F6C7D4"/>';
+    s+='<path d="M180 248 L180 352" stroke="#D97B96" stroke-width="22" stroke-linecap="round"/>'
+      +'<ellipse cx="180" cy="372" rx="38" ry="17" fill="#EFA87E" stroke="'+OUT+'" stroke-width="2.8"/>';
+  }
+  s+=hotspotsSVG(hotspots);
+  return s+'</svg>';
 }
 
 /* ---------- Navegació de sistemes ---------- */
@@ -550,11 +958,16 @@ function renderExplore(){
   if(state.system==="reproductor"){ renderRepro(); return; }
   var items = itemsOf(state.system);
   var hotspots = items.map(function(i){
-    return {id:i.id,x:i.x,y:i.y,color:sys.color,label:i.name,
+    var d = displayPoint(i, state.system);
+    return {id:i.id,x:d.x,y:d.y,tx:d.tx,ty:d.ty,color:sys.color,label:i.name,name:i.name,
             state: state.selected===i.id ? "selected" : ""};
   });
   stage.innerHTML = bodySVG([state.system], hotspots);
-  hint.textContent = "Toca un punt del cos per descobrir què és.";
+  hint.textContent = state.system==="sentits"
+    ? "Cap ampliat: cada sentit té la seva etiqueta i el seu punt, sense tocar-se."
+    : state.system==="cos"
+    ? "La panxa és la zona ratllada entre la samarreta i els pantalons, amb el melic al centre. Toca un punt."
+    : "Toca un punt del cos per descobrir què és. Les línies de punts uneixen cada punt amb la seva part.";
   bindHotspots(function(id){ state.selected = id; renderExplore(); });
 
   var sel = state.selected ? byId(state.selected) : null;
@@ -590,7 +1003,7 @@ function renderRepro(){
   }
   var plate = REPRO[state.reproPlate];
   var hotspots = plate.items.map(function(i){
-    return {id:i.id,x:i.x,y:i.y,color:SYSTEMS.reproductor.color,label:i.name,
+    return {id:i.id,x:i.x,y:i.y,tx:i.tx,ty:i.ty,color:SYSTEMS.reproductor.color,label:i.name,name:i.name,
             state: state.selected===i.id ? "selected" : ""};
   });
   stage.innerHTML = reproSVG(state.reproPlate, hotspots);
@@ -638,7 +1051,7 @@ function gamePools(){
                   : "Òrgans i músculs de tots els sistemes.",
       items: ITEMS.filter(function(i){
         return ["respiratori","circulatori","digestiu","nervios","musculs"].indexOf(i.sys)>=0 && i.cicle<=c;}),
-      layers:["respiratori","circulatori","digestiu","nervios"]});
+      layers:["guia"]});
     pools.push({key:"parts", title:"Col·loca la part del cos",
       desc:"Parts del cos i sentits, per repassar.",
       items: ITEMS.filter(function(i){return i.sys==="cos"||i.sys==="sentits";}),
@@ -664,15 +1077,24 @@ function renderGameMenuOrGame(){
 function startGame(key){
   var pool = null;
   gamePools().forEach(function(p){ if(p.key===key) pool = p; });
-  /* Evita punts massa junts en una mateixa ronda */
-  var cand = shuffle(pool.items), chosen = [];
-  cand.forEach(function(i){
-    if(chosen.length>=6) return;
-    var ok = chosen.every(function(j){
-      var dx=i.x-j.x, dy=i.y-j.y; return dx*dx+dy*dy > 55*55; });
-    if(ok) chosen.push(i);
-  });
-  if(chosen.length<4) chosen = cand.slice(0, Math.min(6, cand.length));
+  /* Zones de destinació grans i separades: cap anell no toca el del costat */
+  function pick(minDist){
+    var cand = shuffle(pool.items), chosen = [];
+    cand.forEach(function(i){
+      if(chosen.length>=6) return;
+      var ok = chosen.every(function(j){
+        var dx=i.x-j.x, dy=i.y-j.y; return dx*dx+dy*dy > minDist*minDist; });
+      if(ok) chosen.push(i);
+    });
+    return chosen;
+  }
+  var chosen = [];
+  for(var t=0;t<60 && chosen.length<6;t++){
+    var attempt = pick(78);
+    if(attempt.length>chosen.length) chosen = attempt;
+  }
+  if(chosen.length<5) chosen = pick(64);
+  if(chosen.length<4) chosen = shuffle(pool.items).slice(0, Math.min(6, pool.items.length));
   state.game = { pool:pool, items:chosen, found:{}, sel:null, msg:"", msgKind:"" };
   renderGame();
 }
@@ -740,8 +1162,9 @@ function startQuiz(){
 function renderQuiz(){
   if(!state.quiz) startQuiz();
   var q = state.quiz, item = q.item;
-  stage.innerHTML = bodySVG([item.sys==="cos"?"cos":item.sys],
-    [{id:item.id,x:item.x,y:item.y,color:SYSTEMS[item.sys].color,label:item.name,state:"selected"}]);
+  var dp = displayPoint(item, item.sys);
+  stage.innerHTML = bodySVG([item.sys],
+    [{id:item.id,x:dp.x,y:dp.y,tx:dp.tx,ty:dp.ty,color:SYSTEMS[item.sys].color,label:item.name,name:item.name,state:"selected"}]);
   hint.textContent = "El punt marca on és. De quin sistema forma part?";
   var html = '<p class="progress">Quin sistema és?'
     + (q.total ? ' · '+q.right+' de '+q.total+' encertats' : '') + '</p>'
@@ -812,7 +1235,7 @@ var THEORY = {
    com:["Els ulls veuen.","Les orelles escolten.","El nas olora.","La llengua tasta.","La pell toca."],
    habits:["No miris el sol directament.","No cridis a prop de les orelles dels altres.","Tasta menjars nous a poc a poc."]},
  esquelet:{cicle:2, que:"L’esquelet és el conjunt d’ossos del cos. En tenim més de 200. Els ossos són durs, però el cos creix perquè a les puntes hi ha zones més toves que es van fent os.",
-   com:["L’esquelet dona forma al cos i ens sosté drets.","El crani protegeix el cervell i les costelles protegeixen el cor i els pulmons.","Les articulacions, com el colze i el genoll, permeten doblegar braços i cames.","La columna vertebral sosté el tronc i protegeix la medul·la espinal."],
+   com:["L’esquelet dona forma al cos i ens sosté drets.","El crani protegeix el cervell i les costelles protegeixen el cor i els pulmons.","Les articulacions, com el colze i el genoll, permeten doblegar braços i cames.","La columna vertebral sosté el tronc i protegeix la medul·la espinal.","Per a cicle superior: a la mà hi ha el carp, el metacarp i les falanges dels dits; al peu, el tars, el metatars i les falanges."],
    habits:["Menja aliments amb calci, com la llet, el iogurt o el formatge.","Fes exercici i juga a l’aire lliure: el sol ajuda els ossos.","Seu amb l’esquena recta i porta la motxilla amb les dues nanses."]},
  musculs:{cicle:2, que:"Els músculs són les parts toves que mouen el cos. N’hi ha més de 600. Quan un múscul es contreu, es fa més curt i estira l’os; quan es relaxa, torna a ser llarg.",
    com:["Els músculs estan units als ossos i els mouen com palanques.","Treballen en parelles: el bíceps doblega el braç i el tríceps l’estira.","També hi ha músculs que no controlem, com el cor, que batega sol.","Els músculs de la cara ens permeten somriure, parlar i mastegar."],
@@ -853,7 +1276,7 @@ function pictoSVG(item){
   var c = SYSTEMS[item.sys] ? SYSTEMS[item.sys].color : "#14A085";
   var k = pictoKind(item), ink = "#123B3C";
   var d = {
-   head:'<circle cx="32" cy="30" r="19" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3"/><path d="M13 28 Q16 10 32 10 Q48 10 51 28 Q42 16 32 17 Q22 16 13 28Z" fill="#7A4A21"/><circle cx="25" cy="31" r="2.6" fill="'+ink+'"/><circle cx="39" cy="31" r="2.6" fill="'+ink+'"/><path d="M25 41 Q32 47 39 41" fill="none" stroke="#B85C4A" stroke-width="3" stroke-linecap="round"/>',
+   head:'<ellipse cx="12" cy="33" rx="4" ry="7" fill="#F6C79B" stroke="'+ink+'" stroke-width="2.4"/><ellipse cx="52" cy="33" rx="4" ry="7" fill="#F6C79B" stroke="'+ink+'" stroke-width="2.4"/><circle cx="32" cy="31" r="20" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3"/><path d="M12 29 Q15 10 32 10 Q49 10 52 29 Q43 17 32 18 Q21 17 12 29Z" fill="#7A4A21"/><ellipse cx="24" cy="32" rx="4.4" ry="3.6" fill="#fff" stroke="'+ink+'" stroke-width="1.8"/><ellipse cx="40" cy="32" rx="4.4" ry="3.6" fill="#fff" stroke="'+ink+'" stroke-width="1.8"/><circle cx="24" cy="32" r="2" fill="#5B3A1E"/><circle cx="40" cy="32" r="2" fill="#5B3A1E"/><path d="M32 35 Q35 39 32 41" fill="none" stroke="#B97A4A" stroke-width="2.2" stroke-linecap="round"/><path d="M25 45 Q32 50 39 45" fill="none" stroke="#B85C4A" stroke-width="3" stroke-linecap="round"/>',
    eye:'<path d="M6 32 Q32 10 58 32 Q32 54 6 32Z" fill="#fff" stroke="'+ink+'" stroke-width="3"/><circle cx="32" cy="32" r="11" fill="'+c+'"/><circle cx="32" cy="32" r="5" fill="'+ink+'"/>',
    ear:'<path d="M42 12 Q18 14 18 34 Q18 48 32 52 Q44 55 44 44 Q44 36 36 34" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3"/><path d="M38 24 Q28 26 29 35" fill="none" stroke="'+c+'" stroke-width="3.5" stroke-linecap="round"/>',
    nose:'<path d="M36 10 L26 40 Q24 48 32 48 L44 48" fill="none" stroke="'+ink+'" stroke-width="3.5" stroke-linecap="round"/><circle cx="30" cy="48" r="2.4" fill="'+c+'"/><circle cx="42" cy="48" r="2.4" fill="'+c+'"/>',
@@ -862,12 +1285,14 @@ function pictoSVG(item){
    tooth:'<path d="M18 14 Q32 8 46 14 Q52 24 46 34 L42 52 Q36 54 34 42 L30 42 Q28 54 22 52 L18 34 Q12 24 18 14Z" fill="#fff" stroke="'+ink+'" stroke-width="3"/>',
    neck:'<circle cx="32" cy="18" r="12" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3"/><path d="M24 28 L24 44 Q32 50 40 44 L40 28" fill="#F6C79B" stroke="'+ink+'" stroke-width="3"/><path d="M14 56 Q32 46 50 56" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/>',
    elbow:'<path d="M18 8 L30 34 L52 40" fill="none" stroke="#F6C79B" stroke-width="15" stroke-linecap="round"/><circle cx="30" cy="34" r="9" fill="none" stroke="'+c+'" stroke-width="3.5"/>',
-   hand:'<path d="M22 56 L22 30 Q22 20 27 20 Q31 20 31 28 L31 16 Q31 10 35 10 Q39 10 39 16 L39 28 L41 14 Q42 9 46 10 Q50 11 49 18 L46 36 Q44 56 32 56Z" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3" stroke-linejoin="round"/>',
-   belly:'<ellipse cx="32" cy="34" rx="20" ry="24" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3"/><circle cx="32" cy="38" r="3.5" fill="'+c+'"/>',
+   hand:handSVG(30,38,{view:"palma",scale:0.60}),
+   belly:'<path d="M14 8 L50 8 L48 24 L16 24Z" fill="#14A085" stroke="'+ink+'" stroke-width="3"/><rect x="16" y="26" width="32" height="20" rx="7" fill="#FBD9B8" stroke="#FF7A59" stroke-width="2.6" stroke-dasharray="4 3"/><circle cx="32" cy="36" r="3" fill="none" stroke="'+ink+'" stroke-width="2.2"/><path d="M15 48 L49 48 L48 60 L35 60 L32 52 L29 60 L16 60Z" fill="#1D6FB8" stroke="'+ink+'" stroke-width="3"/>',
    knee:'<path d="M28 6 L30 30 L26 58 M42 6 L40 30 L45 58" fill="none" stroke="#F6C79B" stroke-width="13" stroke-linecap="round"/><circle cx="35" cy="32" r="9" fill="#fff" stroke="'+c+'" stroke-width="3.5"/>',
-   foot:'<path d="M24 8 L24 38 Q24 46 36 48 L50 50 Q56 51 55 57 Q54 62 46 62 L22 62 Q16 62 16 54 L16 30 Q16 8 24 8Z" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3"/>',
-   arm:'<path d="M16 10 Q34 8 40 24 L48 46" fill="none" stroke="#F6C79B" stroke-width="16" stroke-linecap="round"/><circle cx="50" cy="50" r="8" fill="#FBD9B8" stroke="'+ink+'" stroke-width="3"/>',
-   leg:'<path d="M26 6 L28 36 L28 54 M42 6 L40 36 L42 54" fill="none" stroke="#F6C79B" stroke-width="13" stroke-linecap="round"/><path d="M20 60 L36 60 M36 60 L52 60" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>',
+   foot:footSVG(32,33,{scale:0.92}),
+   arm:'<path d="M12 8 L24 24 L38 28" fill="none" stroke="#B97A4A" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8 L24 24 L38 28" fill="none" stroke="#F6C79B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>'
+     + handSVG(40,38,{view:"dors",scale:0.40,flipY:true}),
+   leg:'<path d="M20 6 L20 42 M45 6 L45 42" fill="none" stroke="#B97A4A" stroke-width="14" stroke-linecap="round"/><path d="M20 6 L20 42 M45 6 L45 42" fill="none" stroke="#F6C79B" stroke-width="10" stroke-linecap="round"/>'
+     + footSVG(20,50,{scale:0.38,flipX:true}) + footSVG(45,50,{scale:0.38}),
    skull:'<circle cx="32" cy="28" r="19" fill="#fff" stroke="'+ink+'" stroke-width="3"/><rect x="23" y="42" width="18" height="12" rx="4" fill="#fff" stroke="'+ink+'" stroke-width="3"/><circle cx="25" cy="29" r="4.5" fill="'+ink+'"/><circle cx="39" cy="29" r="4.5" fill="'+ink+'"/><path d="M32 34 L29 40 L35 40Z" fill="'+ink+'"/>',
    ribs:'<path d="M32 8 L32 56" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="'+c+'" stroke-width="4.5" stroke-linecap="round"><path d="M32 16 Q12 18 12 30"/><path d="M32 16 Q52 18 52 30"/><path d="M32 28 Q10 30 11 43"/><path d="M32 28 Q54 30 53 43"/><path d="M32 40 Q14 42 15 53"/><path d="M32 40 Q50 42 49 53"/></g>',
    spine:'<g fill="#fff" stroke="'+ink+'" stroke-width="2.6"><rect x="20" y="8" width="24" height="10" rx="4"/><rect x="20" y="20" width="24" height="10" rx="4"/><rect x="20" y="32" width="24" height="10" rx="4"/><rect x="20" y="44" width="24" height="10" rx="4"/></g><path d="M32 6 L32 58" stroke="'+c+'" stroke-width="3" stroke-dasharray="3 4"/>',
@@ -974,7 +1399,8 @@ function sheetFoot(extra){
 }
 function numberedHotspots(items){
   return items.map(function(i,idx){
-    return {id:i.id,x:i.x,y:i.y,color:SYSTEMS[i.sys].color,label:i.name,num:idx+1,state:""};
+    var d = displayPoint(i, i.sys);
+    return {id:i.id,x:d.x,y:d.y,tx:d.tx,ty:d.ty,color:SYSTEMS[i.sys].color,label:i.name,num:idx+1,state:""};
   });
 }
 function posterSheet(sysKey, blank){
@@ -1155,10 +1581,13 @@ function buildAssessment(cycle){
   /* 2 de col·locar */
   for(i=0;i<2;i++){
     item = picked[i];
-    others = shuffle(pool.filter(function(x){
-      if(x.id===item.id) return false;
-      var dx=x.x-item.x, dy=x.y-item.y; return dx*dx+dy*dy>55*55;
-    })).slice(0,3);
+    others = [];
+    shuffle(pool).forEach(function(x){
+      if(others.length>=3 || x.id===item.id) return;
+      var far = [item].concat(others).every(function(j){
+        var dx=x.x-j.x, dy=x.y-j.y; return dx*dx+dy*dy>76*76; });
+      if(far) others.push(x);
+    });
     qs.push({type:"place", sys:item.sys, itemId:item.id,
       prompt:"Toca al cos on és "+item.name.toLowerCase()+".",
       options:qOptions([item].concat(others), item), answerId:item.id,
@@ -1239,15 +1668,17 @@ function renderAssess(){
       var it = byId(o.itemId);
       var st = "";
       if(a.answered){ if(o.id===q.answerId) st="found"; else if(o.id===a.answered) st="selected"; }
-      return {id:o.id,x:it.x,y:it.y,color:SYSTEMS[it.sys].color,label:"Punt del cos",state:st};
+      return {id:o.id,x:it.x,y:it.y,color:SYSTEMS[it.sys].color,label:"Punt del cos",
+              name:(a.answered && o.id===q.answerId) ? it.name : "",state:st};
     });
     stage.innerHTML = bodySVG([item.sys], hot);
     hint.textContent = a.answered ? "El punt verd és el lloc correcte." : "Toca el punt del cos on creus que és.";
     if(!a.answered) bindHotspots(function(id){ answerAssess(id); });
   } else if(item){
+    var dp2 = displayPoint(item, item.sys);
     stage.innerHTML = bodySVG([item.sys],
       q.type==="system" ? null :
-      [{id:item.id,x:item.x,y:item.y,color:SYSTEMS[item.sys].color,label:item.name,state:"selected"}]);
+      [{id:item.id,x:dp2.x,y:dp2.y,tx:dp2.tx,ty:dp2.ty,color:SYSTEMS[item.sys].color,label:item.name,name:item.name,state:"selected"}]);
     hint.textContent = q.type==="picto" ? "Tria el pictograma correcte." : "Pensa-ho amb calma, sense presses.";
   } else {
     stage.innerHTML = bodySVG([q.sys], null);
