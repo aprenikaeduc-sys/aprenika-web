@@ -1,0 +1,1814 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Aprenika · Creador de fitxes (mostra)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1D6FB8; --teal:#14A085; --green:#3CB371; --coral:#FF7A59;
+    --ink:#123B3C; --bg:#F4FAF8; --card:#ffffff; --line:#D7E8E2;
+    --muted:#4d6b6c; --soft:#E7F3EF; --soft-blue:#E8F2FA; --soft-coral:#FFEEE9;
+    --shadow:0 10px 30px rgba(18,59,60,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d2224; --card:#143034; --ink:#eaf6f3; --muted:#a9c6c1; --line:#245057;
+      --soft:#173d3c; --soft-blue:#17384d; --soft-coral:#45302a; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  button:focus-visible,input:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:16px 16px 48px}
+
+  /* Capçalera de l'eina */
+  .topbar{display:flex;align-items:center;gap:12px;padding:6px 2px 14px}
+  .ak{width:44px;height:44px;flex:0 0 auto;border-radius:12px;background:var(--blue);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;letter-spacing:-1px;line-height:1}
+  .ak .k{color:#FFC9B8}
+  .topbar .brand{font-weight:900;font-size:20px;line-height:1.05}
+  .topbar .brand small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+  .topbar .spacer{flex:1}
+  .pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);
+    background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800;color:var(--muted)}
+  .pill .dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
+
+  .notice{display:flex;gap:12px;align-items:flex-start;background:var(--soft-coral);
+    border:1.5px solid #FFD3C4;border-radius:16px;padding:14px 16px;margin-bottom:18px}
+  @media (prefers-color-scheme: dark){.notice{border-color:#6b4436}}
+  .notice strong{font-size:16px}
+  .notice p{margin:2px 0 0;color:var(--muted);font-size:14.5px;line-height:1.45;font-weight:600}
+  .notice .bang{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--coral);
+    color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+
+  h1{font-size:clamp(28px,6vw,42px);line-height:1.08;margin:4px 0 8px;font-weight:900;letter-spacing:-.5px}
+  h1 .hl{color:var(--blue)}
+  .lead{color:var(--muted);font-size:17px;line-height:1.5;font-weight:600;margin:0 0 18px;max-width:720px}
+
+  /* Dues vies d'entrada */
+  .mode-selector{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:22px}
+  @media(min-width:640px){.mode-selector{grid-template-columns:1fr 1fr}}
+  .mode-card{text-align:left;border:2.5px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:20px;padding:18px;min-height:96px}
+  .mode-card strong{display:block;font-size:20px;font-weight:900;margin-bottom:5px}
+  .mode-card span{display:block;color:var(--muted);font-weight:600;line-height:1.5;font-size:14.5px}
+  .mode-card[aria-pressed="true"]{border-color:var(--teal);background:var(--soft)}
+  .mode-card[aria-pressed="true"] strong{color:#0f7a5c}
+  .mode-card.sa-card[aria-pressed="true"]{border-color:var(--blue);background:var(--soft-blue)}
+  .mode-card.sa-card[aria-pressed="true"] strong{color:var(--blue)}
+  @media (prefers-color-scheme: dark){.mode-card[aria-pressed="true"] strong{color:#7fe0c3}}
+  #modeSA[hidden],.layout[hidden]{display:none}
+
+  /* Pestanyes alumne / annex */
+  .view-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .view-tab{min-height:50px;border-radius:14px;border:2.5px solid var(--line);background:var(--card);
+    color:var(--ink);font-weight:900;padding:11px 18px;font-size:16px}
+  .view-tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .view-tab.annex-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink)}
+  @media (prefers-color-scheme: dark){.view-tab.annex-tab[aria-selected="true"]{background:#eaf6f3;color:#123B3C;border-color:#eaf6f3}}
+
+  /* Annex del mestre */
+  .sheet.annex::before{background:#123B3C}
+  .annex-warning{display:flex;gap:12px;align-items:flex-start;background:#FFF4E5;
+    border:2px solid #E8A33D;border-radius:14px;padding:13px 15px;margin:16px 0 4px}
+  .annex-warning .lock{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:#123B3C;
+    color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px}
+  .annex-warning p{margin:0;font-weight:700;line-height:1.5;font-size:15px;color:#5b4300}
+  .annex-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+  @media(min-width:640px){.annex-grid{grid-template-columns:1fr 1fr}}
+  .annex-item{background:#F4FAF8;border:1.5px solid #D7E8E2;border-radius:14px;padding:13px 15px}
+  .annex-item strong{display:block;color:#123B3C;margin-bottom:4px;font-size:15px}
+  .annex-item p{margin:0;color:#3d5a5b;font-weight:600;line-height:1.55;font-size:14.5px}
+  .origin-tag{display:inline-block;font-size:11.5px;font-weight:900;border-radius:999px;
+    padding:2px 9px;margin-left:7px;vertical-align:2px;background:#E8F2FA;color:#1D6FB8}
+  .origin-tag.proposal{background:#FFF4E5;color:#8a5a00}
+  .annex-note{margin:14px 0 0;color:#5b7672;font-weight:700;font-size:13.5px;line-height:1.55}
+  .annex .block>h4 .bnum{background:#123B3C}
+
+  /* Des de la SA */
+  .sa-panel{background:var(--soft-blue);border:1.5px solid var(--line);border-radius:22px;
+    padding:20px;margin-bottom:22px}
+  .sa-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+  .sa-head h2{font-size:clamp(22px,4.5vw,28px);margin:0;font-weight:900}
+  .sa-head .sa-name{font-weight:900;color:var(--blue);font-size:17px}
+  .sa-lead{color:var(--muted);font-weight:600;line-height:1.55;margin:8px 0 16px;max-width:780px}
+  .sa-chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px}
+  .sa-chain span{background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-weight:900;font-size:14px}
+  .sa-chain i{font-style:normal;color:var(--blue);font-weight:900}
+  .sa-core{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:18px}
+  @media(min-width:720px){.sa-core{grid-template-columns:repeat(2,1fr)}}
+  .sa-core-item{background:var(--card);border-radius:16px;padding:14px 16px}
+  .sa-core-item strong{display:block;margin-bottom:4px;color:var(--blue)}
+  .sa-core-item p{margin:0;color:var(--muted);font-weight:600;line-height:1.5;font-size:15px}
+  .sa-acts{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:860px){.sa-acts{grid-template-columns:repeat(3,1fr)}}
+  .sa-act{background:var(--card);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+  .sa-act .act-num{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;
+    display:grid;place-items:center;font-weight:900;margin-bottom:10px}
+  .sa-act:nth-child(2) .act-num{background:var(--teal)}
+  .sa-act:nth-child(3) .act-num{background:var(--coral)}
+  .sa-act h3{margin:0 0 6px;font-size:18px;font-weight:900;line-height:1.25}
+  .sa-act p{margin:0 0 10px;color:var(--muted);font-weight:600;line-height:1.5;font-size:14.5px}
+  .sa-act .evidence{font-size:13.5px}
+  .sa-act .evidence strong{color:var(--ink)}
+  .sa-act button{margin-top:auto;width:100%;min-height:50px;border:0;border-radius:14px;
+    background:var(--blue);color:#fff;font-weight:900;font-size:15px;padding:11px 14px}
+  .sa-act:nth-child(2) button{background:var(--teal)}
+  .sa-act:nth-child(3) button{background:var(--coral)}
+  .sa-note{margin:16px 2px 0;color:var(--muted);font-weight:600;line-height:1.55;font-size:14.5px}
+  .sa-note strong{color:var(--ink)}
+  .sa-banner{background:var(--soft-blue);border:1.5px solid var(--line);border-radius:16px;
+    padding:14px 16px;margin-bottom:14px}
+  .sa-banner h3{margin:0 0 8px;font-size:16.5px;font-weight:900}
+  .sa-banner dl{margin:0;display:grid;grid-template-columns:1fr;gap:6px}
+  @media(min-width:720px){.sa-banner dl{grid-template-columns:repeat(2,1fr)}}
+  .sa-banner dt{font-weight:900;color:var(--blue);display:inline}
+  .sa-banner dd{margin:0;display:inline;color:var(--muted);font-weight:600;line-height:1.45}
+  .sa-banner p{margin:10px 0 0;color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.45}
+
+  .sa-act .session-label{font-weight:900;color:var(--blue);font-size:13px;margin:0 0 4px}
+  .sa-act:nth-child(2) .session-label{color:var(--teal)}
+  .sa-act:nth-child(3) .session-label{color:#c94f30}
+  .sa-all{width:100%;min-height:54px;margin-top:14px;border-radius:16px;border:2.5px solid var(--blue);
+    background:var(--card);color:var(--blue);font-weight:900;font-size:16.5px;padding:12px 16px}
+  .sa-package{margin-top:14px;background:var(--card);border-radius:18px;padding:18px}
+  .sa-package h3{margin:0 0 4px;font-size:19px;font-weight:900}
+  .sa-package>p{margin:0 0 14px;color:var(--muted);font-weight:600;line-height:1.5;font-size:14.5px}
+  .pkg-item{border-top:1.5px dashed var(--line);padding:14px 0}
+  .pkg-item:first-of-type{border-top:0;padding-top:2px}
+  .pkg-item h4{margin:0 0 4px;font-size:16.5px;font-weight:900}
+  .pkg-item p{margin:0 0 10px;color:var(--muted);font-weight:600;line-height:1.5;font-size:14px}
+  .pkg-levels{display:flex;flex-wrap:wrap;gap:8px}
+  .pkg-levels button{min-height:44px;border-radius:999px;border:2px solid var(--line);
+    background:var(--card);color:var(--ink);font-weight:900;padding:9px 15px;font-size:14px}
+  .pkg-levels button:hover{border-color:var(--teal)}
+
+  .layout{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+  @media(min-width:960px){.layout{grid-template-columns:430px 1fr}.panel{position:sticky;top:14px}}
+
+  .panel{background:var(--card);border:1.5px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);padding:20px}
+  .step{padding:16px 0;border-bottom:1.5px dashed var(--line)}
+  .step:first-child{padding-top:2px}
+  .step:last-of-type{border-bottom:0}
+  .step-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .num{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;
+    display:grid;place-items:center;font-weight:900;font-size:15px;flex:0 0 auto}
+  .step:nth-child(3n) .num{background:var(--teal)}
+  .step:nth-child(3n+1) .num{background:var(--blue)}
+  .step:nth-child(4n) .num{background:var(--coral)}
+  .step-head h2{font-size:17px;margin:0;font-weight:900}
+  .step-head .hint{margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:700;text-align:right}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{min-height:44px;border:2px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:9px 16px;font-weight:800;font-size:15px;transition:border-color .15s,background .15s}
+  .chip:hover{border-color:var(--teal)}
+  .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .chip.teal[aria-pressed="true"]{background:var(--teal);border-color:var(--teal)}
+  .chip.coral[aria-pressed="true"]{background:var(--coral);border-color:var(--coral)}
+  .chip small{display:block;font-size:12px;font-weight:700;opacity:.85}
+  .chip.big{border-radius:16px;text-align:left;padding:10px 14px;flex:1 1 150px}
+  .theme-input{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;
+    padding:12px 14px;font-size:16px;font-weight:700;background:var(--card);color:var(--ink)}
+  .theme-input::placeholder{color:var(--muted);font-weight:600}
+  .quick{margin-top:12px}
+  .quick p{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--muted)}
+  .quick .chip{font-size:13.5px;min-height:40px;padding:7px 12px;border-style:dashed}
+  .quick .chip[aria-pressed="true"]{border-style:solid}
+
+  .generate{width:100%;min-height:60px;border:0;border-radius:18px;background:var(--teal);
+    color:#fff;font-size:19px;font-weight:900;margin-top:18px;box-shadow:0 8px 20px rgba(20,160,133,.35)}
+  .generate:active{transform:translateY(1px)}
+  .dirty{display:none;margin-top:10px;text-align:center;font-size:13.5px;font-weight:800;color:var(--coral)}
+  .dirty.on{display:block}
+  .gen-note{margin:10px 2px 0;font-size:13px;color:var(--muted);font-weight:600;line-height:1.45;text-align:center}
+
+  /* Resultats */
+  .result-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+  .result-head h2{font-size:22px;margin:0;font-weight:900}
+  .result-head .meta{color:var(--muted);font-weight:700;font-size:14px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--card);
+    color:var(--ink);font-weight:900;padding:10px 18px;font-size:15.5px}
+  .tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  @media (prefers-color-scheme: dark){.tab[aria-selected="true"]{background:#eaf6f3;color:#123B3C;border-color:#eaf6f3}}
+  .tab .tag{font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+  .tag-suport{background:#E8F2FA;color:#1D6FB8}.tag-nucli{background:#E4F4EC;color:#0f7a5c}.tag-repte{background:#FFEEE9;color:#c94f30}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+  .btn{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);
+    color:var(--ink);font-weight:900;padding:11px 16px;font-size:15px}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.on{background:var(--coral);border-color:var(--coral);color:#fff}
+  .edit-note{display:none;font-size:13.5px;font-weight:700;color:var(--muted);margin:8px 2px 0}
+  .edit-note.on{display:block}
+
+  /* Full A4 */
+  .sheet-scroll{overflow-x:auto;padding:4px 2px 14px}
+  .sheet{background:#fff;color:#173a3b;width:100%;min-width:320px;border-radius:6px;
+    box-shadow:0 14px 38px rgba(18,59,60,.18);padding:26px 26px 20px;position:relative;
+    font-size:16.5px;line-height:1.55}
+  @media(min-width:640px){.sheet{padding:38px 44px 28px;font-size:17.5px}}
+  .sheet::before{content:"";position:absolute;inset:0 0 auto 0;height:9px;border-radius:6px 6px 0 0;
+    background:linear-gradient(90deg,var(--blue) 0 40%,var(--teal) 40% 72%,var(--coral) 72% 100%)}
+  .sheet-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-top:6px}
+  .sheet .kicker{font-size:12.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#1D6FB8;margin:0 0 4px}
+  .sheet h3{font-size:clamp(24px,5.4vw,34px);line-height:1.12;margin:0;font-weight:900;color:#123B3C}
+  .sheet .subtitle{margin:6px 0 0;color:#4d6b6c;font-weight:700;font-size:15.5px}
+  .level-badge{flex:0 0 auto;font-weight:900;font-size:13px;border-radius:999px;padding:7px 13px;margin-top:4px}
+  .lb-suport{background:#E8F2FA;color:#1D6FB8}.lb-nucli{background:#E4F4EC;color:#0f7a5c}.lb-repte{background:#FFEEE9;color:#c94f30}
+  .name-row{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin:20px 0 4px;font-weight:800;font-size:15px;color:#123B3C}
+  .name-row .line{border-bottom:2px dotted #9db8b4;min-height:26px;display:flex;align-items:flex-end;gap:8px}
+  .name-row .line span{color:#4d6b6c;font-size:13px;padding-bottom:3px}
+  .objective{background:#F4FAF8;border:1.5px solid #D7E8E2;border-radius:12px;padding:11px 14px;margin:16px 0 4px;font-size:15.5px}
+  .objective strong{color:#0f7a5c}
+  .self-assess{margin-top:26px;border-top:2px dashed #C9DCD6;padding-top:18px;break-inside:avoid}
+  .self-assess h4{font-size:18px;margin:0 0 4px;font-weight:900;color:#123B3C}
+  .self-assess .sa-intro{margin:0 0 14px;color:#4d6b6c;font-weight:700;font-size:14.5px}
+  .self-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;
+    border-bottom:1.5px solid #E3ECE9}
+  .self-row p{margin:0;font-weight:700;flex:1 1 220px}
+  .self-choices{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 260px}
+  .self-choice{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 1 74px;
+    border:1.8px solid #C9DCD6;border-radius:14px;padding:8px 6px;background:#fff}
+  .self-choice small{font-size:11.5px;font-weight:900;color:#4d6b6c;text-align:center;line-height:1.25}
+  .self-choice .face{width:40px;height:40px}
+  .self-choice.pill{flex-direction:row;flex:0 1 auto;border-radius:999px;padding:9px 14px}
+  .self-choice.pill small{font-size:13px;color:#123B3C}
+  .self-choice .light{width:14px;height:14px;border-radius:50%;flex:0 0 auto}
+  .light-sol{background:#3CB371}.light-ajuda{background:#F2B705}.light-costa{background:#FF7A59}
+  .self-hard{margin-top:16px;font-weight:800;color:#123B3C}
+  .self-note{margin-top:18px;color:#5b7672;font-size:13.5px;font-weight:700;line-height:1.5}
+  .instructions{font-weight:800;color:#123B3C;margin:16px 0 4px}
+  .block{margin-top:20px}
+  .block>h4{font-size:18px;margin:0 0 10px;font-weight:900;color:#123B3C;display:flex;gap:9px;align-items:center}
+  .block>h4 .bnum{width:27px;height:27px;border-radius:8px;background:#1D6FB8;color:#fff;
+    display:grid;place-items:center;font-size:14.5px;flex:0 0 auto}
+  .reading{background:#FDFDFB;border:1.5px solid #E3ECE9;border-radius:14px;padding:16px 18px}
+  .reading p{margin:0 0 12px}
+  .reading p:last-child{margin-bottom:0}
+  .q{margin:0 0 16px}
+  .q p{margin:0 0 6px;font-weight:700}
+  .q .qnum{color:#1D6FB8;font-weight:900}
+  .write-lines{margin-top:8px}
+  .write-lines i{display:block;height:34px;border-bottom:1.8px solid #C9DCD6}
+  .options{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .options span{border:1.8px solid #C9DCD6;border-radius:999px;padding:7px 14px;font-weight:800;font-size:15px;background:#fff}
+  .wordbank{display:flex;flex-wrap:wrap;gap:8px;background:#E8F2FA;border-radius:12px;padding:12px 14px;margin:10px 0}
+  .wordbank b{width:100%;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#1D6FB8}
+  .wordbank span{background:#fff;border-radius:999px;padding:6px 13px;font-weight:900}
+  .syl{font-weight:900}
+  .syl .s1{color:#1D6FB8}.syl .s2{color:#e05a38}.syl .s3{color:#0f7a5c}.syl .s4{color:#7a4fb0}
+  .syl .sep{color:#9db8b4;font-weight:700}
+  table.words{width:100%;border-collapse:collapse;margin-top:6px}
+  table.words th{text-align:left;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#4d6b6c;
+    padding:8px 10px;border-bottom:2px solid #D7E8E2}
+  table.words td{padding:11px 10px;border-bottom:1.5px solid #E3ECE9;vertical-align:middle}
+  .count-box{display:inline-grid;place-items:center;width:38px;height:38px;border:2px solid #9db8b4;border-radius:9px}
+  .visual{margin:8px 0 2px;background:#F4FAF8;border:1.5px dashed #B9D6CC;border-radius:12px;padding:10px 14px}
+  .visual .vlabel{font-size:12.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#0f7a5c;display:block;margin-bottom:7px}
+  .dots{display:flex;flex-wrap:wrap;gap:14px}
+  .dots .grp{display:grid;grid-template-columns:repeat(4,13px);gap:4px;padding:7px;border:1.5px solid #D7E8E2;border-radius:10px;background:#fff}
+  .dots .grp i{width:13px;height:13px;border-radius:50%;background:#1D6FB8}
+  .tens{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .tens .bar{width:64px;height:16px;border-radius:5px;background:repeating-linear-gradient(90deg,#14A085 0 5px,#0f7a5c 5px 6.4px)}
+  .tens .unit{width:13px;height:13px;border-radius:50%;background:#FF7A59}
+  .answer-box{display:inline-block;min-width:110px;border:2px solid #9db8b4;border-radius:10px;min-height:40px;vertical-align:middle;margin-left:8px}
+  .draw-box{border:2px dashed #B9D6CC;border-radius:14px;min-height:150px;margin-top:10px;
+    display:grid;place-items:center;color:#8aa8a2;font-weight:800;font-size:14px;padding:16px;text-align:center}
+  .sheet-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    margin-top:26px;padding-top:14px;border-top:1.5px solid #E3ECE9;color:#7d9791;font-size:13px;font-weight:700}
+  .sheet-foot .mini-ak{display:inline-flex;align-items:center;justify-content:center;width:28px;height:26px;border-radius:7px;
+    background:#1D6FB8;color:#fff;font-weight:900;font-size:12px;vertical-align:-7px;margin-right:6px;line-height:1}
+  .sheet-foot .mini-ak .k{color:#FFC9B8}
+  .sheet-foot>span:first-child{white-space:nowrap}
+  .page2{margin-top:22px}
+  .page-tag{display:inline-block;background:#123B3C;color:#fff;font-weight:900;font-size:12.5px;
+    border-radius:999px;padding:5px 12px;margin-bottom:6px}
+
+  /* Adaptacions */
+  .sheet.easy-read{font-family:"Atkinson Hyperlegible","Nunito",sans-serif;font-size:20px;line-height:1.85;letter-spacing:.035em;word-spacing:.08em}
+  .sheet.easy-read h3{font-size:clamp(27px,6vw,38px)}
+  .sheet.easy-read .write-lines i{height:44px}
+  body.calm *{animation:none!important;transition:none!important}
+  body.calm .sheet::before{background:#B9D6CC}
+  body.calm .chip[aria-pressed="true"],body.calm .generate{background:#4d7a78;border-color:#4d7a78;box-shadow:none}
+  body.calm .notice{background:var(--soft);border-color:var(--line)}
+  body.calm .notice .bang{background:#4d7a78}
+
+  .sheet [contenteditable="true"]{outline:2px dashed #FF7A59;outline-offset:3px;border-radius:4px}
+
+  /* Generant */
+  .generating{display:none;background:var(--card);border:1.5px solid var(--line);border-radius:22px;
+    padding:44px 24px;text-align:center;box-shadow:var(--shadow)}
+  .generating.on{display:block}
+  .generating .spin{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;
+    border:6px solid var(--soft);border-top-color:var(--teal);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .generating p{margin:0;font-weight:900;font-size:18px}
+  .generating small{color:var(--muted);font-weight:700}
+
+  /* Nota producte real */
+  .real{margin-top:34px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px}
+  .real h2{margin:0 0 6px;font-size:20px;font-weight:900}
+  .real p{color:var(--muted);font-weight:600;line-height:1.55;margin:0 0 14px}
+  .real-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:720px){.real-grid{grid-template-columns:repeat(2,1fr)}}
+  .real-item{background:var(--soft);border-radius:16px;padding:15px 16px}
+  .real-item strong{display:block;margin-bottom:4px}
+  .real-item span{color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.5}
+
+  /* Mode impressió en pantalla */
+  .print-bar{display:none}
+  body.print-mode .tool,body.print-mode .real,body.print-mode .notice,body.print-mode .hero,body.print-mode .mode-selector,
+  body.print-mode .sa-panel,body.print-mode .sa-banner,
+  body.print-mode .result-head,body.print-mode .tabs,body.print-mode .actions,body.print-mode .edit-note{display:none!important}
+  body.print-mode .layout{grid-template-columns:1fr}
+  body.print-mode .print-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+  .print-bar p{margin:0;font-weight:700;color:var(--muted);flex:1 1 260px;line-height:1.45}
+
+  @media print{
+    @page{size:A4;margin:14mm}
+    body{background:#fff;padding:0}
+    .wrap{max-width:none;padding:0}
+    .topbar,.notice,.hero,.mode-selector,.sa-panel,.sa-banner,.panel,.result-head,.view-tabs,.tabs,.actions,.edit-note,.real,.print-bar,.generating{display:none!important}
+    .layout{display:block}
+    .sheet-scroll{overflow:visible;padding:0}
+    .sheet{box-shadow:none;border-radius:0;min-width:0;padding:0;color:#000;font-size:12.5pt}
+    .sheet::before{display:none}
+    .sheet h3,.sheet .instructions,.block>h4,.name-row{color:#000}
+    .sheet .kicker,.sheet .subtitle,.objective,.objective strong,.q .qnum,.wordbank b,.visual .vlabel{color:#000}
+    .objective,.reading,.wordbank,.visual,.draw-box{background:#fff;border-color:#999}
+    .annex-warning{background:#fff;border-color:#000}
+    .annex-warning .lock{background:#000}
+    .annex-warning p{color:#000}
+    .annex-item{background:#fff;border-color:#999}
+    .annex-item strong{color:#000}
+    .annex-item p,.annex-note{color:#222}
+    .origin-tag{background:#fff;border:1.2px solid #000;color:#000}
+    .annex .block>h4 .bnum{background:#000}
+    .self-assess h4,.self-hard{color:#000}
+    .self-assess{border-top-color:#999}
+    .self-row{border-bottom-color:#ccc}
+    .self-choice{border-color:#999}
+    .self-choice small,.self-assess .sa-intro{color:#333}
+    .light-sol{background:#000}.light-ajuda{background:#888}.light-costa{background:#fff;border:2px solid #000}
+    .wordbank span,.options span,.dots .grp{border-color:#999}
+    .syl .s1,.syl .s2,.syl .s3,.syl .s4{color:#000}
+    .dots .grp i{background:#000}
+    .tens .bar{background:repeating-linear-gradient(90deg,#444 0 5px,#fff 5px 6.4px);border:1px solid #444}
+    .tens .unit{background:#000}
+    .level-badge{background:#fff;border:1.5px solid #000;color:#000}
+    .block>h4 .bnum{background:#000}
+    .page-tag{background:#000}
+    .page2{break-before:page;margin-top:0}
+    .block{break-inside:avoid}
+    .sheet-foot{color:#444}
+    .sheet-foot .mini-ak{background:#000}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="ak" aria-hidden="true">A<span class="k">K</span></div>
+    <div class="brand">Aprenika<small>Creador de fitxes</small></div>
+    <div class="spacer"></div>
+    <span class="pill"><span class="dot"></span>Mostra</span>
+  </header>
+
+  <div class="notice" role="note">
+    <div class="bang" aria-hidden="true">!</div>
+    <div>
+      <strong>Mostra: contingut d'exemple, encara sense IA connectada.</strong>
+      <p>Res no es guarda i cap fitxa s'envia enlloc. Tria curs, àrea i tema i mira com quedaria la fitxa generada, amb versions de suport, nucli i repte.</p>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Del tema a la fitxa <span class="hl">imprimible</span>, en un minut</h1>
+    <p class="lead">Tria com vols començar: una <strong>fitxa solta d'un tema</strong> o una fitxa <strong>des de la teva SA</strong> ja elaborada. En tots dos casos, l'alumne rep un full net amb el seu objectiu i l'autoavaluació, i tu reps un <strong>annex del mestre</strong> separat amb objectiu, criteri, saber, evidència i solucions.</p>
+  </div>
+
+  <div class="mode-selector" role="group" aria-label="Com vols crear la fitxa?">
+    <button class="mode-card" id="modeSoltaBtn" type="button" aria-pressed="true">
+      <strong>Fitxa solta d'un tema</strong>
+      <span>Tria curs, àrea, tema lliure, tipus de fitxa, nivells i adaptacions. Sense SA: per a un tema puntual, un repàs o un deure.</span>
+    </button>
+    <button class="mode-card sa-card" id="modeSABtn" type="button" aria-pressed="false">
+      <strong>Des de la teva SA</strong>
+      <span>Parteix d'una activitat de la SA elaborada: la fitxa hereta objectiu, criteri, saber i evidència, que van a l'annex del mestre.</span>
+    </button>
+  </div>
+
+  <div id="modeSA" hidden>
+
+  <section class="sa-panel" aria-label="Crea fitxes des de la teva SA">
+    <div class="sa-head">
+      <h2>Des de la teva SA</h2>
+      <span class="sa-name">SA «Els oficis» · Medi · 1r</span>
+    </div>
+    <p class="sa-lead">Si ja tens la SA elaborada al programador, no has de tornar a escriure res: tria una activitat i la fitxa <strong>hereta l'objectiu, el criteri, el saber i l'evidència de la SA</strong>. Tot això va a l'<strong>annex del mestre</strong>, no al full de l'alumne, que només veu el seu objectiu i l'autoavaluació.</p>
+    <div class="sa-chain" aria-hidden="true">
+      <span>SA elaborada</span><i>→</i><span>Nucli curricular</span><i>→</i>
+      <span>Activitat de la sessió</span><i>→</i><span>Fitxa Suport / Nucli / Repte</span>
+    </div>
+
+    <div class="sa-core">
+      <div class="sa-core-item"><strong>Curs i àrea</strong>
+        <p>1r de primària · Medi. El repte de la SA: descobrir qui treballa al nostre voltant i com ens ajuda.</p></div>
+      <div class="sa-core-item"><strong>Objectiu</strong>
+        <p>Reconèixer oficis de l'entorn proper, explicar què fa cadascú i valorar com la seva feina ajuda la comunitat.</p></div>
+      <div class="sa-core-item"><strong>Criteri d'avaluació</strong>
+        <p>Identificar oficis propers i relacionar cada ofici amb la feina que fa i les eines que fa servir, expressant-ho amb frases senzilles.</p></div>
+      <div class="sa-core-item"><strong>Saber</strong>
+        <p>Els oficis de l'entorn proper: feines, eines i llocs de treball, i com el treball de les persones cobreix les necessitats de tothom.</p></div>
+    </div>
+
+    <div class="sa-acts">
+      <article class="sa-act">
+        <span class="act-num">1</span>
+        <p class="session-label">Sessió 1</p>
+        <h3>Què fa cada ofici?</h3>
+        <p>Observem imatges d'oficis i relacionem cada ofici amb la seva feina i la seva eina.</p>
+        <p><strong>Objectiu:</strong> relacionar cada ofici amb la feina que fa i l'eina que fa servir.</p>
+        <p class="evidence"><strong>Evidència:</strong> la fitxa de relació ofici–feina–eina, completada.</p>
+        <button type="button" data-sa-activity="1">Crea la fitxa d'aquesta activitat</button>
+      </article>
+      <article class="sa-act">
+        <span class="act-num">2</span>
+        <p class="session-label">Sessió 2</p>
+        <h3>Entrevistem un ofici</h3>
+        <p>Preparem preguntes, escoltem una persona que ens explica la seva feina i anotem què hem après.</p>
+        <p><strong>Objectiu:</strong> preparar preguntes per entrevistar una persona sobre la seva feina i anotar què hem après.</p>
+        <p class="evidence"><strong>Evidència:</strong> les preguntes preparades i una cosa apresa, escrita o dibuixada.</p>
+        <button type="button" data-sa-activity="2">Crea la fitxa d'aquesta activitat</button>
+      </article>
+      <article class="sa-act">
+        <span class="act-num">3</span>
+        <p class="session-label">Sessió 3</p>
+        <h3>El nostre mercat de l'aula</h3>
+        <p>Muntem parades a l'aula, fem de venedors i compradors i paguem amb monedes d'euro de joguina.</p>
+        <p><strong>Objectiu:</strong> fer de venedors i compradors al mercat de l'aula, anomenant l'ofici de cada parada i pagant amb monedes d'euro.</p>
+        <p class="evidence"><strong>Evidència:</strong> participa al mercat, anomena l'ofici de cada parada i resol la compra.</p>
+        <button type="button" data-sa-activity="3">Crea la fitxa d'aquesta activitat</button>
+      </article>
+    </div>
+
+    <button class="sa-all" id="saAllBtn" type="button">Crea totes les fitxes de la SA</button>
+    <div class="sa-package" id="saPackage" hidden></div>
+
+    <p class="sa-note"><strong>En guardar-la, la fitxa quedaria lligada a la SA i a la classe (Pro)</strong>, perquè la tornis a trobar amb la programació i sàpigues a quina activitat i a quin criteri respon. A la mostra no es guarda res: prova els tres botons i mira el full de l'alumne i l'annex del mestre per separat.</p>
+  </section>
+  <div id="saResultSlot"></div>
+  </div>
+
+  <div class="print-bar">
+    <p id="printBarText"><strong>Vista neta per imprimir o desar en PDF.</strong> Fes servir l'opció «Imprimeix» del teu navegador o dispositiu i tria la impressora o «Desa com a PDF».</p>
+    <button class="btn" id="exitPrint" type="button">Torna a l'eina</button>
+  </div>
+
+  <div class="layout" id="modeSoltaLayout">
+    <!-- Panell de tria -->
+    <section class="panel tool" aria-label="Tria de la fitxa">
+      <div class="step">
+        <div class="step-head"><span class="num">1</span><h2>Curs</h2></div>
+        <div class="chips" id="courseChips"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="num">2</span><h2>Àrea</h2></div>
+        <div class="chips" id="areaChips"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="num">3</span><h2>Tema</h2><span class="hint">Escriu-lo<br>amb les teves paraules</span></div>
+        <input class="theme-input" id="themeInput" type="text" maxlength="70"
+          placeholder="Per exemple: els animals del bosc" value="els animals del bosc"
+          aria-label="Tema de la fitxa">
+        <div class="quick">
+          <p>Exemples ràpids per provar la mostra:</p>
+          <div class="chips" id="quickChips"></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="num">4</span><h2>Tipus de fitxa</h2></div>
+        <div class="chips" id="typeChips"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="num">5</span><h2>Nivells a generar</h2><span class="hint">En pots<br>marcar més d'un</span></div>
+        <div class="chips" id="levelChips"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="num">6</span><h2>Adaptacions</h2><span class="hint">Opcional</span></div>
+        <div class="chips" id="adaptChips"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="num">7</span><h2>Pàgines</h2></div>
+        <div class="chips" id="pageChips"></div>
+      </div>
+
+      <button class="generate" id="generateBtn" type="button">Genera la fitxa</button>
+      <p class="dirty" id="dirtyMsg">Has canviat la tria: prem «Genera la fitxa» per veure-la.</p>
+      <p class="gen-note">A la mostra, la generació és simulada amb contingut d'exemple revisat. Al producte real, la IA escriuria el contingut i les plantilles d'Aprenika en farien el disseny.</p>
+    </section>
+
+    <!-- Resultat -->
+    <section id="resultSection" aria-label="Fitxa generada">
+      <div class="generating" id="generating" aria-live="polite">
+        <div class="spin" aria-hidden="true"></div>
+        <p id="genStep">Preparant la fitxa…</p>
+        <small>Simulació de la mostra</small>
+      </div>
+
+      <div id="result">
+        <div class="result-head">
+          <h2 id="resultTitle">La teva fitxa</h2>
+          <span class="meta" id="resultMeta"></span>
+        </div>
+        <div class="sa-banner" id="saBanner" hidden></div>
+        <div class="view-tabs" role="tablist" aria-label="Full de l'alumne o annex del mestre">
+          <button class="view-tab" id="viewAlumneBtn" type="button" role="tab" aria-selected="true">Fitxa de l'alumne</button>
+          <button class="view-tab annex-tab" id="viewAnnexBtn" type="button" role="tab" aria-selected="false">Annex del mestre</button>
+        </div>
+        <div class="tabs" id="levelTabs" role="tablist" aria-label="Nivells de la fitxa"></div>
+        <div class="sheet-scroll"><div id="sheetHolder"></div></div>
+        <div class="actions">
+          <button class="btn primary" id="printStudentBtn" type="button">Imprimeix la fitxa</button>
+          <button class="btn" id="printAnnexBtn" type="button">Imprimeix l'annex del mestre</button>
+          <button class="btn" id="editBtn" type="button">Edita</button>
+          <button class="btn" id="regenBtn" type="button">Fes una altra fitxa d'aquest objectiu</button>
+          <button class="btn" id="nextSessionBtn" type="button" hidden>Fitxa de la sessió següent</button>
+        </div>
+        <p class="edit-note" id="editNote">Mode edició: toca qualsevol text del full que veus —fitxa de l'alumne o annex del mestre— per canviar-lo abans d'imprimir. Els canvis no es guarden; són només per a aquesta impressió.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="real" aria-label="Com seria el producte real">
+    <h2>Com seria el producte real</h2>
+    <p>Aquesta mostra ensenya el resultat, no el motor. Si la peça tira endavant, funcionaria així:</p>
+    <div class="real-grid">
+      <div class="real-item"><strong>Quota gratuïta amb registre</strong><span>Unes quantes fitxes al mes per provar-ho de debò, sense targeta.</span></div>
+      <div class="real-item"><strong>Quota Pro segons el cost real</strong><span>Generar té un cost per fitxa; la quota del pla Pro es fixaria després de mesurar-lo, sense sorpreses.</span></div>
+      <div class="real-item"><strong>Revisió del mestre, sempre</strong><span>La IA s'equivoca en accents, càlculs i fets. Per això la fitxa s'edita abans d'imprimir i porta solucions a part.</span></div>
+      <div class="real-item"><strong>Sense noms d'alumnes</strong><span>A la generació no hi entra cap dada personal: només curs, àrea, tema i adaptacions.</span></div>
+      <div class="real-item"><strong>Fitxa solta o des de la SA</strong><span>Dues vies igual de visibles: fitxa solta d'un tema, amb objectiu, criteri i saber proposats a l'annex perquè els revisis, o fitxa des d'una activitat de la SA, que els hereta de la programació.</span></div>
+      <div class="real-item"><strong>Annex del mestre, sempre a part</strong><span>Objectiu formal, criteri, saber, evidència, solucions i notes d'ús van en un full separat que no es reparteix a l'alumnat. L'alumne només veu el seu objectiu, les activitats i l'autoavaluació del procediment.</span></div>
+      <div class="real-item"><strong>Lligada a la SA i a la classe (Pro)</strong><span>La fitxa creada des d'una activitat quedaria guardada dins la SA, amb l'objectiu, el criteri, el saber i l'evidència que n'ha heretat, a punt per tornar-la a imprimir o compartir-la amb la classe.</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Estat ---------- */
+  var state = {
+    course:"3r", area:"Llengua", theme:"els animals del bosc", type:"comprensio",
+    levels:{suport:true, nucli:true, repte:true},
+    adapt:{lectura:false, nombres:false, calma:false},
+    pages:1, variant:1, activeLevel:"nucli", view:"alumne", mode:"solta", editing:false,
+    saActivity:null
+  };
+  var generated = null; // {config, levels:{suport:sheet,...}}
+
+  var COURSES = ["I5","1r","2n","3r","4t","5è","6è"];
+  var AREAS = ["Llengua","Matemàtiques","Medi","Anglès"];
+  var TYPES = [
+    {id:"comprensio", label:"Comprensió lectora", sub:"Text curt i preguntes"},
+    {id:"problemes", label:"Problemes", sub:"Càlcul amb context"},
+    {id:"vocabulari", label:"Vocabulari i síl·labes", sub:"Paraules i accents"},
+    {id:"medi", label:"Medi", sub:"Observar i explicar"}
+  ];
+  var LEVELS = [
+    {id:"suport", label:"Suport", sub:"Ajuda visual i menys ítems", cls:"teal"},
+    {id:"nucli", label:"Nucli", sub:"El nivell del curs", cls:""},
+    {id:"repte", label:"Repte", sub:"Preguntes obertes", cls:"coral"}
+  ];
+  var ADAPTS = [
+    {id:"lectura", label:"Lectura fàcil", sub:"Dislèxia: lletra gran i espaiada"},
+    {id:"nombres", label:"Nombres visuals", sub:"Punts i barres de desenes"},
+    {id:"calma", label:"Mode calma", sub:"Sense animacions ni colors forts"}
+  ];
+  var QUICK = [
+    {label:"3r · Animals del bosc", course:"3r", area:"Llengua", theme:"els animals del bosc", type:"comprensio"},
+    {label:"4t · Multiplicació i divisió", course:"4t", area:"Matemàtiques", theme:"la multiplicació i la divisió", type:"problemes"},
+    {label:"2n · Síl·labes del bosc", course:"2n", area:"Llengua", theme:"paraules del bosc", type:"vocabulari"}
+  ];
+
+  /* ---------- Utilitats ---------- */
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function cap(s){s=String(s||"").trim();return s? s.charAt(0).toUpperCase()+s.slice(1):s;}
+  function lines(n){var h='<div class="write-lines" aria-hidden="true">';for(var i=0;i<n;i++)h+="<i></i>";return h+"</div>";}
+  function options(list){return '<div class="options">'+list.map(function(o){return "<span>"+esc(o)+"</span>";}).join("")+"</div>";}
+  function wordbank(title,words){return '<div class="wordbank"><b>'+esc(title)+"</b>"+
+    words.map(function(w){return "<span>"+w+"</span>";}).join("")+"</div>";}
+  // Síl·labes de colors: parts = ["pa","pa","llo","na"]
+  function syl(parts){
+    return '<span class="syl">'+parts.map(function(p,i){
+      return '<span class="s'+((i%4)+1)+'">'+esc(p)+"</span>";
+    }).join('<span class="sep">-</span>')+"</span>";
+  }
+  function dotsVisual(groups,per,label){
+    var h='<div class="visual"><span class="vlabel">'+esc(label||"Ajuda visual")+'</span><div class="dots">';
+    for(var g=0;g<groups;g++){h+='<span class="grp">';for(var i=0;i<per;i++)h+="<i></i>";h+="</span>";}
+    return h+"</div></div>";
+  }
+  function tensVisual(n,label){
+    var tens=Math.floor(n/10), units=n%10, h='<div class="visual"><span class="vlabel">'+
+      esc(label||("El nombre "+n+": desenes i unitats"))+'</span><div class="tens">';
+    for(var i=0;i<tens;i++)h+='<span class="bar"></span>';
+    for(var j=0;j<units;j++)h+='<span class="unit"></span>';
+    return h+"</div></div>";
+  }
+
+  /* ---------- Contingut d'exemple A: 3r comprensió ---------- */
+  function sheetReading(level,variant){
+    var title="Els animals del bosc";
+    if(level==="suport"){
+      return {
+        title:title, subtitle:"Comprensió lectora · 3r de primària",
+        objective:"Llegir un conte curt i trobar qui fa què.",
+        instructions:"Llegeix el conte a poc a poc. Després respon amb ajuda del banc de paraules.",
+        blocks:[
+          {h:"Llegeix el conte", body:
+            '<div class="reading"><p>L\'esquirol <strong>Bru</strong> busca glans al bosc. Prop del riu troba la tortuga <strong>Marta</strong>.</p>'+
+            "<p>La Marta vol anar a la clariana, però el camí és ple de branques. Bru aparta les branques i marca el camí amb <strong>tres pedres blanques</strong>.</p>"+
+            "<p>La Marta el segueix a poc a poc. A la clariana troben glans i castanyes. Estan molt contents.</p></div>"+
+            wordbank("Banc de paraules",["es-qui-rol","tor-tu-ga","gla","cla-ri-a-na","bran-ques"].map(function(w){
+              return syl(w.split("-"));}).concat([])),
+           sol:"Lectura. Paraules del banc: esquirol, tortuga, gla, clariana, branques."},
+          {h:"Tria la resposta bona", body:
+            '<div class="q"><p><span class="qnum">1.</span> Què busca en Bru?</p>'+options(["Glans","Peixos","Flors"])+"</div>"+
+            '<div class="q"><p><span class="qnum">2.</span> Qui troba prop del riu?</p>'+options(["Un conill","La tortuga Marta","Un ocell"])+"</div>"+
+            '<div class="q"><p><span class="qnum">3.</span> Com marca Bru el camí?</p>'+options(["Amb tres pedres blanques","Amb fulles","Amb un pal"])+"</div>",
+           sol:"1. Glans. &nbsp; 2. La tortuga Marta. &nbsp; 3. Amb tres pedres blanques."},
+          {h:"Dibuixa la clariana", body:
+            "<p>Dibuixa en Bru i la Marta a la clariana, amb les glans i les castanyes.</p>"+
+            '<div class="draw-box">Espai per dibuixar</div>',
+           sol:"Dibuix lliure: hi han de sortir l'esquirol, la tortuga i elements del bosc."}
+        ],
+        page2:{h:"Una mica més", body:
+          '<div class="q"><p><span class="qnum">4.</span> Copia la paraula que vol dir un lloc del bosc sense arbres, on toca el sol:</p>'+lines(1)+"</div>"+
+          '<div class="q"><p><span class="qnum">5.</span> Escriu el nom d\'un altre animal del bosc:</p>'+lines(1)+"</div>",
+          sol:"4. Clariana. &nbsp; 5. Resposta oberta (conill, guineu, senglar, mussol…)."}
+      };
+    }
+    var textCore =
+      '<div class="reading">'+
+      "<p>Un matí de tardor, l'esquirol Bru va baixar del roure gran buscant glans per a l'hivern. Prop del riu va sentir un soroll entre les fulles: era la tortuga Marta, que caminava molt a poc a poc cap a una clariana plena de sol.</p>"+
+      "<p>—Bru, m'ajudes? —va dir la Marta—. Vull arribar a la clariana, però el camí és ple de branques.</p>"+
+      "<p>Bru va apartar les branques petites i va marcar el camí amb tres pedres blanques. La Marta el va seguir sense pressa. Quan van arribar, van trobar glans, castanyes i un racó calent on descansar. Bru va guardar les glans al seu amagatall i la Marta li va donar les gràcies: «Amb paciència i ajuda, també s'arriba lluny».</p></div>";
+    if(level==="nucli"){
+      var qs = variant===1 ? [
+        ["On busca glans en Bru i per a què les vol?",2,"Al bosc, prop del roure gran; les vol guardar per a l'hivern."],
+        ["Per què la Marta demana ajuda a en Bru?",2,"Perquè vol arribar a la clariana i el camí és ple de branques."],
+        ["Com ajuda en Bru la Marta? Explica les dues coses que fa.",3,"Aparta les branques petites i marca el camí amb tres pedres blanques."],
+        ["Per què creus que la Marta camina «sense pressa» però arriba igualment?",2,"Resposta oberta: avança a poc a poc però no s'atura; amb paciència també s'arriba."],
+        ["Què vol dir la frase «Amb paciència i ajuda, també s'arriba lluny»?",2,"Que no cal ser el més ràpid: amb calma i amb l'ajuda dels altres també s'aconsegueix l'objectiu."]
+      ] : [
+        ["Quin soroll sent en Bru prop del riu i qui el fa?",2,"Un soroll entre les fulles; el fa la tortuga Marta caminant."],
+        ["Què troben en Bru i la Marta quan arriben a la clariana?",2,"Glans, castanyes i un racó calent on descansar."],
+        ["On guarda en Bru les glans? Per què creus que les guarda?",3,"Al seu amagatall; per tenir menjar a l'hivern, quan al bosc n'hi ha poc."],
+        ["Si la Marta no hagués demanat ajuda, què hauria passat?",2,"Resposta oberta raonada: hauria trigat molt més o no hauria pogut passar entre les branques."],
+        ["Busca al text una paraula que volgui dir «lloc del bosc sense arbres, on toca el sol» i copia-la.",1,"Clariana."]
+      ];
+      return {
+        title:title, subtitle:"Comprensió lectora · 3r de primària",
+        objective:"Entendre un conte: trobar informació al text i pensar el que no diu directament.",
+        instructions:"Llegeix el conte dues vegades. Respon amb frases completes.",
+        blocks:[
+          {h:"Llegeix el conte", body:textCore, sol:"Lectura silenciosa o en veu alta, segons el grup."},
+          {h:"Respon les preguntes", body:qs.map(function(q,i){
+              return '<div class="q"><p><span class="qnum">'+(i+1)+'.</span> '+esc(q[0])+"</p>"+lines(q[1])+"</div>";
+            }).join(""),
+           sol:qs.map(function(q,i){return "<p><strong>"+(i+1)+".</strong> "+esc(q[2])+"</p>";}).join("")},
+          {h:"Paraules del bosc", body:
+            "<p>Escriu què volen dir aquestes paraules del conte:</p>"+
+            '<div class="q"><p><strong>gla:</strong></p>'+lines(1)+"</div>"+
+            '<div class="q"><p><strong>amagatall:</strong></p>'+lines(1)+"</div>",
+           sol:"<p><strong>gla:</strong> fruit del roure i de l'alzina.</p><p><strong>amagatall:</strong> lloc secret on es guarda o s'amaga alguna cosa.</p>"}
+        ],
+        page2:{h:"Escriu tu", body:
+          "<p>Imagina que l'endemà en Bru i la Marta tornen a la clariana. Escriu què hi troben i què fan (4 o 5 frases).</p>"+lines(6),
+          sol:"Text lliure. Es valora que continuï el conte, amb frases completes i majúscula inicial."}
+      };
+    }
+    // repte
+    return {
+      title:title, subtitle:"Comprensió lectora · 3r de primària · Repte",
+      objective:"Inferir, opinar amb arguments i escriure una continuació coherent.",
+      instructions:"Llegeix el conte i respon pensant més enllà del que diu el text. Justifica les respostes.",
+      blocks:[
+        {h:"Llegeix el conte", body:textCore, sol:"Lectura."},
+        {h:"Pensa i respon", body:
+          '<div class="q"><p><span class="qnum">1.</span> En Bru i la Marta són molt diferents. Escriu dues diferències i explica per què, tot i això, fan un bon equip.</p>'+lines(4)+"</div>"+
+          '<div class="q"><p><span class="qnum">2.</span> L\'autora o l\'autor ha triat una tortuga i un esquirol. Per què creus que ha triat justament aquests dos animals?</p>'+lines(3)+"</div>"+
+          '<div class="q"><p><span class="qnum">3.</span> Busca al text tres paraules de la tardor o del bosc i escriu-les. Després, tria\'n una i fes-ne una frase nova.</p>'+lines(3)+"</div>"+
+          '<div class="q"><p><span class="qnum">4.</span> Estàs d\'acord amb la frase final del conte? Posa un exemple de la teva vida o de l\'escola.</p>'+lines(4)+"</div>",
+         sol:"<p><strong>1.</strong> Resposta oberta: en Bru és ràpid i puja als arbres; la Marta és lenta i camina per terra. Es complementen: un obre el camí i l'altra aporta paciència.</p>"+
+             "<p><strong>2.</strong> Resposta oberta raonada: són animals coneguts per ser ràpid/lent, i això fa visible el missatge del conte.</p>"+
+             "<p><strong>3.</strong> Per exemple: tardor, roure, glans, castanyes, fulles, branques, clariana. Frase lliure.</p>"+
+             "<p><strong>4.</strong> Opinió argumentada amb exemple.</p>"},
+        {h:"Continua el conte", body:
+          "<p>Escriu la continuació: arriba l'hivern i en Bru obre el seu amagatall. Què hi troba? Qui ve a veure'l? (6-8 frases)</p>"+lines(7),
+         sol:"Text lliure. Es valora la coherència amb el conte, l'ordre dels fets i la puntuació."}
+      ],
+      page2:{h:"Repte extra", body:
+        "<p>Reescriu el conte en 3 frases, com si l'expliquessis a un nen o nena d'I5.</p>"+lines(4),
+        sol:"Resum lliure: hi han de sortir en Bru, la Marta, l'ajuda i l'arribada a la clariana."}
+    };
+  }
+
+  /* ---------- Contingut d'exemple B: 4t problemes ---------- */
+  function problemBlock(items,showVisual){
+    return items.map(function(p,i){
+      var h='<div class="q"><p><span class="qnum">'+(i+1)+'.</span> '+p.text+"</p>";
+      if(showVisual && p.visual) h+=p.visual;
+      h+='<p style="margin-top:10px;font-weight:700">Operació:</p>'+lines(p.lines||2);
+      h+='<p style="margin-top:8px;font-weight:700">Resposta:<span class="answer-box"></span></p></div>';
+      return h;
+    }).join("");
+  }
+  function sheetMaths(level,variant,adapt){
+    var showVisual = (level==="suport") || adapt.nombres;
+    var data;
+    if(level==="suport"){
+      data = variant===1 ? [
+        {text:"La Marta té <strong>4 capses</strong> amb <strong>6 llapis</strong> a cada capsa. Quants llapis té en total?",
+         visual:dotsVisual(4,6,"4 grups de 6"), sol:"4 × 6 = 24 llapis."},
+        {text:"Repartim <strong>35 caramels</strong> entre <strong>5 nens i nenes</strong>, a parts iguals. Quants caramels toquen a cadascú?",
+         visual:tensVisual(35,"El 35: 3 desenes i 5 unitats"), sol:"35 ÷ 5 = 7 caramels per a cadascú."},
+        {text:"A la biblioteca hi ha <strong>3 prestatges</strong> amb <strong>12 contes</strong> a cada prestatge. Quants contes hi ha?",
+         visual:dotsVisual(3,12,"3 grups de 12"), sol:"3 × 12 = 36 contes."}
+      ] : [
+        {text:"En Pol fa <strong>5 collarets</strong> amb <strong>7 boles</strong> a cada collaret. Quantes boles fa servir?",
+         visual:dotsVisual(5,7,"5 grups de 7"), sol:"5 × 7 = 35 boles."},
+        {text:"Repartim <strong>42 galetes</strong> entre <strong>6 plats</strong>, a parts iguals. Quantes galetes hi ha a cada plat?",
+         visual:tensVisual(42,"El 42: 4 desenes i 2 unitats"), sol:"42 ÷ 6 = 7 galetes a cada plat."},
+        {text:"Un equip compra <strong>4 paquets</strong> d'<strong>11 pilotes</strong>. Quantes pilotes compra en total?",
+         visual:dotsVisual(4,11,"4 grups d'11"), sol:"4 × 11 = 44 pilotes."}
+      ];
+      return {
+        title:"Problemes de multiplicar i dividir", subtitle:"Matemàtiques · 4t de primària",
+        objective:"Resoldre problemes d'una operació amb ajuda visual.",
+        instructions:"Llegeix cada problema, mira l'ajuda visual, escriu l'operació i la resposta amb la unitat (llapis, caramels…).",
+        blocks:[{h:"Resol els problemes", body:problemBlock(data,showVisual),
+          sol:data.map(function(p,i){return "<p><strong>"+(i+1)+".</strong> "+p.sol+"</p>";}).join("")}],
+        page2:{h:"Una mica més", body:problemBlock([
+          {text:"La cuina prepara <strong>48 magdalenes</strong> i les posa en safates de <strong>6</strong>. Quantes safates omple?",
+           visual:tensVisual(48), sol:"48 ÷ 6 = 8 safates."}],showVisual),
+          sol:"<p><strong>1.</strong> 48 ÷ 6 = 8 safates.</p>"}
+      };
+    }
+    if(level==="nucli"){
+      data = variant===1 ? [
+        {text:"Un àlbum té <strong>6 paquets</strong> de cromos i a cada paquet hi ha <strong>24 cromos</strong>. Quants cromos hi ha en total?",
+         visual:tensVisual(24), sol:"6 × 24 = 144 cromos."},
+        {text:"A l'escola hi ha <strong>96 alumnes</strong> de cicle mitjà i fan grups de <strong>8</strong> per a un joc. Quants grups fan?",
+         visual:tensVisual(96), sol:"96 ÷ 8 = 12 grups."},
+        {text:"Al gimnàs posen <strong>7 files</strong> de <strong>18 cadires</strong> per a un concert. Quantes cadires posen?",
+         visual:tensVisual(18), sol:"7 × 18 = 126 cadires."},
+        {text:"Una corda de <strong>85 metres</strong> es talla en <strong>5 trossos</strong> iguals. Quant fa cada tros?",
+         visual:tensVisual(85), sol:"85 ÷ 5 = 17 metres cada tros."}
+      ] : [
+        {text:"Una capsa de retoladors en porta <strong>23</strong> i l'escola en compra <strong>8 capses</strong>. Quants retoladors compra?",
+         visual:tensVisual(23), sol:"8 × 23 = 184 retoladors."},
+        {text:"Repartim <strong>112 fulls</strong> entre <strong>8 taules</strong>, a parts iguals. Quants fulls toquen a cada taula?",
+         visual:tensVisual(112), sol:"112 ÷ 8 = 14 fulls per taula."},
+        {text:"Un hort té <strong>9 rengleres</strong> amb <strong>16 enciams</strong> a cada renglera. Quants enciams hi ha?",
+         visual:tensVisual(16), sol:"9 × 16 = 144 enciams."},
+        {text:"<strong>91 alumnes</strong> van d'excursió en grups de <strong>7</strong>. Quants grups hi ha?",
+         visual:tensVisual(91), sol:"91 ÷ 7 = 13 grups."}
+      ];
+      return {
+        title:"Problemes de multiplicar i dividir", subtitle:"Matemàtiques · 4t de primària",
+        objective:"Triar l'operació adequada i resoldre problemes amb nombres de dues xifres.",
+        instructions:"Subratlla les dades, escriu l'operació i respon amb una frase completa.",
+        blocks:[{h:"Resol els problemes", body:problemBlock(data,showVisual),
+          sol:data.map(function(p,i){return "<p><strong>"+(i+1)+".</strong> "+p.sol+"</p>";}).join("")}],
+        page2:{h:"Pensa una mica més", body:problemBlock([
+          {text:"La Júlia llegeix <strong>15 pàgines</strong> cada dia. Quantes pàgines llegeix en <strong>12 dies</strong>? I si el llibre en té 200, quantes li'n falten?",
+           lines:3, sol:"15 × 12 = 180 pàgines; 200 − 180 = 20 pàgines per acabar."}],showVisual),
+          sol:"<p><strong>1.</strong> 15 × 12 = 180 pàgines; li'n falten 200 − 180 = 20.</p>"}
+      };
+    }
+    // repte
+    data = variant===1 ? [
+      {text:"Una botiga rep <strong>8 caixes</strong> amb <strong>24 ampolles</strong> a cada caixa. En ven <strong>48</strong> i reparteix les que queden en <strong>12 prestatges</strong> iguals. Quantes ampolles hi ha a cada prestatge?",
+       lines:4, sol:"8 × 24 = 192 ampolles; 192 − 48 = 144; 144 ÷ 12 = 12 ampolles a cada prestatge."},
+      {text:"Un autobús pot portar <strong>156 persones</strong> en total si fa <strong>12 viatges</strong> iguals. Quantes persones porta a cada viatge? Explica com ho has calculat.",
+       lines:3, sol:"156 ÷ 12 = 13 persones a cada viatge."},
+      {text:"Inventa un problema de dues operacions (una multiplicació i una divisió) que tingui com a resposta <strong>60</strong>. Escriu-lo i resol-lo.",
+       lines:5, sol:"Problema lliure. Exemple: 15 capses de 36 galetes són 540 galetes; repartides entre 9 classes toquen a 60 per classe (15 × 36 = 540; 540 ÷ 9 = 60)."}
+    ] : [
+      {text:"Un magatzem té <strong>9 palets</strong> amb <strong>28 capses</strong> a cada palet. N'envia <strong>72</strong> a una botiga i reparteix la resta en <strong>12 prestatges</strong> iguals. Quantes capses hi ha a cada prestatge?",
+       lines:4, sol:"9 × 28 = 252 capses; 252 − 72 = 180; 180 ÷ 12 = 15 capses a cada prestatge."},
+      {text:"<strong>180 alumnes</strong> es reparteixen en grups iguals per a 15 tallers. Quants alumnes hi ha a cada taller? Comprova el resultat amb una multiplicació.",
+       lines:3, sol:"180 ÷ 15 = 12 alumnes; comprovació: 12 × 15 = 180."},
+      {text:"Inventa un problema de dues operacions que tingui com a resposta <strong>70</strong>. Escriu-lo i resol-lo.",
+       lines:5, sol:"Problema lliure. Exemple: 24 caixes de 35 llapis són 840 llapis; repartits entre 12 classes toquen a 70 per classe (24 × 35 = 840; 840 ÷ 12 = 70)."}
+    ];
+    return {
+      title:"Problemes de multiplicar i dividir", subtitle:"Matemàtiques · 4t de primària · Repte",
+      objective:"Resoldre problemes de dues operacions i crear-ne de propis.",
+      instructions:"Explica el teu raonament. Comprova cada resultat abans d'escriure la resposta.",
+      blocks:[{h:"Problemes de repte", body:problemBlock(data,showVisual),
+        sol:data.map(function(p,i){return "<p><strong>"+(i+1)+".</strong> "+p.sol+"</p>";}).join("")}],
+      page2:{h:"Repte extra", body:problemBlock([
+        {text:"Sense fer la divisió sencera, digues si <strong>245 ÷ 7</strong> és més gran o més petit que 30. Explica per què. Després, calcula'l.",
+         lines:3, sol:"7 × 30 = 210, que és més petit que 245; per tant, el resultat és més gran que 30. 245 ÷ 7 = 35."}],showVisual),
+        sol:"<p><strong>1.</strong> És més gran que 30, perquè 7 × 30 = 210 &lt; 245. El resultat exacte és 35.</p>"}
+    };
+  }
+
+  /* ---------- Contingut d'exemple C: 2n vocabulari i síl·labes ---------- */
+  var WORDS_V1 = [
+    {w:"papallona", syl:["pa","pa","llo","na"], tonic:"llo", kind:"plana"},
+    {w:"esquirol", syl:["es","qui","rol"], tonic:"rol", kind:"aguda"},
+    {w:"tortuga", syl:["tor","tu","ga"], tonic:"tu", kind:"plana"},
+    {w:"arbre", syl:["ar","bre"], tonic:"ar", kind:"plana"},
+    {w:"ocell", syl:["o","cell"], tonic:"cell", kind:"aguda"},
+    {w:"conill", syl:["co","nill"], tonic:"nill", kind:"aguda"},
+    {w:"muntanya", syl:["mun","ta","nya"], tonic:"ta", kind:"plana"},
+    {w:"cérvol", syl:["cér","vol"], tonic:"cér", kind:"plana"}
+  ];
+  var WORDS_V2 = [
+    {w:"formiga", syl:["for","mi","ga"], tonic:"mi", kind:"plana"},
+    {w:"ratolí", syl:["ra","to","lí"], tonic:"lí", kind:"aguda"},
+    {w:"abella", syl:["a","be","lla"], tonic:"be", kind:"plana"},
+    {w:"cargol", syl:["car","gol"], tonic:"gol", kind:"aguda"},
+    {w:"mussol", syl:["mus","sol"], tonic:"sol", kind:"aguda"},
+    {w:"guineu", syl:["gui","neu"], tonic:"neu", kind:"aguda"},
+    {w:"senglar", syl:["sen","glar"], tonic:"glar", kind:"aguda"},
+    {w:"eriçó", syl:["e","ri","çó"], tonic:"çó", kind:"aguda"}
+  ];
+  function sheetVocab(level,variant,adapt){
+    var words = variant===1 ? WORDS_V1 : WORDS_V2;
+    var colorSyl = adapt.lectura || level==="suport";
+    if(level==="suport"){
+      var six = words.slice(0,6);
+      var rows = six.map(function(x){
+        return "<tr><td>"+syl(x.syl)+'</td><td><span class="count-box"></span></td></tr>';
+      }).join("");
+      return {
+        title:"Paraules del bosc", subtitle:"Vocabulari i síl·labes · 2n de primària",
+        objective:"Separar paraules en síl·labes i comptar-les.",
+        instructions:"Cada color és una síl·laba. Digue-la en veu alta, picant de mans, i escriu quantes síl·labes té cada paraula.",
+        blocks:[
+          {h:"Compta les síl·labes", body:
+            wordbank("Paraules d'ajuda", six.map(function(x){return esc(x.w);} ))+
+            '<table class="words"><tr><th>Paraula separada</th><th>Quantes síl·labes?</th></tr>'+rows+"</table>",
+           sol:six.map(function(x){return "<p><strong>"+esc(x.w)+":</strong> "+x.syl.join("-")+" → "+x.syl.length+" síl·labes.</p>";}).join("")},
+          {h:"Tria i dibuixa", body:
+            "<p>Tria una paraula de la taula, copia-la i dibuixa-la.</p>"+lines(1)+
+            '<div class="draw-box">Espai per dibuixar</div>',
+           sol:"Còpia i dibuix lliures de la paraula triada."}
+        ],
+        page2:{h:"Una mica més", body:
+          "<p>Escriu una paraula del bosc que tingui <strong>2 síl·labes</strong> i una que en tingui <strong>3</strong>.</p>"+
+          '<div class="q"><p>2 síl·labes:</p>'+lines(1)+"</div>"+
+          '<div class="q"><p>3 síl·labes:</p>'+lines(1)+"</div>",
+          sol:"Respostes obertes. Exemples: arbre (ar-bre, 2) i esquirol (es-qui-rol, 3); ocell (o-cell, 2) i tortuga (tor-tu-ga, 3)."}
+      };
+    }
+    if(level==="nucli"){
+      var rows2 = words.map(function(x){
+        var shown = colorSyl ? syl(x.syl) : "<strong>"+esc(x.w)+"</strong>";
+        return "<tr><td>"+shown+"</td><td>"+lines(1)+'</td><td><span class="count-box"></span></td></tr>';
+      }).join("");
+      return {
+        title:"Paraules del bosc", subtitle:"Vocabulari i síl·labes · 2n de primària",
+        objective:"Separar paraules en síl·labes, comptar-les i trobar la síl·laba tònica.",
+        instructions:"Separa cada paraula en síl·labes amb guionets, escriu quantes en té i subratlla la síl·laba que sona més fort (la tònica).",
+        blocks:[
+          {h:"Separa i compta", body:
+            '<table class="words"><tr><th>Paraula</th><th>Separada en síl·labes</th><th>Nombre</th></tr>'+rows2+"</table>",
+           sol:words.map(function(x){return "<p><strong>"+esc(x.w)+":</strong> "+x.syl.join("-")+" → "+x.syl.length+
+             " síl·labes; tònica: <strong>"+esc(x.tonic)+"</strong>.</p>";}).join("")},
+          {h:"Fes una frase", body:
+            "<p>Tria dues paraules de la taula i escriu una frase amb totes dues.</p>"+lines(2),
+           sol:"Frase lliure amb dues paraules de la taula, amb majúscula inicial i punt final."}
+        ],
+        page2:{h:"Ordena", body:
+          "<p>Escriu les paraules de la taula ordenades: primer les de <strong>2 síl·labes</strong> i després les de <strong>3 o més</strong>.</p>"+lines(4),
+          sol:"<p>2 síl·labes: "+words.filter(function(x){return x.syl.length===2;}).map(function(x){return x.w;}).join(", ")+
+              ".</p><p>3 o més: "+words.filter(function(x){return x.syl.length>2;}).map(function(x){return x.w;}).join(", ")+".</p>"}
+      };
+    }
+    // repte
+    var rows3 = words.map(function(x){
+      return "<tr><td><strong>"+esc(x.w)+"</strong></td><td>"+lines(1)+"</td><td>"+options(["aguda","plana"])+"</td></tr>";
+    }).join("");
+    return {
+      title:"Paraules del bosc", subtitle:"Vocabulari i síl·labes · 2n de primària · Repte",
+      objective:"Classificar paraules segons la síl·laba tònica i entendre per què algunes porten accent.",
+      instructions:"Separa cada paraula, marca la síl·laba tònica i digues si és aguda (tònica l'última) o plana (tònica la penúltima).",
+      blocks:[
+        {h:"Agudes i planes", body:
+          '<table class="words"><tr><th>Paraula</th><th>Separada</th><th>És…</th></tr>'+rows3+"</table>",
+         sol:words.map(function(x){return "<p><strong>"+esc(x.w)+":</strong> "+x.syl.join("-")+", tònica «"+esc(x.tonic)+"» → "+x.kind+".</p>";}).join("")},
+        {h:"Pensa els accents", body:
+          '<div class="q"><p><span class="qnum">1.</span> Hi ha paraules de la taula que porten accent escrit. Quines són? Per què creus que el porten?</p>'+lines(3)+"</div>"+
+          '<div class="q"><p><span class="qnum">2.</span> Escriu una frase amb una paraula aguda i una de plana de la taula. Subratlla-les.</p>'+lines(2)+"</div>",
+         sol:(variant===1
+           ? "<p><strong>1.</strong> Només «cérvol». És plana i no acaba en vocal, -n ni -s, per això porta accent.</p>"
+           : "<p><strong>1.</strong> «Ratolí» i «eriçó». Són agudes acabades en vocal, per això porten accent.</p>")+
+           "<p><strong>2.</strong> Frase lliure amb una aguda i una plana subratllades.</p>"}
+      ],
+      page2:{h:"Repte extra", body:
+        "<p>Busca tres paraules del bosc que no surtin a la fitxa: una aguda, una plana i una amb accent. Escriu-les separades en síl·labes.</p>"+lines(4),
+        sol:"Respostes obertes; cal comprovar la separació, la tònica i l'accent de cada paraula proposada."}
+    };
+  }
+
+  /* ---------- Plantilla genèrica per a altres combinacions ---------- */
+  function sheetGeneric(cfg,level){
+    var theme = cfg.theme || "el tema d'avui";
+    var Theme = cap(theme);
+    var courseLabel = cfg.course==="I5" ? "I5 d'infantil" : cfg.course+" de primària";
+    var n = level==="suport" ? 3 : (level==="nucli" ? 4 : 4);
+    var blocks=[], solBlocks=[];
+    var title, objective, instructions;
+
+    if(cfg.type==="problemes"){
+      var base = {"I5":5,"1r":8,"2n":12,"3r":24,"4t":36,"5è":48,"6è":60}[cfg.course]||24;
+      var v = cfg.variant;
+      var a=base+v*3, b=4+v, c=a*b, d=c/b;
+      title="Problemes: "+theme;
+      objective="Resoldre problemes relacionats amb "+theme+".";
+      instructions= level==="suport"
+        ? "Llegeix cada problema, mira l'ajuda visual i escriu l'operació i la resposta."
+        : "Subratlla les dades, escriu l'operació i respon amb una frase completa.";
+      var items=[
+        {text:"En una activitat sobre <strong>"+esc(theme)+"</strong> hi ha <strong>"+b+" grups</strong> amb <strong>"+a+" elements</strong> a cada grup. Quants elements hi ha en total?",
+         visual:(level==="suport"||cfg.adapt.nombres)?tensVisual(a):"", sol:b+" × "+a+" = "+c+" elements."},
+        {text:"Repartim <strong>"+c+" elements</strong> entre <strong>"+b+" grups</strong>, a parts iguals. Quants elements toquen a cada grup?",
+         visual:(level==="suport"||cfg.adapt.nombres)?tensVisual(c>99?99:c):"", sol:c+" ÷ "+b+" = "+d+" elements per grup."},
+        {text:"Si en traiem <strong>"+(a-2)+"</strong> dels "+c+" elements, quants en queden?",
+         visual:"", sol:c+" − "+(a-2)+" = "+(c-a+2)+" elements."}
+      ];
+      if(level!=="suport") items.push({
+        text:"Inventa un problema sobre <strong>"+esc(theme)+"</strong> que es resolgui amb una multiplicació. Escriu-lo i resol-lo.",
+        lines:4, sol:"Problema lliure; cal comprovar que l'operació i el resultat siguin correctes."});
+      if(level==="repte") items.push({
+        text:"Explica amb les teves paraules com saps si un problema s'ha de resoldre multiplicant o dividint. Posa un exemple de cada.",
+        lines:4, sol:"Explicació oberta: multiplicar és ajuntar grups iguals; dividir és repartir a parts iguals o fer grups."});
+      blocks=[{h:"Resol els problemes", body:problemBlock(items,true),
+        sol:items.map(function(p,i){return "<p><strong>"+(i+1)+".</strong> "+p.sol+"</p>";}).join("")}];
+      return {title:title, subtitle:"Matemàtiques · "+courseLabel+(level==="repte"?" · Repte":""),
+        objective:objective, instructions:instructions, blocks:blocks,
+        page2:{h:"Una mica més", body:"<p>Dibuixa o representa amb un esquema el primer problema.</p>"+
+          '<div class="draw-box">Espai per representar</div>',
+          sol:"Representació lliure del primer problema ("+b+" grups de "+a+")."}};
+    }
+
+    if(cfg.type==="vocabulari"){
+      title="Vocabulari: "+theme;
+      objective="Aprendre paraules de "+theme+" i treballar-ne les síl·labes.";
+      instructions= level==="suport"
+        ? "Mira el banc de paraules. Copia-les, digue-les picant de mans i compta les síl·labes."
+        : "Escriu paraules relacionades amb el tema, separa-les en síl·labes i fes-ne frases.";
+      var bank=["paraula","sí","l·la","ba"];
+      var body = wordbank("Banc de paraules d'exemple",["es-co-la","mes-tre","lli-bre","quadern"].map(function(w){
+          return w.indexOf("-")>0? syl(w.split("-")) : esc(w);}))+
+        "<p>Escriu "+n+" paraules relacionades amb <strong>"+esc(theme)+"</strong>. Separa-les en síl·labes amb guionets.</p>"+lines(n+1);
+      if(level==="repte") body+='<div class="q"><p>Subratlla la síl·laba tònica de cada paraula i digues si és aguda, plana o esdrúixola.</p>'+lines(3)+"</div>";
+      if(level!=="suport") body+='<div class="q"><p>Tria dues paraules i escriu una frase amb totes dues.</p>'+lines(2)+"</div>";
+      blocks=[{h:"Paraules del tema", body:body,
+        sol:"Paraules lliures relacionades amb «"+esc(theme)+"». Cal comprovar l'ortografia, la separació en síl·labes i la tònica."}];
+      return {title:title, subtitle:cfg.area+" · "+courseLabel+(level==="repte"?" · Repte":""),
+        objective:objective, instructions:instructions, blocks:blocks,
+        page2:{h:"Una mica més", body:"<p>Dibuixa una de les paraules que has escrit i escriu-ne el nom a sota.</p>"+
+          '<div class="draw-box">Espai per dibuixar</div>', sol:"Dibuix i nom de la paraula triada."}};
+    }
+
+    if(cfg.type==="medi" || cfg.area==="Medi"){
+      title=Theme;
+      objective="Observar, classificar i explicar: "+theme+".";
+      instructions= level==="suport"
+        ? "Mira, pensa i respon amb paraules del banc d'ajuda."
+        : "Respon amb frases completes. Si no ho saps, escriu com ho podries esbrinar.";
+      var qs=[
+        ["Què saps ja de "+theme+"? Escriu dues idees.", level==="suport"?2:3,
+         "Idees prèvies lliures; serveixen per veure el punt de partida."],
+        ["Observa i descriu: com és? De què està fet o com funciona?",3,
+         "Descripció oberta amb detalls observables."],
+        ["Classifica: a quin grup pertany i per què?",2,
+         "Classificació raonada segons el criteri treballat a classe."],
+        ["Per què és important per a les persones o per a la natura?",3,
+         "Resposta oberta argumentada."]
+      ].slice(0, level==="suport"?3:4);
+      if(level==="repte") qs.push(["Què passaria si això desaparegués o canviés molt? Explica dues conseqüències.",4,
+        "Hipòtesi raonada amb dues conseqüències plausibles."]);
+      var mbody = (level==="suport" ? wordbank("Banc d'ajuda",["observar","descriure","classificar","perquè"].map(esc)) : "")+
+        qs.map(function(q,i){return '<div class="q"><p><span class="qnum">'+(i+1)+'.</span> '+esc(q[0])+"</p>"+lines(q[1])+"</div>";}).join("");
+      blocks=[{h:"Investiga i respon", body:mbody,
+        sol:qs.map(function(q,i){return "<p><strong>"+(i+1)+".</strong> "+esc(q[2])+"</p>";}).join("")}];
+      return {title:title, subtitle:"Medi · "+courseLabel+(level==="repte"?" · Repte":""),
+        objective:objective, instructions:instructions, blocks:blocks,
+        page2:{h:"Dibuixa i etiqueta", body:"<p>Fes un dibuix de "+esc(theme)+" i escriu el nom de tres parts.</p>"+
+          '<div class="draw-box">Espai per dibuixar</div>', sol:"Dibuix etiquetat amb tres parts correctes."}};
+    }
+
+    // Comprensió genèrica (i anglès)
+    var english = cfg.area==="Anglès";
+    title=Theme;
+    objective= english ? "Llegir i escriure frases senzilles en anglès sobre "+theme+"."
+                      : "Llegir un text curt sobre "+theme+" i respondre preguntes.";
+    instructions= level==="suport"
+      ? "Llegeix el text a poc a poc. Les respostes són dins del text."
+      : "Llegeix el text dues vegades i respon amb frases completes.";
+    var text = english
+      ? '<div class="reading"><p>Today we are learning about <strong>'+esc(theme)+'</strong>. '+
+        "Look at the picture and say the words in English. Then write one sentence: <em>I can see…</em></p></div>"
+      : '<div class="reading"><p>Avui a classe hem començat a treballar <strong>'+esc(theme)+'</strong>. '+
+        "Primer hem observat, després hem parlat del que ja sabíem i, finalment, hem escrit les idees més importants a la pissarra. "+
+        "La mestra ens ha dit que demà continuarem i que cadascú haurà d'explicar una cosa nova que hagi après.</p></div>";
+    var cqs = english ? [
+      ["Escriu tres paraules en anglès relacionades amb el tema.",2,"Paraules lliures en anglès, amb l'ortografia correcta."],
+      ["Completa la frase: <em>I can see…</em>",1,"Frase lliure en anglès."],
+      ["Dibuixa una cosa del tema i escriu-ne el nom en anglès a sota.",1,"Dibuix etiquetat en anglès."]
+    ] : [
+      ["Què han fet primer els alumnes de la classe?",2,"Primer han observat."],
+      ["Què han escrit a la pissarra?",2,"Les idees més importants."],
+      ["Què hauran de fer demà?",2,"Explicar una cosa nova que hagin après."],
+      ["I tu, què saps ja de "+theme+"? Escriu dues idees.",3,"Idees prèvies lliures."]
+    ];
+    if(level==="suport") cqs=cqs.slice(0,3);
+    if(level==="repte" && !english) cqs.push(
+      ["Per què creus que la mestra fa observar abans d'explicar? Justifica la resposta.",3,
+       "Resposta oberta raonada: observar desperta preguntes i ajuda a connectar amb el que ja se sap."]);
+    blocks=[
+      {h:"Llegeix el text", body:text, sol:"Lectura."},
+      {h:"Respon les preguntes", body:cqs.map(function(q,i){
+          return '<div class="q"><p><span class="qnum">'+(i+1)+'.</span> '+q[0]+"</p>"+lines(q[1])+"</div>";}).join(""),
+       sol:cqs.map(function(q,i){return "<p><strong>"+(i+1)+".</strong> "+esc(q[2])+"</p>";}).join("")}
+    ];
+    return {title:title, subtitle:cfg.area+" · "+courseLabel+(level==="repte"?" · Repte":""),
+      objective:objective, instructions:instructions, blocks:blocks,
+      page2:{h:"Escriu tu", body:"<p>Escriu tres frases sobre "+esc(theme)+" amb les teves paraules.</p>"+lines(4),
+        sol:"Text lliure de tres frases, amb majúscula inicial i punt final."}};
+  }
+
+  /* ---------- SA «Els oficis» (Medi, 1r): nucli i activitats ---------- */
+  var SA = {
+    name:"Els oficis", course:"1r", area:"Medi",
+    objectiu:"Reconèixer oficis de l'entorn proper, explicar què fa cadascú i valorar com la seva feina ajuda la comunitat.",
+    criteri:"Identificar oficis propers i relacionar cada ofici amb la feina que fa i les eines que fa servir, expressant-ho amb frases senzilles.",
+    saber:"Els oficis de l'entorn proper: feines, eines i llocs de treball, i com el treball de les persones cobreix les necessitats de tothom.",
+    activities:{
+      "1":{title:"Què fa cada ofici?", theme:"els oficis: què fa cadascú", type:"medi",
+        objectiu:"Relacionar cada ofici amb la feina que fa i l'eina que fa servir.",
+        evidencia:"La fitxa de relació ofici–feina–eina, completada."},
+      "2":{title:"Entrevistem un ofici", theme:"entrevistem un ofici", type:"comprensio",
+        objectiu:"Preparar preguntes per entrevistar una persona sobre la seva feina i anotar què hem après.",
+        evidencia:"Les preguntes preparades i una cosa apresa, escrita o dibuixada."},
+      "3":{title:"El nostre mercat de l'aula", theme:"el mercat de l'aula: oficis i productes", type:"problemes",
+        objectiu:"Fer de venedors i compradors al mercat de l'aula, anomenant l'ofici de cada parada i pagant amb monedes d'euro.",
+        evidencia:"Participa al mercat, anomena l'ofici de cada parada i resol la compra."}
+    }
+  };
+
+  function sheetSA(cfg,level){
+    var act=SA.activities[cfg.saActivity];
+    var v=cfg.variant;
+    var subtitle="Medi · 1r de primària"+(level==="repte"?" · Repte":"");
+
+    if(cfg.saActivity==="1"){
+      var oficis = v===1 ? [
+        {nom:"La fornera", fa:"fa el pa", eina:"el forn"},
+        {nom:"El mestre", fa:"ensenya a l'escola", eina:"la pissarra"},
+        {nom:"La bombera", fa:"apaga focs", eina:"la mànega"},
+        {nom:"El pagès", fa:"cuida l'hort", eina:"l'aixada"}
+      ] : [
+        {nom:"La pagesa", fa:"cuida les plantes", eina:"l'aixada"},
+        {nom:"El metge", fa:"cura les persones malaltes", eina:"el fonendoscopi"},
+        {nom:"La bibliotecària", fa:"presta llibres", eina:"els llibres"},
+        {nom:"El cuiner", fa:"prepara el menjar", eina:"la paella"}
+      ];
+      if(level==="suport"){
+        var qs=oficis.slice(0,3).map(function(o,i){
+          var opts=oficis.slice(0,3).map(function(x){return x.nom;});
+          opts=opts.slice(i).concat(opts.slice(0,i));
+          return '<div class="q"><p><span class="qnum">'+(i+1)+'.</span> Qui '+esc(o.fa)+'?</p>'+
+            options(opts)+"</div>";
+        }).join("");
+        return {title:act.title, subtitle:subtitle, objective:act.objectiu,
+          instructions:"Mira el banc d'oficis. Tria qui fa cada feina.",
+          blocks:[
+            {h:"Qui fa què?", body:wordbank("Banc d'oficis",oficis.map(function(o){return esc(o.nom);})) + qs,
+             sol:oficis.slice(0,3).map(function(o,i){
+               return "<p><strong>"+(i+1)+".</strong> "+esc(o.nom)+" "+esc(o.fa)+".</p>";}).join("")},
+            {h:"Dibuixa un ofici", body:"<p>Dibuixa l'ofici que més t'agrada i escriu-ne el nom a sota.</p>"+
+              '<div class="draw-box">Espai per dibuixar</div>'+lines(1),
+             sol:"Dibuix i nom de l'ofici triat."}
+          ],
+          page2:{h:"Una mica més", body:"<p>Uneix amb una fletxa cada ofici amb la seva eina, escrivint-la al costat:</p>"+
+            oficis.map(function(o){return '<div class="q"><p><strong>'+esc(o.nom)+"</strong> fa servir…</p>"+lines(1)+"</div>";}).join(""),
+            sol:oficis.map(function(o){return "<p>"+esc(o.nom)+": "+esc(o.eina)+".</p>";}).join("")}};
+      }
+      if(level==="nucli"){
+        var rows=oficis.map(function(o){
+          return "<tr><td><strong>"+esc(o.nom)+"</strong></td><td>"+lines(1)+"</td><td>"+lines(1)+"</td></tr>";
+        }).join("");
+        return {title:act.title, subtitle:subtitle, objective:act.objectiu,
+          instructions:"Completa la taula: què fa cada ofici i quina eina fa servir.",
+          blocks:[
+            {h:"Ofici, feina i eina", body:'<table class="words"><tr><th>Ofici</th><th>Què fa?</th><th>Eina</th></tr>'+rows+"</table>",
+             sol:oficis.map(function(o){return "<p><strong>"+esc(o.nom)+":</strong> "+esc(o.fa)+"; fa servir "+esc(o.eina)+".</p>";}).join("")},
+            {h:"El meu ofici preferit", body:"<p>Escriu quin ofici t'agrada més i per què.</p>"+lines(2),
+             sol:"Resposta lliure amb el perquè, en una o dues frases."}
+          ],
+          page2:{h:"Una mica més", body:"<p>Escriu un ofici que no surti a la taula, què fa i quina eina fa servir.</p>"+lines(3),
+            sol:"Ofici lliure; cal comprovar que la feina i l'eina hi corresponguin."}};
+      }
+      return {title:act.title, subtitle:subtitle, objective:act.objectiu,
+        instructions:"Pensa com s'agrupen els oficis i explica per què tots són importants.",
+        blocks:[
+          {h:"Classifica els oficis", body:
+            wordbank("Oficis",oficis.map(function(o){return esc(o.nom);})
+              .concat(["La metgessa","El fruiter"].map(esc)))+
+            '<div class="q"><p><span class="qnum">1.</span> Oficis que ens ajuden a menjar:</p>'+lines(1)+"</div>"+
+            '<div class="q"><p><span class="qnum">2.</span> Oficis que ens ajuden a aprendre o a estar bé:</p>'+lines(1)+"</div>"+
+            '<div class="q"><p><span class="qnum">3.</span> Tria dos oficis de la llista. En què s\'assemblen i en què són diferents?</p>'+lines(3)+"</div>",
+           sol:"<p><strong>1.</strong> Per exemple: la fornera, el pagès, el fruiter (segons la variant, la pagesa i el cuiner).</p>"+
+               "<p><strong>2.</strong> Per exemple: el mestre, la bombera, la metgessa (segons la variant, el metge i la bibliotecària).</p>"+
+               "<p><strong>3.</strong> Comparació lliure raonada.</p>"},
+          {h:"Pensa-hi", body:"<p>Què passaria si al nostre poble o barri no hi hagués ningú que fes aquestes feines? Explica-ho.</p>"+lines(3),
+           sol:"Resposta oberta: hauríem de fer-nos el menjar, cuidar-nos i ensenyar-nos entre nosaltres; la vida seria més difícil."}
+        ],
+        page2:{h:"Repte extra", body:"<p>Inventa un ofici nou que ajudi la gent del futur. Com es diu, què fa i quina eina fa servir?</p>"+lines(4),
+          sol:"Ofici inventat lliure, amb feina i eina coherents."}};
+    }
+
+    if(cfg.saActivity==="2"){
+      if(level==="suport"){
+        return {title:act.title, subtitle:subtitle, objective:act.objectiu,
+          instructions:"Tria dues preguntes del banc i copia-les. Les faràs a la persona que ens visita.",
+          blocks:[
+            {h:"Les meves preguntes", body:
+              wordbank("Banc de preguntes",["Què fas a la feina?","Quines eines fas servir?","T'agrada la teva feina?"].map(esc))+
+              '<div class="q"><p><span class="qnum">1.</span></p>'+lines(1)+"</div>"+
+              '<div class="q"><p><span class="qnum">2.</span></p>'+lines(1)+"</div>",
+             sol:"Dues preguntes copiades del banc, amb signe d'interrogació."},
+            {h:"Després de l'entrevista", body:
+              "<p>Dibuixa la persona entrevistada fent la seva feina.</p>"+
+              '<div class="draw-box">Espai per dibuixar</div>'+
+              "<p>He après que…</p>"+lines(1),
+             sol:"Dibuix de l'ofici entrevistat i una cosa apresa, escrita amb ajuda si cal."}
+          ],
+          page2:{h:"Una mica més", body:"<p>Escriu el nom de l'ofici entrevistat i una eina que fa servir.</p>"+lines(2),
+            sol:"Nom de l'ofici i una eina correcta de la seva feina."}};
+      }
+      if(level==="nucli"){
+        return {title:act.title, subtitle:subtitle, objective:act.objectiu,
+          instructions:"Prepara tres preguntes abans de l'entrevista. Després, anota què has après.",
+          blocks:[
+            {h:"Prepara les preguntes", body:
+              '<div class="q"><p><span class="qnum">1.</span> Què…?</p>'+lines(1)+"</div>"+
+              '<div class="q"><p><span class="qnum">2.</span> Quines eines…?</p>'+lines(1)+"</div>"+
+              '<div class="q"><p><span class="qnum">3.</span> Què t\'agrada…?</p>'+lines(1)+"</div>",
+             sol:"Tres preguntes completes. Exemples: «Què fas cada dia a la feina?», «Quines eines fas servir?», «Què t'agrada més de la teva feina?»."},
+            {h:"Després de l'entrevista", body:
+              "<p>L'ofici entrevistat és:</p>"+lines(1)+
+              "<p>Una cosa que he après és que…</p>"+lines(2)+
+              "<p>Una eina de la seva feina és… i serveix per…</p>"+lines(2),
+             sol:"Respostes segons l'entrevista feta a classe; una cosa apresa i una eina amb la seva utilitat."}
+          ],
+          page2:{h:"Una mica més", body:"<p>Escriu una pregunta més que t'agradaria fer-li si tornés un altre dia.</p>"+lines(2),
+            sol:"Pregunta lliure, ben formulada i relacionada amb l'ofici."}};
+      }
+      return {title:act.title, subtitle:subtitle, objective:act.objectiu,
+        instructions:"Prepara preguntes que facin explicar, no només respondre sí o no.",
+        blocks:[
+          {h:"Preguntes d'entrevistador", body:
+            "<p>Escriu quatre preguntes per a la persona entrevistada. Subratlla la que no es pugui respondre només amb sí o no.</p>"+lines(4),
+           sol:"Quatre preguntes; la subratllada ha de ser oberta (per exemple, «Què és el més difícil de la teva feina?»)."},
+          {h:"Després de l'entrevista", body:
+            '<div class="q"><p><span class="qnum">1.</span> Resumeix la seva feina en tres frases.</p>'+lines(3)+"</div>"+
+            '<div class="q"><p><span class="qnum">2.</span> Què t\'ha sorprès més? Per què?</p>'+lines(2)+"</div>"+
+            '<div class="q"><p><span class="qnum">3.</span> T\'agradaria fer aquesta feina de gran? Explica-ho.</p>'+lines(2)+"</div>",
+           sol:"Resum i opinions lliures, coherents amb l'entrevista i justificats."}
+        ],
+        page2:{h:"Repte extra", body:"<p>Si poguessis entrevistar qualsevol ofici del món, quin triaries? Escriu la primera pregunta que li faries.</p>"+lines(3),
+          sol:"Ofici i pregunta lliures, ben formulats."}};
+    }
+
+    // Activitat 3: mercat (problemes)
+    var showVisual = (level==="suport") || cfg.adapt.nombres;
+    function coins(n,label){ return showVisual ? tensVisual(n,label) : ""; }
+    var items;
+    if(level==="suport"){
+      items = v===1 ? [
+        {text:"A la parada de <strong>la fornera</strong> compres un pa de <strong>2 €</strong> i una llet d'<strong>1 €</strong>. Quant pagues?",
+         visual:coins(2,"El pa: 2 €")+coins(1,"La llet: 1 €"), sol:"2 + 1 = 3 €."},
+        {text:"A la parada <strong>del fruiter</strong> compres pomes per <strong>3 €</strong> i peres per <strong>2 €</strong>. Quant pagues?",
+         visual:coins(3,"Les pomes: 3 €")+coins(2,"Les peres: 2 €"), sol:"3 + 2 = 5 €."},
+        {text:"Compres flors per <strong>4 €</strong> i pagues amb <strong>5 €</strong>. Quant et tornen?",
+         visual:coins(5,"Pagues amb 5 €"), sol:"5 − 4 = 1 € de tornada."}
+      ] : [
+        {text:"A la parada de <strong>la peixatera</strong> compres peix per <strong>4 €</strong> i gambes per <strong>3 €</strong>. Quant pagues?",
+         visual:coins(4,"El peix: 4 €")+coins(3,"Les gambes: 3 €"), sol:"4 + 3 = 7 €."},
+        {text:"Compres un formatge de <strong>5 €</strong> i un iogurt de <strong>2 €</strong>. Quant pagues?",
+         visual:coins(5,"El formatge: 5 €")+coins(2,"El iogurt: 2 €"), sol:"5 + 2 = 7 €."},
+        {text:"Compres mel per <strong>6 €</strong> i pagues amb <strong>10 €</strong>. Quant et tornen?",
+         visual:coins(10,"Pagues amb 10 €"), sol:"10 − 6 = 4 € de tornada."}
+      ];
+      return {title:act.title, subtitle:subtitle, objective:act.objectiu,
+        instructions:"Ets al mercat de l'aula. Mira els preus, escriu l'operació i quant pagues.",
+        blocks:[{h:"A comprar!", body:problemBlock(items,true),
+          sol:items.map(function(p,i){return "<p><strong>"+(i+1)+".</strong> "+p.sol+"</p>";}).join("")}],
+        page2:{h:"Una mica més", body:"<p>Dibuixa la teva parada del mercat i escriu quin ofici hi treballa.</p>"+
+          '<div class="draw-box">Espai per dibuixar</div>'+lines(1),
+          sol:"Dibuix de la parada amb el nom de l'ofici corresponent."}};
+    }
+    if(level==="nucli"){
+      items = v===1 ? [
+        {text:"Compres un pa de <strong>2 €</strong>, formatge de <strong>4 €</strong> i pomes de <strong>3 €</strong>. Quant pagues en total?",
+         visual:coins(9,"Compta les monedes"), sol:"2 + 4 + 3 = 9 €."},
+        {text:"Pagues la compra anterior amb un bitllet de <strong>10 €</strong>. Quant et tornen?",
+         visual:coins(10,"Pagues amb 10 €"), sol:"10 − 9 = 1 € de tornada."},
+        {text:"A la parada <strong>del fruiter</strong>, cada bossa de taronges val <strong>2 €</strong>. En compres <strong>3 bosses</strong>. Quant pagues?",
+         visual:coins(6,"3 bosses de 2 €"), sol:"2 + 2 + 2 = 6 € (o 3 × 2 = 6 €)."}
+      ] : [
+        {text:"Compres peix per <strong>5 €</strong>, pa per <strong>2 €</strong> i fruita per <strong>4 €</strong>. Quant pagues en total?",
+         visual:coins(11,"Compta les monedes"), sol:"5 + 2 + 4 = 11 €."},
+        {text:"Tens <strong>15 €</strong> i en gastes <strong>11</strong>. Quant et queda?",
+         visual:coins(15,"Tens 15 €"), sol:"15 − 11 = 4 €."},
+        {text:"Cada pot de mel val <strong>3 €</strong>. En compres <strong>4 pots</strong> per regalar. Quant pagues?",
+         visual:coins(12,"4 pots de 3 €"), sol:"3 + 3 + 3 + 3 = 12 € (o 4 × 3 = 12 €)."}
+      ];
+      return {title:act.title, subtitle:subtitle, objective:act.objectiu,
+        instructions:"Resol les compres del mercat. Escriu l'operació i la resposta amb el símbol €.",
+        blocks:[{h:"Compres del mercat", body:problemBlock(items,true),
+          sol:items.map(function(p,i){return "<p><strong>"+(i+1)+".</strong> "+p.sol+"</p>";}).join("")}],
+        page2:{h:"Una mica més", body:"<p>Escriu la llista de la compra de casa teva: tres productes i a quina parada els compraries.</p>"+lines(4),
+          sol:"Llista lliure de tres productes, cadascun a la parada de l'ofici que el ven."}};
+    }
+    items = v===1 ? [
+      {text:"Tens <strong>10 €</strong>. Vols comprar pa (<strong>2 €</strong>), formatge (<strong>4 €</strong>) i flors (<strong>5 €</strong>). Et arriben els diners? Quant et falta o et sobra?",
+       lines:3, sol:"2 + 4 + 5 = 11 €; no arriben: en falta 1 €."},
+      {text:"La parada <strong>de la fornera</strong> ven <strong>6 pans</strong> a <strong>2 €</strong> cadascun. Quants diners fa en total?",
+       lines:3, sol:"6 × 2 = 12 € (2+2+2+2+2+2)."},
+      {text:"Inventa la teva parada: escriu tres productes amb preu i un problema de compra per a un company o companya. Després, resol-lo.",
+       lines:5, sol:"Parada i problema lliures; cal comprovar preus, operació i resultat."}
+    ] : [
+      {text:"Tens <strong>12 €</strong>. Vols comprar peix (<strong>5 €</strong>), mel (<strong>6 €</strong>) i pa (<strong>2 €</strong>). Et arriben els diners? Quant et falta o et sobra?",
+       lines:3, sol:"5 + 6 + 2 = 13 €; no arriben: en falta 1 €."},
+      {text:"La parada <strong>del fruiter</strong> ven <strong>5 bosses</strong> de pomes a <strong>3 €</strong> cadascuna. Quants diners fa en total?",
+       lines:3, sol:"5 × 3 = 15 € (3+3+3+3+3)."},
+      {text:"Inventa la teva parada: escriu tres productes amb preu i un problema de tornada per a un company o companya. Després, resol-lo.",
+       lines:5, sol:"Parada i problema lliures; cal comprovar preus, operació i resultat."}
+    ];
+    return {title:act.title, subtitle:subtitle, objective:act.objectiu,
+      instructions:"Pensa abans de pagar: comprova si els diners arriben i explica com ho saps.",
+      blocks:[{h:"Mercat de repte", body:problemBlock(items,true),
+        sol:items.map(function(p,i){return "<p><strong>"+(i+1)+".</strong> "+p.sol+"</p>";}).join("")}],
+      page2:{h:"Repte extra", body:"<p>Per què al mercat hi ha parades de tants oficis diferents? Què passaria si només n'hi hagués una?</p>"+lines(4),
+        sol:"Resposta oberta: cada ofici fa una feina diferent i entre tots cobreixen el que necessitem."}};
+  }
+
+  /* ---------- Tria de contingut ---------- */
+  function buildSheet(cfg,level){
+    if(cfg.saActivity && SA.activities[cfg.saActivity]) return sheetSA(cfg,level);
+    var themeLow=(cfg.theme||"").toLowerCase();
+    if(cfg.course==="3r" && cfg.area==="Llengua" && cfg.type==="comprensio" &&
+       (themeLow.indexOf("animal")>=0 || themeLow.indexOf("bosc")>=0 || themeLow===""))
+      return sheetReading(level,cfg.variant);
+    if(cfg.course==="4t" && cfg.area==="Matemàtiques" && cfg.type==="problemes")
+      return sheetMaths(level,cfg.variant,cfg.adapt);
+    if(cfg.course==="2n" && cfg.type==="vocabulari")
+      return sheetVocab(level,cfg.variant,cfg.adapt);
+    return sheetGeneric(cfg,level);
+  }
+
+  /* ---------- Objectiu d'alumne i autoavaluació del procediment ---------- */
+  function studentObjective(objective){
+    var t=String(objective||"").trim().replace(/\.$/,"");
+    if(t) t=t.charAt(0).toLowerCase()+t.slice(1);
+    return "Avui aprendré a "+t+".";
+  }
+  function faceSVG(kind){
+    var color=kind==="sol"?"#0f7a5c":(kind==="ajuda"?"#b97e04":"#c94f30");
+    var mouth=kind==="sol"?"M15 28 Q24 37 33 28":(kind==="ajuda"?"M16 31 H32":"M15 35 Q24 27 33 35");
+    return '<svg class="face" viewBox="0 0 48 48" aria-hidden="true">'+
+      '<circle cx="24" cy="24" r="20" fill="none" stroke="'+color+'" stroke-width="3"/>'+
+      '<circle cx="17" cy="20" r="2.4" fill="'+color+'"/><circle cx="31" cy="20" r="2.4" fill="'+color+'"/>'+
+      '<path d="'+mouth+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round"/></svg>';
+  }
+  function selfAssessmentHTML(cfg){
+    var items;
+    if(cfg.saActivity==="1") items=[
+      "He mirat les paraules i he pensat què fa cada ofici abans de respondre.",
+      "He relacionat cada ofici amb la seva feina i la seva eina.",
+      "He fet servir l'ajuda quan m'he encallat.",
+      "He revisat la fitxa abans d'acabar."];
+    else if(cfg.saActivity==="2") items=[
+      "He preparat les preguntes abans de l'entrevista.",
+      "He escoltat amb atenció la persona entrevistada.",
+      "He anotat una cosa que he après.",
+      "He revisat el que he escrit abans d'acabar."];
+    else if(cfg.saActivity==="3") items=[
+      "He llegit els preus i el problema dues vegades.",
+      "He pensat quina operació calia fer.",
+      "He comptat amb les monedes o l'ajuda quan m'he encallat.",
+      "He comprovat la resposta abans d'acabar."];
+    else if(cfg.type==="problemes") items=[
+      "He llegit cada problema dues vegades.",
+      "He pensat quina operació calia fer abans de calcular.",
+      "He fet servir l'ajuda visual o un dibuix quan m'he encallat.",
+      "He comprovat les respostes abans d'acabar."];
+    else if(cfg.type==="vocabulari") items=[
+      "He dit les paraules en veu alta, picant de mans.",
+      "He separat les paraules en síl·labes a poc a poc.",
+      "He fet servir el banc de paraules quan m'he encallat.",
+      "He revisat les paraules abans d'acabar."];
+    else if(cfg.type==="medi" || cfg.area==="Medi") items=[
+      "He observat i he pensat abans de respondre.",
+      "He explicat el perquè de les meves respostes.",
+      "He fet servir l'ajuda quan m'he encallat.",
+      "He revisat la fitxa abans d'acabar."];
+    else items=[
+      "He llegit el text i les preguntes dues vegades.",
+      "He buscat les respostes dins del text.",
+      "He fet servir l'ajuda quan m'he encallat.",
+      "He revisat les respostes abans d'acabar."];
+
+    var young = (cfg.course==="I5" || cfg.course==="1r" || cfg.course==="2n");
+    var choices=[
+      {id:"sol",label:"Ho he fet sol"},
+      {id:"ajuda",label:"Amb ajuda"},
+      {id:"costa",label:"Encara em costa"}
+    ];
+    var h='<section class="self-assess" aria-label="Autoavaluació del procediment">'+
+      "<h4>Com m'ha anat?</h4>"+
+      '<p class="sa-intro">Pinta o encercla com t\'ha anat a cada pas. No hi ha nota: serveix per saber què et cal practicar.</p>';
+    items.forEach(function(item){
+      h+='<div class="self-row"><p>'+esc(item)+'</p><div class="self-choices">';
+      choices.forEach(function(c){
+        if(young) h+='<span class="self-choice">'+faceSVG(c.id)+"<small>"+esc(c.label)+"</small></span>";
+        else h+='<span class="self-choice pill"><span class="light light-'+c.id+'"></span><small>'+esc(c.label)+"</small></span>";
+      });
+      h+="</div></div>";
+    });
+    h+='<p class="self-hard">El que m\'ha costat més ha estat…</p>'+lines(young?1:2)+"</section>";
+    return h;
+  }
+
+
+  /* ---------- Annex del mestre: proposta per a la fitxa solta ---------- */
+  function proposalFor(cfg){
+    var theme=cfg.theme||"el tema d'avui";
+    if(cfg.type==="problemes") return {
+      criteri:"Resoldre problemes de la vida quotidiana relacionats amb "+theme+", triant l'operació adequada i explicant el procediment seguit.",
+      saber:"Operacions i resolució de problemes: dades, operació, càlcul i comprovació del resultat, aplicats a "+theme+".",
+      evidencia:"Els problemes resolts amb l'operació escrita i la resposta amb la seva unitat.",
+      observar:"Si subratlla o identifica les dades abans de calcular; si tria l'operació pel sentit del problema i no per les paraules clau; si comprova el resultat abans d'escriure la resposta."};
+    if(cfg.type==="vocabulari") return {
+      criteri:"Separar paraules de "+theme+" en síl·labes, identificar la síl·laba tònica i escriure-les amb l'ortografia correcta.",
+      saber:"Lèxic de "+theme+"; la síl·laba i la síl·laba tònica; paraules agudes, planes i esdrúixoles i l'accent gràfic.",
+      evidencia:"La taula de paraules separades en síl·labes, amb el nombre de síl·labes i la tònica marcada.",
+      observar:"Si diu les paraules en veu alta picant de mans; on posa la força de veu; si confon diftongs i hiats en separar."};
+    if(cfg.type==="medi" || cfg.area==="Medi") return {
+      criteri:"Observar i descriure "+theme+", classificar-lo segons un criteri explicat i relacionar-lo amb la vida de les persones o amb la natura.",
+      saber:"Coneixement de l'entorn proper: "+theme+" — característiques, classificació i relació amb les necessitats de les persones.",
+      evidencia:"Les respostes escrites amb el perquè de cada classificació i, si hi és, el dibuix etiquetat.",
+      observar:"Si descriu amb detalls observables i no només amb opinions; si justifica la classificació; quines idees prèvies apareixen a la primera pregunta."};
+    if(cfg.area==="Anglès") return {
+      criteri:"Entendre i produir paraules i frases senzilles en anglès relacionades amb "+theme+".",
+      saber:"Vocabulari i estructures bàsiques en anglès sobre "+theme+", amb suport visual.",
+      evidencia:"Les paraules i la frase en anglès escrites, i el dibuix etiquetat.",
+      observar:"Si reconeix les paraules en sentir-les; l'ortografia de les paraules noves; si s'atreveix a escriure la frase sencera."};
+    return {
+      criteri:"Llegir un text curt sobre "+theme+", localitzar-hi informació explícita i respondre preguntes d'inferència senzilla amb frases completes.",
+      saber:"Comprensió lectora: informació explícita i inferències en textos curts sobre "+theme+"; vocabulari nou del text.",
+      evidencia:"Les respostes escrites amb frases completes, recolzades en el text.",
+      observar:"Si rellegeix el text abans de respondre; si les respostes surten del text o de la memòria; si escriu frases completes amb majúscula i punt."};
+  }
+  function observeForSA(id){
+    if(id==="1") return "Si relaciona cada ofici amb la feina pel que fa i no només pel nom; si l'eina que tria és pròpia d'aquell ofici; quins oficis de l'entorn coneix i quins no.";
+    if(id==="2") return "Si les preguntes són obertes o només de sí/no; si escolta i anota una cosa apresa amb les seves paraules; si relaciona l'eina amb la utilitat.";
+    return "Si anomena l'ofici de cada parada; si compta les monedes amb seguretat; si entén la tornada com «el que em sobra» i ho comprova.";
+  }
+  function adaptNotes(cfg,level){
+    var notes=[];
+    if(level==="suport") notes.push("Nivell Suport: menys ítems, ajuda visual i banc de paraules o d'opcions.");
+    if(level==="nucli") notes.push("Nivell Nucli: el nivell esperat del curs, sense ajudes extra.");
+    if(level==="repte") notes.push("Nivell Repte: preguntes obertes, justificació i creació pròpia.");
+    if(cfg.adapt.lectura) notes.push("Lectura fàcil: lletra gran i espaiada (Atkinson Hyperlegible) al full de l'alumne.");
+    if(cfg.adapt.nombres) notes.push("Nombres visuals: punts i barres de desenes per representar les quantitats.");
+    if(cfg.adapt.calma) notes.push("Mode calma: sense animacions ni colors forts a la pantalla.");
+    if(!cfg.adapt.lectura && !cfg.adapt.nombres && !cfg.adapt.calma)
+      notes.push("Cap adaptació marcada: pots activar lectura fàcil, nombres visuals o mode calma a les finestres i tornar a generar.");
+    return notes;
+  }
+
+  function annexHTML(cfg,sheet,level){
+    var fromSA = cfg.saActivity && SA.activities[cfg.saActivity];
+    var act = fromSA ? SA.activities[cfg.saActivity] : null;
+    var prop = fromSA ? null : proposalFor(cfg);
+    var tagSA = '<span class="origin-tag">Heretat de la SA</span>';
+    var tagProp = '<span class="origin-tag proposal">Proposta a revisar</span>';
+    var typeLabel = TYPES.filter(function(t){return t.id===cfg.type;})[0].label;
+    var h='<article class="sheet annex" aria-label="Annex del mestre">';
+    h+='<div class="sheet-head"><div>'+
+       '<p class="kicker">Annex del mestre</p>'+
+       "<h3 data-edit>"+esc(sheet.title)+"</h3>"+
+       '<p class="subtitle">'+esc(cfg.course)+" · "+esc(cfg.area)+" · "+esc(typeLabel)+
+       " · Nivell "+LEVEL_LABEL[level]+"</p></div>"+
+       '<span class="level-badge lb-'+level+'">Annex · '+LEVEL_LABEL[level]+"</span></div>";
+    h+='<div class="annex-warning"><span class="lock" aria-hidden="true">!</span>'+
+       "<p><strong>No es reparteix a l'alumnat.</strong> Aquest full és només per a tu. "+
+       "Al full de l'alumne només hi ha el títol, el seu objectiu («Avui aprendré a…»), "+
+       "les activitats i l'autoavaluació del procediment: res de criteris, sabers ni SA.</p></div>";
+
+    h+='<div class="annex-grid">';
+    h+='<div class="annex-item"><strong>Origen de la fitxa</strong><p>'+
+       (fromSA
+         ? "Des de la SA «"+esc(SA.name)+"» ("+esc(SA.course)+" · "+esc(SA.area)+"), sessió "+cfg.saActivity+
+           ": «"+esc(act.title)+"». Objectiu general de la SA: "+esc(SA.objectiu)
+         : "Fitxa solta d'un tema: «"+esc(cfg.theme)+"». No ve de cap SA; l'objectiu, el criteri, el saber i l'evidència de sota són una proposta a partir del curs i el tema.")+
+       "</p></div>";
+    h+='<div class="annex-item"><strong>Objectiu treballat'+(fromSA?tagSA:tagProp)+"</strong><p data-edit>"+
+       esc(sheet.objective)+"</p></div>";
+    h+='<div class="annex-item"><strong>Criteri d\'avaluació'+(fromSA?tagSA:tagProp)+"</strong><p data-edit>"+
+       esc(fromSA?SA.criteri:prop.criteri)+"</p></div>";
+    h+='<div class="annex-item"><strong>Saber treballat'+(fromSA?tagSA:tagProp)+"</strong><p data-edit>"+
+       esc(fromSA?SA.saber:prop.saber)+"</p></div>";
+    h+='<div class="annex-item"><strong>Evidència'+(fromSA?tagSA:tagProp)+"</strong><p data-edit>"+
+       esc(fromSA?act.evidencia:prop.evidencia)+"</p></div>";
+    h+="</div>";
+    if(!fromSA) h+='<p class="annex-note">Proposta generada a partir del curs, l\'àrea i el tema: revisa-la i ajusta-la al teu grup i a la teva programació abans de fer-la servir. No és text oficial del currículum ni porta codis.</p>';
+
+    h+='<section class="block"><h4><span class="bnum">✓</span><span>Solucions · Nivell '+LEVEL_LABEL[level]+"</span></h4>";
+    sheet.blocks.forEach(function(b,i){
+      h+='<div class="q"><p><span class="qnum">'+(i+1)+'.</span> <strong>'+esc(b.h)+"</strong></p>"+
+         '<div data-edit-block>'+b.sol+"</div></div>";
+    });
+    if(cfg.pages===2 && sheet.page2){
+      h+='<div class="q"><p><span class="qnum">+</span> <strong>'+esc(sheet.page2.h)+' (pàgina 2)</strong></p>'+
+         '<div data-edit-block>'+sheet.page2.sol+"</div></div>";
+    }
+    h+="</section>";
+
+    h+='<section class="block"><h4><span class="bnum">i</span><span>Notes d\'ús</span></h4>'+
+       '<div class="annex-grid">'+
+       '<div class="annex-item"><strong>Què observar</strong><p data-edit>'+
+         esc(fromSA?observeForSA(cfg.saActivity):prop.observar)+"</p></div>"+
+       '<div class="annex-item"><strong>Adaptacions aplicades</strong><p>'+
+         adaptNotes(cfg,level).map(esc).join("<br>")+"</p></div>"+
+       '<div class="annex-item"><strong>Autoavaluació del procediment</strong><p>És al final del full de l\'alumne, sense nota. Fes-la servir per parlar de com ha treballat —llegir dues vegades, fer servir l\'ajuda, revisar— i no només del resultat.</p></div>'+
+       '<div class="annex-item"><strong>Abans d\'imprimir</strong><p>Revisa accents, càlculs i fets: la generació es pot equivocar. Pots editar els textos amb el botó «Edita» i imprimir la fitxa i l\'annex per separat.</p></div>'+
+       "</div></section>";
+
+    h+='<div class="sheet-foot"><span><span class="mini-ak">A<span class="k">K</span></span>Aprenika</span>'+
+       "<span>Annex del mestre · No repartir a l'alumnat</span></div>";
+    h+="</article>";
+    return h;
+  }
+
+  /* ---------- Render del full ---------- */
+  var LEVEL_LABEL={suport:"Suport",nucli:"Nucli",repte:"Repte"};
+  function renderSheet(){
+    if(!generated) return;
+    var cfg=generated.config, level=state.activeLevel;
+    var sheet=generated.sheets[level];
+    if(!sheet){
+      level=Object.keys(generated.sheets)[0]; state.activeLevel=level; sheet=generated.sheets[level];
+    }
+    var holder=$("sheetHolder");
+    if(state.view==="annex"){
+      holder.innerHTML=annexHTML(cfg,sheet,level);
+    }else{
+      /* Full de l'alumne: només títol, nom/data, el seu objectiu,
+         les activitats i l'autoavaluació. Res del mestre. */
+      var cls="sheet"+(cfg.adapt.lectura?" easy-read":"");
+      var h='<article class="'+cls+'" aria-label="Fitxa de l\'alumne">';
+      h+="<h3 data-edit>"+esc(sheet.title)+"</h3>";
+      h+='<div class="name-row"><div class="line"><span>Nom:</span></div><div class="line"><span>Data:</span></div></div>';
+      h+='<p class="objective" data-edit><strong>'+esc(studentObjective(sheet.objective))+"</strong></p>";
+      h+='<p class="instructions" data-edit>'+esc(sheet.instructions)+"</p>";
+      sheet.blocks.forEach(function(b,i){
+        h+='<section class="block"><h4><span class="bnum">'+(i+1)+'</span><span data-edit>'+esc(b.h)+"</span></h4>"+
+           '<div data-edit-block>'+b.body+"</div></section>";
+      });
+      if(cfg.pages===2 && sheet.page2){
+        h+='<section class="block page2"><span class="page-tag">Pàgina 2</span>'+
+           '<h4><span class="bnum">+</span><span data-edit>'+esc(sheet.page2.h)+"</span></h4>"+
+           '<div data-edit-block>'+sheet.page2.body+"</div></section>";
+      }
+      h+=selfAssessmentHTML(cfg);
+      h+='<div class="sheet-foot"><span><span class="mini-ak">A<span class="k">K</span></span>Aprenika</span>'+
+         "<span></span></div>";
+      h+="</article>";
+      holder.innerHTML=h;
+    }
+    $("viewAlumneBtn").setAttribute("aria-selected",state.view==="alumne"?"true":"false");
+    $("viewAnnexBtn").setAttribute("aria-selected",state.view==="annex"?"true":"false");
+    applyEditing();
+    renderTabs();
+  }
+
+  function renderTabs(){
+    var tabs=$("levelTabs"); tabs.innerHTML="";
+    LEVELS.forEach(function(l){
+      if(!generated || !generated.sheets[l.id]) return;
+      var b=document.createElement("button");
+      b.type="button"; b.className="tab"; b.setAttribute("role","tab");
+      b.setAttribute("aria-selected", state.activeLevel===l.id ? "true":"false");
+      b.innerHTML=esc(l.label)+'<span class="tag tag-'+l.id+'">'+
+        (l.id==="suport"?"ajuda":l.id==="nucli"?"curs":"més")+"</span>";
+      b.addEventListener("click",function(){state.activeLevel=l.id;renderSheet();});
+      tabs.appendChild(b);
+    });
+  }
+
+  function applyEditing(){
+    var nodes=document.querySelectorAll("#sheetHolder [data-edit], #sheetHolder [data-edit-block]");
+    nodes.forEach(function(n){
+      if(state.editing){n.setAttribute("contenteditable","true");}
+      else{n.removeAttribute("contenteditable");}
+    });
+    $("editBtn").textContent=state.editing?"Acaba d'editar":"Edita";
+    $("editBtn").classList.toggle("on",state.editing);
+    $("editNote").classList.toggle("on",state.editing);
+  }
+
+  /* ---------- Generació (simulada) ---------- */
+  function currentConfig(){
+    return {
+      course:state.course, area:state.area,
+      theme:($("themeInput").value||"").trim(),
+      type:state.type,
+      levels:Object.keys(state.levels).filter(function(k){return state.levels[k];}),
+      adapt:{lectura:state.adapt.lectura,nombres:state.adapt.nombres,calma:state.adapt.calma},
+      pages:state.pages, variant:state.variant, saActivity:state.saActivity
+    };
+  }
+  function doGenerate(scroll){
+    var cfg=currentConfig();
+    if(!cfg.theme){
+      cfg.theme = cfg.type==="problemes" ? "problemes de la vida diària" :
+                  cfg.type==="vocabulari" ? "paraules noves" : "el tema d'avui";
+    }
+    if(cfg.levels.length===0){cfg.levels=["nucli"];state.levels.nucli=true;syncChips();}
+    var sheets={};
+    cfg.levels.forEach(function(l){sheets[l]=buildSheet(cfg,l);});
+    generated={config:cfg,sheets:sheets};
+    if(!sheets[state.activeLevel]) state.activeLevel=cfg.levels.indexOf("nucli")>=0?"nucli":cfg.levels[0];
+    state.view="alumne";
+    var typeLabel=TYPES.filter(function(t){return t.id===cfg.type;})[0].label;
+    var banner=$("saBanner");
+    if(cfg.saActivity && SA.activities[cfg.saActivity]){
+      var act=SA.activities[cfg.saActivity];
+      $("resultTitle").textContent="Fitxa de la sessió "+cfg.saActivity+" de la SA";
+      $("resultMeta").textContent="SA «"+SA.name+"» · "+act.title+" · "+cfg.course+" · "+cfg.area+
+        (cfg.variant>1?" · variant "+cfg.variant:"");
+      banner.innerHTML="<h3>Creada des de la SA «"+esc(SA.name)+"» · Sessió "+cfg.saActivity+": "+esc(act.title)+"</h3>"+
+        "<p>L'objectiu, el criteri, el saber i l'evidència heretats són a l'<strong>annex del mestre</strong>, no al full de l'alumne. En guardar-la, la fitxa quedaria lligada a la SA i a la classe (Pro); a la mostra no es guarda res.</p>";
+      banner.hidden=false;
+    }else{
+      $("resultTitle").textContent="Fitxa solta: "+cfg.theme;
+      $("resultMeta").textContent=cfg.course+" · "+cfg.area+" · "+typeLabel+
+        (cfg.variant>1?" · variant "+cfg.variant:"");
+      banner.innerHTML="<h3>Fitxa solta d'un tema</h3>"+
+        "<p>No ve de cap SA. L'<strong>annex del mestre</strong> porta l'objectiu, el criteri, el saber i l'evidència proposats segons el curs i el tema, marcats com a proposta a revisar. Al full de l'alumne no hi surt res d'això.</p>";
+      banner.hidden=false;
+    }
+    updateNextSessionBtn(cfg);
+    $("dirtyMsg").classList.remove("on");
+    renderSheet();
+    if(scroll){
+      $("result").scrollIntoView({behavior:document.body.classList.contains("calm")?"auto":"smooth",block:"start"});
+    }
+  }
+  function generateWithAnimation(){
+    var gen=$("generating"), result=$("result");
+    if(state.adapt.calma){ doGenerate(true); return; }
+    result.style.display="none"; gen.classList.add("on");
+    var steps=state.saActivity
+      ? ["Llegint la SA i l'activitat…","Heretant objectiu, criteri i saber…","Maquetant el full de l'alumne…","Preparant l'annex del mestre…"]
+      : ["Llegint la teva tria…","Escrivint el contingut…","Maquetant el full de l'alumne…","Preparant l'annex del mestre…"];
+    var i=0; $("genStep").textContent=steps[0];
+    var timer=setInterval(function(){
+      i++; if(i<steps.length) $("genStep").textContent=steps[i];
+    },320);
+    setTimeout(function(){
+      clearInterval(timer); gen.classList.remove("on"); result.style.display="";
+      doGenerate(true);
+    },1350);
+  }
+
+  /* ---------- Controls ---------- */
+  function chip(label,sub,cls,pressed,onClick){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"+(cls?" "+cls:"");
+    b.setAttribute("aria-pressed",pressed?"true":"false");
+    b.innerHTML=esc(label)+(sub?"<small>"+esc(sub)+"</small>":"");
+    b.addEventListener("click",onClick);
+    return b;
+  }
+  function markDirty(clearSA){
+    // Canviar curs, àrea, tipus o tema deslliga la propera fitxa de la SA;
+    // canviar nivells, adaptacions o pàgines la manté lligada.
+    if(clearSA) state.saActivity=null;
+    $("dirtyMsg").classList.add("on");
+  }
+
+  function buildControls(){
+    var cc=$("courseChips"); cc.innerHTML="";
+    COURSES.forEach(function(c){
+      cc.appendChild(chip(c,null,"",state.course===c,function(){
+        state.course=c; syncChips(); markDirty(true);
+      }));
+    });
+    var ac=$("areaChips"); ac.innerHTML="";
+    AREAS.forEach(function(a){
+      ac.appendChild(chip(a,null,"teal",state.area===a,function(){
+        state.area=a; syncChips(); markDirty(true);
+      }));
+    });
+    var tc=$("typeChips"); tc.innerHTML="";
+    TYPES.forEach(function(t){
+      tc.appendChild(chip(t.label,t.sub,"big",state.type===t.id,function(){
+        state.type=t.id; syncChips(); markDirty(true);
+      }));
+    });
+    var lc=$("levelChips"); lc.innerHTML="";
+    LEVELS.forEach(function(l){
+      lc.appendChild(chip(l.label,l.sub,"big "+l.cls,state.levels[l.id],function(){
+        var count=Object.keys(state.levels).filter(function(k){return state.levels[k];}).length;
+        if(state.levels[l.id] && count===1) return; // com a mínim un nivell
+        state.levels[l.id]=!state.levels[l.id]; syncChips(); markDirty();
+      }));
+    });
+    var adc=$("adaptChips"); adc.innerHTML="";
+    ADAPTS.forEach(function(a){
+      adc.appendChild(chip(a.label,a.sub,"big coral",state.adapt[a.id],function(){
+        state.adapt[a.id]=!state.adapt[a.id];
+        document.body.classList.toggle("calm",state.adapt.calma);
+        syncChips(); markDirty();
+      }));
+    });
+    var pc=$("pageChips"); pc.innerHTML="";
+    [1,2].forEach(function(p){
+      pc.appendChild(chip(p===1?"1 pàgina":"2 pàgines",p===1?"Fitxa curta":"Amb activitat extra","",
+        state.pages===p,function(){state.pages=p;syncChips();markDirty();}));
+    });
+    var qc=$("quickChips"); qc.innerHTML="";
+    QUICK.forEach(function(q){
+      var active = state.course===q.course && state.area===q.area &&
+                   state.type===q.type && $("themeInput").value.trim()===q.theme;
+      qc.appendChild(chip(q.label,null,"",active,function(){
+        state.course=q.course; state.area=q.area; state.type=q.type; state.variant=1;
+        state.saActivity=null;
+        $("themeInput").value=q.theme;
+        syncChips(); generateWithAnimation();
+      }));
+    });
+  }
+  function syncChips(){ buildControls(); }
+
+  $("themeInput").addEventListener("input",function(){markDirty(true);});
+  $("generateBtn").addEventListener("click",generateWithAnimation);
+  $("regenBtn").addEventListener("click",function(){
+    state.variant = state.variant===1?2:1;
+    generateWithAnimation();
+  });
+  $("viewAlumneBtn").addEventListener("click",function(){
+    state.view="alumne"; renderSheet();
+  });
+  $("viewAnnexBtn").addEventListener("click",function(){
+    state.view="annex"; renderSheet();
+  });
+  $("editBtn").addEventListener("click",function(){
+    state.editing=!state.editing; applyEditing();
+    if(state.editing){
+      var first=document.querySelector("#sheetHolder [data-edit]");
+      if(first) first.focus();
+    }
+  });
+  function enterPrint(view){
+    state.view=view; renderSheet();
+    $("printBarText").innerHTML = view==="annex"
+      ? "<strong>Només sortirà l'annex del mestre</strong> (amb les solucions), en blanc i negre. Fes servir l'opció «Imprimeix» del teu navegador o dispositiu i tria la impressora o «Desa com a PDF». No el reparteixis a l'alumnat."
+      : "<strong>Només sortirà la fitxa de l'alumne</strong>, en blanc i negre: sense criteri, saber ni SA. Fes servir l'opció «Imprimeix» del teu navegador o dispositiu i tria la impressora o «Desa com a PDF».";
+    document.body.classList.add("print-mode");
+    document.documentElement.style.scrollBehavior="auto";
+    window.scrollTo(0,0);
+    setTimeout(function(){
+      window.scrollTo(0,0);
+      document.documentElement.style.scrollBehavior="";
+    },60);
+  }
+  $("printStudentBtn").addEventListener("click",function(){enterPrint("alumne");});
+  $("printAnnexBtn").addEventListener("click",function(){enterPrint("annex");});
+  $("exitPrint").addEventListener("click",function(){
+    document.body.classList.remove("print-mode");
+  });
+
+  /* ---------- Dues vies: fitxa solta / des de la SA ---------- */
+  function setMode(mode){
+    state.mode=mode;
+    $("modeSoltaBtn").setAttribute("aria-pressed",mode==="solta"?"true":"false");
+    $("modeSABtn").setAttribute("aria-pressed",mode==="sa"?"true":"false");
+    if(mode==="sa"){
+      $("saResultSlot").appendChild($("resultSection"));
+      $("modeSA").hidden=false;
+      $("modeSoltaLayout").hidden=true;
+    }else{
+      if(state.saActivity){ state.saActivity=null; $("dirtyMsg").classList.add("on"); }
+      $("modeSoltaLayout").appendChild($("resultSection"));
+      $("modeSoltaLayout").hidden=false;
+      $("modeSA").hidden=true;
+    }
+  }
+  $("modeSoltaBtn").addEventListener("click",function(){setMode("solta");});
+  $("modeSABtn").addEventListener("click",function(){setMode("sa");});
+
+  /* ---------- Des de la SA: crear per sessió/objectiu i paquet sencer ---------- */
+  function createFromSA(id,level){
+    var act=SA.activities[id];
+    if(!act) return;
+    state.course=SA.course; state.area=SA.area; state.type=act.type;
+    state.variant=1; state.saActivity=id;
+    state.levels={suport:true,nucli:true,repte:true};
+    state.activeLevel=level||"nucli";
+    $("themeInput").value=act.theme;
+    syncChips();
+    setMode("sa");
+    generateWithAnimation();
+  }
+  function updateNextSessionBtn(cfg){
+    var btn=$("nextSessionBtn");
+    var n=cfg && cfg.saActivity ? Number(cfg.saActivity) : 0;
+    if(n>=1 && n<3){
+      btn.hidden=false;
+      btn.textContent="Fitxa de la sessió següent ("+(n+1)+": "+SA.activities[String(n+1)].title+")";
+    }else{
+      btn.hidden=true;
+    }
+  }
+  document.querySelectorAll("[data-sa-activity]").forEach(function(b){
+    b.addEventListener("click",function(){createFromSA(b.getAttribute("data-sa-activity"));});
+  });
+  $("nextSessionBtn").addEventListener("click",function(){
+    if(generated && generated.config.saActivity){
+      createFromSA(String(Number(generated.config.saActivity)+1));
+    }
+  });
+  $("saAllBtn").addEventListener("click",function(){
+    var pkg=$("saPackage");
+    var h="<h3>Paquet de fitxes de la SA «"+esc(SA.name)+"»</h3>"+
+      "<p>3 sessions × 3 nivells = <strong>9 fitxes</strong> de l'alumne, cadascuna amb el seu <strong>annex del mestre</strong> (objectiu, criteri, saber, evidència i solucions) i l'autoavaluació del procediment al final del full de l'alumne. Toca un nivell per obrir aquella fitxa. A la mostra no es guarda res; al Pro, el paquet quedaria lligat a la SA i a la classe.</p>";
+    ["1","2","3"].forEach(function(id){
+      var act=SA.activities[id];
+      h+='<div class="pkg-item"><h4>Sessió '+id+" · "+esc(act.title)+"</h4>"+
+        "<p><strong>Objectiu:</strong> "+esc(act.objectiu)+"<br><strong>Evidència:</strong> "+esc(act.evidencia)+"</p>"+
+        '<div class="pkg-levels">'+
+        LEVELS.map(function(l){
+          return '<button type="button" data-pkg-session="'+id+'" data-pkg-level="'+l.id+
+            '" aria-label="Obre la fitxa de la sessió '+id+', nivell '+esc(l.label)+'">'+esc(l.label)+"</button>";
+        }).join("")+"</div></div>";
+    });
+    pkg.innerHTML=h;
+    pkg.hidden=false;
+    pkg.scrollIntoView({behavior:document.body.classList.contains("calm")?"auto":"smooth",block:"start"});
+  });
+  $("saPackage").addEventListener("click",function(e){
+    var b=e.target.closest ? e.target.closest("[data-pkg-session]") : null;
+    if(!b) return;
+    createFromSA(b.getAttribute("data-pkg-session"), b.getAttribute("data-pkg-level"));
+  });
+
+  /* ---------- Inici: exemple carregat ---------- */
+  buildControls();
+  doGenerate(false);
+})();
+</script>
+</body>
+</html>
